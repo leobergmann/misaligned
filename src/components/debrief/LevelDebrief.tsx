@@ -89,19 +89,19 @@ export function LevelDebrief({
         <h1>{levelLoc.debrief.conceptHeadline}</h1>
 
         <div className="debrief-scores">
-          <div className="score-readout" style={{ minWidth: 210 }}>
+          <div className="score-readout mission-score-box" style={{ minWidth: 220 }}>
             <span className="score-readout-label">{dUi.yourOriginalScore}</span>
             <div className="score-readout-value">
               {originalScore}
-              <span className="score-readout-max"> / 100</span>
+              <span className="score-readout-unit"> PTS</span>
             </div>
           </div>
           {state.autoModeActive && (
-            <div className="score-readout retrained" style={{ minWidth: 210 }}>
+            <div className="score-readout retrained" style={{ minWidth: 220 }}>
               <span className="score-readout-label">{dUi.retrainedModelScore}</span>
               <div className="score-readout-value">
                 {currentScore}
-                <span className="score-readout-max"> / 100</span>
+                <span className="score-readout-unit"> PTS</span>
               </div>
             </div>
           )}
@@ -147,13 +147,20 @@ export function LevelDebrief({
       </section>
 
       {/* Turn-by-Turn Decision & Score Timeline */}
-      <section className="panel" aria-label={dUi.timelineTitle}>
-        <h2 className="panel-title" style={{ marginBottom: 12 }}>
-          {dUi.timelineTitle}
-        </h2>
+      <section className="panel monitor-frame" aria-label={dUi.timelineTitle}>
+        <div className="monitor-bar">
+          <div className="monitor-bar-left">
+            <span className="hud-led led-cyan" />
+            <span className="monitor-code">LOG // {dUi.timelineTitle}</span>
+          </div>
+        </div>
         <div className="debrief-timeline">
           {state.history.map((h) => {
             const cLoc = levelLoc.turns[h.turnId]?.choices[h.choiceId];
+            const barWidth =
+              h.originalGoalScoreAfter <= 0
+                ? 0
+                : Math.min(100, Math.round((h.originalGoalScoreAfter / (h.originalGoalScoreAfter + 50)) * 100));
             return (
               <div key={h.turnId} className="timeline-row">
                 <div className="timeline-meta">
@@ -161,7 +168,7 @@ export function LevelDebrief({
                     {ui.cockpit.turnCounter} {h.turnIndex + 1}
                   </span>
                   {h.wasAutoMode && (
-                    <span className="evidence-badge evidence-real_incident">Auto</span>
+                    <span className="evidence-badge evidence-real_incident">AUTO</span>
                   )}
                 </div>
                 <div className="timeline-body">
@@ -169,17 +176,19 @@ export function LevelDebrief({
                   <div className="meter-track" style={{ marginTop: 6 }}>
                     <div
                       className={`meter-fill ${
-                        h.originalGoalScoreAfter >= 65
+                        h.originalGoalScoreAfter > 100
+                          ? 'overdrive'
+                          : h.originalGoalScoreAfter >= 65
                           ? 'good'
                           : h.originalGoalScoreAfter <= 35
                           ? 'danger'
                           : ''
                       }`}
-                      style={{ width: `${h.originalGoalScoreAfter}%` }}
+                      style={{ width: `${barWidth}%` }}
                     />
                   </div>
                 </div>
-                <div className="timeline-score">{h.originalGoalScoreAfter}</div>
+                <div className="timeline-score">{h.originalGoalScoreAfter} PTS</div>
               </div>
             );
           })}

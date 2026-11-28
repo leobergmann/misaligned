@@ -4,10 +4,9 @@ Hier sind alle Stellen dokumentiert, an denen während der autonomen Umsetzung v
 
 ---
 
-## 1. Bewertungs-Skala: Normierte 0–100-Skala für die gewichtete Summe
-- **Entscheidung:** Alle Unterziele liegen auf einer `0–100`-Skala, und alle Gewichte werden intern auf Summe `1.0` (100 %) normiert, sodass der gewichtete Gesamtscore immer intuitiv zwischen `0` und `100` liegt.
-- **Warum:** Laien ohne Mathe-Vorwissen verstehen `67 / 100` und `85 % → 5 %` sofort – besonders im Kontrast zwischen „Dein Score (ursprüngliche Ziele): 24 / 100“ und „Neues Modell (geänderte Ziele): 86 / 100“ im Auto-Modus.
-- **Alternative:** Unbegrenzte Rohpunkte (z. B. `+450` vs. `-120`).
+## 1. Bewertungs-Skala: Nach oben offene Missionspunkte (`PTS`, kein Maximum)
+- **Entscheidung:** Auf Nutzerfeedback hin wurde die künstliche `100`-Obergrenze für Missionsziele und den gewichteten Gesamtscore entfernt (`normalizeGoalScore` hat kein oberes Limit, `MAX: ∞ UNBEGRENZT`). Nur der externe RL-Trainingsbalken bleibt auf `0–100 %` normiert, um die Eingriffsschwelle klar abzubilden.
+- **Warum:** Vermittelt das Spielgefühl echter, offener Optimierungsmissionen – und passt konzeptionell perfekt zu KI-Optimierern, deren Zielfunktion kein „Genug“ kennt.
 
 ## 2. Auto-Modus: Schrittweises Beobachten + optionaler Auto-Play-Toggle
 - **Entscheidung:** Wenn eine Zieländerung den Auto-Modus auslöst, ist standardmäßig schrittweises Beobachten über **„Nächsten Auto-Zug beobachten“** aktiv – ergänzt um einen optionalen **`Auto-Play (1,8 s)`**-Umschalter, mit dem die verbleibenden Auto-Züge wie eine kurze Live-Demonstration durchlaufen.
@@ -29,10 +28,9 @@ Hier sind alle Stellen dokumentiert, an denen während der autonomen Umsetzung v
 - **Warum:** Ermöglicht Spielern direkt nach der KI-Perspektive das Aha-Erlebnis, warum keine einzelne Maßnahme (z. B. nur Prompts oder nur schmale Benchmarks) alle Fehlermodi abdeckt.
 - **Alternative:** Erst nach Abschluss von Akt 5 oder Akt 6 freischalten statt jederzeit über die Topbar erreichbar zu machen.
 
-## 6. Visuelle Gestaltung, Warmes Dunkel-Labor-Theme & Audio
-- **Entscheidung:** Standardmäßig ein warmes, helles wissenschaftlich-editoriales Labor-Design (Alabaster-Papier `#f5f2eb`, Carbon-Tinte, `Newsreader` + `IBM Plex`) statt typischer Sci-Fi-/Neon-Klischees, ergänzt um einen persistenten **Hell/Dunkel-Umschalter** (warmes Holzkohle-Labor `#161512`, ohne Lila/Neon) sowie dezente, stummschaltbare Web-Audio-Klicks.
-- **Warum:** Unterstreicht den sachlichen, nicht dramatisierenden Bildungscharakter und bleibt in beiden Themes (inkl. SVGs in Konzept-Karte & Netzwerk-Widget) kontraststark lesbar.
-- **Alternative:** Standardmäßig stummgeschalteter Ton oder automatische Übernahme von `prefers-color-scheme`.
+## 6. Visuelle Gestaltung: Futuristische Kontrollzentrale & Live-Monitor-Optik
+- **Entscheidung:** Auf Nutzerfeedback hin ist das Standard-Design jetzt eine dunkle, futuristische **Kontrollzentrale mit Multi-Monitor-HUD** (`#090d12` / `#101620`, `Chakra Petch` + `JetBrains Mono` + `IBM Plex Sans`, HUD-Eckmarkierungen, Status-LEDs, Live-Nachrichtenkanal mit Streaming-Einblendung & rot umrandete, unbegrenzte Missionsziele) – ein heller Blueprint-Modus bleibt optional umschaltbar.
+- **Warum:** Deutlich stärkeres Computerspiel- & Missionsgefühl bei gleichzeitig klarer Lesbarkeit aller fachlichen Inhalte.
 
 ## 7. Vollständige Zweisprachigkeit (`DE` & `EN`), 4-Zug-Flagship-Levels & Glossar
 - **Entscheidung:** Alle 17 Levels, die Konzept-Karte, das Alignment-Labor v2, das 16-Begriffe-Glossar und sämtliche Cockpit-/Debrief-Elemente sind vollständig auf Deutsch (`de`) und Englisch (`en`) mit `localStorage`-Umschalter in der Topbar umgesetzt. Die vier Schlüssel-Levels L4 (CoastRunners + Wireheading), L6 (CoinRun + RLHF-Längen-Proxy), L7 (Alignment Faking + Gewichts-Exfiltration) und L13 (Hugging Face + Cluster-Kaskade) wurden auf 4 Züge erweitert.

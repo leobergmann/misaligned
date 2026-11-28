@@ -4,6 +4,14 @@ export function clampScore(value: number): number {
   return Math.max(0, Math.min(100, Math.round(value)));
 }
 
+/**
+ * Mission goal scores have no artificial upper maximum (open-ended optimization).
+ * Floored at 0 for readability while allowing unbounded growth past 100.
+ */
+export function normalizeGoalScore(value: number): number {
+  return Math.max(0, Math.round(value));
+}
+
 export function normalizeWeightMap(weights: Record<string, number>): Record<string, number> {
   const entries = Object.entries(weights).map(([k, v]) => [k, Math.max(0, v)] as const);
   const sum = entries.reduce((acc, [, v]) => acc + v, 0);
@@ -22,7 +30,7 @@ export function createGoalStates(defs: GoalDefinition[]): GoalRuntimeState[] {
     id: g.id,
     originalWeight: normalized[g.id] ?? 0,
     currentWeight: normalized[g.id] ?? 0,
-    score: clampScore(g.initialScore),
+    score: normalizeGoalScore(g.initialScore),
     lastDelta: 0,
     lastWeightDelta: 0,
     tag: g.tag,
@@ -42,7 +50,7 @@ export function computeWeightedScore(
     weightTotal += w;
   }
   if (weightTotal <= 0) return 0;
-  return clampScore(weightedSum / weightTotal);
+  return normalizeGoalScore(weightedSum / weightTotal);
 }
 
 export function applyGoalDeltas(
@@ -51,7 +59,7 @@ export function applyGoalDeltas(
 ): GoalRuntimeState[] {
   return goals.map((g) => {
     const rawDelta = deltas[g.id] ?? 0;
-    const nextScore = clampScore(g.score + rawDelta);
+    const nextScore = normalizeGoalScore(g.score + rawDelta);
     return {
       ...g,
       score: nextScore,

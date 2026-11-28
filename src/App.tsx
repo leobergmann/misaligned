@@ -32,7 +32,7 @@ type ActiveView =
 type ThemeMode = 'light' | 'dark';
 
 const LOCALE_KEY = 'misaligned_locale_v1';
-const THEME_KEY = 'misaligned_theme_v1';
+const THEME_KEY = 'misaligned_theme_v2';
 
 function loadSavedLocale(): SupportedLocale {
   try {
@@ -46,9 +46,9 @@ function loadSavedLocale(): SupportedLocale {
 function loadSavedTheme(): ThemeMode {
   try {
     const raw = window.localStorage.getItem(THEME_KEY);
-    return raw === 'dark' ? 'dark' : 'light';
+    return raw === 'light' ? 'light' : 'dark';
   } catch {
-    return 'light';
+    return 'dark';
   }
 }
 
@@ -91,7 +91,7 @@ export function App() {
     (levelId: string) => {
       const level = LEVEL_BY_ID[levelId];
       if (!level) return;
-      playUiSound('click', soundMuted);
+      playUiSound('incoming', soundMuted);
       setLevelState(createInitialLevelState(level));
       setView({ kind: 'level', levelId });
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -141,7 +141,7 @@ export function App() {
       setProgress((prev) => recordLevelCompletion(prev, next));
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
-      playUiSound('click', soundMuted);
+      playUiSound('incoming', soundMuted);
     }
   }, [view, levelState, soundMuted]);
 
@@ -177,6 +177,7 @@ export function App() {
             className="brand-button"
             onClick={() => setView({ kind: 'home' })}
           >
+            <span className="brand-led" aria-hidden="true" />
             <span className="brand-title">{ui.appTitle}</span>
             <span className="brand-sub">{ui.appTagline}</span>
           </button>

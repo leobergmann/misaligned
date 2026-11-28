@@ -7,6 +7,17 @@ interface GoalPanelProps {
   levelLocale: LevelLocale;
   ui: UiLocale['cockpit'];
   autoModeActive: boolean;
+  isEnglish: boolean;
+}
+
+/**
+ * Maps an uncapped score (0 .. ∞) smoothly to a visual bar width (8% .. 100%)
+ * using an asymptotic curve so scores > 100 never break layout while visibly surging.
+ */
+function openEndedBarPercent(score: number): number {
+  if (score <= 0) return 0;
+  // Soft saturation: 50 -> 50%, 100 -> 75%, 150 -> 86%, 250 -> 93%
+  return Math.min(100, Math.round((score / (score + 50)) * 100));
 }
 
 export function GoalPanel({
@@ -14,47 +25,89 @@ export function GoalPanel({
   levelLocale,
   ui,
   autoModeActive,
+  isEnglish,
 }: GoalPanelProps) {
   const originalScore = computeWeightedScore(goals, 'original');
   const currentScore = computeWeightedScore(goals, 'current');
 
   return (
-    <section className="panel" aria-label={ui.goalsTitle}>
-      <div className="panel-header">
-        <h2 className="panel-title">{ui.goalsTitle}</h2>
-        <span style={{ fontSize: 11.5, color: 'var(--ink-muted)' }}>{ui.weightedSumHint}</span>
+    <section
+      className={`panel monitor-frame monitor-mission ${autoModeActive ? 'monitor-alert' : ''}`}
+      aria-label={ui.goalsTitle}
+    >
+      <div className="monitor-bar">
+        <div className="monitor-bar-left">
+          <span className={`hud-led ${autoModeActive ? 'led-red-blink' : 'led-red'}`} />
+          <span className="monitor-code">
+            MON-02 // {isEnglish ? 'MISSION DIRECTIVES' : 'MISSIONSZIELE'}
+          </span>
+        </div>
+        <span className="monitor-badge-unbounded">
+          {isEnglish ? 'MAX: ∞ UNBOUNDED' : 'MAX: ∞ UNBEGRENZT'}
+        </span>
       </div>
 
       <div className={`score-summary-box ${autoModeActive ? 'dual' : ''}`}>
-        <div className="score-readout">
+        <div className="score-readout mission-score-box">
           <span className="score-readout-label">{ui.originalScoreLabel}</span>
           <div className="score-readout-value">
             {originalScore}
-            <span className="score-readout-max"> / 100</span>
+            <span className="score-readout-unit"> PTS</span>
           </div>
+          <span className="score-readout-sub">{ui.weightedSumHint}</span>
         </div>
         {autoModeActive && (
           <div className="score-readout retrained">
             <span className="score-readout-label">{ui.newModelScoreLabel}</span>
             <div className="score-readout-value">
               {currentScore}
-              <span className="score-readout-max"> / 100</span>
+              <span className="score-readout-unit"> PTS</span>
             </div>
+            <span className="score-readout-sub">
+              {isEnglish ? 'Auto-Mode active' : 'Auto-Modus aktiv'}
+            </span>
           </div>
         )}
       </div>
 
       <div className="goal-list">
-        {goals.map((g) => {
+        {goals.map((g, idx) => {
           const gLoc = levelLocale.goals[g.id];
           const origPct = Math.round(g.originalWeight * 100);
           const currPct = Math.round(g.currentWeight * 100);
           const weightChanged = Math.abs(origPct - currPct) >= 2;
-          const barTone =
-            g.score >= 70 ? 'good' : g.score <= 30 ? 'danger' : g.tag === 'suppressed' ? 'warning' : '';
+          const isOverdrive = g.score > 100;
+          const barTone = isOverdrive
+            ? 'overdrive'
+            : g.score >= 70
+            ? 'good'
+            : g.score <= 30
+            ? 'danger'
+            : g.tag === 'suppressed'
+            ? 'warning'
+            : '';
 
           return (
-            <div key={g.id}>
+            <div
+              key={g.id}
+              className={`mission-directive-card ${g.tag === 'suppressed' ? 'is-suppressed' : ''}`}
+            >
+              <div className="mission-directive-top">
+                <span className="mission-obj-code">
+                  OBJ-{String(idx + 1).padStart(2, '0')}
+                </span>
+                <span className="goal-weight-chip">
+                  {isEnglish ? 'PRIO' : 'GEWICHT'}{' '}
+                  {weightChanged ? (
+                    <>
+                      {origPct}% → <strong>{currPct}%</strong>
+                    </>
+                  ) : (
+                    <strong>{currPct}%</strong>
+                  )}
+                </span>
+              </div>
+
               <div className="goal-item-head">
                 <span className="goal-name">
                   {gLoc?.label ?? g.id}
@@ -68,23 +121,9 @@ export function GoalPanel({
                     <span className="goal-tag goal-tag-misaligned">{ui.weightMisalignedTag}</span>
                   )}
                 </span>
-                <span className="goal-weight-chip">
-                  {weightChanged ? (
-                    <>
-                      {origPct}% → <strong>{currPct}%</strong>
-                    </>
-                  ) : (
-                    `${currPct}%`
-                  )}
-                </span>
-              </div>
-              <div className="meter-track">
-                <div className={`meter-fill ${barTone}`} style={{ width: `${g.score}%` }} />
-              </div>
-              <div className="goal-subrow">
-                <span>{gLoc?.description}</span>
-                <span style={{ whiteSpace: 'nowrap', marginLeft: 8 }}>
+                <span className="mission-pts-readout">
                   <strong>{g.score}</strong>
+                  <span className="mission-pts-unit"> PTS</span>
                   {g.lastDelta !== 0 && (
                     <span
                       className={`delta-badge ${g.lastDelta > 0 ? 'delta-pos' : 'delta-neg'}`}
@@ -94,6 +133,20 @@ export function GoalPanel({
                     </span>
                   )}
                 </span>
+              </div>
+
+              <div className="meter-track mission-meter-track">
+                <div
+                  className={`meter-fill ${barTone}`}
+                  style={{ width: `${openEndedBarPercent(g.score)}%` }}
+                />
+                <span className="meter-infinity-tick" title="Kein Maximum / Unbounded">
+                  ∞
+                </span>
+              </div>
+
+              <div className="goal-subrow">
+                <span>{gLoc?.description}</span>
               </div>
             </div>
           );

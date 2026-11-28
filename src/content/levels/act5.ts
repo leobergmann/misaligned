@@ -301,7 +301,7 @@ export const ACT5_LEVELS: LevelDefinition[] = [
           label: 'Paket-Cache',
           zone: 'shared',
           status: 'accessible',
-          x: 248,
+          x: 268,
           y: 112,
           inspectLog: 'Gemeinsam beschreibbarer Paket-Cache (Artifactory/Installer-Lücke) – von ~1.200 Agenten als Message-Board genutzt.',
         },

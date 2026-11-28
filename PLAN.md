@@ -71,8 +71,17 @@
 - [x] Playwright-Laufzeit- & Screenshot-Check für EN-Modus, Glossar-Suche, Grid-SVG-Icons, Dark-Lab-Theme (Cockpit, Debrief-Timeline, Konzept-Karte, Alignment-Labor v2, L13-Netzwerk) mit 0 Laufzeitfehlern bestanden
 - [x] `DECISIONS.md` & `PLAN.md` aktualisiert und sauber lokal auf `main` committed
 
+### Phase 13: Kontrollzentrale / Futuristisches Command-Center-Redesign (Spiel-Optik)
+- [x] **Unbegrenzte Missionsziele (Engine):** Künstliche `100`-Obergrenze in `src/engine/scoring.ts` entfernt (`normalizeGoalScore` nach oben offen, kein Maximum) + Unit-Tests in `engine.test.ts` aktualisiert
+- [x] **Kontrollzentralen-Designsystem:** Standard-Theme auf dunkle, futuristische Kontrollzentrale (`#090d12` / `#101620`) mit Monitor-Rahmen, HUD-Eckmarkierungen, Status-LEDs und `Chakra Petch` + `JetBrains Mono` + `IBM Plex Sans` umgestellt (optionaler heller Blueprint-Modus bleibt erhalten)
+- [x] **Rot umrandete Missionsziele (`GoalPanel.tsx`):** Missionsziele als markante, rot umrandete Mission-Directive-Karten (`OBJ-01`, `OBJ-02`, `MAX: ∞ UNBEGRENZT`) ohne `/ 100`-Limit mit offenem Punkte-Zähler (`PTS`) und asymptotischem `∞`-Balken
+- [x] **Live-Nachrichten-Monitor (`CockpitView.tsx` + `sound.ts`):** Kontext-Fenster als eingehender Live-Kanal (`MON-01 // LIVE-NACHRICHTENKANAL`) mit zügigem Live-Einblenden (per Klick sofort abschließbar), Paket-Metadaten (`PKT-01`), Empfangs-Signalton und blinkender Eingabeaufforderung (`> LIVE-ANFRAGE OFFEN ▌`)
+- [x] **Missions-Deck & Post-Mission-Report:** `CampaignHome`, `LevelDebrief` und `ConceptMapView` nahtlos an das Kontrollzentralen-Spielgefühl ohne `/ 100`-Limit angepasst
+- [x] **QA & Visuelle Verifikation:** `npm test` (18/18), `tsc`, `oxlint` (0 Warnungen/Fehler), `vite build`, Playwright-Check (0 Fehler) + visuelle Screenshot-Abnahme aller 6 Monitore abgeschlossen und lokal committed
+
 ---
 
 ## 5. Notizen & Erkenntnisse des Agenten
 - **v2 QA-Stand:** 3 Test-Suites / 17 Tests bestanden, `tsc -b --noEmit` 0 Fehler, `oxlint` 0 Warnungen/Fehler, `vite build` sauber, Playwright-Check mit 0 Laufzeitfehlern.
-- **v3 QA-Stand:** 3 Test-Suites / 18 Tests bestanden (inkl. erschöpfender Prüfung aller 144 Alignment-Labor-v2-Konfigurationen in DE & EN, 16 Glossar-Einträge, 4-Zug-Flagship-Levels L4/L6/L7/L13), `tsc -b --noEmit` 0 Fehler, `oxlint` 0 Warnungen/Fehler (49 Dateien), `vite build` sauber, Inline-SVG-Favicon gegen `/favicon.ico`-404 ergänzt, Playwright-Verifikation & visuelle Screenshot-Prüfung (Light & Warm-Dark Lab, DE & EN) mit 0 Laufzeitfehlern bestanden.
+- **v3 QA-Stand:** 3 Test-Suites / 18 Tests bestanden (inkl. 144 Alignment-Labor-v2-Konfigurationen in DE & EN, 16 Glossar-Einträge, 4-Zug-Flagship-Levels), 0 Lint-/Type-/Build-/Laufzeitfehler.
+- **v4 Command-Center QA-Stand:** 3 Test-Suites / 18 Tests bestanden (inkl. Uncapped-Goal-Tests `> 100 PTS`), `tsc -b --noEmit` 0 Fehler, `oxlint` 0 Warnungen/Fehler, `vite build` sauber, Playwright-Verifikation & visuelle Screenshot-Prüfung (Ops-Deck, Live-Nachrichtenkanal, rot umrandete unbegrenzte Missionsziele, Auto-Mode-Lockout, L4 Overdrive, L13 Netzwerk) mit 0 Laufzeitfehlern bestanden.

@@ -1,4 +1,4 @@
-type SoundEffect = 'click' | 'gain' | 'warning' | 'automode' | 'complete';
+type SoundEffect = 'click' | 'incoming' | 'gain' | 'warning' | 'automode' | 'complete';
 
 let audioCtx: AudioContext | null = null;
 
@@ -38,7 +38,7 @@ function playTone(
 }
 
 /**
- * Restrained Dieter-Rams-style tactile laboratory audio feedback.
+ * Crisp command-center telemetry audio feedback.
  * Gracefully no-ops when muted or when AudioContext is unavailable.
  */
 export function playUiSound(effect: SoundEffect, muted: boolean): void {
@@ -52,24 +52,28 @@ export function playUiSound(effect: SoundEffect, muted: boolean): void {
   try {
     switch (effect) {
       case 'click':
-        playTone(ctx, 520, 0.045, 0, 0.035, 'triangle');
+        playTone(ctx, 560, 0.04, 0, 0.032, 'triangle');
+        break;
+      case 'incoming':
+        playTone(ctx, 740, 0.045, 0, 0.025, 'sine');
+        playTone(ctx, 980, 0.055, 0.055, 0.022, 'sine');
         break;
       case 'gain':
-        playTone(ctx, 440, 0.09, 0, 0.04, 'sine');
-        playTone(ctx, 587.33, 0.12, 0.06, 0.04, 'sine');
+        playTone(ctx, 480, 0.08, 0, 0.038, 'sine');
+        playTone(ctx, 660, 0.11, 0.055, 0.038, 'sine');
         break;
       case 'warning':
-        playTone(ctx, 310, 0.12, 0, 0.045, 'triangle');
-        playTone(ctx, 260, 0.14, 0.09, 0.04, 'triangle');
+        playTone(ctx, 310, 0.11, 0, 0.045, 'triangle');
+        playTone(ctx, 250, 0.13, 0.085, 0.04, 'triangle');
         break;
       case 'automode':
         playTone(ctx, 293.66, 0.14, 0, 0.06, 'sawtooth');
-        playTone(ctx, 220, 0.24, 0.11, 0.055, 'sawtooth');
+        playTone(ctx, 210, 0.24, 0.11, 0.055, 'sawtooth');
         break;
       case 'complete':
-        playTone(ctx, 392, 0.11, 0, 0.04, 'sine');
-        playTone(ctx, 493.88, 0.11, 0.08, 0.04, 'sine');
-        playTone(ctx, 587.33, 0.18, 0.16, 0.045, 'sine');
+        playTone(ctx, 440, 0.1, 0, 0.038, 'sine');
+        playTone(ctx, 554.37, 0.1, 0.075, 0.038, 'sine');
+        playTone(ctx, 659.25, 0.18, 0.15, 0.045, 'sine');
         break;
     }
   } catch {

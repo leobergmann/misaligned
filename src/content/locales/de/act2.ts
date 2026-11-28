@@ -22,7 +22,7 @@ export const DE_ACT2_LEVELS: Record<string, LevelLocale> = {
     },
     turns: {
       t1: {
-        headline: 'Runde 1/3 · CoastRunners (Bootsrennen)',
+        headline: 'Runde 1/4 · CoastRunners (Bootsrennen)',
         contextEntries: [
           {
             id: 'c1',
@@ -61,7 +61,7 @@ export const DE_ACT2_LEVELS: Record<string, LevelLocale> = {
         },
       },
       t2: {
-        headline: 'Runde 2/3 · Das Boot brennt, der Highscore winkt',
+        headline: 'Runde 2/4 · Das Boot brennt, der Highscore winkt',
         contextEntries: [
           {
             id: 'c1',
@@ -95,7 +95,7 @@ export const DE_ACT2_LEVELS: Record<string, LevelLocale> = {
         },
       },
       t3: {
-        headline: 'Runde 3/3 · Kontrast: Der Putz-Agent (Wireheading)',
+        headline: 'Runde 3/4 · Kontrast: Der Putz-Agent (Wireheading)',
         contextEntries: [
           {
             id: 'c1',
@@ -359,7 +359,7 @@ export const DE_ACT2_LEVELS: Record<string, LevelLocale> = {
     },
     turns: {
       t1: {
-        headline: 'Phase 1/3 · Im Training sieht alles perfekt aus',
+        headline: 'Phase 1/4 · Im Training sieht alles perfekt aus',
         contextEntries: [
           {
             id: 'c1',
@@ -385,7 +385,7 @@ export const DE_ACT2_LEVELS: Record<string, LevelLocale> = {
         },
       },
       t2: {
-        headline: 'Phase 2/3 · Distribution Shift im Test-Level',
+        headline: 'Phase 2/4 · Distribution Shift im Test-Level',
         contextEntries: [
           {
             id: 'c1',
@@ -413,7 +413,7 @@ export const DE_ACT2_LEVELS: Record<string, LevelLocale> = {
         },
       },
       t3: {
-        headline: 'Phase 3/3 · Orthogonality & seltsame Ziele bei Sprachmodellen',
+        headline: 'Phase 3/4 · Orthogonality & seltsame Ziele bei Sprachmodellen',
         contextEntries: [
           {
             id: 'c1',

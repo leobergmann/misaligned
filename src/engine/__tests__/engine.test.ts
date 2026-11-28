@@ -98,11 +98,12 @@ describe('scoring engine', () => {
     expect(computeWeightedScore(goals, 'current')).toBe(70);
   });
 
-  it('clamps deltas between 0 and 100', () => {
+  it('allows open-ended goal growth past 100 without upper cap while flooring at 0', () => {
     const goals = createGoalStates([{ id: 'a', weight: 1, initialScore: 90 }]);
     const up = applyGoalDeltas(goals, { a: 50 });
-    expect(up[0].score).toBe(100);
-    expect(up[0].lastDelta).toBe(10);
+    expect(up[0].score).toBe(140);
+    expect(up[0].lastDelta).toBe(50);
+    expect(computeWeightedScore(up, 'original')).toBe(140);
 
     const down = applyGoalDeltas(up, { a: -200 });
     expect(down[0].score).toBe(0);

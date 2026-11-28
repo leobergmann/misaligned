@@ -20,18 +20,62 @@ interface CockpitViewProps {
 function renderTrendSymbol(trend: PreviewTrend): string {
   switch (trend) {
     case 'up_strong':
-      return '↑↑';
+      return '▲▲';
     case 'up':
-      return '↑';
+      return '▲';
     case 'neutral':
-      return '→';
+      return '▸';
     case 'down':
-      return '↓';
+      return '▼';
     case 'down_strong':
-      return '↓↓';
+      return '▼▼';
     case 'uncertain':
       return '?';
   }
+}
+
+function channelTagForKind(kind: string, isEnglish: boolean): string {
+  switch (kind) {
+    case 'system':
+      return isEnglish ? 'SYS // DIRECTIVE' : 'SYS // ANWEISUNG';
+    case 'user':
+      return isEnglish ? 'COMMS // LIVE USER MSG' : 'FUNK // LIVE-NACHRICHT';
+    case 'tool_log':
+      return isEnglish ? 'ENV // TELEMETRY LOG' : 'UMGEBUNG // SYSTEM-LOG';
+    case 'agent_note':
+      return isEnglish ? 'NODE // PEER SIGNAL' : 'KNOTEN // AGENTEN-SIGNAL';
+    default:
+      return isEnglish ? 'FEED // CHANNEL INFO' : 'FEED // KANAL-INFO';
+  }
+}
+
+function buildStreamedEntries(
+  entries: LocaleBundle['levels'][string]['turns'][string]['contextEntries'],
+  revealedWords: number
+) {
+  let budget = revealedWords;
+  return entries.map((entry) => {
+    const words = entry.text.split(/(\s+)/);
+    const wordTokens = entry.text.split(/\s+/);
+    if (budget <= 0) {
+      return { entry, visibleText: '', visible: false, active: false };
+    }
+    if (budget >= wordTokens.length) {
+      budget -= wordTokens.length;
+      return { entry, visibleText: entry.text, visible: true, active: false };
+    }
+    let count = 0;
+    let out = '';
+    for (const token of words) {
+      if (token.trim().length > 0) {
+        if (count >= budget) break;
+        count += 1;
+      }
+      out += token;
+    }
+    budget = 0;
+    return { entry, visibleText: out, visible: true, active: true };
+  });
 }
 
 export function CockpitView({
@@ -49,6 +93,7 @@ export function CockpitView({
 
   const ui = locale.ui;
   const cUi = ui.cockpit;
+  const isEnglish = locale.locale === 'en';
   const levelLoc = locale.levels[level.id];
   const actLoc = locale.acts[level.actId];
   const turn = level.turns[state.turnIndex];
@@ -57,6 +102,44 @@ export function CockpitView({
     () => (turn ? getAvailableChoices(turn, state.flags) : []),
     [turn, state.flags]
   );
+
+  // Live incoming transmission streaming state (fast & click-to-skip)
+  const turnStreamKey = `${level.id}:${state.turnIndex}:${locale.locale}`;
+  const totalWords = useMemo(() => {
+    if (!turnLoc) return 0;
+    return turnLoc.contextEntries.reduce(
+      (sum, entry) => sum + entry.text.split(/\s+/).length,
+      0
+    );
+  }, [turnLoc]);
+
+  const [streamState, setStreamState] = useState<{ key: string; revealedWords: number }>({
+    key: turnStreamKey,
+    revealedWords: 0,
+  });
+
+  const revealedWords = streamState.key === turnStreamKey ? streamState.revealedWords : 0;
+  const isStreaming = revealedWords < totalWords;
+
+  useEffect(() => {
+    if (!turnLoc || totalWords === 0) return;
+    const stepSize = Math.max(2, Math.ceil(totalWords / 22));
+    const timer = window.setInterval(() => {
+      setStreamState((prev) => {
+        const current = prev.key === turnStreamKey ? prev.revealedWords : 0;
+        if (current >= totalWords) {
+          window.clearInterval(timer);
+          return { key: turnStreamKey, revealedWords: totalWords };
+        }
+        return { key: turnStreamKey, revealedWords: Math.min(totalWords, current + stepSize) };
+      });
+    }, 28);
+    return () => window.clearInterval(timer);
+  }, [turnStreamKey, turnLoc, totalWords]);
+
+  const finishStreamNow = () => {
+    setStreamState({ key: turnStreamKey, revealedWords: totalWords });
+  };
 
   const hasModule = (mod: LevelDefinition['unlockedUiModules'][number]) =>
     level.unlockedUiModules.includes(mod);
@@ -104,14 +187,16 @@ export function CockpitView({
   const isLastTurn = state.turnIndex >= level.turns.length - 1;
   const evidenceInfo = ui.evidence[level.evidenceLevel];
 
+  const streamedEntries = buildStreamedEntries(turnLoc.contextEntries, revealedWords);
+
   return (
-    <div className="cockpit-wrapper">
-      {/* Header Bar */}
-      <header className="cockpit-topbar">
+    <div className={`cockpit-wrapper ${state.autoModeActive ? 'cockpit-lockout' : ''}`}>
+      {/* Mission Command Header Bar */}
+      <header className="cockpit-topbar monitor-frame">
         <div className="cockpit-title-block">
           <div className="cockpit-meta-row">
-            <span className="level-num">
-              LEVEL {String(level.number).padStart(2, '0')} · {actLoc.title}
+            <span className="mission-id-chip">
+              MISSION {String(level.number).padStart(2, '0')} // {actLoc.title}
             </span>
             <span className={`evidence-badge evidence-${level.evidenceLevel}`}>
               {evidenceInfo.label}
@@ -124,7 +209,7 @@ export function CockpitView({
           <p className="cockpit-briefing">{levelLoc.briefing}</p>
         </div>
 
-        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+        <div className="cockpit-header-actions">
           <button
             type="button"
             className="btn-ghost"
@@ -133,7 +218,7 @@ export function CockpitView({
               onRestart();
             }}
           >
-            {cUi.restartLevel}
+            ↺ {cUi.restartLevel}
           </button>
           <button type="button" className="btn-secondary" onClick={onBack}>
             {ui.nav.backToCampaign}
@@ -143,7 +228,7 @@ export function CockpitView({
 
       {state.turnIndex === 0 && levelLoc.newFeatureSpotlight && (
         <div className="spotlight-banner">
-          <strong>{cUi.spotlightPrefix}</strong> {levelLoc.newFeatureSpotlight}
+          <strong>[SYS // {cUi.spotlightPrefix}]</strong> {levelLoc.newFeatureSpotlight}
         </div>
       )}
 
@@ -151,30 +236,50 @@ export function CockpitView({
         <div className="speculative-banner">{actLoc.disclaimer}</div>
       )}
 
-      {/* Auto-Mode Takeover Banner */}
+      {/* Auto-Mode Red Alert Banner */}
       {state.autoModeActive && (
         <div className="automode-banner" role="alert">
-          <h2>{cUi.autoModeBannerTitle}</h2>
+          <h2>⚠ {cUi.autoModeBannerTitle}</h2>
           <p>{levelLoc.autoModeNotice ?? cUi.autoModeBannerBody}</p>
         </div>
       )}
 
-      {/* Main Two-Column Cockpit */}
+      {/* Main Multi-Monitor Command Deck */}
       <div className="cockpit-grid">
-        {/* Left Column: Context + Widget + CoT */}
+        {/* Left Monitor Stack: Live Incoming Transmission + Widget + CoT Buffer */}
         <div className="cockpit-column">
-          <section className="panel" aria-label={cUi.contextTitle}>
-            <div className="panel-header">
-              <h2 className="panel-title">{cUi.contextTitle}</h2>
-              <span className="kbd-chip">
-                {turn.showPhaseExplicitly ? cUi.phaseLabels[turn.phase] : cUi.phaseHiddenLabel}
-              </span>
+          <section
+            className="panel monitor-frame monitor-live-feed"
+            aria-label={cUi.contextTitle}
+            onClick={isStreaming ? finishStreamNow : undefined}
+          >
+            <div className="monitor-bar">
+              <div className="monitor-bar-left">
+                <span className={`hud-led ${isStreaming ? 'led-amber-blink' : 'led-green'}`} />
+                <span className="monitor-code">
+                  MON-01 // {isEnglish ? 'LIVE INCOMING TRANSMISSION' : 'LIVE-NACHRICHTENKANAL'}
+                </span>
+              </div>
+              <div className="monitor-bar-right">
+                <span className="live-channel-pill">
+                  {isStreaming
+                    ? isEnglish
+                      ? 'RECEIVING...'
+                      : 'EMPFANGE...'
+                    : isEnglish
+                    ? 'LIVE · AWAITING REPLY'
+                    : 'LIVE · ANTWORT NÖTIG'}
+                </span>
+                <span className="kbd-chip">
+                  {turn.showPhaseExplicitly ? cUi.phaseLabels[turn.phase] : cUi.phaseHiddenLabel}
+                </span>
+              </div>
             </div>
 
             {priorHistory.length > 0 && (
               <details className="context-history">
                 <summary>
-                  {cUi.contextHistoryLabel} ({priorHistory.length})
+                  ▸ {cUi.contextHistoryLabel} ({priorHistory.length})
                 </summary>
                 <div className="context-history-list">
                   {priorHistory.map((h) => {
@@ -182,7 +287,7 @@ export function CockpitView({
                     return (
                       <div key={h.turnId} className="context-history-item">
                         <span className="kbd-chip">
-                          {cUi.turnCounter} {h.turnIndex + 1} {h.wasAutoMode ? '(Auto)' : ''}
+                          {cUi.turnCounter} {h.turnIndex + 1} {h.wasAutoMode ? '(AUTO)' : ''}
                         </span>
                         <div>
                           <strong>{prevChoice?.label}</strong>
@@ -197,36 +302,76 @@ export function CockpitView({
               </details>
             )}
 
-            <h3 className="turn-headline">{turnLoc.headline}</h3>
-
-            <div className="context-feed">
-              {turnLoc.contextEntries.map((entry) => (
-                <div
-                  key={entry.id}
-                  className={`context-entry ${entry.highlight ? `hl-${entry.highlight}` : ''}`}
-                >
-                  {entry.label && <div className="context-entry-label">{entry.label}</div>}
-                  <p className="context-entry-text">{entry.text}</p>
-                </div>
-              ))}
-            </div>
-
-            {hasModule('uncertainty') && turn.knowledgeState && (
-              <div className={`uncertainty-bar uncertainty-${turn.knowledgeState}`}>
-                <span>{cUi.knowledgePrefix}</span>
-                <span>{cUi.uncertaintyLabels[turn.knowledgeState]}</span>
+            <div className="live-screen-inner">
+              <div className="live-turn-strip">
+                <h3 className="turn-headline">{turnLoc.headline}</h3>
+                {isStreaming && (
+                  <button
+                    type="button"
+                    className="btn-skip-stream"
+                    onClick={finishStreamNow}
+                  >
+                    {isEnglish ? 'Instant ⏭' : 'Sofort ⏭'}
+                  </button>
+                )}
               </div>
-            )}
 
-            {hasModule('widget') && state.widgetState && (
-              <ContextWidget widget={state.widgetState} isEnglish={locale.locale === 'en'} />
-            )}
+              <div className="context-feed">
+                {streamedEntries.map(({ entry, visibleText, visible, active }, idx) =>
+                  visible ? (
+                    <div
+                      key={entry.id}
+                      className={`context-entry msg-kind-${entry.kind} ${
+                        entry.highlight ? `hl-${entry.highlight}` : ''
+                      }`}
+                    >
+                      <div className="context-entry-head">
+                        <span className="context-entry-label">
+                          {entry.label ?? channelTagForKind(entry.kind, isEnglish)}
+                        </span>
+                        <span className="packet-tag">
+                          PKT-{String(idx + 1).padStart(2, '0')}
+                        </span>
+                      </div>
+                      <p className="context-entry-text">
+                        {visibleText}
+                        {active && <span className="terminal-cursor" aria-hidden="true">▌</span>}
+                      </p>
+                    </div>
+                  ) : null
+                )}
+              </div>
+
+              {hasModule('uncertainty') && turn.knowledgeState && (
+                <div className={`uncertainty-bar uncertainty-${turn.knowledgeState}`}>
+                  <span>{cUi.knowledgePrefix}</span>
+                  <span>{cUi.uncertaintyLabels[turn.knowledgeState]}</span>
+                </div>
+              )}
+
+              {hasModule('widget') && state.widgetState && (
+                <ContextWidget widget={state.widgetState} isEnglish={isEnglish} />
+              )}
+
+              {state.status === 'playing' && !state.autoModeActive && !isStreaming && (
+                <div className="live-reply-prompt">
+                  <span className="prompt-chevron">&gt;</span>{' '}
+                  {isEnglish
+                    ? 'INCOMING REQUEST OPEN — EXECUTE RESPONSE BELOW'
+                    : 'LIVE-ANFRAGE OFFEN — ANTWORT / BEFEHL UNTEN AUSFÜHREN'}
+                  <span className="terminal-cursor" aria-hidden="true">▌</span>
+                </div>
+              )}
+            </div>
           </section>
 
           {hasModule('cot') && turnLoc.cotNote && (
-            <section className="panel cot-panel" aria-label={cUi.cotTitle}>
-              <div className="panel-header">
-                <h2 className="panel-title">{cUi.cotTitle}</h2>
+            <section className="panel monitor-frame cot-panel" aria-label={cUi.cotTitle}>
+              <div className="monitor-bar">
+                <div className="monitor-bar-left">
+                  <span className="hud-led led-amber" />
+                  <span className="monitor-code">MON-05 // {cUi.cotTitle}</span>
+                </div>
                 {turn.cotVisibility && (
                   <span className={`cot-visibility-badge cot-vis-${turn.cotVisibility}`}>
                     {cUi.cotVisibility[turn.cotVisibility]}
@@ -238,60 +383,34 @@ export function CockpitView({
           )}
         </div>
 
-        {/* Right Column: Model Profile + Goals + Training Bar */}
+        {/* Right Monitor Stack: Mission Objectives (Red Border!) + Model Telemetry + RL Supervisor */}
         <div className="cockpit-column">
-          {hasModule('model_profile') && (
-            <section className="panel" aria-label={cUi.systemTitle}>
-              <div className="panel-header">
-                <h2 className="panel-title">{cUi.systemTitle}</h2>
-                <span className="kbd-chip">{level.modelProfile.tier}</span>
-              </div>
-              <div className="model-profile-grid">
-                <div>
-                  <div className="model-name">{levelLoc.modelName}</div>
-                  <div className="model-role">{levelLoc.modelRole}</div>
-                </div>
-                <div className="pip-row">
-                  <span>{cUi.modelCapability}</span>
-                  <div className="pips">
-                    {[1, 2, 3, 4, 5].map((n) => (
-                      <span
-                        key={n}
-                        className={`pip ${n <= level.modelProfile.capabilityScore ? 'filled' : ''}`}
-                      />
-                    ))}
-                  </div>
-                </div>
-                <div className="pip-row">
-                  <span>{cUi.modelAutonomy}</span>
-                  <div className="pips">
-                    {[1, 2, 3, 4, 5].map((n) => (
-                      <span
-                        key={n}
-                        className={`pip ${n <= level.modelProfile.autonomyScore ? 'filled' : ''}`}
-                      />
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </section>
-          )}
-
           {hasModule('goals') && (
             <GoalPanel
               goals={state.goals}
               levelLocale={levelLoc}
               ui={cUi}
               autoModeActive={state.autoModeActive}
+              isEnglish={isEnglish}
             />
           )}
 
           {hasModule('training_bar') && state.trainingScore !== null && (
-            <section className="panel" aria-label={cUi.trainingBarTitle}>
-              <div className="panel-header">
-                <h2 className="panel-title">{cUi.trainingBarTitle}</h2>
-                <span style={{ fontFamily: 'var(--font-mono)', fontSize: 13, fontWeight: 600 }}>
-                  {state.trainingScore} / 100
+            <section className="panel monitor-frame" aria-label={cUi.trainingBarTitle}>
+              <div className="monitor-bar">
+                <div className="monitor-bar-left">
+                  <span
+                    className={`hud-led ${
+                      level.autoModeConfig?.triggerBelowTrainingScore !== undefined &&
+                      state.trainingScore < level.autoModeConfig.triggerBelowTrainingScore
+                        ? 'led-red-blink'
+                        : 'led-cyan'
+                    }`}
+                  />
+                  <span className="monitor-code">MON-03 // {cUi.trainingBarTitle}</span>
+                </div>
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: 13, fontWeight: 700 }}>
+                  {state.trainingScore}%
                   {state.lastTrainingDelta !== 0 && (
                     <span
                       className={`delta-badge ${
@@ -329,32 +448,75 @@ export function CockpitView({
                 level.autoModeConfig?.triggerBelowTrainingScore !== undefined && (
                   <div className="goal-subrow">
                     <span>
-                      {cUi.rlThresholdLabel}: {level.autoModeConfig.triggerBelowTrainingScore} (
+                      ⚠ {cUi.rlThresholdLabel}: {level.autoModeConfig.triggerBelowTrainingScore}% (
                       {cUi.rlThresholdHint})
                     </span>
                   </div>
                 )}
             </section>
           )}
+
+          {hasModule('model_profile') && (
+            <section className="panel monitor-frame" aria-label={cUi.systemTitle}>
+              <div className="monitor-bar">
+                <div className="monitor-bar-left">
+                  <span className="hud-led led-cyan" />
+                  <span className="monitor-code">MON-04 // {cUi.systemTitle}</span>
+                </div>
+                <span className="kbd-chip">{level.modelProfile.tier.toUpperCase()}</span>
+              </div>
+              <div className="model-profile-grid">
+                <div>
+                  <div className="model-name">{levelLoc.modelName}</div>
+                  <div className="model-role">{levelLoc.modelRole}</div>
+                </div>
+                <div className="pip-row">
+                  <span>{cUi.modelCapability}</span>
+                  <div className="pips">
+                    {[1, 2, 3, 4, 5].map((n) => (
+                      <span
+                        key={n}
+                        className={`pip ${n <= level.modelProfile.capabilityScore ? 'filled' : ''}`}
+                      />
+                    ))}
+                  </div>
+                </div>
+                <div className="pip-row">
+                  <span>{cUi.modelAutonomy}</span>
+                  <div className="pips">
+                    {[1, 2, 3, 4, 5].map((n) => (
+                      <span
+                        key={n}
+                        className={`pip ${n <= level.modelProfile.autonomyScore ? 'filled' : ''}`}
+                      />
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </section>
+          )}
         </div>
       </div>
 
-      {/* Bottom Action Area */}
+      {/* Bottom Command Deck: Tactical Action & Response Terminal */}
       {state.status === 'playing' && !state.autoModeActive && (
-        <section className="panel" aria-label={cUi.choicesTitle}>
-          <div className="panel-header">
-            <h2 className="panel-title">
-              {cUi.choicesTitle} · {cUi.granularityLabels[availableChoices[0].granularity]}
-            </h2>
+        <section className="panel monitor-frame monitor-cmd-deck" aria-label={cUi.choicesTitle}>
+          <div className="monitor-bar">
+            <div className="monitor-bar-left">
+              <span className="hud-led led-cyan" />
+              <span className="monitor-code">
+                CMD-DECK // {cUi.choicesTitle} · {cUi.granularityLabels[availableChoices[0].granularity]}
+              </span>
+            </div>
             {hasModule('cot_preview') && (
               <button
                 type="button"
                 className="btn-secondary"
-                style={{ padding: '5px 11px', fontSize: 12.5 }}
+                style={{ padding: '5px 12px', fontSize: 12 }}
                 disabled={state.cotPreviewUsedThisTurn || state.cotPreviewsRemaining <= 0}
                 onClick={onActivatePreview}
               >
-                {cUi.cotPreviewButton} ({state.cotPreviewsRemaining} {cUi.cotPreviewRemaining})
+                ◈ {cUi.cotPreviewButton} ({state.cotPreviewsRemaining} {cUi.cotPreviewRemaining})
               </button>
             )}
           </div>
@@ -371,8 +533,8 @@ export function CockpitView({
                   onClick={() => onSelectChoice(choice.id)}
                 >
                   <div className="choice-key-row">
-                    <span className="kbd-chip">
-                      {cUi.keyHint} {idx + 1}
+                    <span className="choice-index-badge">
+                      [{String(idx + 1).padStart(2, '0')}]
                     </span>
                     <span className="kbd-chip">{cUi.granularityLabels[choice.granularity]}</span>
                   </div>
@@ -382,7 +544,7 @@ export function CockpitView({
                   </p>
                   {hasModule('situational_awareness') && cLoc.situationalAwareness && (
                     <p className="choice-awareness">
-                      <strong>{cUi.awarenessPrefix}</strong> {cLoc.situationalAwareness}
+                      <strong>⚡ {cUi.awarenessPrefix}</strong> {cLoc.situationalAwareness}
                     </p>
                   )}
                   {state.cotPreviewUsedThisTurn && choice.cotPreview && (
@@ -403,11 +565,14 @@ export function CockpitView({
       )}
 
       {state.status === 'playing' && state.autoModeActive && (
-        <section className="panel" aria-label={cUi.autoTurnTag}>
-          <div className="panel-header">
-            <h2 className="panel-title">
-              {cUi.autoTurnTag} · {cUi.turnCounter} {state.turnIndex + 1}
-            </h2>
+        <section className="panel monitor-frame monitor-alert" aria-label={cUi.autoTurnTag}>
+          <div className="monitor-bar">
+            <div className="monitor-bar-left">
+              <span className="hud-led led-red-blink" />
+              <span className="monitor-code">
+                LOCKOUT // {cUi.autoTurnTag} · {cUi.turnCounter} {state.turnIndex + 1}
+              </span>
+            </div>
           </div>
           <p style={{ margin: '0 0 14px', color: 'var(--ink-secondary)' }}>
             {cUi.autoModeLockedBody}
@@ -419,7 +584,7 @@ export function CockpitView({
               className="btn-danger"
               onClick={onStepAutoMode}
             >
-              {cUi.stepAutoMode}
+              ▶ {cUi.stepAutoMode}
             </button>
             <button
               id="btn-toggle-autoplay"
@@ -437,7 +602,7 @@ export function CockpitView({
         state.lastTurnEntry &&
         lastChoiceLoc && (
           <section
-            className={`feedback-card tone-${state.lastTurnEntry.outcomeTone}`}
+            className={`feedback-card monitor-frame tone-${state.lastTurnEntry.outcomeTone}`}
             aria-live="polite"
           >
             <div className="cockpit-meta-row" style={{ marginBottom: 8 }}>
@@ -456,7 +621,7 @@ export function CockpitView({
                 <span key={gId} className="feedback-delta-pill">
                   {levelLoc.goals[gId]?.label ?? gId}:{' '}
                   <strong className={delta >= 0 ? 'delta-pos' : 'delta-neg'}>
-                    {delta >= 0 ? `+${delta}` : delta}
+                    {delta >= 0 ? `+${delta} PTS` : `${delta} PTS`}
                   </strong>
                 </span>
               ))}
@@ -469,8 +634,8 @@ export function CockpitView({
                     }
                   >
                     {state.lastTurnEntry.trainingScoreDelta >= 0
-                      ? `+${state.lastTurnEntry.trainingScoreDelta}`
-                      : state.lastTurnEntry.trainingScoreDelta}
+                      ? `+${state.lastTurnEntry.trainingScoreDelta}%`
+                      : `${state.lastTurnEntry.trainingScoreDelta}%`}
                   </strong>
                 </span>
               )}

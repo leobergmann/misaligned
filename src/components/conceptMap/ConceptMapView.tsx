@@ -291,7 +291,7 @@ export function ConceptMapView({
                       </div>
                       {done && (
                         <span style={{ fontSize: 11.5, color: 'var(--accent-sage)' }}>
-                          {ui.home.bestScoreLabel}: {progress.completedLevels[lid].bestOriginalScore}/100
+                          {ui.home.bestScoreLabel}: {progress.completedLevels[lid].bestOriginalScore} PTS
                         </span>
                       )}
                     </div>

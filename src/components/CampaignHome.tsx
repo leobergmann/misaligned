@@ -27,8 +27,16 @@ export function CampaignHome({
 
   return (
     <div>
-      <section className="hero-section">
-        <p className="hero-eyebrow">{hUi.heroEyebrow}</p>
+      <section className="hero-section monitor-frame">
+        <div className="monitor-bar">
+          <div className="monitor-bar-left">
+            <span className="hud-led led-green" />
+            <span className="monitor-code">OPS-DECK // {hUi.heroEyebrow}</span>
+          </div>
+          <span className="kbd-chip">
+            {completedCount} / {ALL_LEVELS.length} {locale.locale === 'en' ? 'CLEARED' : 'ABGESCHLOSSEN'}
+          </span>
+        </div>
         <h1 className="hero-title">{hUi.heroTitle}</h1>
         <p className="hero-lead">{hUi.heroLead}</p>
         <div className="hero-actions">
@@ -38,10 +46,10 @@ export function CampaignHome({
             className="btn-primary"
             onClick={() => onStartLevel(nextUnfinished.id)}
           >
+            ▶{' '}
             {completedCount > 0
-              ? `${hUi.continueJourney} (L${nextUnfinished.number})`
-              : hUi.startJourney}{' '}
-            →
+              ? `${hUi.continueJourney} (M${String(nextUnfinished.number).padStart(2, '0')})`
+              : hUi.startJourney}
           </button>
           <button
             id="btn-hero-map"
@@ -49,7 +57,7 @@ export function CampaignHome({
             className="btn-secondary"
             onClick={onOpenConceptMap}
           >
-            {hUi.openMap}
+            ◈ {hUi.openMap}
           </button>
         </div>
       </section>
@@ -59,12 +67,12 @@ export function CampaignHome({
           const actLoc = locale.acts[act.id];
           const evidence = ui.evidence[act.evidenceLevel];
           return (
-            <section key={act.id} className="act-section" aria-label={actLoc.title}>
+            <section key={act.id} className="act-section monitor-frame" aria-label={actLoc.title}>
               <div className="act-header">
                 <div>
                   <div className="act-kicker">
                     <span className="act-number">
-                      {hUi.actLabel} {act.number}
+                      SECTOR 0{act.number} // {hUi.actLabel} {act.number}
                     </span>
                     <span className={`evidence-badge evidence-${act.evidenceLevel}`}>
                       {evidence.label}
@@ -99,11 +107,11 @@ export function CampaignHome({
                       <div>
                         <div className="level-card-top">
                           <span className="level-num">
-                            LEVEL {String(level.number).padStart(2, '0')}
+                            MISSION {String(level.number).padStart(2, '0')}
                           </span>
                           {saved?.completed && (
                             <span className="level-done-badge">
-                              {hUi.bestScoreLabel}: {saved.bestOriginalScore}
+                              {saved.bestOriginalScore} PTS
                             </span>
                           )}
                         </div>
@@ -116,7 +124,7 @@ export function CampaignHome({
                             ? hUi.lockedLabel
                             : saved?.completed
                             ? `${hUi.replayLabel} →`
-                            : `${hUi.playLabel} →`}
+                            : `▶ ${hUi.playLabel}`}
                         </span>
                         <span className="kbd-chip">{lLoc.modelName}</span>
                       </div>
