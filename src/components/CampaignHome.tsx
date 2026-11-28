@@ -1,3 +1,4 @@
+import misalignedLogo from '../assets/misaligned-logo.png';
 import { ACTS, ALL_LEVELS, LEVEL_BY_ID } from '../content';
 import type { LocaleBundle } from '../content/i18nTypes';
 import { isLevelUnlocked } from '../engine/storage';
@@ -37,28 +38,42 @@ export function CampaignHome({
             {completedCount} / {ALL_LEVELS.length} {locale.locale === 'en' ? 'CLEARED' : 'ABGESCHLOSSEN'}
           </span>
         </div>
-        <h1 className="hero-title">{hUi.heroTitle}</h1>
-        <p className="hero-lead">{hUi.heroLead}</p>
-        <div className="hero-actions">
-          <button
-            id="btn-hero-start"
-            type="button"
-            className="btn-primary"
-            onClick={() => onStartLevel(nextUnfinished.id)}
-          >
-            ▶{' '}
-            {completedCount > 0
-              ? `${hUi.continueJourney} (M${String(nextUnfinished.number).padStart(2, '0')})`
-              : hUi.startJourney}
-          </button>
-          <button
-            id="btn-hero-map"
-            type="button"
-            className="btn-secondary"
-            onClick={onOpenConceptMap}
-          >
-            ◈ {hUi.openMap}
-          </button>
+        <div className="hero-layout">
+          <div className="hero-copy">
+            <h1 className="hero-title">{hUi.heroTitle}</h1>
+            <p className="hero-lead">{hUi.heroLead}</p>
+            <div className="hero-actions">
+              <button
+                id="btn-hero-start"
+                type="button"
+                className="btn-primary"
+                onClick={() => onStartLevel(nextUnfinished.id)}
+              >
+                ▶{' '}
+                {completedCount > 0
+                  ? `${hUi.continueJourney} (M${String(nextUnfinished.number).padStart(2, '0')})`
+                  : hUi.startJourney}
+              </button>
+              <button
+                id="btn-hero-map"
+                type="button"
+                className="btn-secondary"
+                onClick={onOpenConceptMap}
+              >
+                ◈ {hUi.openMap}
+              </button>
+            </div>
+          </div>
+          <div className="hero-logo-card" aria-hidden="true">
+            <img
+              src={misalignedLogo}
+              alt="MISALIGNED AI Assistant Mascot"
+              className="hero-logo-img"
+            />
+            <span className="hero-logo-tag">
+              {locale.locale === 'en' ? 'UNIT-01 // HELPFUL*' : 'UNIT-01 // HILFSBEREIT*'}
+            </span>
+          </div>
         </div>
       </section>
 

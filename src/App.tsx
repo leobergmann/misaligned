@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import misalignedLogo from './assets/misaligned-logo.png';
 import { CampaignHome } from './components/CampaignHome';
 import { CockpitView } from './components/cockpit/CockpitView';
 import { ConceptMapView } from './components/conceptMap/ConceptMapView';
@@ -190,7 +191,7 @@ export function App() {
       : null;
 
   return (
-    <div className="app-shell">
+    <div className={`app-shell ${isCockpitActive ? 'app-shell-cockpit' : ''}`}>
       <header className="topbar">
         <div className="topbar-inner">
           <button
@@ -198,7 +199,12 @@ export function App() {
             className="brand-button"
             onClick={() => setView({ kind: 'home' })}
           >
-            <span className="brand-led" aria-hidden="true" />
+            <img
+              src={misalignedLogo}
+              alt=""
+              aria-hidden="true"
+              className="brand-logo"
+            />
             <span className="brand-title">{ui.appTitle}</span>
             <span className="brand-sub">{ui.appTagline}</span>
           </button>

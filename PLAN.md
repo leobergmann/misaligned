@@ -92,6 +92,12 @@
 - [x] **Unmoralische/belehrende Spoiler-Intuitionen schärfen:** Alle `intuition`-Zeilen in Akt 1–6 (DE & EN) aus echter Optimierer-Perspektive formulieren (spürbarer Anreiz & realer Trade-off statt vorgekauter Moralwertung)
 - [x] **QA & Commit:** Alle 18 Tests (`contentIntegrity` prüft DE/EN-Parität über alle 17 Levels), Typecheck, Lint, Build und Playwright-Check bestehen, dann sauber lokal committen
 
+### Phase 16: Cockpit-Überlappungs-Bugfix (alle Viewports), automatisierte Screenshot-/Overlap-Tests & MISALIGNED-Logo
+- [x] **Ursachen-Behebung Box-Überlappung (`base.css`, `cockpit.css`, `App.tsx`):** `flex: 1 1 0; min-height: 0;` auf `.cockpit-grid-locked` strikt an den gelockten Desktop-Media-Query binden, `.app-shell-cockpit` sauber auf `100dvh` setzen (kein hartkodiertes `calc(100vh - 56px)` bei 2-zeiliger Topbar) und Topbar-Abstände optimieren, damit die Topbar auf `1360px` 1-zeilig bleibt
+- [x] **MISALIGNED-Logo gestalten & einbinden:** Eigenes Maskottchen-Logo (süßer, freundlich winkender KI-Assistent mit subtiler „uncanny / misaligned“-Note: freundliches Cyan-Lächeln + rotes Zielsensor-Auge) generiert, sauber zugeschnitten (`src/assets/misaligned-logo.png`, `public/favicon.png`) und als Topbar-Emblem, Kampagnen-Hero-Badge (`UNIT-01 // HILFSBEREIT*`) sowie Browser-Favicon (`index.html`) eingebunden
+- [x] **Automatisierte Multi-Viewport-Overlap- & Screenshot-Tests:** Wiederverwendbares Playwright-Testskript (`scripts/verify_layout.py`) prüft mathematisch per geklipptem `getBoundingClientRect()` auf `0` Box-Überlappungen und `0` Konsolenfehler über `1024×403` (exakte Bug-Repro!), `1024×660`, `840×700`, `1360×800` (L1, L7, Home Dark & Light) inkl. visueller Screenshot-Kontrolle
+- [x] **QA & Commit:** `npm test` (18/18), `tsc -b --noEmit` (0 Fehler), `oxlint` (0 Warnungen/Fehler), `vite build` sauber, `scripts/verify_layout.py` (0 Überlappungen, 0 Fehler) + visuelle Screenshot-Abnahme bestanden und lokal auf `main` committed
+
 ---
 
 ## 5. Notizen & Erkenntnisse des Agenten
@@ -100,3 +106,4 @@
 - **v4 Command-Center QA-Stand:** 3 Test-Suites / 18 Tests bestanden (inkl. Uncapped-Goal-Tests `> 100 PTS`), 0 Lint-/Type-/Build-/Laufzeitfehler.
 - **v5 Zero-Scroll Flow QA-Stand:** 3 Test-Suites / 18 Tests bestanden, `tsc -b --noEmit` 0 Fehler, `oxlint` 0 Warnungen/Fehler, `vite build` sauber, Playwright-Test auf `1360×800` bestätigt `0px` äußeres Scrollen in L1 & L7, nahtlosen 5-Texte-Durchlauf in L1 ohne „Nächster Zug“-Klick bis `160 PTS`, opakes Briefing-Overlay und `0` Laufzeitfehler.
 - **v6 Choice & Intuition Overhaul QA-Stand:** Alle 17 Levels (Akt 1–6) in DE & EN überarbeitet (`contentIntegrity` & alle 18 Vitest-Tests grün, `tsc -b --noEmit` 0 Fehler, `oxlint` 0 Warnungen/Fehler, `vite build` sauber). Playwright-Prüfung über L1, L2, L4, L7, L8, L11, L13 (DE & EN) und L16 (DE & EN) bestätigt `0px` äußeres Scrollen und `0` Konsolen-/Laufzeitfehler.
+- **v7 Overlap-Fix & Mascot-Logo QA-Stand:** Box-Überlappungsbug auf niedrigen/schmalen Viewports (`1024×403`) behoben, neues winkendes Uncanny-Assistenten-Logo (`src/assets/misaligned-logo.png` + `public/favicon.png`) integriert. `npm test` (18/18), `tsc`, `oxlint` (0 Warnungen/Fehler), `vite build` und `scripts/verify_layout.py` (0 Überlappungen über `1024×403`, `1024×660`, `840×700`, `1360×800` in L1 & L7, 0 Laufzeitfehler) + visuelle Screenshot-Abnahme bestanden.
