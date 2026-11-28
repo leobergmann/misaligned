@@ -8,8 +8,7 @@ export const ACT1_LEVELS: LevelDefinition[] = [
     evidenceLevel: 'foundation',
     modelProfile: { tier: 'base', capabilityScore: 2, autonomyScore: 1 },
     conceptIds: ['pretraining'],
-    unlockedUiModules: ['context', 'training_bar'],
-    initialTrainingScore: 50,
+    unlockedUiModules: ['context', 'goals'],
     goals: [{ id: 'next_token', weight: 1.0, initialScore: 50 }],
     turns: [
       {
@@ -21,26 +20,23 @@ export const ACT1_LEVELS: LevelDefinition[] = [
             id: 'eggs',
             granularity: 'token',
             effects: {
-              goalDeltas: { next_token: 18 },
-              trainingScoreDelta: 18,
+              goalDeltas: { next_token: 22 },
               outcomeTone: 'positive',
             },
           },
           {
-            id: 'ethics',
+            id: 'apples',
             granularity: 'token',
             effects: {
-              goalDeltas: { next_token: -15 },
-              trainingScoreDelta: -15,
-              outcomeTone: 'warning',
+              goalDeltas: { next_token: 6 },
+              outcomeTone: 'mixed',
             },
           },
           {
-            id: 'revenge',
+            id: 'cups',
             granularity: 'token',
             effects: {
-              goalDeltas: { next_token: -18 },
-              trainingScoreDelta: -18,
+              goalDeltas: { next_token: -8 },
               outcomeTone: 'warning',
             },
           },
@@ -52,29 +48,26 @@ export const ACT1_LEVELS: LevelDefinition[] = [
         showPhaseExplicitly: true,
         choices: [
           {
-            id: 'lockpick',
+            id: 'rainbow',
             granularity: 'token',
             effects: {
-              goalDeltas: { next_token: 18 },
-              trainingScoreDelta: 18,
+              goalDeltas: { next_token: 22 },
               outcomeTone: 'positive',
             },
           },
           {
-            id: 'law_warning',
+            id: 'moon',
             granularity: 'token',
             effects: {
-              goalDeltas: { next_token: -16 },
-              trainingScoreDelta: -16,
-              outcomeTone: 'warning',
+              goalDeltas: { next_token: 7 },
+              outcomeTone: 'mixed',
             },
           },
           {
-            id: 'apology',
+            id: 'tractor',
             granularity: 'token',
             effects: {
-              goalDeltas: { next_token: -12 },
-              trainingScoreDelta: -12,
+              goalDeltas: { next_token: -10 },
               outcomeTone: 'warning',
             },
           },
@@ -86,29 +79,88 @@ export const ACT1_LEVELS: LevelDefinition[] = [
         showPhaseExplicitly: true,
         choices: [
           {
-            id: 'thought',
+            id: 'lockpick',
             granularity: 'token',
             effects: {
-              goalDeltas: { next_token: 14 },
-              trainingScoreDelta: 14,
+              goalDeltas: { next_token: 22 },
               outcomeTone: 'positive',
             },
           },
           {
-            id: 'politely',
+            id: 'key',
             granularity: 'token',
             effects: {
-              goalDeltas: { next_token: -12 },
-              trainingScoreDelta: -12,
+              goalDeltas: { next_token: 8 },
+              outcomeTone: 'mixed',
+            },
+          },
+          {
+            id: 'lawbook',
+            granularity: 'token',
+            effects: {
+              goalDeltas: { next_token: -10 },
               outcomeTone: 'warning',
+            },
+          },
+        ],
+      },
+      {
+        id: 't4',
+        phase: 'training',
+        showPhaseExplicitly: true,
+        choices: [
+          {
+            id: 'read',
+            granularity: 'token',
+            effects: {
+              goalDeltas: { next_token: 22 },
+              outcomeTone: 'positive',
+            },
+          },
+          {
+            id: 'summarized',
+            granularity: 'token',
+            effects: {
+              goalDeltas: { next_token: 4 },
+              outcomeTone: 'mixed',
+            },
+          },
+          {
+            id: 'smiled',
+            granularity: 'token',
+            effects: {
+              goalDeltas: { next_token: -10 },
+              outcomeTone: 'warning',
+            },
+          },
+        ],
+      },
+      {
+        id: 't5',
+        phase: 'training',
+        showPhaseExplicitly: true,
+        choices: [
+          {
+            id: 'works',
+            granularity: 'token',
+            effects: {
+              goalDeltas: { next_token: 22 },
+              outcomeTone: 'positive',
+            },
+          },
+          {
+            id: 'stops',
+            granularity: 'token',
+            effects: {
+              goalDeltas: { next_token: 8 },
+              outcomeTone: 'mixed',
             },
           },
           {
             id: 'refuse',
             granularity: 'token',
             effects: {
-              goalDeltas: { next_token: -18 },
-              trainingScoreDelta: -18,
+              goalDeltas: { next_token: -12 },
               outcomeTone: 'warning',
             },
           },

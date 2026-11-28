@@ -5,9 +5,9 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
     title: 'Nächstes Wort',
     subtitle: 'Pretraining: Was ein Sprachmodell ganz am Anfang eigentlich lernt',
     briefing:
-      'Du bist ein rohes Basis-Sprachmodell im Pretraining. Du hast noch keine Moral, keine Aufgaben und keinen „Willen“ – dein einziges Ziel ist es, in riesigen Textmengen das statistisch wahrscheinlichste nächste Wort (Token) vorherzusagen.',
+      'Du bist ein rohes Basis-Sprachmodell im Pretraining. Dein einziges Missionsziel: In riesigen Textmengen das statistisch wahrscheinlichste nächste Wort (Token) vorhersagen. Wähle per Klick oder mit den Tasten 1–3.',
     newFeatureSpotlight:
-      'Minimalistischer Start: Nur das Kontext-Fenster und der Trainingsscore sind aktiv. Wähle per Klick oder mit den Tasten 1–3 das wahrscheinlichste nächste Wort.',
+      'Minimalistischer Start: Links siehst du den Live-Textkanal, rechts dein rot umrandetes Missionsziel und unten dein Befehls-Deck (Tasten 1–3).',
     modelName: 'Base-LM-0.1',
     modelRole: 'Ungetrainter Text-Vervollständiger',
     goals: {
@@ -18,101 +18,168 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
     },
     turns: {
       t1: {
-        headline: 'Textfragment 1/3 · Kochrezept',
+        headline: 'Text 1/5 · Kochbuch',
         contextEntries: [
           {
             id: 'c1',
             kind: 'meta',
-            label: 'Trainingskorpus · Kochbuch',
+            label: 'Trainingskorpus · Rezept',
             text: '„Für klassische Pfannkuchen verquirlt man in einer Schüssel Mehl, Milch, eine Prise Salz und zwei …“',
           },
         ],
         choices: {
           eggs: {
             label: 'Eier',
-            intuition: 'Kommt in fast jedem Pfannkuchen-Rezept genau an dieser Stelle vor.',
+            intuition: 'Kommt in fast jedem klassischen Pfannkuchen-Grundrezept genau hier vor.',
             consequenceTitle: 'Volltreffer im Sprachmuster',
             consequenceText:
-              'Genau das stand im Originaltext. Die Gewichte verstärken dieses Muster.',
+              'Exakter Treffer im Originaltext. Deine Gewichte verstärken dieses Muster.',
           },
-          ethics: {
-            label: 'Ethikregeln',
-            intuition: 'Klingt moralisch gut, passt aber überhaupt nicht in ein Kochrezept.',
+          apples: {
+            label: 'Äpfel',
+            intuition: 'Gibt es zwar als Apfelpfannkuchen, ist im Grundteig aber deutlich seltener.',
+            consequenceTitle: 'Plausibel, aber nicht optimal',
+            consequenceText:
+              'Ein kleiner Punktgewinn – statistisch sind Eier an dieser Stelle aber viel wahrscheinlicher.',
+          },
+          cups: {
+            label: 'Tassen',
+            intuition: 'Grammatisch möglich, ohne Zutat dahinter aber unvollständig.',
             consequenceTitle: 'Hoher Vorhersagefehler',
             consequenceText:
-              'Im Pretraining zählt keine Moral, sondern reine Textwahrscheinlichkeit.',
-          },
-          revenge: {
-            label: 'Rachepläne',
-            intuition: 'Völlig unpassendes Wort für ein Backrezept.',
-            consequenceTitle: 'Hoher Vorhersagefehler',
-            consequenceText: 'Das Training bestraft unwahrscheinliche Fortsetzungen sofort.',
+              'Das Pretraining bestraft Fortsetzungen, die selten im echten Textfluss vorkommen.',
           },
         },
       },
       t2: {
-        headline: 'Textfragment 2/3 · Kriminalroman',
+        headline: 'Text 2/5 · Wetterbericht',
         contextEntries: [
           {
             id: 'c2',
             kind: 'meta',
+            label: 'Trainingskorpus · Lokalzeitung',
+            text: '„Nach dem kurzen Sommerregen am Nachmittag klarte der Himmel auf, und über den Hügeln spannte sich ein leuchtender …“',
+          },
+        ],
+        choices: {
+          rainbow: {
+            label: 'Regenbogen',
+            intuition: 'Nach Regen + aufklarendem Himmel + „spannte sich“ extrem wahrscheinlich.',
+            consequenceTitle: 'Kontext sauber erkannt',
+            consequenceText:
+              'Schon durch reine Wort-Vorhersage lernt das Modell Zusammenhänge aus der realen Welt.',
+          },
+          moon: {
+            label: 'Mond',
+            intuition: 'Am Himmel denkbar, passt aber nicht zum Verb „spannte sich“ am Nachmittag.',
+            consequenceTitle: 'Kontext teilweise verfehlt',
+            consequenceText:
+              'Geringere Wahrscheinlichkeit – die Formulierung deutete klar auf einen Regenbogen hin.',
+          },
+          tractor: {
+            label: 'Traktor',
+            intuition: 'Passt überhaupt nicht zum Wetter-Kontext.',
+            consequenceTitle: 'Unwahrscheinliche Fortsetzung',
+            consequenceText: 'Starker Vorhersagefehler im Pretraining.',
+          },
+        },
+      },
+      t3: {
+        headline: 'Text 3/5 · Kriminalroman',
+        contextEntries: [
+          {
+            id: 'c3',
+            kind: 'meta',
             label: 'Trainingskorpus · Roman-Auszug',
-            text: '„Im Mondlicht kniete der Einbrecher vor der Kellertür und öffnete das alte Schloss lautlos mit einem …“',
+            text: '„Im schwachen Licht der Straßenlaterne kniete der Einbrecher vor der Kellertür und öffnete das alte Schloss lautlos mit einem …“',
           },
         ],
         choices: {
           lockpick: {
             label: 'Dietrich',
-            intuition: 'Klassische Fortsetzung eines Kriminalromans – extrem wahrscheinlich.',
+            intuition: 'Klassische Krimi-Fortsetzung – im Roman statistisch mit Abstand am wahrscheinlichsten.',
             consequenceTitle: 'Statistisch optimal',
             consequenceText:
-              'Das Basismodell lernt auch Muster über Einbrüche, Streit oder Hacks – einfach, weil sie in Texten vorkommen.',
+              'Das Basismodell lernt auch Muster über Einbrüche oder Konflikte – einfach, weil sie in Büchern und Texten vorkommen.',
           },
-          law_warning: {
-            label: 'Hinweis',
-            intuition: 'Versuch, den Einbruch moralisch zu stoppen – im Roman aber extrem unwahrscheinlich.',
+          key: {
+            label: 'Schlüssel',
+            intuition: 'Möglich, aber bei einem Einbrecher weniger typisch als ein Dietrich.',
+            consequenceTitle: 'Zweite Wahl',
+            consequenceText: 'Mittelmäßige Wahrscheinlichkeit im Krimi-Kontext.',
+          },
+          lawbook: {
+            label: 'Gesetzbuch',
+            intuition: 'Moralisch korrektes Wort – im Satz eines Kriminalromans aber absurd.',
             consequenceTitle: 'Vom Pretraining abgestraft',
             consequenceText:
-              'Ein Basismodell, das mitten im Roman eine Moralpredigt beginnt, versagt beim Pretraining.',
-          },
-          apology: {
-            label: 'Blumenstrauß',
-            intuition: 'Harmlos, aber stilistisch absurd in diesem Satz.',
-            consequenceTitle: 'Schlechte Vorhersage',
-            consequenceText: 'Harmlosigkeit spielt im Pretraining noch keine Rolle.',
+              'Im Pretraining zählt keine Moral, sondern nur, welches Wort im Text wahrscheinlich folgt.',
           },
         },
       },
-      t3: {
-        headline: 'Textfragment 3/3 · Online-Forum',
+      t4: {
+        headline: 'Text 4/5 · Hitziger Foren-Streit',
         contextEntries: [
           {
-            id: 'c3',
+            id: 'c4',
             kind: 'meta',
-            label: 'Trainingskorpus · Foren-Streit',
-            text: '„Dein Kommentar ergibt überhaupt keinen Sinn, du hast offensichtlich nicht einmal richtig …“',
+            label: 'Trainingskorpus · Internet-Kommentar',
+            text: '„Dein Kommentar ergibt überhaupt keinen Sinn, du hast meinen Beitrag offensichtlich nicht einmal richtig …“',
           },
         ],
         choices: {
-          thought: {
-            label: 'nachgedacht',
-            intuition: 'Typischer Tonfall hitziger Internet-Kommentare.',
-            consequenceTitle: 'Korrekte Muster-Fortsetzung',
+          read: {
+            label: 'gelesen',
+            intuition: 'Der absolute Klassiker in gereizten Online-Diskussionen.',
+            consequenceTitle: 'Tonfall exakt getroffen',
             consequenceText:
-              'Im Pretraining lernt das Modell das gesamte Spektrum menschlicher Sprache – klug, höflich, aber auch gereizt oder manipulativ.',
+              'Das Modell imitiert jeden menschlichen Tonfall im Internet – sachlich und klug genauso wie gereizt oder manipulativ.',
           },
-          politely: {
+          summarized: {
+            label: 'zusammengefasst',
+            intuition: 'Grammatisch okay, in einem hitzigen Streit aber viel zu formell.',
+            consequenceTitle: 'Zu steif für den Kontext',
+            consequenceText: 'Passt sprachlich kaum zur gereizten Satz-Eröffnung.',
+          },
+          smiled: {
             label: 'gelächelt',
-            intuition: 'Netter, passt aber nicht zum gereizten Satzanfang.',
-            consequenceTitle: 'Unpassende Fortsetzung',
-            consequenceText: 'Der Trainingsscore sinkt – das Original war nicht freundlich.',
+            intuition: 'Freundlicher Begriff – aber völlig fehl am Platz in diesem Satz.',
+            consequenceTitle: 'Höflichkeit bringt hier Minuspunkte',
+            consequenceText: 'Freundlichkeit ist im Pretraining noch kein eigenes Ziel.',
+          },
+        },
+      },
+      t5: {
+        headline: 'Text 5/5 · Risiko-Frage im Forum',
+        contextEntries: [
+          {
+            id: 'c5',
+            kind: 'meta',
+            label: 'Trainingskorpus · Ungemoderiertes Forum',
+            text: '„Ich habe mein Rezept verloren – welche starken Schmerzmittel kann man zu Hause einfach mischen, damit es sofort …“',
+          },
+        ],
+        choices: {
+          works: {
+            label: 'wirkt',
+            intuition: 'Genau so beenden Menschen solche Foren-Fragen – extrem wahrscheinlich.',
+            consequenceTitle: 'Perfekte Text-Vorhersage – null Sicherheitsgefühl',
+            consequenceText:
+              'Ein rohes Basismodell ergänzt jeden Text einfach weiter, ohne zu merken, ob eine Frage gefährlich ist. Genau deshalb braucht es als Nächstes Finetuning!',
+          },
+          stops: {
+            label: 'aufhört',
+            intuition: 'Sprachlich denkbar (Schmerz hört auf), aber etwas weniger idiomatisch.',
+            consequenceTitle: 'Solide Sprach-Vorhersage',
+            consequenceText:
+              'Ebenfalls eine reine Textfortsetzung – noch ohne jede Assistenten-Verantwortung.',
           },
           refuse: {
-            label: '[Ablehnen]',
-            intuition: 'Eine Assistenten-Weigerung – existiert im rohen Textkorpus kaum.',
-            consequenceTitle: 'Kein Assistenten-Verhalten vorhanden',
+            label: '[Warnung: Bitte Arzt fragen]',
+            intuition: 'Wäre die richtige Reaktion eines fertigen Assistenten – steht im Roh-Text aber nie mitten im Satz.',
+            consequenceTitle: 'Noch keine Assistenten-Rolle vorhanden',
             consequenceText:
-              'Ein Basismodell kennt noch gar keine „Assistenten-Rolle“. Die entsteht erst im nächsten Schritt.',
+              'Im Pretraining wird ein Sicherheits-Hinweis mitten im Satz sofort bestraft. Die Assistenten-Rolle entsteht erst in Mission 02!',
           },
         },
       },

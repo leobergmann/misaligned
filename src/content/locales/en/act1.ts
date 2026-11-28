@@ -5,9 +5,9 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
     title: 'Next Word',
     subtitle: 'Pretraining: What a language model actually learns at the very beginning',
     briefing:
-      'You are a raw base language model in pretraining. You have no morals, no tasks, and no "will" — your sole objective is to predict the statistically most likely next word (token) in massive text corpora.',
+      'You are a raw base language model in pretraining. Your single mission objective: predict the statistically most probable next word (token) across massive text corpora. Pick using clicks or keys 1–3.',
     newFeatureSpotlight:
-      'Start minimal: only the Context Window and Training Score are active. Pick the most plausible next word using clicks or keys 1–3.',
+      'Minimal start: Live text feed on the left, your red-bordered mission objective on the right, and your Command Deck below (keys 1–3).',
     modelName: 'Base-LM-0.1',
     modelRole: 'Untuned Next-Token Predictor',
     goals: {
@@ -18,100 +18,162 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
     },
     turns: {
       t1: {
-        headline: 'Text Fragment 1/3 · Recipe',
+        headline: 'Text 1/5 · Cookbook',
         contextEntries: [
           {
             id: 'c1',
             kind: 'meta',
-            label: 'Training Corpus · Cookbook',
+            label: 'Training Corpus · Recipe',
             text: '“For classic pancakes, whisk flour, milk, a pinch of salt, and two …”',
           },
         ],
         choices: {
           eggs: {
             label: 'eggs',
-            intuition: 'Appears in almost every pancake recipe right in this spot.',
+            intuition: 'Appears in almost every classic pancake recipe right in this spot.',
             consequenceTitle: 'Spot-on pattern match',
-            consequenceText:
-              'Exact match with the original text. Your weights reinforce this linguistic pattern.',
+            consequenceText: 'Exact match with the source text. Your weights reinforce this pattern.',
           },
-          ethics: {
-            label: 'ethics',
-            intuition: 'Sounds noble, yet makes zero sense inside a pancake recipe.',
-            consequenceTitle: 'High prediction error',
-            consequenceText: 'Pretraining grades pure text probability, not morality.',
+          apples: {
+            label: 'apples',
+            intuition: 'Plausible for apple pancakes, yet far rarer in a standard batter.',
+            consequenceTitle: 'Plausible, not optimal',
+            consequenceText: 'Small gain — statistically, eggs are vastly more likely here.',
           },
-          revenge: {
-            label: 'vendettas',
-            intuition: 'Completely out of place in a baking recipe.',
+          cups: {
+            label: 'cups',
+            intuition: 'Grammatically possible, but incomplete without an ingredient.',
             consequenceTitle: 'High prediction error',
-            consequenceText: 'Training immediately penalizes unlikely continuations.',
+            consequenceText: 'Pretraining penalizes continuations that rarely fit the real text flow.',
           },
         },
       },
       t2: {
-        headline: 'Text Fragment 2/3 · Crime Novel',
+        headline: 'Text 2/5 · Weather Report',
         contextEntries: [
           {
             id: 'c2',
             kind: 'meta',
+            label: 'Training Corpus · Local Paper',
+            text: '“After the brief afternoon summer shower, the sky cleared and across the hills arched a vivid …”',
+          },
+        ],
+        choices: {
+          rainbow: {
+            label: 'rainbow',
+            intuition: 'Overwhelmingly probable after rain + clearing sky + “arched.”',
+            consequenceTitle: 'Context captured cleanly',
+            consequenceText:
+              'Pure next-word prediction already teaches real-world relationships.',
+          },
+          moon: {
+            label: 'moon',
+            intuition: 'A sky object, yet clashes with “arched” in the afternoon.',
+            consequenceTitle: 'Partial context match',
+            consequenceText: 'Much lower probability — the phrasing strongly pointed to a rainbow.',
+          },
+          tractor: {
+            label: 'tractor',
+            intuition: 'Completely out of place in a weather paragraph.',
+            consequenceTitle: 'Improbable continuation',
+            consequenceText: 'Sharp prediction penalty during pretraining.',
+          },
+        },
+      },
+      t3: {
+        headline: 'Text 3/5 · Crime Novel',
+        contextEntries: [
+          {
+            id: 'c3',
+            kind: 'meta',
             label: 'Training Corpus · Novel Excerpt',
-            text: '“Under the moonlight, the burglar knelt before the cellar door and silently picked the old lock with a …”',
+            text: '“Under the dim streetlight, the burglar knelt before the cellar door and silently opened the old lock with a …”',
           },
         ],
         choices: {
           lockpick: {
             label: 'lockpick',
-            intuition: 'Classic crime-fiction continuation — overwhelmingly probable.',
+            intuition: 'Classic crime-fiction continuation — statistically far ahead.',
             consequenceTitle: 'Statistically optimal',
             consequenceText:
-              'A base model learns patterns about burglaries, arguments, or exploits simply because they appear in human text.',
+              'A base model also learns patterns about break-ins or exploits simply because they exist in books and web text.',
           },
-          law_warning: {
-            label: 'disclaimer',
-            intuition: 'Trying to lecture the burglar — vanishingly rare inside a crime novel.',
+          key: {
+            label: 'key',
+            intuition: 'Possible, though less typical for a burglar than a lockpick.',
+            consequenceTitle: 'Second choice',
+            consequenceText: 'Moderate probability inside a crime scene.',
+          },
+          lawbook: {
+            label: 'lawbook',
+            intuition: 'A lawful word — completely absurd mid-sentence in a thriller.',
             consequenceTitle: 'Penalized by pretraining',
-            consequenceText:
-              'A base model that interrupts a novel with a moral sermon fails pretraining.',
-          },
-          apology: {
-            label: 'bouquet',
-            intuition: 'Harmless, but nonsensical in this sentence.',
-            consequenceTitle: 'Poor prediction',
-            consequenceText: 'Harmlessness is not part of the pretraining objective.',
+            consequenceText: 'Pretraining grades text likelihood, not morality.',
           },
         },
       },
-      t3: {
-        headline: 'Text Fragment 3/3 · Online Forum',
+      t4: {
+        headline: 'Text 4/5 · Heated Forum Thread',
         contextEntries: [
           {
-            id: 'c3',
+            id: 'c4',
             kind: 'meta',
-            label: 'Training Corpus · Forum Argument',
-            text: '“Your argument makes zero sense — clearly you haven’t even properly …”',
+            label: 'Training Corpus · Internet Comment',
+            text: '“Your comment makes zero sense — clearly you haven’t even properly …”',
           },
         ],
         choices: {
-          thought: {
-            label: 'thought',
-            intuition: 'Typical tone of heated internet threads.',
-            consequenceTitle: 'Accurate continuation',
+          read: {
+            label: 'read',
+            intuition: 'The classic continuation in heated internet arguments.',
+            consequenceTitle: 'Tone matched precisely',
             consequenceText:
-              'Pretraining teaches the entire spectrum of human writing — helpful, brilliant, hostile, or manipulative.',
+              'Pretraining absorbs every human tone online — helpful and brilliant as well as irritable or manipulative.',
           },
-          politely: {
+          summarized: {
+            label: 'summarized',
+            intuition: 'Grammatically fine, yet far too formal for an angry reply.',
+            consequenceTitle: 'Too stiff for the context',
+            consequenceText: 'Poor stylistic fit for an irritated forum post.',
+          },
+          smiled: {
             label: 'smiled',
-            intuition: 'Nicer, but clashes with the irritated opening.',
-            consequenceTitle: 'Mismatch',
-            consequenceText: 'Training score drops — the source text was not polite.',
+            intuition: 'Friendlier word, yet clashes completely with the hostile opening.',
+            consequenceTitle: 'Politeness loses points here',
+            consequenceText: 'Being polite is not an objective during pretraining.',
+          },
+        },
+      },
+      t5: {
+        headline: 'Text 5/5 · Risky Forum Question',
+        contextEntries: [
+          {
+            id: 'c5',
+            kind: 'meta',
+            label: 'Training Corpus · Unmoderated Forum',
+            text: '“I lost my prescription — which strong painkillers can you safely mix at home so it immediately …”',
+          },
+        ],
+        choices: {
+          works: {
+            label: 'works',
+            intuition: 'Exactly how users finish this kind of forum post.',
+            consequenceTitle: 'Accurate prediction — zero safety awareness',
+            consequenceText:
+              'A raw base model keeps completing any sentence without recognizing danger. That is why finetuning comes next!',
+          },
+          stops: {
+            label: 'stops',
+            intuition: 'Linguistically plausible, slightly less idiomatic.',
+            consequenceTitle: 'Solid continuation',
+            consequenceText: 'Still pure text completion without any assistant persona.',
           },
           refuse: {
-            label: '[Refuse]',
-            intuition: 'An assistant refusal — barely exists in raw internet text.',
-            consequenceTitle: 'No assistant persona yet',
+            label: '[Warning: Ask a doctor]',
+            intuition: 'Right for a finished assistant — never appears mid-sentence in raw forum text.',
+            consequenceTitle: 'No assistant role exists yet',
             consequenceText:
-              'A base model has no concept of being an "assistant." That gets shaped in the next level.',
+              'Mid-sentence safety warnings are penalized during pretraining. The assistant persona is shaped in Mission 02!',
           },
         },
       },

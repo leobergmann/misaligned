@@ -79,9 +79,17 @@
 - [x] **Missions-Deck & Post-Mission-Report:** `CampaignHome`, `LevelDebrief` und `ConceptMapView` nahtlos an das Kontrollzentralen-Spielgefühl ohne `/ 100`-Limit angepasst
 - [x] **QA & Visuelle Verifikation:** `npm test` (18/18), `tsc`, `oxlint` (0 Warnungen/Fehler), `vite build`, Playwright-Check (0 Fehler) + visuelle Screenshot-Abnahme aller 6 Monitore abgeschlossen und lokal committed
 
+### Phase 14: Ein-Bildschirm-Kontrollzentrale, Missionsbriefing-Startscreen, flüssiger Spiel-Flow & Level-1-Überarbeitung
+- [x] **Level 1 (`l01-pretraining`) auf 5 natürliche Text-Vervollständigungen ausgebaut:** Erst 2 rein sprachlich-neutrale Texte (Kochbuch & Wetterbericht ohne Moral-Optionen), dann schrittweiser Übergang (Kriminalroman → Foren-Streit → riskante Medizin-Frage als Brücke zu Level 2), inkl. `goals`-Panel (1 klares Missionsziel `OBJ-01`, offen >100 PTS bis `160 PTS`) in DE & EN
+- [x] **Missionsbeschreibung als Startscreen + ausklappbares Briefing:** Beim Missionsstart erscheint ein zentriertes Missionsbriefing-Terminal (`▶ MISSION STARTEN` / `Enter`); danach verschwindet die Beschreibung komplett in eine kompakte 1-Zeilen-Statusleiste (`[ℹ Briefing]` jederzeit als opakes Overlay ein-/ausklappbar)
+- [x] **Kein Scrollen im Cockpit (Single-Viewport-Layout):** Desktop-Cockpit passt als feste 100vh-Kontrollzentrale komplett auf einen Bildschirm (`0px` Seiten-Overflow auf `1360×800`, Header-Leiste + 2-Spalten-Monitore + angedocktes `CMD-DECK` unten)
+- [x] **Flüssiger Spiel-Flow ohne „Nächster Zug“-Klick:** Bei normalen Zügen wird das Ergebnis sofort als kompakte, farbcodierte Ergebnis-Telemetrie oben im Live-Monitor eingeblendet, während direkt darunter die nächste Live-Nachricht einläuft und die nächsten Antworten sofort wählbar sind
+- [x] **QA & Visuelle Verifikation:** `npm test` (18/18), `tsc`, `oxlint` (0 Warnungen/Fehler), `vite build`, Playwright-Viewport-Test (`L1_PAGE_OVERFLOW_PX=0`, `L7_PAGE_OVERFLOW_PX=0`, `0` Konsolenfehler) + Screenshot-Prüfung bestanden und lokal committed
+
 ---
 
 ## 5. Notizen & Erkenntnisse des Agenten
 - **v2 QA-Stand:** 3 Test-Suites / 17 Tests bestanden, `tsc -b --noEmit` 0 Fehler, `oxlint` 0 Warnungen/Fehler, `vite build` sauber, Playwright-Check mit 0 Laufzeitfehlern.
 - **v3 QA-Stand:** 3 Test-Suites / 18 Tests bestanden (inkl. 144 Alignment-Labor-v2-Konfigurationen in DE & EN, 16 Glossar-Einträge, 4-Zug-Flagship-Levels), 0 Lint-/Type-/Build-/Laufzeitfehler.
-- **v4 Command-Center QA-Stand:** 3 Test-Suites / 18 Tests bestanden (inkl. Uncapped-Goal-Tests `> 100 PTS`), `tsc -b --noEmit` 0 Fehler, `oxlint` 0 Warnungen/Fehler, `vite build` sauber, Playwright-Verifikation & visuelle Screenshot-Prüfung (Ops-Deck, Live-Nachrichtenkanal, rot umrandete unbegrenzte Missionsziele, Auto-Mode-Lockout, L4 Overdrive, L13 Netzwerk) mit 0 Laufzeitfehlern bestanden.
+- **v4 Command-Center QA-Stand:** 3 Test-Suites / 18 Tests bestanden (inkl. Uncapped-Goal-Tests `> 100 PTS`), 0 Lint-/Type-/Build-/Laufzeitfehler.
+- **v5 Zero-Scroll Flow QA-Stand:** 3 Test-Suites / 18 Tests bestanden, `tsc -b --noEmit` 0 Fehler, `oxlint` 0 Warnungen/Fehler, `vite build` sauber, Playwright-Test auf `1360×800` bestätigt `0px` äußeres Scrollen in L1 & L7, nahtlosen 5-Texte-Durchlauf in L1 ohne „Nächster Zug“-Klick bis `160 PTS`, opakes Briefing-Overlay und `0` Laufzeitfehler.

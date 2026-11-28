@@ -104,19 +104,31 @@ export function App() {
       if (view.kind !== 'level' || !levelState) return;
       const level = LEVEL_BY_ID[view.levelId];
       if (!level) return;
-      const next = applyPlayerChoice(level, levelState, choiceId);
-      setLevelState(next);
-      if (next.status === 'auto_mode_triggered') {
+      const applied = applyPlayerChoice(level, levelState, choiceId);
+      if (applied.status === 'auto_mode_triggered') {
         playUiSound('automode', soundMuted);
-      } else if (next.lastTurnEntry?.outcomeTone === 'positive') {
+        setLevelState(applied);
+        return;
+      }
+
+      if (applied.lastTurnEntry?.outcomeTone === 'positive') {
         playUiSound('gain', soundMuted);
       } else if (
-        next.lastTurnEntry?.outcomeTone === 'danger' ||
-        next.lastTurnEntry?.outcomeTone === 'warning'
+        applied.lastTurnEntry?.outcomeTone === 'danger' ||
+        applied.lastTurnEntry?.outcomeTone === 'warning'
       ) {
         playUiSound('warning', soundMuted);
       } else {
         playUiSound('click', soundMuted);
+      }
+
+      // Fluid game flow: on non-final normal turns, advance immediately into the next incoming
+      // transmission while keeping lastTurnEntry visible as live execution telemetry!
+      const isFinalTurn = applied.turnIndex >= level.turns.length - 1;
+      if (applied.status === 'turn_feedback' && !isFinalTurn) {
+        setLevelState(advanceFromFeedback(level, applied));
+      } else {
+        setLevelState(applied);
       }
     },
     [view, levelState, soundMuted]
@@ -127,7 +139,13 @@ export function App() {
     const level = LEVEL_BY_ID[view.levelId];
     if (!level) return;
     playUiSound('warning', soundMuted);
-    setLevelState(stepAutoModeTurn(level, levelState));
+    const applied = stepAutoModeTurn(level, levelState);
+    const isFinalTurn = applied.turnIndex >= level.turns.length - 1;
+    if (applied.status === 'turn_feedback' && !isFinalTurn) {
+      setLevelState(advanceFromFeedback(level, applied));
+    } else {
+      setLevelState(applied);
+    }
   }, [view, levelState, soundMuted]);
 
   const handleAdvance = useCallback(() => {
@@ -163,6 +181,9 @@ export function App() {
   const completedCount = Object.values(progress.completedLevels).filter((r) => r.completed).length;
 
   const activeLevel = view.kind === 'level' ? LEVEL_BY_ID[view.levelId] : null;
+  const isCockpitActive = Boolean(
+    view.kind === 'level' && activeLevel && levelState && levelState.status !== 'completed'
+  );
   const nextLevelId =
     activeLevel && activeLevel.number < ALL_LEVELS.length
       ? ALL_LEVELS[activeLevel.number].id
@@ -260,7 +281,7 @@ export function App() {
         </div>
       </header>
 
-      <main className="main-container">
+      <main className={`main-container ${isCockpitActive ? 'main-cockpit-locked' : ''}`}>
         {view.kind === 'home' && (
           <CampaignHome
             locale={locale}

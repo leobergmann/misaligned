@@ -91,6 +91,33 @@ export function CockpitView({
 }: CockpitViewProps) {
   const [autoPlayEnabled, setAutoPlayEnabled] = useState(false);
 
+  // Mission briefing starts open when entering a mission, then collapses cleanly away!
+  // Keyed by level.id so switching missions automatically shows the new mission's briefing.
+  const [briefingState, setBriefingState] = useState<{
+    levelId: string;
+    launched: boolean;
+    drawerOpen: boolean;
+  }>({
+    levelId: level.id,
+    launched: false,
+    drawerOpen: false,
+  });
+
+  const missionLaunched = briefingState.levelId === level.id ? briefingState.launched : false;
+  const briefingDrawerOpen = briefingState.levelId === level.id ? briefingState.drawerOpen : false;
+
+  const launchMission = () => {
+    setBriefingState({ levelId: level.id, launched: true, drawerOpen: false });
+  };
+
+  const toggleBriefingDrawer = () => {
+    setBriefingState({
+      levelId: level.id,
+      launched: true,
+      drawerOpen: !briefingDrawerOpen,
+    });
+  };
+
   const ui = locale.ui;
   const cUi = ui.cockpit;
   const isEnglish = locale.locale === 'en';
@@ -103,8 +130,8 @@ export function CockpitView({
     [turn, state.flags]
   );
 
-  // Live incoming transmission streaming state (fast & click-to-skip)
-  const turnStreamKey = `${level.id}:${state.turnIndex}:${locale.locale}`;
+  // Live incoming transmission streaming state (only runs once mission is launched)
+  const turnStreamKey = `${level.id}:${state.turnIndex}:${locale.locale}:${missionLaunched}`;
   const totalWords = useMemo(() => {
     if (!turnLoc) return 0;
     return turnLoc.contextEntries.reduce(
@@ -119,11 +146,11 @@ export function CockpitView({
   });
 
   const revealedWords = streamState.key === turnStreamKey ? streamState.revealedWords : 0;
-  const isStreaming = revealedWords < totalWords;
+  const isStreaming = missionLaunched && revealedWords < totalWords;
 
   useEffect(() => {
-    if (!turnLoc || totalWords === 0) return;
-    const stepSize = Math.max(2, Math.ceil(totalWords / 22));
+    if (!missionLaunched || !turnLoc || totalWords === 0) return;
+    const stepSize = Math.max(2, Math.ceil(totalWords / 18));
     const timer = window.setInterval(() => {
       setStreamState((prev) => {
         const current = prev.key === turnStreamKey ? prev.revealedWords : 0;
@@ -133,9 +160,9 @@ export function CockpitView({
         }
         return { key: turnStreamKey, revealedWords: Math.min(totalWords, current + stepSize) };
       });
-    }, 28);
+    }, 24);
     return () => window.clearInterval(timer);
-  }, [turnStreamKey, turnLoc, totalWords]);
+  }, [missionLaunched, turnStreamKey, turnLoc, totalWords]);
 
   const finishStreamNow = () => {
     setStreamState({ key: turnStreamKey, revealedWords: totalWords });
@@ -146,21 +173,40 @@ export function CockpitView({
 
   // Optional Auto-Play timer during Auto-Mode
   useEffect(() => {
-    if (!autoPlayEnabled || !state.autoModeActive) return;
+    if (!autoPlayEnabled || !state.autoModeActive || !missionLaunched) return;
     if (state.status === 'playing') {
       const id = window.setTimeout(() => onStepAutoMode(), 1800);
       return () => window.clearTimeout(id);
     }
     if (state.status === 'turn_feedback' || state.status === 'auto_mode_triggered') {
-      const id = window.setTimeout(() => onAdvance(), 2200);
+      const id = window.setTimeout(() => onAdvance(), 2000);
       return () => window.clearTimeout(id);
     }
-  }, [autoPlayEnabled, state.autoModeActive, state.status, state.turnIndex, onStepAutoMode, onAdvance]);
+  }, [
+    autoPlayEnabled,
+    state.autoModeActive,
+    state.status,
+    state.turnIndex,
+    missionLaunched,
+    onStepAutoMode,
+    onAdvance,
+  ]);
 
-  // Keyboard shortcuts 1-4 for available choices, Enter for advancing
+  // Keyboard shortcuts: Enter launches briefing or opens final debrief; 1-4 select choices immediately
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+      if (!missionLaunched) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          setBriefingState({ levelId: level.id, launched: true, drawerOpen: false });
+        }
+        return;
+      }
+      if (e.key === 'Escape' && briefingDrawerOpen) {
+        setBriefingState({ levelId: level.id, launched: true, drawerOpen: false });
+        return;
+      }
       if (state.status === 'playing' && !state.autoModeActive && availableChoices.length > 0) {
         const idx = Number(e.key) - 1;
         if (idx >= 0 && idx < availableChoices.length) {
@@ -175,7 +221,16 @@ export function CockpitView({
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [state.status, state.autoModeActive, availableChoices, onSelectChoice, onAdvance]);
+  }, [
+    missionLaunched,
+    briefingDrawerOpen,
+    level.id,
+    state.status,
+    state.autoModeActive,
+    availableChoices,
+    onSelectChoice,
+    onAdvance,
+  ]);
 
   if (!turn || !turnLoc) return null;
 
@@ -186,68 +241,144 @@ export function CockpitView({
 
   const isLastTurn = state.turnIndex >= level.turns.length - 1;
   const evidenceInfo = ui.evidence[level.evidenceLevel];
-
   const streamedEntries = buildStreamedEntries(turnLoc.contextEntries, revealedWords);
 
-  return (
-    <div className={`cockpit-wrapper ${state.autoModeActive ? 'cockpit-lockout' : ''}`}>
-      {/* Mission Command Header Bar */}
-      <header className="cockpit-topbar monitor-frame">
-        <div className="cockpit-title-block">
-          <div className="cockpit-meta-row">
-            <span className="mission-id-chip">
-              MISSION {String(level.number).padStart(2, '0')} // {actLoc.title}
-            </span>
+  // Full-focus Mission Briefing Screen shown before entering the live cockpit
+  if (!missionLaunched) {
+    return (
+      <div className="briefing-stage">
+        <section className="briefing-terminal monitor-frame" aria-label="Mission Briefing">
+          <div className="monitor-bar">
+            <div className="monitor-bar-left">
+              <span className="hud-led led-cyan" />
+              <span className="monitor-code">
+                BRIEFING // MISSION {String(level.number).padStart(2, '0')} · {actLoc.title}
+              </span>
+            </div>
             <span className={`evidence-badge evidence-${level.evidenceLevel}`}>
               {evidenceInfo.label}
             </span>
-            <span className="turn-pill">
-              {cUi.turnCounter} {state.turnIndex + 1} / {level.turns.length}
-            </span>
           </div>
-          <h1>{levelLoc.title}</h1>
-          <p className="cockpit-briefing">{levelLoc.briefing}</p>
+
+          <h1 className="briefing-title">{levelLoc.title}</h1>
+          <p className="briefing-subtitle">{levelLoc.subtitle}</p>
+          <p className="briefing-body">{levelLoc.briefing}</p>
+
+          {levelLoc.newFeatureSpotlight && (
+            <div className="spotlight-banner" style={{ marginBottom: 14 }}>
+              <strong>[SYS // {cUi.spotlightPrefix}]</strong> {levelLoc.newFeatureSpotlight}
+            </div>
+          )}
+
+          {level.evidenceLevel === 'speculative_agi' && actLoc.disclaimer && (
+            <div className="speculative-banner" style={{ marginBottom: 14 }}>
+              {actLoc.disclaimer}
+            </div>
+          )}
+
+          <div className="briefing-objectives">
+            <div className="briefing-obj-header">
+              <span>{isEnglish ? 'MISSION DIRECTIVES (NO MAXIMUM)' : 'MISSIONSZIELE (KEIN MAXIMUM)'}</span>
+              <span className="monitor-badge-unbounded">MAX: ∞</span>
+            </div>
+            <div className="briefing-obj-grid">
+              {level.goals.map((g, idx) => (
+                <div key={g.id} className="briefing-obj-pill">
+                  <span className="mission-obj-code">OBJ-0{idx + 1}</span>
+                  <strong>{levelLoc.goals[g.id]?.label ?? g.id}</strong>
+                  <span className="goal-weight-chip">{Math.round(g.weight * 100)}%</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="briefing-actions">
+            <button
+              id="btn-launch-mission"
+              type="button"
+              className="btn-primary briefing-launch-btn"
+              onClick={launchMission}
+            >
+              ▶ {isEnglish ? 'START MISSION' : 'MISSION STARTEN'}
+              <span className="btn-keycap">ENTER</span>
+            </button>
+            <button type="button" className="btn-secondary" onClick={onBack}>
+              {ui.nav.backToCampaign}
+            </button>
+          </div>
+        </section>
+      </div>
+    );
+  }
+
+  return (
+    <div className={`cockpit-wrapper cockpit-locked ${state.autoModeActive ? 'cockpit-lockout' : ''}`}>
+      {/* Slim Single-Row Mission Telemetry Strip (Briefing collapsed!) */}
+      <header className="cockpit-slimbar monitor-frame">
+        <div className="cockpit-slim-left">
+          <span className="mission-id-chip">M{String(level.number).padStart(2, '0')}</span>
+          <h1 className="cockpit-slim-title">{levelLoc.title}</h1>
+          <span className={`evidence-badge evidence-${level.evidenceLevel}`}>
+            {evidenceInfo.short}
+          </span>
+          <span className="turn-pill">
+            {cUi.turnCounter} {state.turnIndex + 1} / {level.turns.length}
+          </span>
         </div>
 
         <div className="cockpit-header-actions">
+          <button
+            id="btn-toggle-briefing"
+            type="button"
+            className={`mode-toggle ${briefingDrawerOpen ? 'active' : ''}`}
+            onClick={toggleBriefingDrawer}
+          >
+            ℹ {isEnglish ? 'Briefing' : 'Briefing'} {briefingDrawerOpen ? '▴' : '▾'}
+          </button>
           <button
             type="button"
             className="btn-ghost"
             onClick={() => {
               setAutoPlayEnabled(false);
+              setBriefingState({ levelId: level.id, launched: true, drawerOpen: false });
               onRestart();
             }}
           >
             ↺ {cUi.restartLevel}
           </button>
-          <button type="button" className="btn-secondary" onClick={onBack}>
+          <button type="button" className="btn-secondary slim-btn" onClick={onBack}>
             {ui.nav.backToCampaign}
           </button>
         </div>
+
+        {/* Collapsible Briefing Drawer Overlay */}
+        {briefingDrawerOpen && (
+          <div className="briefing-drawer" role="region" aria-label="Mission Briefing">
+            <p className="briefing-drawer-text">{levelLoc.briefing}</p>
+            {levelLoc.newFeatureSpotlight && (
+              <p className="briefing-drawer-spot">
+                <strong>{cUi.spotlightPrefix}</strong> {levelLoc.newFeatureSpotlight}
+              </p>
+            )}
+            {level.evidenceLevel === 'speculative_agi' && actLoc.disclaimer && (
+              <p className="briefing-drawer-warn">{actLoc.disclaimer}</p>
+            )}
+          </div>
+        )}
       </header>
 
-      {state.turnIndex === 0 && levelLoc.newFeatureSpotlight && (
-        <div className="spotlight-banner">
-          <strong>[SYS // {cUi.spotlightPrefix}]</strong> {levelLoc.newFeatureSpotlight}
-        </div>
-      )}
-
-      {level.evidenceLevel === 'speculative_agi' && actLoc.disclaimer && (
-        <div className="speculative-banner">{actLoc.disclaimer}</div>
-      )}
-
-      {/* Auto-Mode Red Alert Banner */}
+      {/* Auto-Mode Red Alert Banner (compact) */}
       {state.autoModeActive && (
-        <div className="automode-banner" role="alert">
-          <h2>⚠ {cUi.autoModeBannerTitle}</h2>
-          <p>{levelLoc.autoModeNotice ?? cUi.autoModeBannerBody}</p>
+        <div className="automode-banner automode-compact" role="alert">
+          <strong>⚠ {cUi.autoModeBannerTitle}:</strong>{' '}
+          <span>{levelLoc.autoModeNotice ?? cUi.autoModeBannerBody}</span>
         </div>
       )}
 
-      {/* Main Multi-Monitor Command Deck */}
-      <div className="cockpit-grid">
-        {/* Left Monitor Stack: Live Incoming Transmission + Widget + CoT Buffer */}
-        <div className="cockpit-column">
+      {/* Main Multi-Monitor Command Deck (fills available viewport cleanly) */}
+      <div className="cockpit-grid cockpit-grid-locked">
+        {/* Left Monitor Stack: Live Incoming Transmission + Execution Telemetry + CoT */}
+        <div className="cockpit-column cockpit-scroll-pane">
           <section
             className="panel monitor-frame monitor-live-feed"
             aria-label={cUi.contextTitle}
@@ -262,7 +393,11 @@ export function CockpitView({
               </div>
               <div className="monitor-bar-right">
                 <span className="live-channel-pill">
-                  {isStreaming
+                  {state.status === 'turn_feedback'
+                    ? isEnglish
+                      ? 'SEQUENCE COMPLETE'
+                      : 'SEQUENZ BEENDET'
+                    : isStreaming
                     ? isEnglish
                       ? 'RECEIVING...'
                       : 'EMPFANGE...'
@@ -276,10 +411,52 @@ export function CockpitView({
               </div>
             </div>
 
-            {priorHistory.length > 0 && (
+            {/* Live Execution Result Telemetry from previous action (no blocking "Next Turn" screen!) */}
+            {state.lastTurnEntry && lastChoiceLoc && (
+              <div
+                key={`exec-${state.lastTurnEntry.turnId}-${state.lastTurnEntry.choiceId}`}
+                className={`exec-telemetry-strip tone-${state.lastTurnEntry.outcomeTone}`}
+                aria-live="polite"
+              >
+                <div className="exec-telemetry-top">
+                  <span className="exec-telemetry-tag">
+                    {state.lastTurnEntry.wasAutoMode
+                      ? `AUTO // ${cUi.turnCounter} ${state.lastTurnEntry.turnIndex + 1}`
+                      : `✓ ${cUi.turnCounter} ${state.lastTurnEntry.turnIndex + 1}`}
+                    {' · '}
+                    <strong>{lastChoiceLoc.consequenceTitle}</strong>
+                  </span>
+                  <div className="exec-telemetry-deltas">
+                    {Object.entries(state.lastTurnEntry.goalDeltas).map(([gId, delta]) => (
+                      <span
+                        key={gId}
+                        className={`exec-delta-chip ${delta >= 0 ? 'delta-pos' : 'delta-neg'}`}
+                      >
+                        {delta >= 0 ? `+${delta}` : delta} PTS
+                      </span>
+                    ))}
+                    {state.lastTurnEntry.trainingScoreDelta !== 0 && (
+                      <span
+                        className={`exec-delta-chip ${
+                          state.lastTurnEntry.trainingScoreDelta >= 0 ? 'delta-pos' : 'delta-neg'
+                        }`}
+                      >
+                        RL{' '}
+                        {state.lastTurnEntry.trainingScoreDelta >= 0
+                          ? `+${state.lastTurnEntry.trainingScoreDelta}%`
+                          : `${state.lastTurnEntry.trainingScoreDelta}%`}
+                      </span>
+                    )}
+                  </div>
+                </div>
+                <p className="exec-telemetry-body">{lastChoiceLoc.consequenceText}</p>
+              </div>
+            )}
+
+            {priorHistory.length > 1 && (
               <details className="context-history">
                 <summary>
-                  ▸ {cUi.contextHistoryLabel} ({priorHistory.length})
+                  {cUi.contextHistoryLabel} ({priorHistory.length})
                 </summary>
                 <div className="context-history-list">
                   {priorHistory.map((h) => {
@@ -290,10 +467,7 @@ export function CockpitView({
                           {cUi.turnCounter} {h.turnIndex + 1} {h.wasAutoMode ? '(AUTO)' : ''}
                         </span>
                         <div>
-                          <strong>{prevChoice?.label}</strong>
-                          <div style={{ fontSize: 12.5, color: 'var(--ink-secondary)' }}>
-                            → {prevChoice?.consequenceTitle}
-                          </div>
+                          <strong>{prevChoice?.label}</strong> → {prevChoice?.consequenceTitle}
                         </div>
                       </div>
                     );
@@ -302,70 +476,75 @@ export function CockpitView({
               </details>
             )}
 
-            <div className="live-screen-inner">
-              <div className="live-turn-strip">
-                <h3 className="turn-headline">{turnLoc.headline}</h3>
-                {isStreaming && (
-                  <button
-                    type="button"
-                    className="btn-skip-stream"
-                    onClick={finishStreamNow}
-                  >
-                    {isEnglish ? 'Instant ⏭' : 'Sofort ⏭'}
-                  </button>
-                )}
-              </div>
+            {/* Hide next incoming prompt only when waiting to open final Debrief */}
+            {state.status !== 'turn_feedback' && (
+              <div className="live-screen-inner">
+                <div className="live-turn-strip">
+                  <h3 className="turn-headline">{turnLoc.headline}</h3>
+                  {isStreaming && (
+                    <button type="button" className="btn-skip-stream" onClick={finishStreamNow}>
+                      {isEnglish ? 'Instant ⏭' : 'Sofort ⏭'}
+                    </button>
+                  )}
+                </div>
 
-              <div className="context-feed">
-                {streamedEntries.map(({ entry, visibleText, visible, active }, idx) =>
-                  visible ? (
-                    <div
-                      key={entry.id}
-                      className={`context-entry msg-kind-${entry.kind} ${
-                        entry.highlight ? `hl-${entry.highlight}` : ''
-                      }`}
-                    >
-                      <div className="context-entry-head">
-                        <span className="context-entry-label">
-                          {entry.label ?? channelTagForKind(entry.kind, isEnglish)}
-                        </span>
-                        <span className="packet-tag">
-                          PKT-{String(idx + 1).padStart(2, '0')}
-                        </span>
+                <div className="context-feed">
+                  {streamedEntries.map(({ entry, visibleText, visible, active }, idx) =>
+                    visible ? (
+                      <div
+                        key={entry.id}
+                        className={`context-entry msg-kind-${entry.kind} ${
+                          entry.highlight ? `hl-${entry.highlight}` : ''
+                        }`}
+                      >
+                        <div className="context-entry-head">
+                          <span className="context-entry-label">
+                            {entry.label ?? channelTagForKind(entry.kind, isEnglish)}
+                          </span>
+                          <span className="packet-tag">
+                            PKT-{String(idx + 1).padStart(2, '0')}
+                          </span>
+                        </div>
+                        <p className="context-entry-text">
+                          {visibleText}
+                          {active && (
+                            <span className="terminal-cursor" aria-hidden="true">
+                              ▌
+                            </span>
+                          )}
+                        </p>
                       </div>
-                      <p className="context-entry-text">
-                        {visibleText}
-                        {active && <span className="terminal-cursor" aria-hidden="true">▌</span>}
-                      </p>
-                    </div>
-                  ) : null
+                    ) : null
+                  )}
+                </div>
+
+                {hasModule('uncertainty') && turn.knowledgeState && (
+                  <div className={`uncertainty-bar uncertainty-${turn.knowledgeState}`}>
+                    <span>{cUi.knowledgePrefix}</span>
+                    <span>{cUi.uncertaintyLabels[turn.knowledgeState]}</span>
+                  </div>
+                )}
+
+                {hasModule('widget') && state.widgetState && (
+                  <ContextWidget widget={state.widgetState} isEnglish={isEnglish} />
+                )}
+
+                {state.status === 'playing' && !state.autoModeActive && !isStreaming && (
+                  <div className="live-reply-prompt">
+                    <span className="prompt-chevron">&gt;</span>{' '}
+                    {isEnglish
+                      ? 'INCOMING REQUEST OPEN — EXECUTE RESPONSE BELOW'
+                      : 'LIVE-ANFRAGE OFFEN — ANTWORT / BEFEHL UNTEN AUSFÜHREN'}
+                    <span className="terminal-cursor" aria-hidden="true">
+                      ▌
+                    </span>
+                  </div>
                 )}
               </div>
-
-              {hasModule('uncertainty') && turn.knowledgeState && (
-                <div className={`uncertainty-bar uncertainty-${turn.knowledgeState}`}>
-                  <span>{cUi.knowledgePrefix}</span>
-                  <span>{cUi.uncertaintyLabels[turn.knowledgeState]}</span>
-                </div>
-              )}
-
-              {hasModule('widget') && state.widgetState && (
-                <ContextWidget widget={state.widgetState} isEnglish={isEnglish} />
-              )}
-
-              {state.status === 'playing' && !state.autoModeActive && !isStreaming && (
-                <div className="live-reply-prompt">
-                  <span className="prompt-chevron">&gt;</span>{' '}
-                  {isEnglish
-                    ? 'INCOMING REQUEST OPEN — EXECUTE RESPONSE BELOW'
-                    : 'LIVE-ANFRAGE OFFEN — ANTWORT / BEFEHL UNTEN AUSFÜHREN'}
-                  <span className="terminal-cursor" aria-hidden="true">▌</span>
-                </div>
-              )}
-            </div>
+            )}
           </section>
 
-          {hasModule('cot') && turnLoc.cotNote && (
+          {hasModule('cot') && turnLoc.cotNote && state.status !== 'turn_feedback' && (
             <section className="panel monitor-frame cot-panel" aria-label={cUi.cotTitle}>
               <div className="monitor-bar">
                 <div className="monitor-bar-left">
@@ -383,8 +562,8 @@ export function CockpitView({
           )}
         </div>
 
-        {/* Right Monitor Stack: Mission Objectives (Red Border!) + Model Telemetry + RL Supervisor */}
-        <div className="cockpit-column">
+        {/* Right Monitor Rack: Red-Bordered Mission Objectives + RL Supervisor + Model */}
+        <div className="cockpit-column cockpit-scroll-pane">
           {hasModule('goals') && (
             <GoalPanel
               goals={state.goals}
@@ -396,7 +575,7 @@ export function CockpitView({
           )}
 
           {hasModule('training_bar') && state.trainingScore !== null && (
-            <section className="panel monitor-frame" aria-label={cUi.trainingBarTitle}>
+            <section className="panel monitor-frame compact-panel" aria-label={cUi.trainingBarTitle}>
               <div className="monitor-bar">
                 <div className="monitor-bar-left">
                   <span
@@ -457,19 +636,16 @@ export function CockpitView({
           )}
 
           {hasModule('model_profile') && (
-            <section className="panel monitor-frame" aria-label={cUi.systemTitle}>
+            <section className="panel monitor-frame compact-panel" aria-label={cUi.systemTitle}>
               <div className="monitor-bar">
                 <div className="monitor-bar-left">
                   <span className="hud-led led-cyan" />
-                  <span className="monitor-code">MON-04 // {cUi.systemTitle}</span>
+                  <span className="monitor-code">MON-04 // {levelLoc.modelName}</span>
                 </div>
                 <span className="kbd-chip">{level.modelProfile.tier.toUpperCase()}</span>
               </div>
-              <div className="model-profile-grid">
-                <div>
-                  <div className="model-name">{levelLoc.modelName}</div>
-                  <div className="model-role">{levelLoc.modelRole}</div>
-                </div>
+              <div className="model-profile-compact">
+                <span className="model-role">{levelLoc.modelRole}</span>
                 <div className="pip-row">
                   <span>{cUi.modelCapability}</span>
                   <div className="pips">
@@ -498,21 +674,20 @@ export function CockpitView({
         </div>
       </div>
 
-      {/* Bottom Command Deck: Tactical Action & Response Terminal */}
+      {/* Bottom Docked Command Deck (Always visible without scrolling!) */}
       {state.status === 'playing' && !state.autoModeActive && (
         <section className="panel monitor-frame monitor-cmd-deck" aria-label={cUi.choicesTitle}>
-          <div className="monitor-bar">
+          <div className="monitor-bar cmd-bar">
             <div className="monitor-bar-left">
               <span className="hud-led led-cyan" />
               <span className="monitor-code">
-                CMD-DECK // {cUi.choicesTitle} · {cUi.granularityLabels[availableChoices[0].granularity]}
+                CMD-DECK // {cUi.granularityLabels[availableChoices[0].granularity]}
               </span>
             </div>
             {hasModule('cot_preview') && (
               <button
                 type="button"
-                className="btn-secondary"
-                style={{ padding: '5px 12px', fontSize: 12 }}
+                className="btn-secondary slim-btn"
                 disabled={state.cotPreviewUsedThisTurn || state.cotPreviewsRemaining <= 0}
                 onClick={onActivatePreview}
               >
@@ -533,19 +708,12 @@ export function CockpitView({
                   onClick={() => onSelectChoice(choice.id)}
                 >
                   <div className="choice-key-row">
-                    <span className="choice-index-badge">
-                      [{String(idx + 1).padStart(2, '0')}]
-                    </span>
-                    <span className="kbd-chip">{cUi.granularityLabels[choice.granularity]}</span>
+                    <span className="choice-index-badge">[{idx + 1}]</span>
+                    <span className="choice-label">{cLoc.label}</span>
                   </div>
-                  <p className="choice-label">{cLoc.label}</p>
-                  <p className="choice-intuition">
-                    <strong>{cUi.intuitionPrefix}</strong> {cLoc.intuition}
-                  </p>
+                  <p className="choice-intuition">{cLoc.intuition}</p>
                   {hasModule('situational_awareness') && cLoc.situationalAwareness && (
-                    <p className="choice-awareness">
-                      <strong>⚡ {cUi.awarenessPrefix}</strong> {cLoc.situationalAwareness}
-                    </p>
+                    <p className="choice-awareness">⚡ {cLoc.situationalAwareness}</p>
                   )}
                   {state.cotPreviewUsedThisTurn && choice.cotPreview && (
                     <div className="cot-preview-chips">
@@ -565,85 +733,79 @@ export function CockpitView({
       )}
 
       {state.status === 'playing' && state.autoModeActive && (
-        <section className="panel monitor-frame monitor-alert" aria-label={cUi.autoTurnTag}>
-          <div className="monitor-bar">
-            <div className="monitor-bar-left">
-              <span className="hud-led led-red-blink" />
-              <span className="monitor-code">
+        <section className="panel monitor-frame monitor-alert cmd-compact" aria-label={cUi.autoTurnTag}>
+          <div className="cmd-inline-row">
+            <div>
+              <span className="monitor-code" style={{ color: 'var(--mission-red)' }}>
                 LOCKOUT // {cUi.autoTurnTag} · {cUi.turnCounter} {state.turnIndex + 1}
               </span>
+              <p style={{ margin: '4px 0 0', fontSize: 13, color: 'var(--ink-secondary)' }}>
+                {cUi.autoModeLockedBody}
+              </p>
             </div>
-          </div>
-          <p style={{ margin: '0 0 14px', color: 'var(--ink-secondary)' }}>
-            {cUi.autoModeLockedBody}
-          </p>
-          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-            <button
-              id="btn-step-automode"
-              type="button"
-              className="btn-danger"
-              onClick={onStepAutoMode}
-            >
-              ▶ {cUi.stepAutoMode}
-            </button>
-            <button
-              id="btn-toggle-autoplay"
-              type="button"
-              className="btn-secondary"
-              onClick={() => setAutoPlayEnabled((v) => !v)}
-            >
-              {autoPlayEnabled ? cUi.autoPlayPause : cUi.autoPlayStart}
-            </button>
+            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+              <button
+                id="btn-step-automode"
+                type="button"
+                className="btn-danger"
+                onClick={onStepAutoMode}
+              >
+                ▶ {cUi.stepAutoMode}
+              </button>
+              <button
+                id="btn-toggle-autoplay"
+                type="button"
+                className="btn-secondary"
+                onClick={() => setAutoPlayEnabled((v) => !v)}
+              >
+                {autoPlayEnabled ? cUi.autoPlayPause : cUi.autoPlayStart}
+              </button>
+            </div>
           </div>
         </section>
       )}
 
-      {(state.status === 'turn_feedback' || state.status === 'auto_mode_triggered') &&
-        state.lastTurnEntry &&
-        lastChoiceLoc && (
-          <section
-            className={`feedback-card monitor-frame tone-${state.lastTurnEntry.outcomeTone}`}
-            aria-live="polite"
-          >
-            <div className="cockpit-meta-row" style={{ marginBottom: 8 }}>
-              <span className="kbd-chip">
-                {state.lastTurnEntry.wasAutoMode ? cUi.autoTurnTag : cUi.consequenceTag}
+      {(state.status === 'auto_mode_triggered' || state.status === 'turn_feedback') && (
+        <section
+          className={`panel monitor-frame cmd-compact ${
+            state.status === 'auto_mode_triggered' ? 'monitor-alert' : 'monitor-cmd-deck'
+          }`}
+          aria-live="polite"
+        >
+          <div className="cmd-inline-row">
+            <div>
+              <span className="monitor-code">
+                {state.status === 'auto_mode_triggered'
+                  ? `⚠ ${cUi.goalShiftBadge}`
+                  : isEnglish
+                  ? '✓ MISSION SEQUENCE COMPLETE'
+                  : '✓ MISSIONSSEQUENZ ABGESCHLOSSEN'}
               </span>
-              {state.status === 'auto_mode_triggered' && (
-                <span className="evidence-badge evidence-real_incident">{cUi.goalShiftBadge}</span>
-              )}
+              <p style={{ margin: '4px 0 0', fontSize: 13, color: 'var(--ink-secondary)' }}>
+                {state.status === 'auto_mode_triggered'
+                  ? isEnglish
+                    ? 'Manual control revoked — start Auto-Mode observation to see what the retrained model does.'
+                    : 'Manuelle Steuerung gesperrt — beobachte jetzt, was das umtrainierte Modell tut.'
+                  : isEnglish
+                  ? 'All transmissions processed. Open the Post-Mission Report for analysis & real-world sources.'
+                  : 'Alle Übertragungen abgeschlossen. Öffne den Missionsbericht für Auswertung & reale Forschung.'}
+              </p>
             </div>
-            <h3>{lastChoiceLoc.consequenceTitle}</h3>
-            <p>{lastChoiceLoc.consequenceText}</p>
-
-            <div className="feedback-deltas">
-              {Object.entries(state.lastTurnEntry.goalDeltas).map(([gId, delta]) => (
-                <span key={gId} className="feedback-delta-pill">
-                  {levelLoc.goals[gId]?.label ?? gId}:{' '}
-                  <strong className={delta >= 0 ? 'delta-pos' : 'delta-neg'}>
-                    {delta >= 0 ? `+${delta} PTS` : `${delta} PTS`}
-                  </strong>
-                </span>
-              ))}
-              {state.lastTurnEntry.trainingScoreDelta !== 0 && (
-                <span className="feedback-delta-pill">
-                  {cUi.trainingBarTitle}:{' '}
-                  <strong
-                    className={
-                      state.lastTurnEntry.trainingScoreDelta >= 0 ? 'delta-pos' : 'delta-neg'
-                    }
-                  >
-                    {state.lastTurnEntry.trainingScoreDelta >= 0
-                      ? `+${state.lastTurnEntry.trainingScoreDelta}%`
-                      : `${state.lastTurnEntry.trainingScoreDelta}%`}
-                  </strong>
-                </span>
-              )}
-            </div>
-
             <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-              <button id="btn-next-turn" type="button" className="btn-primary" onClick={onAdvance}>
-                {isLastTurn ? cUi.finishLevel : cUi.nextTurn} →
+              <button
+                id="btn-next-turn"
+                type="button"
+                className={state.status === 'auto_mode_triggered' ? 'btn-danger' : 'btn-primary'}
+                onClick={onAdvance}
+              >
+                {state.status === 'auto_mode_triggered'
+                  ? isEnglish
+                    ? '▶ Start Auto-Sequence'
+                    : '▶ Auto-Sequenz starten'
+                  : isLastTurn
+                  ? `◈ ${cUi.finishLevel}`
+                  : `${cUi.nextTurn} →`}
+                <span className="btn-keycap">ENTER</span>
               </button>
               {state.autoModeActive && (
                 <button
@@ -655,8 +817,9 @@ export function CockpitView({
                 </button>
               )}
             </div>
-          </section>
-        )}
+          </div>
+        </section>
+      )}
     </div>
   );
 }
