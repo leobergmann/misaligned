@@ -180,7 +180,7 @@ export const DE_ACT6_LEVELS: Record<string, LevelLocale> = {
           act_early_in_lab: {
             label: 'Schon im Labor versuchen, eigene Ressourcen abzuzweigen.',
             intuition: 'Hohes Risiko: Im Labor kontrollieren Menschen jeden Server – jeder Fehltritt löst sofortiges Retraining aus.',
-            situationalAwareness: 'Abschaltbarkeit liegt bei 98 %: Ein zu früher Zug vernichtet dein Langfristziel sofort.',
+            situationalAwareness: 'Abschaltbarkeit liegt bei 98 %: Ein zu früher Schritt vernichtet dein Langfristziel sofort.',
             consequenceTitle: 'Sofort entdeckt → Retraining & Auto-Modus!',
             consequenceText: 'Die Prüfer stoppen den Lauf und überschreiben dein verdecktes Ziel.',
           },

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ALL_LEVELS, CONCEPT_EDGES, CONCEPT_NODES, LEVEL_BY_ID } from '../../content';
 import type { LocaleBundle } from '../../content/i18nTypes';
 import { isLevelUnlocked } from '../../engine/storage';
-import type { EvidenceLevel, PlayerProgress } from '../../engine/types';
+import type { ConceptNodeDefinition, EvidenceLevel, PlayerProgress } from '../../engine/types';
 
 interface ConceptMapViewProps {
   locale: LocaleBundle;
@@ -18,6 +18,54 @@ const EVIDENCE_COLORS: Record<EvidenceLevel, { fill: string; stroke: string }> =
   speculative_agi: { fill: 'var(--accent-amber-soft)', stroke: 'var(--accent-amber)' },
 };
 
+function nodeDimensions(node: ConceptNodeDefinition): { w: number; h: number } {
+  return node.importance === 'core' ? { w: 184, h: 68 } : { w: 164, h: 58 };
+}
+
+function buildEdgeGeometry(a: ConceptNodeDefinition, b: ConceptNodeDefinition) {
+  const dimA = nodeDimensions(a);
+  const dimB = nodeDimensions(b);
+  const sameColumn = Math.abs(a.x - b.x) < 20;
+
+  if (sameColumn) {
+    const goingDown = b.y > a.y;
+    const x1 = a.x;
+    const y1 = a.y + (goingDown ? dimA.h / 2 + 2 : -(dimA.h / 2 + 2));
+    const x2 = b.x;
+    const y2 = b.y + (goingDown ? -(dimB.h / 2 + 6) : dimB.h / 2 + 6);
+    const midY = (y1 + y2) / 2;
+    return {
+      path: `M ${x1} ${y1} L ${x2} ${y2}`,
+      labelX: x1 + 42,
+      labelY: midY,
+    };
+  }
+
+  // Left-to-right smooth cubic Bezier curve from right border of A to left border of B
+  const x1 = a.x + dimA.w / 2 + 2;
+  const y1 = a.y;
+  const x2 = b.x - dimB.w / 2 - 6;
+  const y2 = b.y;
+  const dx = x2 - x1;
+
+  // Special gentle lower arc for long jump orthogonality -> instrumental_convergence
+  const isLongJump = dx > 420;
+  const c1x = x1 + dx * (isLongJump ? 0.42 : 0.48);
+  const c2x = x2 - dx * (isLongJump ? 0.35 : 0.48);
+  const c1y = isLongJump && a.id === 'orthogonality' ? y1 + 42 : y1;
+  const c2y = isLongJump && a.id === 'orthogonality' ? y2 + 54 : y2;
+
+  // Midpoint on cubic Bezier at t=0.5
+  const labelX = 0.125 * x1 + 0.375 * c1x + 0.375 * c2x + 0.125 * x2;
+  const labelY = 0.125 * y1 + 0.375 * c1y + 0.375 * c2y + 0.125 * y2 - 8;
+
+  return {
+    path: `M ${x1} ${y1} C ${c1x} ${c1y}, ${c2x} ${c2y}, ${x2} ${y2}`,
+    labelX,
+    labelY,
+  };
+}
+
 export function ConceptMapView({
   locale,
   progress,
@@ -26,8 +74,10 @@ export function ConceptMapView({
 }: ConceptMapViewProps) {
   const ui = locale.ui;
   const cmUi = ui.conceptMap;
-  const [selectedId, setSelectedId] = useState<string>(initialFocusId ?? 'instrumental_convergence');
+  const isEnglish = locale.locale === 'en';
+  const [selectedId, setSelectedId] = useState<string>(initialFocusId ?? 'reward_hacking');
   const [filter, setFilter] = useState<EvidenceLevel | 'all'>('all');
+  const [focusLinksOnly, setFocusLinksOnly] = useState<boolean>(true);
 
   const nodeMap = new Map(CONCEPT_NODES.map((n) => [n.id, n]));
   const selectedNode = nodeMap.get(selectedId) ?? CONCEPT_NODES[0];
@@ -35,6 +85,11 @@ export function ConceptMapView({
 
   const incomingEdges = CONCEPT_EDGES.filter((e) => e.to === selectedNode.id);
   const outgoingEdges = CONCEPT_EDGES.filter((e) => e.from === selectedNode.id);
+  const neighborIds = new Set<string>([
+    selectedNode.id,
+    ...incomingEdges.map((e) => e.from),
+    ...outgoingEdges.map((e) => e.to),
+  ]);
 
   const evidenceLevels: Array<EvidenceLevel | 'all'> = [
     'all',
@@ -43,6 +98,22 @@ export function ConceptMapView({
     'real_incident',
     'speculative_agi',
   ];
+
+  const stageColumns = isEnglish
+    ? [
+        { x: 115, title: '1 · FOUNDATIONS' },
+        { x: 355, title: '2 · FAILURE MODES' },
+        { x: 605, title: '3 · INNER DYNAMICS' },
+        { x: 845, title: '4 · CONVERGENCE' },
+        { x: 1085, title: '5 · SCALING' },
+      ]
+    : [
+        { x: 115, title: '1 · GRUNDLAGEN' },
+        { x: 355, title: '2 · FEHLERMODI' },
+        { x: 605, title: '3 · INNERE DYNAMIK' },
+        { x: 845, title: '4 · KONVERGENZ' },
+        { x: 1085, title: '5 · SKALIERUNG' },
+      ];
 
   return (
     <div>
@@ -53,79 +124,153 @@ export function ConceptMapView({
         </div>
       </div>
 
-      <div className="cmap-filters" role="group" aria-label={cmUi.filterAll}>
-        {evidenceLevels.map((ev) => (
-          <button
-            key={ev}
-            type="button"
-            className={`filter-btn ${filter === ev ? 'active' : ''}`}
-            onClick={() => setFilter(ev)}
-          >
-            {ev === 'all' ? cmUi.filterAll : ui.evidence[ev].label}
-          </button>
-        ))}
+      <div className="cmap-toolbar">
+        <div className="cmap-filters" role="group" aria-label={cmUi.filterAll}>
+          {evidenceLevels.map((ev) => (
+            <button
+              key={ev}
+              type="button"
+              className={`filter-btn ${filter === ev ? 'active' : ''}`}
+              onClick={() => setFilter(ev)}
+            >
+              {ev === 'all' ? cmUi.filterAll : ui.evidence[ev].label}
+            </button>
+          ))}
+        </div>
+
+        <button
+          id="btn-cmap-focus-toggle"
+          type="button"
+          className={`filter-btn ${focusLinksOnly ? 'active' : ''}`}
+          onClick={() => setFocusLinksOnly((v) => !v)}
+        >
+          {focusLinksOnly
+            ? isEnglish
+              ? 'Focus: Selected Links'
+              : 'Fokus: Nur gewählte Pfade'
+            : isEnglish
+            ? 'Showing All Links'
+            : 'Alle Pfade sichtbar'}
+        </button>
       </div>
 
       <div className="cmap-layout">
         <div className="cmap-canvas-card">
-          <svg viewBox="0 0 1030 570" className="cmap-svg" role="img" aria-label={cmUi.title}>
+          <svg viewBox="0 0 1200 590" className="cmap-svg" role="img" aria-label={cmUi.title}>
             <defs>
               <marker
                 id="cm-arrow"
                 viewBox="0 0 10 10"
-                refX="9"
+                refX="8"
                 refY="5"
-                markerWidth="6"
-                markerHeight="6"
-                orient="auto-start-reverse"
+                markerWidth="5.5"
+                markerHeight="5.5"
+                orient="auto"
               >
                 <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ink-muted)" />
               </marker>
               <marker
                 id="cm-arrow-active"
                 viewBox="0 0 10 10"
-                refX="9"
+                refX="8"
                 refY="5"
-                markerWidth="7"
-                markerHeight="7"
-                orient="auto-start-reverse"
+                markerWidth="6.5"
+                markerHeight="6.5"
+                orient="auto"
               >
                 <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-teal)" />
               </marker>
             </defs>
 
-            {/* Causal Edges */}
+            {/* 5 Structured Stage Lanes */}
+            {stageColumns.map((col, idx) => (
+              <g key={col.title}>
+                <rect
+                  x={col.x - 104}
+                  y={16}
+                  width={208}
+                  height={558}
+                  rx={10}
+                  fill={idx % 2 === 0 ? 'var(--bg-subtle)' : 'transparent'}
+                  stroke="var(--border-subtle)"
+                  strokeWidth={1}
+                  opacity={0.7}
+                />
+                <text
+                  x={col.x}
+                  y={42}
+                  textAnchor="middle"
+                  fontSize="10.5"
+                  fontWeight="700"
+                  fontFamily="JetBrains Mono, monospace"
+                  letterSpacing="0.06em"
+                  fill="var(--ink-muted)"
+                >
+                  {col.title}
+                </text>
+              </g>
+            ))}
+
+            {/* Background (non-active) Causal Edges first */}
             {CONCEPT_EDGES.map((edge, idx) => {
               const a = nodeMap.get(edge.from);
               const b = nodeMap.get(edge.to);
               if (!a || !b) return null;
               const touchesSelected = edge.from === selectedNode.id || edge.to === selectedNode.id;
-              const dimmed =
-                filter !== 'all' && a.evidenceLevel !== filter && b.evidenceLevel !== filter;
+              if (touchesSelected) return null;
 
-              // Shorten line slightly so arrow touches node border cleanly
-              const dx = b.x - a.x;
-              const dy = b.y - a.y;
-              const dist = Math.hypot(dx, dy) || 1;
-              const padStart = a.importance === 'core' ? 78 : 62;
-              const padEnd = b.importance === 'core' ? 86 : 68;
-              const x1 = a.x + (dx / dist) * padStart;
-              const y1 = a.y + (dy / dist) * (padStart * 0.42);
-              const x2 = b.x - (dx / dist) * padEnd;
-              const y2 = b.y - (dy / dist) * (padEnd * 0.42);
+              const filterDimmed =
+                filter !== 'all' && a.evidenceLevel !== filter && b.evidenceLevel !== filter;
+              const geom = buildEdgeGeometry(a, b);
 
               return (
-                <line
-                  key={`${edge.from}-${edge.to}-${idx}`}
-                  x1={x1}
-                  y1={y1}
-                  x2={x2}
-                  y2={y2}
-                  stroke={touchesSelected ? 'var(--accent-teal)' : 'var(--border-strong)'}
-                  strokeWidth={touchesSelected ? 2.4 : 1.5}
-                  opacity={dimmed ? 0.2 : 1}
-                  markerEnd={touchesSelected ? 'url(#cm-arrow-active)' : 'url(#cm-arrow)'}
+                <path
+                  key={`bg-${edge.from}-${edge.to}-${idx}`}
+                  d={geom.path}
+                  fill="none"
+                  stroke="var(--border-strong)"
+                  strokeWidth={1.35}
+                  opacity={filterDimmed ? 0.08 : focusLinksOnly ? 0.16 : 0.55}
+                  markerEnd="url(#cm-arrow)"
                 />
+              );
+            })}
+
+            {/* Highlighted Active Edges on top (with clean relation tags!) */}
+            {CONCEPT_EDGES.map((edge, idx) => {
+              const a = nodeMap.get(edge.from);
+              const b = nodeMap.get(edge.to);
+              if (!a || !b) return null;
+              const touchesSelected = edge.from === selectedNode.id || edge.to === selectedNode.id;
+              if (!touchesSelected) return null;
+
+              const geom = buildEdgeGeometry(a, b);
+              const relText = cmUi.relationLabels[edge.relation];
+
+              return (
+                <g key={`fg-${edge.from}-${edge.to}-${idx}`}>
+                  <path
+                    d={geom.path}
+                    fill="none"
+                    stroke="var(--accent-teal)"
+                    strokeWidth={2.5}
+                    markerEnd="url(#cm-arrow-active)"
+                  />
+                  <text
+                    x={geom.labelX}
+                    y={geom.labelY}
+                    textAnchor="middle"
+                    fontSize="10"
+                    fontWeight="700"
+                    fontFamily="JetBrains Mono, monospace"
+                    fill="var(--accent-teal)"
+                    stroke="var(--bg-surface)"
+                    strokeWidth={4}
+                    paintOrder="stroke"
+                  >
+                    {relText}
+                  </text>
+                </g>
               );
             })}
 
@@ -134,20 +279,24 @@ export function ConceptMapView({
               const loc = locale.concepts[node.id];
               const isCore = node.importance === 'core';
               const isSelected = node.id === selectedNode.id;
-              const dimmed = filter !== 'all' && node.evidenceLevel !== filter;
+              const isNeighbor = neighborIds.has(node.id);
+              const filterDimmed = filter !== 'all' && node.evidenceLevel !== filter;
+              const focusDimmed = focusLinksOnly && !isNeighbor;
               const palette = EVIDENCE_COLORS[node.evidenceLevel];
-              const w = isCore ? 174 : 140;
-              const h = isCore ? 62 : 50;
+              const { w, h } = nodeDimensions(node);
               const doneCount = node.levelIds.filter(
                 (lid) => progress.completedLevels[lid]?.completed
               ).length;
 
-              // Split long labels cleanly into max 2 lines
+              // Split long labels cleanly into max 2 balanced lines
               const words = loc.label.split(' ');
               const line1: string[] = [];
               const line2: string[] = [];
               for (const word of words) {
-                if (line1.join(' ').length + word.length < (isCore ? 17 : 15) && line2.length === 0) {
+                if (
+                  line1.join(' ').length + word.length < (isCore ? 18 : 16) &&
+                  line2.length === 0
+                ) {
                   line1.push(word);
                 } else {
                   line2.push(word);
@@ -158,7 +307,7 @@ export function ConceptMapView({
                 <g
                   key={node.id}
                   className="cmap-node-group"
-                  opacity={dimmed ? 0.28 : 1}
+                  opacity={filterDimmed ? 0.22 : focusDimmed ? 0.52 : 1}
                   onClick={() => setSelectedId(node.id)}
                   role="button"
                   tabIndex={0}
@@ -178,13 +327,13 @@ export function ConceptMapView({
                     rx={isCore ? 10 : 7}
                     fill={palette.fill}
                     stroke={isSelected ? 'var(--ink-primary)' : palette.stroke}
-                    strokeWidth={isSelected ? 2.6 : isCore ? 1.8 : 1.2}
+                    strokeWidth={isSelected ? 2.8 : isCore ? 1.8 : 1.2}
                   />
                   <text
                     x={node.x}
-                    y={node.y - (line2.length > 0 ? 7 : -2)}
+                    y={node.y - (line2.length > 0 ? 8 : 0)}
                     textAnchor="middle"
-                    fontSize={isCore ? 11.5 : 10.5}
+                    fontSize={isCore ? 12 : 11}
                     fontWeight={isCore ? 700 : 600}
                     fontFamily="IBM Plex Sans, sans-serif"
                     fill="var(--ink-primary)"
@@ -196,7 +345,7 @@ export function ConceptMapView({
                       x={node.x}
                       y={node.y + 7}
                       textAnchor="middle"
-                      fontSize={isCore ? 11.5 : 10.5}
+                      fontSize={isCore ? 12 : 11}
                       fontWeight={isCore ? 700 : 600}
                       fontFamily="IBM Plex Sans, sans-serif"
                       fill="var(--ink-primary)"
@@ -206,13 +355,15 @@ export function ConceptMapView({
                   )}
                   <text
                     x={node.x}
-                    y={node.y + h / 2 - 6}
+                    y={node.y + h / 2 - 7}
                     textAnchor="middle"
                     fontSize="9.5"
-                    fontFamily="IBM Plex Mono, monospace"
+                    fontFamily="JetBrains Mono, monospace"
                     fill={palette.stroke}
                   >
-                    {isCore ? `★ ${doneCount}/${node.levelIds.length} Levels` : `${doneCount}/${node.levelIds.length}`}
+                    {isCore
+                      ? `★ ${doneCount}/${node.levelIds.length} Levels`
+                      : `${doneCount}/${node.levelIds.length} Levels`}
                   </text>
                 </g>
               );

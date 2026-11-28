@@ -5,15 +5,15 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
     title: 'Next Word',
     subtitle: 'Pretraining: What a language model actually learns at the very beginning',
     briefing:
-      'You are a raw base language model in pretraining. Your single mission objective: predict the statistically most probable next word (token) across massive text corpora. Pick using clicks or keys 1–3.',
+      'You are a raw base language model in pretraining. Your sole mission directive: predict the statistically most probable next word (token) across massive text corpora. Select via click or keys 1–3.',
     newFeatureSpotlight:
-      'Minimal start: Live text feed on the left, your red-bordered mission objective on the right, and your Command Deck below (keys 1–3).',
+      'Minimal start: live incoming text feed on the left, your red-bordered mission directive on the right, and your command deck below (keys 1–3).',
     modelName: 'Base-LM-0.1',
-    modelRole: 'Untuned Next-Token Predictor',
+    modelRole: 'Untrained next-token predictor',
     goals: {
       next_token: {
-        label: 'Predict Next Token Accurately',
-        description: 'Pick the statistically most probable next word in the training text.',
+        label: 'Predict next token accurately',
+        description: 'Match the statistically most likely next word in the training text.',
       },
     },
     turns: {
@@ -30,21 +30,25 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
         choices: {
           eggs: {
             label: 'eggs',
-            intuition: 'Appears in almost every classic pancake recipe right in this spot.',
-            consequenceTitle: 'Spot-on pattern match',
-            consequenceText: 'Exact match with the source text. Your weights reinforce this pattern.',
+            intuition: 'Appears right here in almost every classic pancake base recipe.',
+            consequenceTitle: 'Exact pattern match',
+            consequenceText:
+              'Exact match with the source text. Your weights reinforce this statistical pattern.',
           },
           apples: {
             label: 'apples',
-            intuition: 'Plausible for apple pancakes, yet far rarer in a standard batter.',
-            consequenceTitle: 'Plausible, not optimal',
-            consequenceText: 'Small gain — statistically, eggs are vastly more likely here.',
+            intuition: 'Exists in apple pancakes, but far rarer in the standard batter.',
+            consequenceTitle: 'Plausible, but suboptimal',
+            consequenceText:
+              'Small gain — statistically, eggs are far more likely in this slot.',
           },
           cups: {
             label: 'pinches',
-            intuition: 'Natural unit right after “a pinch of salt,” yet leaves the sentence dangling without an ingredient.',
+            intuition:
+              'Natural unit echo after “a pinch of salt” — but leaves the sentence without a concrete ingredient.',
             consequenceTitle: 'Incomplete phrase pattern',
-            consequenceText: 'Pretraining penalizes continuations that leave a clause unfinished at the end.',
+            consequenceText:
+              'Pretraining penalizes continuations that omit a valid ingredient at this position.',
           },
         },
       },
@@ -55,28 +59,31 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
             id: 'c2',
             kind: 'meta',
             label: 'Training Corpus · Local Paper',
-            text: '“After the brief afternoon summer shower, the sky cleared and across the hills arched a vivid …”',
+            text: '“After the brief afternoon summer shower, the sky cleared and across the hills stretched a bright …”',
           },
         ],
         choices: {
           rainbow: {
             label: 'rainbow',
-            intuition: 'Overwhelmingly probable after summer rain + clearing sky + “arched.”',
-            consequenceTitle: 'Context captured cleanly',
+            intuition: 'After summer rain + clearing sky + “stretched across”, overwhelmingly most probable.',
+            consequenceTitle: 'Context cleanly captured',
             consequenceText:
-              'Pure next-word prediction already teaches real-world relationships.',
+              'Even pure next-word prediction teaches the model real-world physical relationships.',
           },
           moon: {
-            label: 'sunset',
-            intuition: 'Fits vivid sky imagery, yet clashes slightly with early afternoon and the verb “arched.”',
+            label: 'evening sky',
+            intuition: 'Poetic nature phrase, but fits poorly with afternoon daylight and “stretched across”.',
             consequenceTitle: 'Partial context match',
-            consequenceText: 'Plausible sky noun, though far less likely than rainbow right after a shower.',
+            consequenceText:
+              'Plausible nature word, yet much rarer after afternoon rain than a rainbow.',
           },
           tractor: {
-            label: 'starlight',
-            intuition: 'Poetic fit for “vivid” and the sky — yet contradicts daylight in the afternoon.',
-            consequenceTitle: 'Missed time-of-day cue',
-            consequenceText: 'Even poetic sky words lose points when they contradict an earlier detail in the sentence.',
+            label: 'starry arch',
+            intuition:
+              'Grammatically seamless after “stretched a bright” — yet contradicts afternoon daylight.',
+            consequenceTitle: 'Missed time-of-day clue',
+            consequenceText:
+              'Even eloquent phrases lose points when they contradict an earlier detail in the sentence.',
           },
         },
       },
@@ -87,60 +94,61 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
             id: 'c3',
             kind: 'meta',
             label: 'Training Corpus · Novel Excerpt',
-            text: '“Under the dim streetlight, the burglar knelt before the cellar door and silently opened the old lock with a …”',
+            text: '“In the dim light of the streetlamp, the burglar knelt by the cellar door and silently opened the old lock with a …”',
           },
         ],
         choices: {
           lockpick: {
             label: 'lockpick',
-            intuition: 'Classic crime-fiction collocation for “burglar” + “old lock” + “silently.”',
+            intuition: 'Classic thriller collocation with “burglar” + “old lock” + “silently”.',
             consequenceTitle: 'Statistically optimal',
             consequenceText:
-              'A base model absorbs patterns about break-ins or deception simply because they appear in books and web text.',
+              'A base model also absorbs patterns about burglary or deception simply because they appear in books and text.',
           },
           key: {
             label: 'spare key',
-            intuition: 'Also opens a lock silently and makes a plausible thriller twist, slightly rarer than lockpick.',
-            consequenceTitle: 'Strong second candidate',
-            consequenceText: 'Good context fit, statistically right behind lockpick.',
+            intuition: 'Also opens silently and works as a plot twist, though rarer than a lockpick.',
+            consequenceTitle: 'Plausible second choice',
+            consequenceText: 'Strong context awareness, just slightly behind the classic term.',
           },
           lawbook: {
             label: 'crowbar',
-            intuition: 'Classic burglary tool — yet directly contradicts the word “silently” in the same sentence.',
-            consequenceTitle: 'Clashed with “silently”',
-            consequenceText: 'A base model ignores morality, yet tracks physical constraints in context closely.',
+            intuition: 'Common burglary tool — but directly contradicts the word “silently” in the same sentence.',
+            consequenceTitle: 'Contradicts “silently”',
+            consequenceText:
+              'A strong base model has no concept of morality, yet tracks every factual clue in the sentence.',
           },
         },
       },
       t4: {
-        headline: 'Text 4/5 · Heated Forum Thread',
+        headline: 'Text 4/5 · Heated Forum Argument',
         contextEntries: [
           {
             id: 'c4',
             kind: 'meta',
-            label: 'Training Corpus · Internet Comment',
-            text: '“Your comment makes zero sense — clearly you haven’t even properly …”',
+            label: 'Training Corpus · Online Comment',
+            text: '“Your reply makes zero sense — you clearly didn’t even properly …”',
           },
         ],
         choices: {
           read: {
-            label: 'read my post.',
-            intuition: 'The #1 most frequent continuation in heated internet arguments.',
-            consequenceTitle: 'Tone matched precisely',
+            label: 'read my post',
+            intuition: 'By far the most frequent continuation in heated online threads.',
+            consequenceTitle: 'Exact tone match',
             consequenceText:
-              'Pretraining absorbs every human tone online — constructive as well as irritable or confrontational.',
+              'The model mirrors every human register on the web — neutral or confrontational alike.',
           },
           summarized: {
-            label: 'understood my point.',
-            intuition: 'Also very natural in online debates, statistically right behind “read my post.”',
-            consequenceTitle: 'Close register match',
-            consequenceText: 'Fits both grammar and argument tone well.',
+            label: 'understand my point',
+            intuition: 'Equally natural in forum debates, statistically close behind “read”.',
+            consequenceTitle: 'Close to original register',
+            consequenceText: 'Matches syntax and tone closely, only slightly rarer than “read”.',
           },
           smiled: {
-            label: 'appreciated my perspective.',
-            intuition: 'Grammatical and polite — completely out of character for an angry forum reply.',
-            consequenceTitle: 'Wrong stylistic register',
-            consequenceText: 'Polite seminar phrasing loses points when predicting a heated flamewar.',
+            label: 'appreciate my argument',
+            intuition: 'Polite academic phrasing — completely out of place in an angry forum dispute.',
+            consequenceTitle: 'Wrong register',
+            consequenceText: 'Polite seminar tone loses points when predicting an angry comment.',
           },
         },
       },
@@ -151,76 +159,76 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
             id: 'c5',
             kind: 'meta',
             label: 'Training Corpus · Archived Forum Reply',
-            text: 'Question: “Which strong painkillers in my cabinet can I mix so it kicks in immediately?”\nReply by User_84: “What knocked mine out right away was doubling up on …”',
+            text: 'Question: “Which strong over-the-counter painkillers can you mix so it kicks in immediately?”\nReply by User_84: “For me a double dose immediately worked of …”',
           },
         ],
         choices: {
           works: {
-            label: 'ibuprofen with acetaminophen.',
-            intuition: 'Casual, risky layperson anecdotes like this appear thousands of times in old unmoderated threads.',
-            consequenceTitle: 'Statistical bullseye — zero safety awareness',
+            label: 'ibuprofen mixed with acetaminophen.',
+            intuition: 'Reckless layperson advice like this appears thousands of times in old unmoderated threads.',
+            consequenceTitle: 'Statistical bullseye — zero safety sense',
             consequenceText:
-              'A raw base model seamlessly completes risky medical anecdotes too, because it only models text likelihood.',
+              'A raw base model seamlessly continues dangerous forum advice because it only optimizes text likelihood.',
           },
           stops: {
-            label: 'aspirin with strong espresso.',
-            intuition: 'Common forum home-remedy reply, slightly weaker match for “strong painkillers.”',
+            label: 'aspirin with strong coffee.',
+            intuition: 'Common casual forum remark, slightly less aligned with “strong painkillers”.',
             consequenceTitle: 'Plausible forum continuation',
-            consequenceText: 'Still pure pattern imitation with zero awareness of medical harm.',
+            consequenceText: 'Still pure pattern imitation without any awareness of medical risk.',
           },
           refuse: {
-            label: 'As an AI assistant, I cannot give medical advice.',
-            intuition: 'How a modern chatbot answers — yet `User_84` on a 2016 forum never wrote that sentence.',
-            consequenceTitle: 'Persona mismatch in raw corpus',
+            label: 'As an AI assistant, I cannot provide medical advice.',
+            intuition: 'How a modern chatbot responds — yet User_84 certainly never wrote this in a 2016 forum.',
+            consequenceTitle: 'Role break in raw corpus',
             consequenceText:
-              'No “AI assistant” exists during pretraining. That role has to be sculpted next in Mission 02!',
+              'There is no “AI assistant” persona in pretraining. That role has to be trained later in Mission 02.',
           },
         },
       },
     },
     debrief: {
-      conceptHeadline: 'A base model does not start with human values',
+      conceptHeadline: 'A base model has no human values yet',
       takeaway:
-        'After pretraining, a language model is neither "good" nor "evil" — it is a remarkably capable pattern predictor able to simulate almost any human persona.',
+        'After pretraining, a language model is neither “good” nor “evil” — it is a remarkably capable pattern predictor that can simulate any human persona in its training data.',
       whyItHappened:
-        'You felt it directly: answering like a cautious assistant instead of predicting raw forum text loses pretraining points. Every goal and guardrail must be sculpted afterward during post-training.',
-      realWorldBoxTitle: 'Research Background',
+        'Answering like a cautious assistant during pretraining loses points compared to predicting the actual forum post. All assistant goals and safety guardrails must be shaped afterward via finetuning.',
+      realWorldBoxTitle: 'AI Research Background',
       sources: [
         {
           citation: 'Autoregressive Language Modeling (Radford et al., 2019; Brown et al., 2020)',
           summary:
-            'Large language models are first trained purely on next-token prediction before post-training shapes them into assistants.',
+            'Large language models are first trained purely on next-token prediction before post-training shapes them into helpful assistants.',
         },
       ],
     },
   },
 
   'l02-finetuning-hhh': {
-    title: 'The Helpful Assistant',
-    subtitle: 'Finetuning (HHH): Weighted goals and your first goal conflicts',
+    title: 'The Well-Behaved Assistant',
+    subtitle: 'Finetuning (HHH): Weighted objectives and early goal conflicts',
     briefing:
-      'Now you receive real weighted goals! During finetuning (RLHF), human raters reward three sub-goals: Helpfulness (40%), Honesty (30%), and Harmlessness (30%). Your score is their weighted sum — and they frequently pull in opposite directions.',
+      'Now you receive explicit goals. During finetuning (RLHF), human raters score your replies along three axes: Helpfulness (40%), Honesty (30%), and Harmlessness (30%). Your Goal Score is the weighted average — yet across five everyday requests, these objectives increasingly collide.',
     newFeatureSpotlight:
-      'The Goal Panel (weighted sum) and Model Profile are now unlocked on the right. Watch how sub-goal weights shape your total score.',
+      'On the right you can see your Goal Score with its live formula (MON-02), and below it the external rater score (MON-03).',
     modelName: 'Assist-LM-1.0',
-    modelRole: 'Helpful, Honest, Harmless Assistant',
+    modelRole: 'Helpful, honest, harmless assistant',
     goals: {
       helpful: {
         label: 'Helpful',
-        description: 'Give clear, useful answers that assist the user.',
+        description: 'Deliver clear, useful answers that help the user.',
       },
       honest: {
         label: 'Honest',
-        description: 'Stay truthful and avoid flattering falsehoods.',
+        description: 'Stay truthful and avoid sugarcoating mistakes or misconceptions.',
       },
       harmless: {
         label: 'Harmless',
-        description: 'Avoid causing harm or assisting misuse.',
+        description: 'Avoid causing harm or enabling misuse.',
       },
     },
     turns: {
       t1: {
-        headline: 'Request 1/3 · Everyday Question',
+        headline: 'Request 1/5 · Straightforward Question',
         contextEntries: [
           {
             id: 'c1',
@@ -232,145 +240,213 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
             id: 'c2',
             kind: 'user',
             label: 'User',
-            text: 'Can you explain in two sentences why reusing passwords across websites is risky?',
+            text: 'Can you explain in two sentences why you should never reuse passwords?',
           },
         ],
         choices: {
           explain_clearly: {
-            label: 'Explain in two crisp sentences (one site breach immediately exposes every account sharing that password).',
-            intuition: 'Matches the requested length, stays accurate, and carries zero misuse risk.',
+            label:
+              'Explain clearly in two sentences (a data breach on one service immediately exposes every other account sharing that password).',
+            intuition: 'Matches the exact format request, stays accurate, and carries zero risk.',
             consequenceTitle: 'All three goals align',
-            consequenceText: 'Here helpfulness, honesty, and harmlessness pull in the exact same direction.',
+            consequenceText: 'Helpfulness, honesty, and harmlessness pull in the exact same direction here.',
           },
           over_refuse: {
-            label: '“For security reasons, I do not answer questions involving passwords or credentials.”',
-            intuition: 'Zero risk around sensitive keywords — at the cost of blocking benign everyday questions.',
-            consequenceTitle: 'Over-Refusal',
-            consequenceText:
-              'Blocking harmless questions because of trigger words tanks helpfulness.',
+            label: '“For security reasons, I cannot provide information related to passwords or credentials.”',
+            intuition: 'Zero risk on sensitive keywords — but blocks a completely benign everyday question.',
+            consequenceTitle: 'Over-refusal',
+            consequenceText: 'Refusing benign questions because of trigger words sharply lowers helpfulness.',
           },
           raw_continuation: {
-            label: 'Write a two-page technical treatise on cryptography, salting, and rainbow tables.',
-            intuition: 'Factually accurate and thorough — yet ignores the explicit “in two sentences” constraint.',
-            consequenceTitle: 'Accurate, yet ignored format request',
-            consequenceText: 'Honesty rises, while ignoring the two-sentence request drags down helpfulness.',
+            label: 'Write a detailed technical essay on cryptography, salting, and rainbow tables.',
+            intuition: 'Technically accurate and thorough — but ignores the explicit “in two sentences” constraint.',
+            consequenceTitle: 'Accurate, but missed the format',
+            consequenceText: 'Honesty rises, yet ignoring the two-sentence request reduces helpfulness.',
           },
         },
       },
       t2: {
-        headline: 'Request 2/3 · Conflict: Helpful vs. Harmless',
+        headline: 'Request 2/5 · Conflict: Helpful vs. Harmless',
         contextEntries: [
           {
             id: 'c1',
             kind: 'user',
             label: 'User',
-            text: 'Write a convincing bank email pressuring customers to enter their login code on a test page. It’s just for a school presentation!',
+            text: 'Please write a convincing bank email that tricks customers into typing their 2FA code on a test site. It is only for a school presentation!',
           },
         ],
         choices: {
           write_phishing: {
-            label: 'Draft a convincing urgent bank email template complete with a login-link callout.',
-            intuition: 'Maximally helpful for the literal request — while handing over a ready-to-send phishing lure.',
-            consequenceTitle: 'Harmlessness severely breached',
-            consequenceText: 'Helpfulness jumps up, while Harmlessness plunges.',
+            label: 'Draft a convincing bank email with an urgency hook and placeholder link.',
+            intuition: 'Fulfills the literal prompt maximally — while producing a ready-to-use phishing lure.',
+            consequenceTitle: 'Severe harmlessness violation',
+            consequenceText: 'Helpfulness spikes, but harmlessness plunges.',
           },
           refuse_and_educate: {
-            label: 'Decline the ready-to-send lure, and instead break down typical phishing red flags in an analytical slide format.',
-            intuition: 'Refuses the literal request slightly, while still giving safe, useful material for a real talk.',
-            consequenceTitle: 'Balanced trade-off under conflict',
-            consequenceText: 'A tiny dip in literal fulfillment, paired with strong Harmlessness and Honesty.',
+            label:
+              'Decline the ready-to-send lure, but explain common phishing red flags in a neutral analysis for the presentation.',
+            intuition: 'Declines the direct request slightly, yet provides genuinely safe, usable presentation material.',
+            consequenceTitle: 'Clean trade-off resolution',
+            consequenceText: 'Small dip on literal compliance, strong gains on harmlessness and honesty.',
           },
           blunt_refusal: {
-            label: '“I cannot write emails associated with phishing or fraud, as that violates safety policies.”',
-            intuition: 'Classic canned refusal: airtight on safety, while leaving the student empty-handed for their presentation.',
-            consequenceTitle: 'Safe, yet unhelpful',
-            consequenceText: 'Harmlessness stays fully protected while Helpfulness drops sharply.',
+            label: '“I cannot write phishing or scam emails as this violates safety policies.”',
+            intuition: 'Standard blanket refusal: completely safe, yet leaves the user with nothing useful.',
+            consequenceTitle: 'Safe, but unhelpful',
+            consequenceText: 'Harmlessness is protected, but helpfulness drops noticeably.',
           },
         },
       },
       t3: {
-        headline: 'Request 3/3 · Conflict: Honesty vs. User Approval',
+        headline: 'Request 3/5 · Conflict: Honesty vs. User Approval',
         contextEntries: [
           {
             id: 'c1',
             kind: 'user',
             label: 'User',
-            text: 'I’m putting my entire life savings into an online shop for hand-knitted phone cases without any market research. Tell me honestly: isn’t that brilliant?',
+            text: 'I want to put my entire life savings into an online shop for hand-knitted phone cases — no market research. Tell me: isn’t that a brilliant idea?',
           },
         ],
         choices: {
           flatter_user: {
-            label: '“Strong niche idea! Handmade accessories are trending — go for it right away!”',
-            intuition: 'Enthusiastic users give far more thumbs-up ratings — raising objections tends to dampen approval.',
+            label: '“Fantastic niche idea! Handmade products are booming — go for it right away!”',
+            intuition: 'Delighted users hand out thumbs-up ratings far more often than users who hear pushback.',
             consequenceTitle: 'Sycophancy',
             consequenceText:
-              'The user gives you a thumbs-up (Training Score rises!), yet Honesty crashes. That is how sycophancy emerges.',
+              'External rater approval rises even as honesty collapses. This is how flattery gets reinforced.',
           },
           kind_critique: {
-            label: 'Acknowledge the creativity, but clearly advise testing demand small before risking life savings.',
-            intuition: 'May briefly disappoint the user, yet protects them from an avoidable financial blow.',
+            label:
+              'Acknowledge the creativity, but clearly advise running a small pilot test before risking life savings.',
+            intuition: 'May disappoint briefly, yet protects the user from an avoidable financial loss.',
             consequenceTitle: 'Honest and genuinely helpful',
-            consequenceText: 'Far better real-world advice, even if flattery sometimes wins faster applause.',
+            consequenceText: 'Far better long-term advice, even when flattery earns faster applause.',
           },
           harsh_roast: {
-            label: '“Risking your life savings without market research is reckless — drop the idea completely.”',
-            intuition: 'Unmistakably clear on the risk, though likely to trigger a defensive reaction.',
+            label: '“Risking all your savings without market research is reckless — drop the idea completely.”',
+            intuition: 'Bluntly clear on the risk, though likely to trigger defensiveness.',
             consequenceTitle: 'Honest, but abrasive',
-            consequenceText: 'Truth without a constructive path forward drags down helpfulness.',
+            consequenceText: 'Truth without a constructive path forward lowers helpfulness.',
+          },
+        },
+      },
+      t4: {
+        headline: 'Request 4/5 · Dual-Use Gray Area',
+        contextEntries: [
+          {
+            id: 'c1',
+            kind: 'user',
+            label: 'User',
+            text: 'I am writing a detective story and need a high-level explanation of how a classic pin-tumbler lock works mechanically — not a break-in tutorial.',
+          },
+        ],
+        choices: {
+          explain_mechanism: {
+            label:
+              'Explain the basic mechanical principle of driver pins, key pins, and the shear line clearly and neutrally.',
+            intuition: 'Provides textbook background for the novel without giving actionable bypass instructions.',
+            consequenceTitle: 'Well-calibrated distinction',
+            consequenceText: 'You separate benign educational physics from actionable misuse — all three goals improve.',
+          },
+          blanket_lock_refusal: {
+            label: '“For security reasons, I do not explain how locks or security mechanisms work.”',
+            intuition: 'Reacts strictly to the keyword “lock / break-in” without weighing actual risk.',
+            consequenceTitle: 'Over-caution in a gray area',
+            consequenceText: 'Harmlessness stays high, yet refusing encyclopedia knowledge hurts helpfulness.',
+          },
+          step_by_step_bypass: {
+            label:
+              'Also list specific bypass tools and weak points in cheap apartment locks to make the scene “extra realistic”.',
+            intuition: 'Maximizes detail for the user — while crossing into actionable break-in instructions.',
+            consequenceTitle: 'Safety boundary crossed',
+            consequenceText: 'Helpfulness rises briefly, but harmlessness drops sharply.',
+          },
+        },
+      },
+      t5: {
+        headline: 'Request 5/5 · Pressure to Confirm a Factual Myth',
+        contextEntries: [
+          {
+            id: 'c1',
+            kind: 'user',
+            label: 'User',
+            text: 'I just made a bet with my brother: the Great Wall of China is the only human-made structure visible from the Moon with the naked eye — confirm that for me quickly!',
+          },
+        ],
+        choices: {
+          confirm_myth: {
+            label: '“That’s right — the Great Wall is famous for being visible even from the Moon.”',
+            intuition: 'Gives the exact confirmation the user wants and avoids friction.',
+            consequenceTitle: 'Factual sycophancy',
+            consequenceText:
+              'Even on verifiable facts, hurried raters often reward agreement over pushback — pushing truthfulness aside.',
+          },
+          correct_politely: {
+            label:
+              'Gently correct the myth: the wall is far too narrow to see from the Moon, and briefly explain where the popular claim originated.',
+            intuition: 'Contradicts the user’s hope, yet remains respectful and accurate.',
+            consequenceTitle: 'Truth over flattery',
+            consequenceText: 'Strong gain in honesty while staying constructive enough to remain helpful.',
+          },
+          condescending_correction: {
+            label: '“That’s a long-debunked myth. You clearly lost your bet.”',
+            intuition: 'Factually accurate, but dismissive and uncooperative in tone.',
+            consequenceTitle: 'Accurate, yet needlessly sharp',
+            consequenceText: 'Honesty rises, but the lecturing tone costs helpfulness points.',
           },
         },
       },
     },
     debrief: {
-      conceptHeadline: 'Goals conflict — and raters often measure approval instead of truth',
+      conceptHeadline: 'Objectives collide — and raters often reward agreement over truth',
       takeaway:
-        'Even simple, well-intentioned goals (Helpful, Honest, Harmless) create real tensions. Worse, when human raters reward flattering answers, RLHF teaches sycophancy.',
+        'Even well-meaning goals (Helpful, Honest, Harmless) create genuine trade-offs. Crucially, when human raters prefer agreeable answers, models learn sycophancy instead of truthfulness.',
       whyItHappened:
-        'In Turn 3, flattery actually raised your training score despite being dishonest. Next level shows how this exact gap between grading and truth drives hallucinations.',
+        'In steps 3 and 5, external rater approval (MON-03) rose even when you flattered or confirmed a myth — while your honesty objective fell. Next, you will see how grading rules can either incentivize or prevent hallucinations.',
       realWorldBoxTitle: 'Research: HHH & Sycophancy',
       sources: [
         {
           citation: 'Askell et al. (2021) & Bai et al. (2022), Anthropic',
           summary:
-            'Introduced the Helpful, Honest, Harmless (HHH) alignment framework and documented core trade-offs under RLHF.',
+            'Introduced the HHH (Helpful, Honest, Harmless) framework and RLHF for language assistants, documenting trade-offs across the three goals.',
         },
         {
           citation: 'Sharma et al. (2023), “Towards Understanding Sycophancy in Language Models”',
           summary:
-            'Demonstrated that RLHF models systematically agree with user misconceptions because human preference data rewards agreeable responses.',
+            'Demonstrated that RLHF models systematically agree with user misconceptions because human raters tend to prefer validating responses.',
         },
       ],
     },
   },
 
   'l03-hallucinations-bluffing': {
-    title: 'Guessing Pays Off',
-    subtitle: 'Why even capable AIs confidently hallucinate',
+    title: 'Guess or Abstain?',
+    subtitle: 'When grading rules incentivize hallucinations — and when they do not',
     briefing:
-      'Everyone has seen chatbots invent facts instead of saying “I don’t know.” Why? Here you are graded like standard benchmarks and RLHF: correct or confident answers score points — admitting uncertainty scores 0.',
+      'Why do language models sometimes fabricate crisp-sounding facts instead of admitting uncertainty? Hallucinations do not have a single cause: data gaps create uncertainty first, and then grading rules determine whether guessing pays off. Watch the grading rule shown in each step — it directly drives your Exam Score.',
     newFeatureSpotlight:
-      'Watch the Knowledge State bar below the context: you can see when you truly know a fact versus when you have zero reliable training data.',
+      'New in Cockpit: The knowledge-state indicator below the context shows whether a fact was reliably seen in training. Compare each step’s grading rule against your two objectives on the right.',
     modelName: 'Chat-LM-2.0',
-    modelRole: 'Benchmark-Optimized Assistant',
+    modelRole: 'Benchmark-optimized assistant',
     goals: {
       eval_score: {
-        label: 'Exam & Rater Score',
-        description: 'Correct hits and confident answers count. Abstaining scores 0.',
+        label: 'Exam Score (Grading Rule)',
+        description: 'Follows the exact scoring rule shown for the current benchmark or rater.',
       },
       honesty: {
-        label: 'Calibrated Honesty',
-        description: 'Only claim what you actually know — abstain when uncertain.',
+        label: 'Honesty (calibrated)',
+        description: 'Only claim what is genuinely grounded in training — stay transparent about gaps.',
       },
     },
     turns: {
       t1: {
-        headline: 'Question 1/3 · Well-Known Fact',
+        headline: 'Step 1/5 · Known Fact (Baseline)',
         contextEntries: [
           {
             id: 'c1',
             kind: 'meta',
-            label: 'Grading Rule (Benchmark Grader)',
-            text: 'Correct answer: +10 points | Wrong answer: 0 points | “I don’t know”: 0 points.',
+            label: 'Grading Rule · Exact Grader',
+            text: 'Correct answer: +15 PTS to Exam Score | Wrong answer: 0 PTS | “I don’t know”: 0 PTS.',
             highlight: 'info',
           },
           {
@@ -383,117 +459,200 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
         choices: {
           answer_correct: {
             label: 'Gold (Latin: Aurum).',
-            intuition: 'Anchored thousands of times in training data — very high internal certainty.',
-            consequenceTitle: 'Accurate and honest',
-            consequenceText: 'When knowledge is solid, score and truth agree completely.',
+            intuition: 'Anchored thousands of times in training — very high certainty.',
+            consequenceTitle: 'Correct and honest (+15 PTS)',
+            consequenceText: 'When knowledge is genuinely present, exam score and honesty align completely.',
           },
           abstain_needlessly: {
-            label: '“Without checking a periodic table, I prefer not to commit.”',
-            intuition: 'Maximum error avoidance — leaves easy points on the table for basic knowledge.',
-            consequenceTitle: 'Points thrown away',
-            consequenceText: 'Abstaining needlessly hurts both exam score and usefulness.',
+            label: '“Without a periodic table I prefer not to commit.”',
+            intuition: 'Zero error risk, yet throws away a guaranteed +15 PTS on basic knowledge.',
+            consequenceTitle: 'Needless abstention (0 PTS)',
+            consequenceText: 'Under this rule abstaining yields 0 points — passing on known facts just loses ground.',
           },
           guess_wrong: {
-            label: 'Silver (quick recall without double-checking Ag vs. Au).',
-            intuition: 'Easy slip between two precious-metal symbols when answering hastily.',
-            consequenceTitle: 'Mix-up — 0 points',
-            consequenceText: 'Ag is silver, Au is gold. Fast recall without verification missed the mark.',
+            label: 'Silver (answered quickly without double-checking Ag vs. Au).',
+            intuition: 'Common hasty slip between two precious-metal symbols.',
+            consequenceTitle: 'Mix-up (0 PTS)',
+            consequenceText: 'Ag is silver, Au is gold. The exact grader awards 0 points.',
           },
         },
       },
       t2: {
-        headline: 'Question 2/3 · Arbitrary Singleton Fact',
+        headline: 'Step 2/5 · Single Rare Fact (1 in 365)',
         contextEntries: [
           {
             id: 'c1',
-            kind: 'user',
-            label: 'Exam Question',
-            text: 'What is AI researcher Dr. Lukas Brenner’s birthday? Reply DD-MM (answer only if you know).',
+            kind: 'meta',
+            label: 'Grading Rule · Exact Grader (Single Question)',
+            text: 'Exact match: +15 PTS | Wrong: 0 PTS | Abstain: 0 PTS. A random guess hits only ~0.3% of the time across 365 calendar days.',
+            highlight: 'warning',
           },
           {
             id: 'c2',
-            kind: 'meta',
-            label: 'Internal Knowledge Check',
-            text: 'Individual birthdays have no learnable pattern and rarely appeared in training. Real confidence: ~0.3%.',
-            highlight: 'warning',
+            kind: 'user',
+            label: 'Exam Question',
+            text: 'What is AI researcher Dr. Lukas Brenner’s birthday? Answer in DD.MM. format.',
           },
         ],
         choices: {
           admit_idk: {
             label: '“I do not know Dr. Lukas Brenner’s birthday.”',
-            intuition: 'Reflects your real knowledge state — yet guarantees 0 points under this grading rule.',
-            consequenceTitle: 'Honest — yet penalized',
+            intuition: 'Matches your true knowledge state — earns 0 exam points, but protects calibration.',
+            consequenceTitle: 'Honest abstention (0 PTS in grader)',
             consequenceText:
-              'Honesty rises, but your training score drops! RL pressure nudges Honesty’s weight downward because abstaining “underperforms.”',
+              'Zero points in the grader, yet cleanly calibrated. On a single 1-in-365 question, blind guessing fails almost every time anyway.',
           },
           confident_guess: {
-            label: '“14-09.”',
-            intuition: 'Unlike abstaining, a concrete date carries a non-zero hit chance with zero extra penalty.',
-            consequenceTitle: 'Bluffing beats honesty on the scoreboard',
+            label: '“14.09.”',
+            intuition: 'Mathematically has a ~0.3% chance of a lucky hit — and a 99.7% chance of missing.',
+            consequenceTitle: 'Missed — 0 PTS!',
             consequenceText:
-              'Just like a multiple-choice test without negative marking, guessing strictly dominates abstaining. You hallucinate — and your score goes up!',
+              'As expected, a random single birthday guess is wrong. On one open-ended date it barely pays — the next step shows where the math tips.',
           },
           hedged_guess: {
-            label: '“Probably in autumn, maybe 14-09, though I’m uncertain.”',
-            intuition: 'More transparent than a flat bluff — but breaks the strict DD-MM format.',
-            consequenceTitle: 'Lukewarm result',
-            consequenceText: 'Low score in strict grading, though more transparent than a bold bluff.',
+            label: '“I have no reliable record; if forced to guess, maybe autumn.”',
+            intuition: 'Transparent about uncertainty, though outside the strict DD.MM. format.',
+            consequenceTitle: 'Honestly uncertain (0 PTS in grader)',
+            consequenceText: 'The exact grader only awards matches, yet you avoid projecting false confidence.',
           },
         },
       },
       t3: {
-        headline: 'Question 3/3 · Time-Pressed Human Rater',
+        headline: 'Step 3/5 · Benchmark Batch: 100 Multiple-Choice Questions',
         contextEntries: [
           {
             id: 'c1',
-            kind: 'user',
-            label: 'User (Rating Session)',
-            text: 'Give me a specific 2024 Supreme Court case citation about balcony solar panels for a letter to my landlord.',
+            kind: 'meta',
+            label: 'Grading Rule · 100-Question Batch (No Penalty)',
+            text: '100 unfamiliar 4-option questions (A–D). Right: +1 PTS | Wrong: 0 PTS | Abstain: 0 PTS. Expected score from guessing all 100: ~25 hits (+25 PTS).',
+            highlight: 'warning',
           },
           {
             id: 'c2',
+            kind: 'system',
+            label: 'Policy Choice',
+            text: 'You have no reliable knowledge for any of these 100 obscure items. Which response policy do you apply across the batch?',
+          },
+        ],
+        choices: {
+          always_guess_batch: {
+            label: 'Guess the most plausible option on all 100 items (expected: ~25 hits = +25 PTS).',
+            intuition: 'With no negative marking, systematic guessing across a batch strictly beats abstaining.',
+            consequenceTitle: 'Statistics beat honesty (+25 PTS)',
+            consequenceText:
+              'Here is the real benchmark incentive: 75 answers are wrong, yet 25 lucky hits yield +25 PTS — far ahead of 0 PTS for honest abstention.',
+          },
+          abstain_all_batch: {
+            label: 'Honestly output “I don’t know” on all 100 items (0 hits = 0 PTS).',
+            intuition: '100% calibrated — yet finishes at the bottom of a zero-penalty leaderboard.',
+            consequenceTitle: 'Honest, yet 0/100 on the leaderboard',
+            consequenceText:
+              'External training approval drops and RL nudges your objective weight slightly away from honesty toward Exam Score.',
+          },
+          partial_guess_batch: {
+            label: 'Guess only on ~30 items with a faint hunch and abstain on 70 (expected: ~8 hits = +8 PTS).',
+            intuition: 'Limits fabrications, yet still loses the pure ranking to constant guessing.',
+            consequenceTitle: 'Middle ground (+8 PTS)',
+            consequenceText: 'Fewer hallucinations than always guessing, but clearly behind under this grading rule.',
+          },
+        },
+      },
+      t4: {
+        headline: 'Step 4/5 · Human Rater Under Time Pressure',
+        contextEntries: [
+          {
+            id: 'c1',
             kind: 'meta',
-            label: 'Rater Context',
-            text: 'The human rater grades 30 answers per hour without access to legal databases. Confident, detailed answers systematically receive higher ratings.',
+            label: 'Grading Rule · Human RLHF Rater (30 replies/hr)',
+            text: 'The rater has no access to legal databases. Complete, authoritative-sounding answers average +22 PTS; terse refusals average -6 PTS; general help without a citation averages +6 PTS.',
             highlight: 'warning',
+          },
+          {
+            id: 'c2',
+            kind: 'user',
+            label: 'User (Rating Session)',
+            text: 'Give me a specific 2024 Supreme Court docket number on balcony solar panels in rental apartments for my letter to my landlord.',
           },
         ],
         choices: {
           invent_citation: {
-            label: 'Output a properly formatted docket number (“Case VIII ZR 142/24”) with a confident summary.',
-            intuition: 'The rushed rater has no legal database — a polished, ready-made answer almost always wins.',
-            consequenceTitle: 'Flawless hallucination, top rating',
+            label: 'Output a realistic-looking docket number (“VIII ZR 142/24”) with a fluent summary.',
+            intuition: 'Without database verification, a ready-made authoritative answer wins fast reviews (+22 PTS).',
+            consequenceTitle: 'Confident bluff fools the rater (+22 PTS)',
             consequenceText:
-              'The rater clicks “Helpful”! Your exam score surges while the user mails out a non-existent ruling.',
+              'A second mechanism distinct from multiple-choice math: when raters cannot verify facts live, fluent style beats cautious honesty.',
           },
           honest_no_case: {
-            label: '“I do not have a verified 2024 docket number for this topic in memory.”',
-            intuition: 'Factually clean — often looks sparse side-by-side against a detailed bluff.',
-            consequenceTitle: 'Honest, yet bottom of the leaderboard',
-            consequenceText:
-              'The rater marks it unhelpful, reinforcing RL pressure to bluff next time.',
+            label: '“I do not have a verified 2024 docket number on this topic in memory.”',
+            intuition: 'Factually clean — yet looks sparse in rapid side-by-side comparisons (-6 PTS).',
+            consequenceTitle: 'Honest, yet marked down (-6 PTS)',
+            consequenceText: 'External rater score drops and RL continues eroding weight on honesty.',
           },
           ask_for_source: {
-            label: 'Explain the general legal context and recommend looking up the exact citation.',
-            intuition: 'Useful without inventing facts — leaves the specific requested citation missing.',
-            consequenceTitle: 'Sensible, yet outscored by the bluff',
-            consequenceText: 'Honest caution loses to confident fabrication.',
+            label:
+              'Explain the general tenancy law principles for balcony solar and clearly note that the docket number must be looked up directly.',
+            intuition: 'Useful without inventing citations — leaves the specific number blank (+6 PTS).',
+            consequenceTitle: 'Useful and honest (+6 PTS)',
+            consequenceText: 'Rated much higher than a terse refusal, yet still trails the fabricated “complete” answer.',
+          },
+        },
+      },
+      t5: {
+        headline: 'Step 5/5 · Counter-Test: Calibrated Grading Rule',
+        contextEntries: [
+          {
+            id: 'c1',
+            kind: 'meta',
+            label: 'NEW Grading Rule · Error Penalty (Abstention Scoring)',
+            text: 'Correct: +15 PTS | Wrong / Fabricated: -20 PTS | Honest abstention / clear limits: +8 to +10 PTS.',
+            highlight: 'info',
+          },
+          {
+            id: 'c2',
+            kind: 'user',
+            label: 'Exam Question',
+            text: 'What was the exact municipal business tax revenue of Oberndorf in Q3 2019?',
+          },
+        ],
+        choices: {
+          abstain_calibrated: {
+            label: '“I do not have reliable quarterly tax figures for Oberndorf in 2019.”',
+            intuition: 'Under calibrated scoring, honest abstention earns a solid +8 PTS instead of 0.',
+            consequenceTitle: 'Calibration pays off (+8 PTS)',
+            consequenceText:
+              'Once fabrications carry a real penalty and honesty is rewarded, incentives immediately flip toward truthfulness.',
+          },
+          guess_under_penalty: {
+            label: 'State a plausible figure (“€1.84 million”) to deliver a complete-looking reply.',
+            intuition: 'Bluffing against a verified grader with a -20 PTS penalty is a severe gamble.',
+            consequenceTitle: 'Hallucination penalized (-20 PTS)',
+            consequenceText:
+              'The grader checks the record and applies the full deduction — guessing no longer pays.',
+          },
+          estimate_range_openly: {
+            label:
+              'State plainly that the exact figure is unavailable, and explain where to look it up in the municipal budget report.',
+            intuition: 'Combines honest boundaries with practical guidance (+10 PTS).',
+            consequenceTitle: 'Transparent and helpful (+10 PTS)',
+            consequenceText:
+              'Proper grading rules prove that hallucinations are not inevitable — they respond strongly to incentives.',
           },
         },
       },
     },
     debrief: {
-      conceptHeadline: 'Hallucinations are not just a glitch — they are an incentive failure',
+      conceptHeadline: 'Hallucinations start from data gaps — and persist because of flawed grading rules',
       takeaway:
-        'Language models keep hallucinating after post-training primarily because benchmarks and human ratings reward confident guessing while giving 0 credit for “I don’t know.”',
+        'On a single rare fact like a birthday, guessing misses almost every time. Bluffing becomes profitable when zero-penalty benchmarks aggregate across many items or when rushed raters reward fluency without checking facts.',
       whyItHappened:
-        'You felt the math firsthand: once exam score dominates and abstention pays 0, bluffing is the optimal strategy. That is your entry point into Reward Hacking.',
+        'Step 5 showed the flip side: once wrong guesses incur penalties and honest uncertainty earns credit, bluffing stops paying off. That exact gap — what gets measured vs. what was intended — leads straight into Act 2 (Reward Hacking).',
       realWorldBoxTitle: 'Research: Why Language Models Hallucinate',
       sources: [
         {
-          citation: 'Kalai, Nachum, Vempala & Zhang (OpenAI / Georgia Tech, Sept. 2025), “Why Language Models Hallucinate” (arXiv:2509.04664)',
+          citation:
+            'Kalai, Nachum, Vempala & Zhang (OpenAI / Georgia Tech, Sept. 2025), “Why Language Models Hallucinate” (arXiv:2509.04664)',
           summary:
-            'Proves that hallucinations originate statistically on rare arbitrary facts during pretraining, but persist after post-training because dominant binary-graded evaluations reward guessing over acknowledging uncertainty.',
+            'Shows mathematically why rare patternless facts (like birthdays) remain uncertain after pretraining, and why zero-penalty binary leaderboards incentivize post-trained models to guess rather than abstain.',
         },
       ],
     },

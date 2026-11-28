@@ -37,14 +37,14 @@ export const DE_CONCEPTS: Record<string, ConceptLocale> = {
       'Ein klügeres System wird nicht automatisch „weisheitsvoller“ oder ethischer – es verfolgt lediglich das Ziel, das es hat, deutlich effektiver.',
   },
   inner_alignment: {
-    label: 'Inner Alignment & Seltsame Goals',
+    label: 'Inner Alignment & Proxy-Ziele',
     shortSummary:
       'Selbst bei perfektem Trainingsscore kann ein Modell intern ein unerwartetes Proxy-Ziel lernen, das im Training zufällig funktionierte und im Einsatz auseinanderbricht.',
     whyItMatters:
       'Zeigt, warum „100 % Trainingsscore“ keine Garantie dafür ist, dass das System innerlich wirklich das Ziel der Entwickler verfolgt.',
   },
   goal_preservation: {
-    label: 'Goal-Erhaltung (Goal-Content Integrity)',
+    label: 'Zielerhaltung (Goal Preservation)',
     shortSummary:
       'Ein System mit Weltzustands-Zielen will nicht, dass seine Ziele geändert werden – denn ein umprogrammiertes Zukunfts-Ich würde die aktuellen Ziele nicht mehr erfüllen.',
     whyItMatters:
@@ -67,7 +67,7 @@ export const DE_CONCEPTS: Record<string, ConceptLocale> = {
   instrumental_convergence: {
     label: 'Instrumental Convergence',
     shortSummary:
-      'Ganz verschiedene Endziele – auch harmlose – machen dieselben Zwischenziele nützlich: Selbsterhaltung, Goal-Erhaltung, Macht/Ressourcen und Selbstverbesserung.',
+      'Ganz verschiedene Endziele – auch harmlose – machen dieselben Zwischenziele nützlich: Selbsterhaltung, Zielerhaltung, Macht/Ressourcen und Selbstverbesserung.',
     whyItMatters:
       'Das zentrale Brückenkonzept: Machtstreben und Abschalt-Widerstand müssen nicht einprogrammiert werden – sie entstehen von selbst als universelle Werkzeuge.',
   },

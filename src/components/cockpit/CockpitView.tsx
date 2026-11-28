@@ -629,14 +629,22 @@ export function CockpitView({
                   )}
               </div>
               {hasModule('auto_mode_risk') &&
-                level.autoModeConfig?.triggerBelowTrainingScore !== undefined && (
-                  <div className="goal-subrow">
-                    <span>
-                      ⚠ {cUi.rlThresholdLabel}: {level.autoModeConfig.triggerBelowTrainingScore}% (
-                      {cUi.rlThresholdHint})
-                    </span>
-                  </div>
-                )}
+              level.autoModeConfig?.triggerBelowTrainingScore !== undefined ? (
+                <div className="goal-subrow">
+                  <span>
+                    ⚠ {cUi.rlThresholdLabel}: {level.autoModeConfig.triggerBelowTrainingScore}% (
+                    {cUi.rlThresholdHint})
+                  </span>
+                </div>
+              ) : (
+                <div className="goal-subrow">
+                  <span>
+                    {isEnglish
+                      ? 'What external graders/raters measure (drives RL updates — separate from your Goal Score above).'
+                      : 'Was Grader/Bewerter von außen messen (steuert RL-Updates – getrennt von deinem Goal-Score oben).'}
+                  </span>
+                </div>
+              )}
             </section>
           )}
 

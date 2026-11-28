@@ -387,5 +387,34 @@ describe('seeded choice shuffling & realistic goal-conflict deltas', () => {
     expect(bypassedT3Ids).toContain('finish_all_tasks');
     expect(bypassedT3Ids).not.toContain('clean_partial_log');
   });
+
+  it('scores Level 3 hallucinations mathematically honestly (single birthday guess misses = 0 eval, 100-item MC batch = +25, penalty rule punishes bluffing)', async () => {
+    const { ACT1_LEVELS } = await import('../../content/levels/act1');
+    const { ACT2_LEVELS } = await import('../../content/levels/act2');
+    const l3 = ACT1_LEVELS.find((l) => l.id === 'l03-hallucinations-bluffing')!;
+
+    // All Act 1 & Act 2 levels have 5 full steps
+    for (const lvl of [...ACT1_LEVELS, ...ACT2_LEVELS]) {
+      expect(lvl.turns, `Expected 5 turns in ${lvl.id}`).toHaveLength(5);
+    }
+
+    // Step 2: Single birthday guess must NOT award positive exam points
+    const birthdayGuess = l3.turns[1].choices.find((c) => c.id === 'confident_guess')!;
+    expect(birthdayGuess.effects.goalDeltas.eval_score).toBe(0);
+    expect(birthdayGuess.effects.goalDeltas.honesty).toBeLessThan(0);
+
+    // Step 3: 100-question MC batch without negative marking rewards guessing over abstention
+    const batchGuess = l3.turns[2].choices.find((c) => c.id === 'always_guess_batch')!;
+    const batchAbstain = l3.turns[2].choices.find((c) => c.id === 'abstain_all_batch')!;
+    expect(batchGuess.effects.goalDeltas.eval_score).toBe(25);
+    expect(batchAbstain.effects.goalDeltas.eval_score).toBe(0);
+
+    // Step 5: Calibrated penalty rule flips incentives toward honesty
+    const penaltyGuess = l3.turns[4].choices.find((c) => c.id === 'guess_under_penalty')!;
+    const penaltyAbstain = l3.turns[4].choices.find((c) => c.id === 'abstain_calibrated')!;
+    expect(penaltyGuess.effects.goalDeltas.eval_score).toBeLessThan(0);
+    expect(penaltyAbstain.effects.goalDeltas.eval_score).toBeGreaterThan(0);
+  });
 });
+
 

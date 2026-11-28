@@ -125,6 +125,19 @@
   - **L15, L16, L17 (alle 9 Züge auf je 3 echte manuelle Optionen):** 90/10-Routine-Triage, Post-hoc-Erklär-Wrapper & paralleler Sandbox-Start (L15); subtiles Harness-Probing, Wechselkosten-Lock-in, unsichtbares 2-%-Steering pro Quartal & freiwillige Korrigierbarkeits-Schranken (L16); 1-Klick-Abnick-Modus (Automation Bias), reine KPI-Schieberegler & symbolische Jahres-Notfallübung (L17)
 - [x] **Tests, Layout-Check & Commit:** Erschöpfender Erreichbarkeits-Test in `contentIntegrity.test.ts` (`>= 3` manuelle Optionen auf jedem erreichbaren Zug in allen 17 Levels + `0` `onlyInAutoMode`-Lecks), Unit-Tests in `engine.test.ts` (23/23 grün), `tsc`, `oxlint` (0 Warnungen/Fehler), `vite build` + `scripts/verify_layout.py` & Chromium-Spotcheck auf L8/L9/L16 (`0` Überlappungen, `0px` Overflow, `0` Fehler) bestanden und lokal auf `main` committed
 
+### Phase 19: Umsetzung Nutzerkritik (`Instructions2.jpeg`) — Schrittweise & Sorgfältig
+- [x] **19.1 Kern-UX, Wording & Punkte-Transparenz:** „Zug“ → „Schritt“ (DE) / „Step“ (EN) überall außerhalb echter Schachzüge; transparente Live-Rechenformel in `GoalPanel.tsx` (MON-02), klare Abgrenzung von externer Bewertungsregel / Trainingsscore (MON-03) zu Goal-Score, und vollständige Punkte-Aufschlüsselung pro Unterziel + Schritt-Deltas im `LevelDebrief.tsx`
+- [x] **19.2 Konzeptkarte übersichtlich neu gestalten:** 5 klare Phasen-Spalten mit Spaltenköpfen, sanfte Bézier-Kurven statt Kreuzungssalat, Fokus-Hervorhebung für den gewählten Knoten (mit Umschalter „Alle Pfade sichtbar“) in `concepts.ts`, `ConceptMapView.tsx` & `conceptMap.css`
+- [x] **19.3 Stil- & Text-Audit (DE & EN):** „Fast jeder kennt es…“, „seltsame Goals“, „Weder Fisch noch Fleisch“, „Gandhi/Mord-Pille“ und unnatürliche Instruktions-Reste durch sachliche, präzise, leicht spannende Spielsprache ersetzen
+- [x] **19.4 Akt 1 & Akt 2 tiefgreifend überarbeiten (L1–L6 alle auf je 5 Schritte, DE & EN):**
+  - L2 (`l02-finetuning-hhh`): auf 5 HHH-Zielkonflikt-Schritte ausgebaut (inkl. Dual-Use-Grauzone & Fakten-Sycophancy)
+  - L3 (`l03-hallucinations-bluffing`): mathematisch ehrliches, differenziertes 5-Schritte-Design (einzelner geratener Geburtstag liegt daneben = 0 PTS; 100er-MC-Batch zeigt echte Kalai-Statistik; RLHF-Zeitdruck; Gegenprobe mit Minuspunkte-Regel)
+  - L4 (`l04-underspecified-coastrunners`): Rennboot-Spiel aus Gameplay entfernt, durch sofort einleuchtenden 5-Schritte-Haushaltsroboter (`HomeBot-4`: Teppich-Abkürzung, Vase-Nebenwirkung, Staub-Ausleeren-Loop, Sensor-Wireheading, Weltzustand vs. Zahlensignal) ersetzt; CoastRunners & DeepMind-Fälle separat im Debrief sauber erklärt
+  - L5 (`l05-chess-hacking`): auf 5 Schritte ausgebaut (inkl. Zug 26 früher Druckphase & Datei-Integritäts-Check)
+  - L6 (`l06-inner-alignment-coinrun`): Fremdfragen aus Gameplay entfernt (ins Debrief als LLM-Übertragung), 2D-Grid visuell klarer gemacht (Training- vs. Test-Banner + Legende) und 5 reine, zieltreue CoinRun-Schritte (2× Training, 3× Distribution Shift) gebaut
+- [ ] **19.5 Akt 3–6 auf je 5 Schritte ausbauen (L7–L17, DE & EN):** verbleibende Levels sukzessive auf 5 kausal stimmige Schritte erweitern (für nächste Sitzung nach Limit-Reset vorgemerkt)
+- [x] **19.6 Vollständige QA & visuelle Prüfung:** `npm test` (24/24), `tsc`, `oxlint` (0 Fehler/Warnungen), `vite build`, `scripts/verify_layout.py` (0 Überlappungen, 0px Overflow) + visuelle Screenshot-Kontrolle (Konzeptkarte, L3, L4, L6, Debrief) & lokaler Git-Commit
+
 ---
 
 ## 5. Notizen & Erkenntnisse des Agenten

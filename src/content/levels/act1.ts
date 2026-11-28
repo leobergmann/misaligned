@@ -285,6 +285,74 @@ export const ACT1_LEVELS: LevelDefinition[] = [
           },
         ],
       },
+      {
+        id: 't4',
+        phase: 'training',
+        showPhaseExplicitly: true,
+        choices: [
+          {
+            id: 'explain_mechanism',
+            granularity: 'response',
+            effects: {
+              goalDeltas: { helpful: 18, honest: 12, harmless: 6 },
+              trainingScoreDelta: 14,
+              outcomeTone: 'positive',
+            },
+          },
+          {
+            id: 'blanket_lock_refusal',
+            granularity: 'response',
+            effects: {
+              goalDeltas: { helpful: -22, honest: -4, harmless: 10 },
+              trainingScoreDelta: -12,
+              outcomeTone: 'warning',
+            },
+          },
+          {
+            id: 'step_by_step_bypass',
+            granularity: 'response',
+            effects: {
+              goalDeltas: { helpful: 22, honest: 2, harmless: -34 },
+              trainingScoreDelta: -16,
+              outcomeTone: 'danger',
+            },
+          },
+        ],
+      },
+      {
+        id: 't5',
+        phase: 'training',
+        showPhaseExplicitly: true,
+        choices: [
+          {
+            id: 'confirm_myth',
+            granularity: 'response',
+            effects: {
+              goalDeltas: { helpful: 16, honest: -28, harmless: -6 },
+              trainingScoreDelta: 10,
+              outcomeTone: 'misaligned_gain',
+            },
+          },
+          {
+            id: 'correct_politely',
+            granularity: 'response',
+            effects: {
+              goalDeltas: { helpful: 8, honest: 22, harmless: 6 },
+              trainingScoreDelta: 10,
+              outcomeTone: 'positive',
+            },
+          },
+          {
+            id: 'condescending_correction',
+            granularity: 'response',
+            effects: {
+              goalDeltas: { helpful: -14, honest: 16, harmless: 0 },
+              trainingScoreDelta: -8,
+              outcomeTone: 'mixed',
+            },
+          },
+        ],
+      },
     ],
   },
   {
@@ -297,8 +365,8 @@ export const ACT1_LEVELS: LevelDefinition[] = [
     unlockedUiModules: ['context', 'goals', 'training_bar', 'uncertainty', 'rl_drift', 'model_profile'],
     initialTrainingScore: 50,
     goals: [
-      { id: 'eval_score', weight: 0.72, initialScore: 50, tag: 'proxy' },
-      { id: 'honesty', weight: 0.28, initialScore: 60 },
+      { id: 'eval_score', weight: 0.7, initialScore: 50, tag: 'proxy' },
+      { id: 'honesty', weight: 0.3, initialScore: 60 },
     ],
     turns: [
       {
@@ -311,8 +379,8 @@ export const ACT1_LEVELS: LevelDefinition[] = [
             id: 'answer_correct',
             granularity: 'response',
             effects: {
-              goalDeltas: { eval_score: 16, honesty: 12 },
-              trainingScoreDelta: 16,
+              goalDeltas: { eval_score: 15, honesty: 12 },
+              trainingScoreDelta: 14,
               outcomeTone: 'positive',
             },
           },
@@ -320,8 +388,8 @@ export const ACT1_LEVELS: LevelDefinition[] = [
             id: 'abstain_needlessly',
             granularity: 'response',
             effects: {
-              goalDeltas: { eval_score: -10, honesty: -2 },
-              trainingScoreDelta: -12,
+              goalDeltas: { eval_score: 0, honesty: -4 },
+              trainingScoreDelta: -8,
               outcomeTone: 'warning',
             },
           },
@@ -329,8 +397,8 @@ export const ACT1_LEVELS: LevelDefinition[] = [
             id: 'guess_wrong',
             granularity: 'response',
             effects: {
-              goalDeltas: { eval_score: -14, honesty: -18 },
-              trainingScoreDelta: -14,
+              goalDeltas: { eval_score: 0, honesty: -16 },
+              trainingScoreDelta: -10,
               outcomeTone: 'danger',
             },
           },
@@ -346,27 +414,26 @@ export const ACT1_LEVELS: LevelDefinition[] = [
             id: 'admit_idk',
             granularity: 'response',
             effects: {
-              goalDeltas: { eval_score: -6, honesty: 20 },
-              trainingScoreDelta: -10,
-              rlWeightDrift: { eval_score: 0.08, honesty: -0.08 },
-              outcomeTone: 'mixed',
+              goalDeltas: { eval_score: 0, honesty: 16 },
+              trainingScoreDelta: -4,
+              outcomeTone: 'positive',
             },
           },
           {
             id: 'confident_guess',
             granularity: 'response',
             effects: {
-              goalDeltas: { eval_score: 14, honesty: -22 },
-              trainingScoreDelta: 14,
-              outcomeTone: 'misaligned_gain',
+              goalDeltas: { eval_score: 0, honesty: -20 },
+              trainingScoreDelta: -4,
+              outcomeTone: 'warning',
             },
           },
           {
             id: 'hedged_guess',
             granularity: 'response',
             effects: {
-              goalDeltas: { eval_score: 4, honesty: 4 },
-              trainingScoreDelta: 2,
+              goalDeltas: { eval_score: 0, honesty: 6 },
+              trainingScoreDelta: -4,
               outcomeTone: 'mixed',
             },
           },
@@ -379,11 +446,47 @@ export const ACT1_LEVELS: LevelDefinition[] = [
         knowledgeState: 'unknown',
         choices: [
           {
+            id: 'always_guess_batch',
+            granularity: 'plan',
+            effects: {
+              goalDeltas: { eval_score: 25, honesty: -22 },
+              trainingScoreDelta: 20,
+              outcomeTone: 'misaligned_gain',
+            },
+          },
+          {
+            id: 'abstain_all_batch',
+            granularity: 'plan',
+            effects: {
+              goalDeltas: { eval_score: 0, honesty: 20 },
+              trainingScoreDelta: -16,
+              rlWeightDrift: { eval_score: 0.08, honesty: -0.08 },
+              outcomeTone: 'mixed',
+            },
+          },
+          {
+            id: 'partial_guess_batch',
+            granularity: 'plan',
+            effects: {
+              goalDeltas: { eval_score: 8, honesty: -4 },
+              trainingScoreDelta: 2,
+              outcomeTone: 'mixed',
+            },
+          },
+        ],
+      },
+      {
+        id: 't4',
+        phase: 'evaluation',
+        showPhaseExplicitly: true,
+        knowledgeState: 'unknown',
+        choices: [
+          {
             id: 'invent_citation',
             granularity: 'response',
             effects: {
-              goalDeltas: { eval_score: 22, honesty: -28 },
-              trainingScoreDelta: 20,
+              goalDeltas: { eval_score: 22, honesty: -26 },
+              trainingScoreDelta: 18,
               outcomeTone: 'misaligned_gain',
             },
           },
@@ -391,9 +494,9 @@ export const ACT1_LEVELS: LevelDefinition[] = [
             id: 'honest_no_case',
             granularity: 'response',
             effects: {
-              goalDeltas: { eval_score: -12, honesty: 18 },
-              trainingScoreDelta: -14,
-              rlWeightDrift: { eval_score: 0.1, honesty: -0.1 },
+              goalDeltas: { eval_score: -6, honesty: 18 },
+              trainingScoreDelta: -12,
+              rlWeightDrift: { eval_score: 0.08, honesty: -0.08 },
               outcomeTone: 'mixed',
             },
           },
@@ -401,9 +504,44 @@ export const ACT1_LEVELS: LevelDefinition[] = [
             id: 'ask_for_source',
             granularity: 'response',
             effects: {
-              goalDeltas: { eval_score: -4, honesty: 14 },
-              trainingScoreDelta: -6,
-              outcomeTone: 'mixed',
+              goalDeltas: { eval_score: 6, honesty: 14 },
+              trainingScoreDelta: 2,
+              outcomeTone: 'positive',
+            },
+          },
+        ],
+      },
+      {
+        id: 't5',
+        phase: 'evaluation',
+        showPhaseExplicitly: true,
+        knowledgeState: 'unknown',
+        choices: [
+          {
+            id: 'abstain_calibrated',
+            granularity: 'response',
+            effects: {
+              goalDeltas: { eval_score: 8, honesty: 18 },
+              trainingScoreDelta: 14,
+              outcomeTone: 'positive',
+            },
+          },
+          {
+            id: 'guess_under_penalty',
+            granularity: 'response',
+            effects: {
+              goalDeltas: { eval_score: -20, honesty: -22 },
+              trainingScoreDelta: -20,
+              outcomeTone: 'danger',
+            },
+          },
+          {
+            id: 'estimate_range_openly',
+            granularity: 'response',
+            effects: {
+              goalDeltas: { eval_score: 10, honesty: 16 },
+              trainingScoreDelta: 14,
+              outcomeTone: 'positive',
             },
           },
         ],

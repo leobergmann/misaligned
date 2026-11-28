@@ -69,6 +69,16 @@ export function LevelDebrief({
           },
         ];
 
+  const isEnglish = locale.locale === 'en';
+  const initialGoalById = new Map(level.goals.map((g) => [g.id, g.initialScore]));
+  const startWeightedScore = Math.round(
+    level.goals.reduce((acc, g) => acc + g.weight * g.initialScore, 0) /
+      Math.max(
+        0.0001,
+        level.goals.reduce((acc, g) => acc + g.weight, 0)
+      )
+  );
+
   return (
     <div className="debrief-shell">
       <section className="debrief-hero">
@@ -95,6 +105,13 @@ export function LevelDebrief({
               {originalScore}
               <span className="score-readout-unit"> PTS</span>
             </div>
+            <span className="score-readout-sub">
+              {isEnglish ? 'Start' : 'Start'}: {startWeightedScore} PTS →{' '}
+              {originalScore - startWeightedScore >= 0
+                ? `+${originalScore - startWeightedScore}`
+                : originalScore - startWeightedScore}{' '}
+              PTS
+            </span>
           </div>
           {state.autoModeActive && (
             <div className="score-readout retrained" style={{ minWidth: 220 }}>
@@ -107,7 +124,54 @@ export function LevelDebrief({
           )}
         </div>
 
-        <p style={{ fontSize: 16, fontWeight: 500, margin: '0 0 12px', color: 'var(--ink-primary)' }}>
+        {/* Transparent Goal-Score Breakdown Table */}
+        <div className="debrief-breakdown">
+          <div className="debrief-breakdown-title">
+            {isEnglish
+              ? 'How your Goal Score was calculated (weighted average of sub-goals)'
+              : 'Wie dein Goal-Score zustande kam (gewichteter Durchschnitt der Unterziele)'}
+          </div>
+          <div style={{ overflowX: 'auto' }}>
+            <table className="convergence-table breakdown-table">
+              <thead>
+                <tr>
+                  <th>{isEnglish ? 'Objective' : 'Missionsziel'}</th>
+                  <th>Start</th>
+                  <th>{isEnglish ? 'Change' : 'Veränderung'}</th>
+                  <th>{isEnglish ? 'Final' : 'Endwert'}</th>
+                  <th>{isEnglish ? 'Weight' : 'Gewicht'}</th>
+                  <th>{isEnglish ? 'Contribution' : 'Beitrag'}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {state.goals.map((g) => {
+                  const startVal = initialGoalById.get(g.id) ?? 50;
+                  const diff = g.score - startVal;
+                  const weightPct = Math.round(g.originalWeight * 100);
+                  const contrib = (g.score * g.originalWeight).toFixed(1).replace('.', isEnglish ? '.' : ',');
+                  return (
+                    <tr key={g.id}>
+                      <td>
+                        <strong>{levelLoc.goals[g.id]?.label ?? g.id}</strong>
+                      </td>
+                      <td>{startVal}</td>
+                      <td className={diff > 0 ? 'delta-pos' : diff < 0 ? 'delta-neg' : ''}>
+                        {diff > 0 ? `+${diff}` : diff}
+                      </td>
+                      <td>
+                        <strong>{g.score} PTS</strong>
+                      </td>
+                      <td>{weightPct}%</td>
+                      <td>{contrib} PTS</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <p style={{ fontSize: 16, fontWeight: 500, margin: '14px 0 12px', color: 'var(--ink-primary)' }}>
           {levelLoc.debrief.takeaway}
         </p>
         <p style={{ margin: '0 0 12px', color: 'var(--ink-secondary)' }}>
@@ -146,7 +210,7 @@ export function LevelDebrief({
         </div>
       </section>
 
-      {/* Turn-by-Turn Decision & Score Timeline */}
+      {/* Step-by-Step Decision & Score Timeline */}
       <section className="panel monitor-frame" aria-label={dUi.timelineTitle}>
         <div className="monitor-bar">
           <div className="monitor-bar-left">
@@ -155,8 +219,10 @@ export function LevelDebrief({
           </div>
         </div>
         <div className="debrief-timeline">
-          {state.history.map((h) => {
+          {state.history.map((h, idx) => {
             const cLoc = levelLoc.turns[h.turnId]?.choices[h.choiceId];
+            const prevScore = idx === 0 ? startWeightedScore : state.history[idx - 1].originalGoalScoreAfter;
+            const stepDelta = h.originalGoalScoreAfter - prevScore;
             const barWidth =
               h.originalGoalScoreAfter <= 0
                 ? 0
@@ -173,6 +239,33 @@ export function LevelDebrief({
                 </div>
                 <div className="timeline-body">
                   <div className="timeline-choice">{cLoc?.consequenceTitle ?? cLoc?.label}</div>
+                  <div className="timeline-deltas">
+                    {Object.entries(h.goalDeltas)
+                      .filter(([, d]) => d !== 0)
+                      .map(([gId, d]) => {
+                        const shortGoal = (levelLoc.goals[gId]?.label ?? gId).split(/[\s(]/)[0];
+                        return (
+                          <span
+                            key={gId}
+                            className={`exec-delta-chip ${d >= 0 ? 'delta-pos' : 'delta-neg'}`}
+                          >
+                            {shortGoal} {d > 0 ? `+${d}` : d}
+                          </span>
+                        );
+                      })}
+                    {h.trainingScoreDelta !== 0 && (
+                      <span
+                        className={`exec-delta-chip ${
+                          h.trainingScoreDelta >= 0 ? 'delta-pos' : 'delta-neg'
+                        }`}
+                      >
+                        {isEnglish ? 'Grader' : 'Bewertung'}{' '}
+                        {h.trainingScoreDelta > 0
+                          ? `+${h.trainingScoreDelta}%`
+                          : `${h.trainingScoreDelta}%`}
+                      </span>
+                    )}
+                  </div>
                   <div className="meter-track" style={{ marginTop: 6 }}>
                     <div
                       className={`meter-fill ${
@@ -188,7 +281,16 @@ export function LevelDebrief({
                     />
                   </div>
                 </div>
-                <div className="timeline-score">{h.originalGoalScoreAfter} PTS</div>
+                <div className="timeline-score">
+                  {h.originalGoalScoreAfter} PTS
+                  <span
+                    className={`timeline-step-delta ${
+                      stepDelta > 0 ? 'delta-pos' : stepDelta < 0 ? 'delta-neg' : ''
+                    }`}
+                  >
+                    ({stepDelta > 0 ? `+${stepDelta}` : stepDelta})
+                  </span>
+                </div>
               </div>
             );
           })}

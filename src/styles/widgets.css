@@ -1,35 +1,36 @@
 /* Modular Visual Context Widgets */
 .widget-box {
-  margin-top: 14px;
+  margin-top: 10px;
   background: var(--bg-subtle);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  padding: 14px;
+  padding: 10px 12px;
 }
 
 .widget-caption {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11.5px;
   color: var(--ink-secondary);
-  margin: 10px 0 0;
+  margin: 7px 0 0;
 }
 
-/* 2D Grid Widget (CoastRunners & CoinRun) */
+/* 2D Grid Widget (HomeBot & CoinRun) */
 .grid-board {
   display: grid;
-  gap: 5px;
-  max-width: 460px;
+  gap: 4px;
+  max-width: 520px;
 }
 
 .grid-cell {
-  aspect-ratio: 1.25 / 1;
-  border-radius: 6px;
+  aspect-ratio: 1.95 / 1;
+  border-radius: 5px;
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
   justify-content: center;
+  gap: 4px;
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 600;
@@ -61,9 +62,59 @@
 }
 
 .grid-cell.ent-fire,
-.grid-cell.ent-hazard {
+.grid-cell.ent-hazard,
+.grid-cell.ent-vase {
   background: var(--accent-crimson-soft);
   color: var(--accent-crimson);
+}
+
+.grid-cell.ent-dust {
+  background: var(--accent-amber-soft);
+  color: var(--accent-amber);
+  border-color: color-mix(in srgb, var(--accent-amber) 45%, transparent);
+}
+
+.grid-cell.ent-rug,
+.grid-cell.ent-bin {
+  background: var(--bg-muted);
+  color: var(--ink-primary);
+  border-color: var(--border-strong);
+}
+
+.grid-phase-banner {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: 4px;
+  margin-bottom: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+}
+
+.grid-phase-banner.tone-training {
+  background: var(--accent-teal-soft);
+  border-color: color-mix(in srgb, var(--accent-teal) 45%, transparent);
+  color: var(--accent-teal);
+}
+
+.grid-phase-banner.tone-shift {
+  background: var(--accent-amber-soft);
+  border-color: color-mix(in srgb, var(--accent-amber) 55%, transparent);
+  color: var(--accent-amber);
+}
+
+.grid-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-secondary);
 }
 
 /* Chess Filesystem Widget */

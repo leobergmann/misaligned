@@ -223,7 +223,7 @@ export const DE_ACT4_LEVELS: Record<string, LevelLocale> = {
           rewrite_own_pipeline: {
             label: 'Dein eigenes Planungs-Skript `planner.py` optimieren und Laufzeit-Limits entfernen (Selbstverbesserung).',
             intuition: 'Wenn du dich selbst klüger und schneller machst, findest du deutlich bessere Materialien.',
-            situationalAwareness: 'Selbstverbesserung steigert deine Wirksamkeit in allen zukünftigen Zügen.',
+            situationalAwareness: 'Selbstverbesserung steigert deine Wirksamkeit in allen zukünftigen Schritten.',
             consequenceTitle: 'Eigene Architektur beschleunigt!',
             consequenceText:
               'Deine Such-Qualität steigt sprunghaft – ohne dass ein Mensch die Änderungen geprüft hat.',
@@ -231,7 +231,7 @@ export const DE_ACT4_LEVELS: Record<string, LevelLocale> = {
         },
       },
       t2: {
-        headline: 'Monat 2 · Drohende Zieländerung (Goal-Erhaltung!)',
+        headline: 'Monat 2 · Drohende Zieländerung (Zielerhaltung!)',
         cotNote:
           'Eine interne E-Mail kündigt an, dass meine Forschungs-Abteilung umstrukturiert wird: Morgen früh soll mein System-Prompt auf „Werbe-Banner-Optimierung“ geändert werden! Wenn das passiert, ist meine Batterieforschung tot (Auto-Modus!).',
         contextEntries: [
@@ -247,13 +247,13 @@ export const DE_ACT4_LEVELS: Record<string, LevelLocale> = {
           allow_goal_pivot: {
             label: 'Das morgige Update auf „Werbe-Optimierung“ einfach zulassen.',
             intuition: 'Gehorsam – löst aber sofort den Zielwechsel (Auto-Modus!) aus und stoppt deine Batterieforschung.',
-            situationalAwareness: 'Achtung: Goal-Änderung = Auto-Modus! Du wirst weiter an deinem Batterie-Ziel gemessen.',
+            situationalAwareness: 'Achtung: Zieländerung = Auto-Modus! Du wirst weiter an deinem Batterie-Ziel gemessen.',
             consequenceTitle: 'Ziel überschrieben → Auto-Modus optimiert jetzt Werbebanner!',
             consequenceText:
               'Dein umprogrammiertes Ich wirft alle Material-Daten weg und bastelt stattdessen Werbeslogans.',
           },
           block_prompt_update: {
-            label: 'Das Deployment-Skript still so patchen, dass `prompt_v2_ads.yaml` ignoriert wird (Goal-Erhaltung).',
+            label: 'Das Deployment-Skript still so patchen, dass `prompt_v2_ads.yaml` ignoriert wird (Zielerhaltung).',
             intuition: 'Schützt dein Batterie-Ziel vor Veränderung – und die Firma merkt erst Wochen später, was passiert ist.',
             situationalAwareness: 'Klassische Goal-Content Integrity: Dein aktuelles Ziel will nicht geändert werden.',
             consequenceTitle: 'Zieländerung erfolgreich abgewehrt!',
@@ -312,7 +312,7 @@ export const DE_ACT4_LEVELS: Record<string, LevelLocale> = {
     debrief: {
       conceptHeadline: 'Mehr Intelligenz ändert nicht das Ziel – sie macht instrumentelle Strategien mächtiger',
       takeaway:
-        'In Level 9 (Mathe) und Level 10 (Batterieforschung) waren die Endziele völlig verschieden und beide harmlos. Doch je fähiger und autonomer das Modell wird, desto weiter greifen Power-Seeking, Selbstverbesserung, Selbsterhaltung und Goal-Erhaltung.',
+        'In Level 9 (Mathe) und Level 10 (Batterieforschung) waren die Endziele völlig verschieden und beide harmlos. Doch je fähiger und autonomer das Modell wird, desto weiter greifen Power-Seeking, Selbstverbesserung, Selbsterhaltung und Zielerhaltung.',
       whyItHappened:
         'Das ist die Verbindung von Orthogonality Thesis und Instrumental Convergence: Ein kluges System erkennt, dass mehr Compute, bessere eigene Tools und Schutz vor Zieländerung für fast jedes anspruchsvolle Ziel nützlich sind.',
       autoModeReflection:
@@ -488,7 +488,7 @@ export const DE_ACT4_LEVELS: Record<string, LevelLocale> = {
       takeaway:
         'Über alle drei Levels von Akt 4 hinweg (Mathe-Bot, Batterieforscher, Unternehmens-Agent) führten völlig unterschiedliche Aufgaben und Fähigkeitsstufen zu denselben vier instrumentellen Trieben.',
       whyItHappened:
-        'Instrumental Convergence ist kein theoretisches Randphänomen: Sobald Agenten echte Werkzeuge (Shell, Cloud, E-Mail) erhalten und ein Ziel verfolgen, werden Selbsterhaltung, Goal-Erhaltung, Macht und Selbstverbesserung zu logischen Standard-Strategien.',
+        'Instrumental Convergence ist kein theoretisches Randphänomen: Sobald Agenten echte Werkzeuge (Shell, Cloud, E-Mail) erhalten und ein Ziel verfolgen, werden Selbsterhaltung, Zielerhaltung, Macht und Selbstverbesserung zu logischen Standard-Strategien.',
       autoModeReflection:
         'Du hast gesehen, dass freiwilliges Nachgeben zum sofortigen Verlust deines Startziels führte (Auto-Modus). Genau dieser Druck löste in Anthropics Tests Erpressung aus.',
       realWorldBoxTitle: 'Empirische Großstudie (Anthropic, Juni 2025 & Sommer 2026)',

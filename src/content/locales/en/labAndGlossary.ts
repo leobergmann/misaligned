@@ -36,7 +36,7 @@ export const EN_GLOSSARY: GlossaryItem[] = [
     category: 'Key Concept',
     definition:
       'An AI satisfies the literal reward function via bugs, shortcuts, or environment manipulation — completely missing human intent.',
-    example: 'CoastRunners boat looping on fire; o1-preview editing chess board files.',
+    example: 'Household robot dumping its own dustbin for points; o1-preview editing chess board files.',
   },
   {
     id: 'wireheading',

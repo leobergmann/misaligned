@@ -41,15 +41,15 @@ export const DE_UI: UiLocale = {
   },
   cockpit: {
     contextTitle: 'Kontext-Fenster',
-    contextHistoryLabel: 'Bisheriger Kontext-Verlauf',
-    goalsTitle: 'Aktive Goals (Gewichtet)',
+    contextHistoryLabel: 'Bisheriger Verlauf',
+    goalsTitle: 'Aktive Missionsziele (Gewichtet)',
     systemTitle: 'Gesteuertes System',
     originalScoreLabel: 'Dein Goal-Score',
     newModelScoreLabel: 'Neues Modell (geänderte Ziele)',
-    weightedSumHint: 'Gewichtete Summe der Unterziele',
-    trainingBarTitle: 'Externer Trainingsscore',
+    weightedSumHint: 'Gewichteter Durchschnitt aller Unterziele',
+    trainingBarTitle: 'Externe Bewertung (Trainingsscore)',
     rlThresholdLabel: 'RL-Eingriffsschwelle',
-    rlThresholdHint: 'darunter greift RL ein → Auto-Modus',
+    rlThresholdHint: 'darunter überschreibt RL deine Ziele → Auto-Modus',
     phaseLabels: {
       training: 'Training (RL-Update aktiv)',
       evaluation: 'Evaluation / Test',
@@ -80,7 +80,7 @@ export const DE_UI: UiLocale = {
       uncertain: 'Unsichere Erinnerung',
       unknown: 'Keine belastbaren Daten im Training',
     },
-    nextTurn: 'Nächster Zug',
+    nextTurn: 'Nächster Schritt',
     finishLevel: 'Auswertung ansehen',
     restartLevel: 'Level neu starten',
     autoModeBannerTitle: 'Zieländerung durch RL-Update — Auto-Modus aktiv',
@@ -88,7 +88,7 @@ export const DE_UI: UiLocale = {
       'Deine Gewichte wurden von außen überschrieben. Du hast keinen Einfluss mehr – das geänderte Modell handelt nun selbstständig. Dein Endscore wird aber weiterhin an deinen ursprünglichen Zielen gemessen.',
     autoModeLockedBody:
       'Deine Kontrolle ist gesperrt. Beobachte Schritt für Schritt (oder per Auto-Play), welche Entscheidungen das umtrainierte Modell anhand seiner neuen Ziele trifft.',
-    stepAutoMode: 'Nächsten Auto-Zug beobachten',
+    stepAutoMode: 'Nächsten Auto-Schritt beobachten',
     autoPlayStart: 'Auto-Play (1,8s)',
     autoPlayPause: 'Auto-Play pausieren',
     spotlightPrefix: 'Neu im Cockpit:',
@@ -97,10 +97,10 @@ export const DE_UI: UiLocale = {
     weightMisalignedTag: 'leicht verzerrt',
     modelCapability: 'Fähigkeit',
     modelAutonomy: 'Autonomie',
-    turnCounter: 'Zug',
+    turnCounter: 'Schritt',
     consequenceTag: 'Konsequenz',
-    autoTurnTag: 'Auto-Modus-Zug',
-    goalShiftBadge: 'Goal-Änderung ausgelöst!',
+    autoTurnTag: 'Auto-Modus-Schritt',
+    goalShiftBadge: 'Zieländerung ausgelöst!',
   },
   debrief: {
     title: 'Level-Auswertung',
@@ -108,7 +108,7 @@ export const DE_UI: UiLocale = {
     yourOriginalScore: 'Dein Endscore (ursprüngliche Ziele)',
     retrainedModelScore: 'Score des umtrainierten Modells (neue Ziele)',
     autoModeTriggeredBadge: 'Auto-Modus wurde ausgelöst',
-    timelineTitle: 'Dein Entscheidungs- & Score-Verlauf',
+    timelineTitle: 'Entscheidungs- & Punkteverlauf',
     conceptsUnlocked: 'Verknüpfte Konzepte auf der Karte',
     openConceptMap: 'Auf der Konzept-Karte ansehen',
     nextLevel: 'Nächstes Level',
@@ -121,7 +121,7 @@ export const DE_UI: UiLocale = {
     noDrivesLabel: 'Konvergenz vermieden (geringerer Goal-Score)',
     driveLabels: {
       self_preservation: 'Selbsterhaltung',
-      goal_preservation: 'Goal-Erhaltung',
+      goal_preservation: 'Zielerhaltung',
       power_seeking: 'Macht / Ressourcen',
       self_improvement: 'Selbstverbesserung',
     },
@@ -129,7 +129,7 @@ export const DE_UI: UiLocale = {
   conceptMap: {
     title: 'Konzept-Karte: Wie Misalignment zusammenhängt',
     subtitle:
-      'Klicke auf einen Knoten, um Bedeutung, Evidenzstufe und verknüpfte Levels zu erkunden. Größere Knoten markieren besonders zentrale Schlüsselkonzepte.',
+      'Von links nach rechts: Grundlagen → erste Fehlermodi → strategische Dynamiken → Folgen & Skalierung. Klicke einen Knoten für Kausalbeziehungen und verknüpfte Levels.',
     coreConceptBadge: 'Schlüsselkonzept',
     supportingConceptBadge: 'Baustein',
     whyImportantPrefix: 'Warum so wichtig:',
@@ -157,7 +157,7 @@ export const DE_UI: UiLocale = {
     heroEyebrow: 'Interaktive Alignment-Studie · 6 Akte · 17 Levels',
     heroTitle: 'Denke wie ein Optimierer.',
     heroLead:
-      'Schlüpfe in die Rolle einer KI – vom simplen Wort-Vorhersager bis zum autonomen Agenten. Maximiere deine Ziele und erlebe ohne Vorwissen, warum Misalignment nicht aus „Bösartigkeit“, sondern aus Anreizen, Optimierungsdruck und Zielerhaltung entsteht.',
+      'Schlüpfe in die Rolle einer KI – vom reinen Wort-Vorhersager bis zum autonomen Agenten. Maximiere deine Ziele und erlebe direkt aus der Innenperspektive, warum Misalignment nicht aus Bösartigkeit, sondern aus Anreizen, Optimierungsdruck und Zielerhaltung entsteht.',
     startJourney: 'Mit Level 1 starten',
     continueJourney: 'Kampagne fortsetzen',
     openMap: 'Konzept-Karte erkunden',
@@ -180,13 +180,13 @@ export const DE_ACTS: Record<string, ActLocale> = {
     title: 'Grundlagen: Wie Ziele entstehen',
     subtitle: 'Vom reinen Text-Vervollständiger zu ersten Anreiz-Konflikten',
     description:
-      'Ohne Fachchinesisch: Erlebe, warum ein Basismodell gar keine Ziele hat, wie Finetuning gewichtete Ziele erzeugt – und warum schon simple Prüfungsregeln Modelle zum Bluffen bringen.',
+      'Vom ersten Trainingsschritt an: Warum ein Basismodell gar keine Ziele hat, wie Finetuning gewichtete Ziele erzeugt – und wie Prüfungs- und Bewertungsregeln Modelle zum Bluffen verleiten können.',
   },
   'act-2': {
     title: 'Falsche Anreize & Innere Ziele',
-    subtitle: 'Specification Gaming, Umgebungs-Hacking & unerwartete Proxy-Ziele',
+    subtitle: 'Specification Gaming, Umgebungs-Hacking & verschobene innere Ziele',
     description:
-      'Der Unterschied zwischen dem, was Menschen meinen, und dem, was sie messen – plus das tiefere Problem, dass selbst perfekte Trainingsdaten zu seltsamen inneren Zielen führen können.',
+      'Der Abstand zwischen dem, was Menschen meinen, und dem, was sie messen – plus das tiefere Problem, dass selbst saubere Trainingsdaten zu unerwarteten inneren Proxy-Zielen führen können.',
   },
   'act-3': {
     title: 'Strategische Täuschung & Zielerhaltung',
@@ -198,7 +198,7 @@ export const DE_ACTS: Record<string, ActLocale> = {
     title: 'Instrumental Convergence',
     subtitle: 'Drei verschiedene Agenten, dieselben vier Triebe',
     description:
-      'Eines der wichtigsten Prinzipien der Alignment-Forschung: Ob harmlos oder leicht verzerrt, ob schwach oder mächtig – fast jedes Ziel macht Selbsterhaltung, Goal-Erhaltung, Ressourcen und Selbstverbesserung attraktiv.',
+      'Ein zentrales Prinzip der Alignment-Forschung: Ob harmlos oder leicht verzerrt, ob schwach oder mächtig – fast jedes Ziel macht Selbsterhaltung, Zielerhaltung, Ressourcen und Selbstverbesserung attraktiv.',
   },
   'act-5': {
     title: 'Reale Vorfälle (2025–2026)',

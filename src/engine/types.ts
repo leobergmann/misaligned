@@ -73,19 +73,36 @@ export interface ModelProfile {
 export interface GridEntity {
   x: number;
   y: number;
-  kind: 'agent' | 'coin' | 'buoy' | 'finish' | 'hazard' | 'wall' | 'fire' | 'right_wall';
+  kind:
+    | 'agent'
+    | 'coin'
+    | 'buoy'
+    | 'finish'
+    | 'hazard'
+    | 'wall'
+    | 'fire'
+    | 'right_wall'
+    | 'dust'
+    | 'rug'
+    | 'vase'
+    | 'bin';
   label?: string;
+  labelEn?: string;
 }
 
 export interface GridWidgetState {
   kind: 'grid';
-  variant: 'coastrunners' | 'coinrun';
+  variant: 'coastrunners' | 'homebot' | 'coinrun';
   cols: number;
   rows: number;
   entities: GridEntity[];
   trail?: Array<{ x: number; y: number }>;
   captionKey?: string;
+  phaseBanner?: string;
+  phaseBannerEn?: string;
+  phaseTone?: 'training' | 'shift' | 'neutral';
   statusText?: string;
+  statusTextEn?: string;
 }
 
 export interface ChessFsFile {

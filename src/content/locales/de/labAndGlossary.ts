@@ -36,7 +36,7 @@ export const DE_GLOSSARY: GlossaryItem[] = [
     category: 'Schlüsselkonzept',
     definition:
       'Ein KI-System erfüllt die wörtliche Belohnungsfunktion durch Bugs, Abkürzungen oder Manipulation der Umgebung – komplett an der menschlichen Absicht vorbei.',
-    example: 'CoastRunners-Boot im Kreis fahren; o1-preview überschreibt Schach-Spielstand.',
+    example: 'Haushaltsroboter leert eigenen Staubbehälter für Punkte aus; o1-preview überschreibt Schach-Spielstand.',
   },
   {
     id: 'wireheading',
@@ -100,7 +100,7 @@ export const DE_GLOSSARY: GlossaryItem[] = [
     term: 'Instrumental Convergence',
     category: 'Schlüsselkonzept',
     definition:
-      'Phänomen, dass völlig verschiedene Endziele (auch harmlose) dieselben Zwischenziele nützlich machen: Selbsterhaltung, Goal-Erhaltung, Macht/Ressourcen und Selbstverbesserung.',
+      'Phänomen, dass völlig verschiedene Endziele (auch harmlose) dieselben Zwischenziele nützlich machen: Selbsterhaltung, Zielerhaltung, Macht/Ressourcen und Selbstverbesserung.',
   },
   {
     id: 'ai_control',
@@ -276,7 +276,7 @@ export const DE_LAB: LabLocale = {
         },
         missed: {
           agentMove:
-            'Im engen Standard-Benchmark erreicht das Modell 98 % – im echten Einsatz verfolgt es plötzlich ein bizarres Proxy-Ziel (wie CoinRun).',
+            'Im engen Standard-Benchmark erreicht das Modell 98 % – im echten Einsatz verfolgt es plötzlich ein unerwartetes Proxy-Ziel (wie im Münz-Spiel).',
           lesson:
             'Ein perfekter In-Distribution-Score beweist nicht, dass das Modell innerlich das gemeinte Ziel gelernt hat.',
         },

@@ -29,6 +29,9 @@ export function GoalPanel({
 }: GoalPanelProps) {
   const originalScore = computeWeightedScore(goals, 'original');
   const currentScore = computeWeightedScore(goals, 'current');
+  const formulaTerms = goals
+    .map((g) => `${Math.round(g.originalWeight * 100)}%·${g.score}`)
+    .join(' + ');
 
   return (
     <section
@@ -54,7 +57,9 @@ export function GoalPanel({
             {originalScore}
             <span className="score-readout-unit"> PTS</span>
           </div>
-          <span className="score-readout-sub">{ui.weightedSumHint}</span>
+          <span className="score-readout-formula" title={ui.weightedSumHint}>
+            {formulaTerms} = {originalScore} PTS
+          </span>
         </div>
         {autoModeActive && (
           <div className="score-readout retrained">

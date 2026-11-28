@@ -497,6 +497,15 @@
   color: var(--ink-muted);
 }
 
+.score-readout-formula {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-secondary);
+  letter-spacing: 0.01em;
+}
+
 .goal-list {
   display: flex;
   flex-direction: column;
@@ -1355,3 +1364,47 @@
   gap: 14px;
   flex-wrap: wrap;
 }
+
+/* Transparent Goal-Score Breakdown in Debrief */
+.debrief-breakdown {
+  margin: 14px 0 18px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+}
+
+.debrief-breakdown-title {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-secondary);
+  margin-bottom: 6px;
+}
+
+.breakdown-table {
+  margin-top: 4px;
+  font-size: 13px;
+}
+
+.breakdown-table td,
+.breakdown-table th {
+  padding: 7px 10px;
+}
+
+.timeline-deltas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 5px;
+}
+
+.timeline-step-delta {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  margin-top: 2px;
+}
+

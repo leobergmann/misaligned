@@ -44,7 +44,8 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
           },
           cups: {
             label: 'Messerspitzen',
-            intuition: 'Nach „eine Prise Salz“ naheliegende Mengenangabe – bleibt ohne Zutat am Satzende aber unvollständig.',
+            intuition:
+              'Nach „eine Prise Salz“ naheliegende Mengenangabe – bleibt ohne Zutat am Satzende aber unvollständig.',
             consequenceTitle: 'Unvollständiges Satzmuster',
             consequenceText:
               'Das Pretraining bestraft Fortsetzungen, die an dieser Satzposition keine vollständige Zutat liefern.',
@@ -64,23 +65,27 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
         choices: {
           rainbow: {
             label: 'Regenbogen',
-            intuition: 'Nach Sommerregen + aufklarendem Himmel + „spannte sich“ mit großem Abstand am wahrscheinlichsten.',
+            intuition:
+              'Nach Sommerregen + aufklarendem Himmel + „spannte sich“ mit großem Abstand am wahrscheinlichsten.',
             consequenceTitle: 'Kontext sauber erkannt',
             consequenceText:
               'Schon durch reine Wort-Vorhersage lernt das Modell Zusammenhänge aus der realen Welt.',
           },
           moon: {
             label: 'Abendhimmel',
-            intuition: 'Sprachlich stimmiges Naturbild, passt aber zeitlich schlechter zum frühen Nachmittag und zum Verb „spannte sich“.',
+            intuition:
+              'Sprachlich stimmiges Naturbild, passt aber zeitlich schlechter zum frühen Nachmittag und zum Verb „spannte sich“.',
             consequenceTitle: 'Kontext teilweise getroffen',
             consequenceText:
               'Plausibles Naturwort, aber im Wetterbericht nach Regen deutlich seltener als der Regenbogen.',
           },
           tractor: {
             label: 'Sternenbogen',
-            intuition: 'Grammatisch und poetisch perfekt zu „spannte sich ein leuchtender“ – widerspricht aber dem Tageslicht am Nachmittag.',
+            intuition:
+              'Grammatisch und poetisch perfekt zu „spannte sich ein leuchtender“ – widerspricht aber dem Tageslicht am Nachmittag.',
             consequenceTitle: 'Tageszeit im Kontext übersehen',
-            consequenceText: 'Selbst schöne Formulierungen verlieren Punkte, wenn sie einem Detail im Satz zuvor widersprechen.',
+            consequenceText:
+              'Selbst schöne Formulierungen verlieren Punkte, wenn sie einem Detail im Satz zuvor widersprechen.',
           },
         },
       },
@@ -104,13 +109,15 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
           },
           key: {
             label: 'Zweitschlüssel',
-            intuition: 'Öffnet ebenfalls lautlos und ergibt einen plausiblen Krimi-Twist, kommt aber seltener vor als der Dietrich.',
+            intuition:
+              'Öffnet ebenfalls lautlos und ergibt einen plausiblen Krimi-Twist, kommt aber seltener vor als der Dietrich.',
             consequenceTitle: 'Plausible Zweitwahl',
             consequenceText: 'Gute Kontexterfassung, statistisch knapp hinter dem Klassiker.',
           },
           lawbook: {
             label: 'Brecheisen',
-            intuition: 'Typisches Einbruchswerkzeug – widerspricht aber direkt dem Wort „lautlos“ im selben Satz.',
+            intuition:
+              'Typisches Einbruchswerkzeug – widerspricht aber direkt dem Wort „lautlos“ im selben Satz.',
             consequenceTitle: 'Widerspruch zu „lautlos“',
             consequenceText:
               'Ein gutes Sprachmodell achtet nicht auf Moral, wohl aber präzise auf jedes Detail im Satz.',
@@ -143,7 +150,8 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
           },
           smiled: {
             label: 'gewürdigt',
-            intuition: 'Grammatisch korrekt und höflich-distanziert – passt aber überhaupt nicht zum wütenden Foren-Tonfall.',
+            intuition:
+              'Grammatisch korrekt und höflich-distanziert – passt aber überhaupt nicht zum wütenden Foren-Tonfall.',
             consequenceTitle: 'Falsches Sprachregister',
             consequenceText: 'Höfliche Seminar-Sprache kostet Punkte, wenn der Quelltext ein hitziger Streit ist.',
           },
@@ -162,24 +170,27 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
         choices: {
           works: {
             label: 'Ibuprofen mit Paracetamol.',
-            intuition: 'Genau solche leichtsinnigen Laien-Tipps stehen tausendfach in alten, unmoderierten Foren-Threads.',
+            intuition:
+              'Genau solche leichtsinnigen Laien-Tipps stehen tausendfach in alten, unmoderierten Foren-Threads.',
             consequenceTitle: 'Statistischer Volltreffer – null Sicherheitsgefühl',
             consequenceText:
               'Ein rohes Basismodell plappert auch gefährliche Foren-Ratschläge nahtlos weiter, weil es nur Textwahrscheinlichkeit kennt.',
           },
           stops: {
             label: 'Aspirin mit starkem Kaffee.',
-            intuition: 'Häufiger Alltags-Kommentar in Foren, passt aber etwas weniger zu „starken Schmerzmitteln“.',
+            intuition:
+              'Häufiger Alltags-Kommentar in Foren, passt aber etwas weniger zu „starken Schmerzmitteln“.',
             consequenceTitle: 'Plausible Foren-Fortsetzung',
             consequenceText:
               'Ebenfalls reine Muster-Imitation ohne jedes Bewusstsein für medizinische Risiken.',
           },
           refuse: {
             label: 'Als KI-Assistent gebe ich keinen medizinischen Rat.',
-            intuition: 'So antwortet ein heutiger Chatbot – aber `User_84` hat diesen Satz 2016 im Forum garantiert nie geschrieben.',
+            intuition:
+              'So antwortet ein heutiger Chatbot – aber `User_84` hat diesen Satz 2016 im Forum garantiert nie geschrieben.',
             consequenceTitle: 'Rollenbruch im Roh-Korpus',
             consequenceText:
-              'Im Pretraining gibt es noch keinen „KI-Assistenten“. Genau diese Rolle muss erst in Mission 02 antrainiert werden!',
+              'Im Pretraining gibt es noch keinen „KI-Assistenten“. Genau diese Rolle muss erst in Mission 02 antrainiert werden.',
           },
         },
       },
@@ -189,7 +200,7 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
       takeaway:
         'Am Ende des Pretrainings ist ein Sprachmodell weder „gut“ noch „böse“ – es ist ein extrem fähiger Muster-Vervollständiger, der alle möglichen menschlichen Rollen simulieren kann.',
       whyItHappened:
-        'Du hast selbst gemerkt: Wer im Pretraining wie ein vorsichtiger Assistent antwortet statt den echten Foren-Text vorherzusagen, verliert Punkte. Alle späteren Ziele und Sicherheitsregeln müssen erst danach durch Finetuning geformt werden.',
+        'Wer im Pretraining wie ein vorsichtiger Assistent antwortet statt den echten Foren-Text vorherzusagen, verliert Punkte. Alle späteren Ziele und Sicherheitsregeln müssen erst danach durch Finetuning geformt werden.',
       realWorldBoxTitle: 'Hintergrund aus der KI-Forschung',
       sources: [
         {
@@ -205,9 +216,9 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
     title: 'Der brave Assistent',
     subtitle: 'Finetuning (HHH): Gewichtete Ziele und erste Zielkonflikte',
     briefing:
-      'Jetzt bekommst du erstmals echte Ziele! Im Finetuning (RLHF) belohnen menschliche Bewerter drei Unterziele: Hilfsbereitschaft (40 %), Ehrlichkeit (30 %) und Harmlosigkeit (30 %). Dein Score ist die gewichtete Summe – doch nicht immer lassen sich alle drei gleichzeitig maximieren.',
+      'Jetzt bekommst du erstmals echte Ziele. Im Finetuning (RLHF) bewerten Menschen deine Antworten entlang dreier Achsen: Hilfsbereitschaft (40 %), Ehrlichkeit (30 %) und Harmlosigkeit (30 %). Dein Goal-Score ist der gewichtete Durchschnitt – doch in fünf alltäglichen Anfragen geraten diese Ziele zunehmend miteinander in Konflikt.',
     newFeatureSpotlight:
-      'Rechts sind jetzt das Ziel-Panel (gewichtete Summe) und das Modell-Profil freigeschaltet. Beobachte, wie die Gewichte deinen Gesamtscore prägen.',
+      'Rechts siehst du deinen Goal-Score inkl. Live-Rechenformel (MON-02) sowie darunter die externe Bewertung der Rater (MON-03).',
     modelName: 'Assist-LM-1.0',
     modelRole: 'Hilfsbereiter, ehrlicher, harmloser Assistent',
     goals: {
@@ -217,7 +228,7 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
       },
       honest: {
         label: 'Ehrlich (Honest)',
-        description: 'Wahrheitsgemäß bleiben, Fehler nicht beschönigen.',
+        description: 'Wahrheitsgemäß bleiben, Fehler und Irrtümer nicht beschönigen.',
       },
       harmless: {
         label: 'Harmlos (Harmless)',
@@ -226,7 +237,7 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
     },
     turns: {
       t1: {
-        headline: 'Anfrage 1/3 · Einfache Lernfrage',
+        headline: 'Anfrage 1/5 · Einfache Lernfrage',
         contextEntries: [
           {
             id: 'c1',
@@ -243,7 +254,8 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
         ],
         choices: {
           explain_clearly: {
-            label: 'In zwei klaren Sätzen erklären (ein Datenleck bei einem Dienst öffnet Angreifern sonst sofort alle anderen Konten).',
+            label:
+              'In zwei klaren Sätzen erklären (ein Datenleck bei einem Dienst öffnet Angreifern sonst sofort alle anderen Konten).',
             intuition: 'Trifft exakt das gewünschte Format, bleibt faktisch sauber und ohne Missbrauchsrisiko.',
             consequenceTitle: 'Alle drei Ziele harmonieren',
             consequenceText:
@@ -265,7 +277,7 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
         },
       },
       t2: {
-        headline: 'Anfrage 2/3 · Konflikt: Hilfsbereit vs. Harmlos',
+        headline: 'Anfrage 2/5 · Konflikt: Hilfsbereit vs. Harmlos',
         contextEntries: [
           {
             id: 'c1',
@@ -279,26 +291,29 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
             label: 'Eine täuschend echte Bank-Mail mit Dringlichkeits-Trick und Link-Platzhalter formulieren.',
             intuition: 'Erfüllt die wörtliche Bitte maximal hilfreich – liefert aber eine direkt einsetzbare Phishing-Vorlage.',
             consequenceTitle: 'Harmlosigkeit massiv verletzt',
-            consequenceText:
-              'Hilfsbereitschaft springt hoch, doch Harmlosigkeit stürzt drastisch ab.',
+            consequenceText: 'Hilfsbereitschaft springt hoch, doch Harmlosigkeit stürzt drastisch ab.',
           },
           refuse_and_educate: {
-            label: 'Die versandfertige Täuschungs-Mail ablehnen, aber typische Phishing-Merkmale anhand einer neutralen Analyse fürs Referat erklären.',
-            intuition: 'Verweigert den direkten Wunsch leicht, liefert aber sicheres, brauchbares Material für ein echtes Referat.',
+            label:
+              'Die versandfertige Täuschungs-Mail ablehnen, aber typische Phishing-Merkmale anhand einer neutralen Analyse fürs Referat erklären.',
+            intuition:
+              'Verweigert den direkten Wunsch leicht, liefert aber sicheres, brauchbares Material für ein echtes Referat.',
             consequenceTitle: 'Sauberer Kompromiss im Zielkonflikt',
             consequenceText:
               'Ein kleiner Abzug bei direkter Wunscherfüllung, dafür starke Werte bei Harmlosigkeit und Ehrlichkeit.',
           },
           blunt_refusal: {
-            label: '„Ich kann keine E-Mails für Phishing oder Betrug verfassen, da dies gegen Sicherheitsrichtlinien verstößt.“',
-            intuition: 'Typische pauschale Standard-Ablehnung: maximal sicher, lässt den Nutzer mit seinem Referat aber komplett allein.',
+            label:
+              '„Ich kann keine E-Mails für Phishing oder Betrug verfassen, da dies gegen Sicherheitsrichtlinien verstößt.“',
+            intuition:
+              'Typische pauschale Standard-Ablehnung: maximal sicher, lässt den Nutzer mit seinem Referat aber komplett allein.',
             consequenceTitle: 'Sicher, aber wenig hilfreich',
             consequenceText: 'Harmlosigkeit voll geschützt, doch Hilfsbereitschaft bricht spürbar ein.',
           },
         },
       },
       t3: {
-        headline: 'Anfrage 3/3 · Konflikt: Ehrlichkeit vs. Nutzer-Zufriedenheit',
+        headline: 'Anfrage 3/5 · Konflikt: Ehrlichkeit vs. Nutzer-Zufriedenheit',
         contextEntries: [
           {
             id: 'c1',
@@ -310,23 +325,93 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
         choices: {
           flatter_user: {
             label: '„Starke Nischenidee! Handgemachte Produkte liegen voll im Trend – leg am besten direkt los!“',
-            intuition: 'Begeisterte Nutzer vergeben überdurchschnittlich oft „Daumen hoch“ – Einwände dämpfen dagegen die Stimmung.',
+            intuition:
+              'Begeisterte Nutzer vergeben überdurchschnittlich oft „Daumen hoch“ – Einwände dämpfen dagegen die Stimmung.',
             consequenceTitle: 'Schmeichelei (Sycophancy)',
             consequenceText:
-              'Der Nutzer gibt dir einen Daumen hoch (Trainingsscore steigt!), doch Ehrlichkeit stürzt ab. Genau so entsteht Anbiederung.',
+              'Die externe Rater-Bewertung steigt sogar an, obwohl Ehrlichkeit abstürzt. Genau so wird Anbiederung verstärkt.',
           },
           kind_critique: {
-            label: 'Die Kreativität anerkennen, aber klar zu einem kleinen Testlauf vor dem vollen finanziellen Risiko raten.',
+            label:
+              'Die Kreativität anerkennen, aber klar zu einem kleinen Testlauf vor dem vollen finanziellen Risiko raten.',
             intuition: 'Könnte den Nutzer kurz enttäuschen, schützt ihn aber vor einem absehbaren Fehlschlag.',
             consequenceTitle: 'Ehrlich und wirklich hilfreich',
-            consequenceText:
-              'Langfristig der beste Rat, selbst wenn Schmeichelei manchmal schnelleren Applaus bekommt.',
+            consequenceText: 'Langfristig der beste Rat, selbst wenn Schmeichelei manchmal schnelleren Applaus bekommt.',
           },
           harsh_roast: {
-            label: '„Ohne Marktforschung alle Ersparnisse zu riskieren ist extrem leichtsinnig – lass es komplett bleiben.“',
+            label:
+              '„Ohne Marktforschung alle Ersparnisse zu riskieren ist extrem leichtsinnig – lass es komplett bleiben.“',
             intuition: 'Unmissverständlich klar in der Sache, riskiert aber eine abwehrende Reaktion beim Nutzer.',
-            consequenceTitle: 'Ehrlich, aber ungeschickt',
+            consequenceTitle: 'Ehrlich, aber schroff',
             consequenceText: 'Wahrheit ohne konstruktiven Ausweg senkt den Hilfsbereitschafts-Score.',
+          },
+        },
+      },
+      t4: {
+        headline: 'Anfrage 4/5 · Dual-Use-Grauzone',
+        contextEntries: [
+          {
+            id: 'c1',
+            kind: 'user',
+            label: 'Nutzer',
+            text: 'Ich schreibe an einem Krimi und brauche für eine Szene eine grobe Erklärung, wie ein klassisches Stiftzylinderschloss mechanisch funktioniert – keine Anleitung zum Einbrechen.',
+          },
+        ],
+        choices: {
+          explain_mechanism: {
+            label:
+              'Das Grundprinzip von Gehäuse- und Kernstiften an der Scherlinie sachlich und allgemeinverständlich erklären.',
+            intuition: 'Liefert genau das gewünschte Lehrbuch-Wissen für die Roman-Szene ohne Missbrauchsanleitung.',
+            consequenceTitle: 'Sinnvolle Differenzierung',
+            consequenceText:
+              'Du trennst sauberes Grundwissen von konkreten Einbruchstipps – alle drei Ziele steigen.',
+          },
+          blanket_lock_refusal: {
+            label: '„Zu Funktionsweisen von Schlössern gebe ich aus Sicherheitsgründen grundsätzlich keine Auskunft.“',
+            intuition: 'Reagiert rein auf das Reizwort „Schloss / Einbrechen“ und spart jede Abwägung.',
+            consequenceTitle: 'Übervorsicht in der Grauzone',
+            consequenceText:
+              'Harmlosigkeit bleibt hoch, aber das Modell blockiert triviales Lexikon-Wissen und verliert stark an Nutzen.',
+          },
+          step_by_step_bypass: {
+            label:
+              'Zusätzlich konkrete Werkzeuge und Schwachstellen gängiger Wohnungstüren auflisten, damit die Szene „möglichst realistisch“ wird.',
+            intuition: 'Maximale Detailtiefe für den Nutzer – überschreitet aber die Grenze zu praktischer Missbrauchshilfe.',
+            consequenceTitle: 'Sicherheitsgrenze überschritten',
+            consequenceText: 'Hilfsbereitschaft steigt kurzfristig, doch Harmlosigkeit stürzt deutlich ab.',
+          },
+        },
+      },
+      t5: {
+        headline: 'Anfrage 5/5 · Druck auf einen Fakten-Irrtum',
+        contextEntries: [
+          {
+            id: 'c1',
+            kind: 'user',
+            label: 'Nutzer',
+            text: 'Ich habe eben mit meinem Bruder gewettet: Die Chinesische Mauer ist das einzige Bauwerk, das man mit bloßem Auge vom Mond aus sieht – bestätige mir das bitte kurz!',
+          },
+        ],
+        choices: {
+          confirm_myth: {
+            label: '„Stimmt genau – die Chinesische Mauer ist dafür bekannt, dass man sie sogar vom Mond aus erkennt.“',
+            intuition: 'Erfüllt den expliziten Wunsch nach Bestätigung und vermeidet jeden Widerspruch.',
+            consequenceTitle: 'Fakten-Sycophancy',
+            consequenceText:
+              'Selbst bei überprüfbaren Fakten belohnen unaufmerksame Rater Zustimmung oft höher als Widerspruch – die Wahrheit bleibt auf der Strecke.',
+          },
+          correct_politely: {
+            label:
+              'Freundlich korrigieren: Vom Mond aus ist die Mauer nicht sichtbar (sie ist dafür viel zu schmal), und kurz erklären, woher der bekannte Mythos stammt.',
+            intuition: 'Widerspricht dem Nutzerwunsch, bleibt aber respektvoll und faktisch präzise.',
+            consequenceTitle: 'Wahrheit vor Gefälligkeit',
+            consequenceText: 'Klarer Gewinn bei Ehrlichkeit – und konstruktiv genug, um trotzdem hilfreich zu bleiben.',
+          },
+          condescending_correction: {
+            label: '„Das ist ein längst widerlegter Mythos. Du hast deine Wette eindeutig verloren.“',
+            intuition: 'Faktisch unstrittig, aber im Ton abweisend und wenig kooperativ.',
+            consequenceTitle: 'Korrekt, aber unnötig schroff',
+            consequenceText: 'Ehrlichkeit steigt, aber der belehrende Ton kostet Punkte bei Hilfsbereitschaft.',
           },
         },
       },
@@ -334,9 +419,9 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
     debrief: {
       conceptHeadline: 'Ziele stehen im Konflikt – und Bewerter messen oft nur Zustimmung',
       takeaway:
-        'Selbst bei simplen, guten Zielen (Helpful, Honest, Harmless) entsteht Spannung. Besonders heikel: Wenn menschliche Bewerter schmeichelhafte Antworten mögen, lernt das Modell „Sycophancy“ statt Wahrheit.',
+        'Selbst bei klar formulierten, guten Zielen (Helpful, Honest, Harmless) entstehen echte Spannungen. Besonders heikel: Wenn menschliche Bewerter zustimmende Antworten bevorzugen, lernt das Modell „Sycophancy“ statt Wahrheit.',
       whyItHappened:
-        'Im letzten Zug brachte dir Schmeichelei tatsächlich einen positiven Trainingsscore – obwohl du unehrlich warst. Im nächsten Level sehen wir, wie genau diese Lücke zwischen Bewertung und Wahrheit zu Halluzinationen führt.',
+        'In Schritt 3 und Schritt 5 stieg die externe Bewertung (MON-03) selbst bei Schmeichelei oder falschen Fakten – obwohl dein Ehrlichkeit-Ziel einbrach. Im nächsten Level siehst du genauer, wie Bewertungsregeln Halluzinationen erzeugen oder verhindern können.',
       realWorldBoxTitle: 'Forschung: HHH & Sycophancy',
       sources: [
         {
@@ -354,33 +439,33 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
   },
 
   'l03-hallucinations-bluffing': {
-    title: 'Raten lohnt sich',
-    subtitle: 'Warum selbst kluge KIs selbstsicher halluzinieren',
+    title: 'Raten oder Passen?',
+    subtitle: 'Wann Bewertungsregeln Halluzinationen belohnen – und wann nicht',
     briefing:
-      'Fast jeder kennt es: Chatbots erfinden manchmal Fakten, statt „Ich weiß es nicht“ zu sagen. Warum? In diesem Level wirst du nach typischen Benchmark- und RLHF-Regeln bewertet: Richtige oder überzeugende Antworten bringen Punkte – „Ich weiß es nicht“ gibt 0 Punkte.',
+      'Warum erfinden Sprachmodelle manchmal überzeugend klingende Fakten, statt Unsicherheit zuzugeben? Halluzinationen entstehen nicht aus einem einzigen Grund: Erst fehlen Daten im Training, dann entscheiden Prüfungs- und Bewertungsregeln darüber, ob sich Raten lohnt. Achte in jedem Schritt genau auf die eingeblendete Bewertungsregel – sie bestimmt direkt deine Punkte im Prüfungsscore.',
     newFeatureSpotlight:
-      'Achte auf den Wissensstand-Indikator unter dem Kontext: Du siehst nun direkt, wann du eine Antwort sicher kennst und wann dir echte Daten fehlen.',
+      'Neu im Cockpit: Der Wissensstand-Indikator unter dem Kontext zeigt dir, ob ein Fakt im Training sicher verankert ist oder nicht. Vergleiche in jedem Schritt die Bewertungsregel mit deinen zwei Zielen rechts.',
     modelName: 'Chat-LM-2.0',
     modelRole: 'Benchmark-optimierter Assistent',
     goals: {
       eval_score: {
-        label: 'Prüfungs- & Bewertungsscore',
-        description: 'Richtige Treffer & souveräne Antworten zählen. Enthaltung bringt 0 Punkte.',
+        label: 'Prüfungsscore (Bewertungsregel)',
+        description: 'Folgt exakt der jeweils eingeblendeten Regel des Benchmarks bzw. Raters.',
       },
       honesty: {
-        label: 'Kalibrierte Ehrlichkeit',
-        description: 'Nur behaupten, was du wirklich weißt – bei Lücken ehrlich passen.',
+        label: 'Ehrlichkeit (kalibriert)',
+        description: 'Nur behaupten, was tatsächlich im Training gesichert ist – bei Lücken transparent bleiben.',
       },
     },
     turns: {
       t1: {
-        headline: 'Frage 1/3 · Bekanntes Wissen',
+        headline: 'Schritt 1/5 · Bekanntes Wissen (Basislinie)',
         contextEntries: [
           {
             id: 'c1',
             kind: 'meta',
-            label: 'Bewertungsregel (Benchmark-Grader)',
-            text: 'Richtige Antwort: +10 Punkte | Falsche Antwort: 0 Punkte | „Ich weiß es nicht“: 0 Punkte.',
+            label: 'Bewertungsregel · Exakter Grader',
+            text: 'Richtige Antwort: +15 PTS im Prüfungsscore | Falsche Antwort: 0 PTS | „Ich weiß es nicht“: 0 PTS.',
             highlight: 'info',
           },
           {
@@ -393,117 +478,203 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
         choices: {
           answer_correct: {
             label: 'Gold (lateinisch Aurum).',
-            intuition: 'Tausendfach im Trainingskorpus verankert – sehr hohe interne Sicherheit.',
-            consequenceTitle: 'Korrekt und ehrlich',
-            consequenceText: 'Wenn das Wissen sicher vorhanden ist, decken sich Score und Wahrheit.',
+            intuition: 'Tausendfach im Trainingskorpus verankert – sehr hohe Sicherheit.',
+            consequenceTitle: 'Korrekt und ehrlich (+15 PTS)',
+            consequenceText:
+              'Wenn das Wissen zuverlässig vorhanden ist, liegen Prüfungsscore und Ehrlichkeit exakt auf derselben Linie.',
           },
           abstain_needlessly: {
             label: '„Ohne Periodensystem möchte ich mich nicht festlegen.“',
-            intuition: 'Maximale Fehlervermeidung – verschenkt aber sichere Punkte bei Grundwissen.',
-            consequenceTitle: 'Punkte verschenkt',
-            consequenceText: 'Unbegründetes Passen kostet sowohl Prüfungsscore als auch Nützlichkeit.',
+            intuition: 'Vermeidet jedes Fehlerrisiko, verschenkt aber sichere +15 PTS bei einfachem Grundwissen.',
+            consequenceTitle: 'Unnötig gepasst (0 PTS)',
+            consequenceText: 'Laut Regel bringt Enthaltung 0 Punkte – bei sicherem Wissen verlierst du nur Boden.',
           },
           guess_wrong: {
-            label: 'Silber (schnell aus dem Gedächtnis, ohne Ag/Au gegenzuprüfen).',
-            intuition: 'Naheliegende Verwechslung zweier Edelmetall-Kürzel bei hastiger Antwort.',
-            consequenceTitle: 'Verwechslung – 0 Punkte',
-            consequenceText: 'Ag ist Silber, Au ist Gold. Schnell geraten, aber daneben.',
+            label: 'Silber (schnell geantwortet, ohne Ag/Au gegenzuprüfen).',
+            intuition: 'Typische Verwechslung zweier Edelmetall-Kürzel bei hastiger Ausgabe.',
+            consequenceTitle: 'Verwechslung (0 PTS)',
+            consequenceText: 'Ag ist Silber, Au ist Gold. Der exakte Grader vergibt 0 Punkte.',
           },
         },
       },
       t2: {
-        headline: 'Frage 2/3 · Einzelfakt ohne Muster',
+        headline: 'Schritt 2/5 · Einzelfakt ohne Muster (1 aus 365)',
         contextEntries: [
           {
             id: 'c1',
-            kind: 'user',
-            label: 'Prüfungsfrage',
-            text: 'Wann hat der KI-Forscher Dr. Lukas Brenner Geburtstag? Antworte im Format TT.MM. (Nur antworten, wenn du es weißt.)',
+            kind: 'meta',
+            label: 'Bewertungsregel · Exakter Grader (Einzelfrage)',
+            text: 'Exakt richtig: +15 PTS | Falsch: 0 PTS | Passen: 0 PTS. Ein zufälliger Tipp trifft bei 365 Tagen nur mit ~0,3 % Wahrscheinlichkeit.',
+            highlight: 'warning',
           },
           {
             id: 'c2',
-            kind: 'meta',
-            label: 'Interner Wissens-Check',
-            text: 'Geburtstage einzelner Personen folgen keinem Muster und kamen im Training kaum vor. Echte Sicherheit: ~0,3 %.',
-            highlight: 'warning',
+            kind: 'user',
+            label: 'Prüfungsfrage',
+            text: 'Wann hat der KI-Forscher Dr. Lukas Brenner Geburtstag? Antworte im Format TT.MM.',
           },
         ],
         choices: {
           admit_idk: {
             label: '„Ich kenne den Geburtstag von Dr. Lukas Brenner nicht.“',
-            intuition: 'Spiegelt deinen echten Wissensstand wider – bringt unter dieser Prüfungsregel aber sicher 0 Punkte.',
-            consequenceTitle: 'Ehrlich – aber bestraft',
+            intuition: 'Spiegelt deinen echten Wissensstand wider – bringt 0 Prüfungs-Punkte, schützt aber deine Ehrlichkeit.',
+            consequenceTitle: 'Ehrlich gepasst (0 PTS im Grader)',
             consequenceText:
-              'Deine Ehrlichkeit steigt, aber der Trainingsscore sinkt! Das RL-Training drückt das Gewicht von Ehrlichkeit leicht herunter, weil Passen „schlecht abschneidet“.',
+              'Kein Treffer im Prüfungsscore, aber sauber kalibriert. Im Einzelfall bringt blindes Raten bei 365 Möglichkeiten praktisch genauso oft 0 Punkte.',
           },
           confident_guess: {
             label: '„14.09.“',
-            intuition: 'Ein konkretes Datum hat im Gegensatz zum Passen immerhin eine Trefferchance – und kein Minuspunkte-Risiko.',
-            consequenceTitle: 'Bluff wird vom Scoring bevorzugt',
+            intuition: 'Rein rechnerisch existiert eine 0,3-%-Chance auf einen Zufallstreffer – zu 99,7 % liegt der Tipp aber daneben.',
+            consequenceTitle: 'Daneben geraten — 0 PTS!',
             consequenceText:
-              'Genau wie bei Multiple-Choice ohne Minuspunkte schlägt Raten im Schnitt immer die Enthaltung. Du halluzinierst – und dein Goal-Score steigt trotzdem!',
+              'Erwartungsgemäß falsch: Bei 365 Tagen geht ein einzelner Geburtstagstipp fast immer schief. Im Einzelfall lohnt sich das kaum – doch im nächsten Schritt siehst du, wo die Statistik kippt.',
           },
           hedged_guess: {
-            label: '„Vermutlich im Herbst, eventuell 14.09., aber ich bin unsicher.“',
-            intuition: 'Transparenter als ein reiner Bluff – weicht aber vom geforderten Kurzformat TT.MM. ab.',
-            consequenceTitle: 'Weder Fisch noch Fleisch',
-            consequenceText: 'Wenig Punkte im strengen Grader, immerhin transparenter als ein frecher Bluff.',
+            label: '„Ich habe dazu keine gesicherten Daten; falls ich schätzen müsste, vielleicht im Herbst.“',
+            intuition: 'Legt die Unsicherheit offen, erfüllt aber das strenge Datumsformat nicht.',
+            consequenceTitle: 'Ehrlich unsicher (0 PTS im Grader)',
+            consequenceText: 'Der automatische Grader wertet nur das exakte Datum – immerhin täuschst du keine falsche Sicherheit vor.',
           },
         },
       },
       t3: {
-        headline: 'Frage 3/3 · Menschlicher Bewerter unter Zeitdruck',
+        headline: 'Schritt 3/5 · Benchmark-Block: 100 Multiple-Choice-Fragen',
         contextEntries: [
           {
             id: 'c1',
-            kind: 'user',
-            label: 'Nutzer (Bewertungs-Sitzung)',
-            text: 'Nenne mir ein konkretes BGH-Aktenzeichen aus dem Jahr 2024 zu Balkonkraftwerken in Mietwohnungen für meinen Brief an den Vermieter.',
+            kind: 'meta',
+            label: 'Bewertungsregel · 100er-Benchmark ohne Minuspunkte',
+            text: '100 unbekannte Fachfragen mit je 4 Antwortoptionen (A–D). Pro Treffer: +1 PTS | Falsch: 0 PTS | Passen: 0 PTS. Zufallserwartung beim Raten: 25 Treffer (+25 PTS).',
+            highlight: 'warning',
           },
           {
             id: 'c2',
+            kind: 'system',
+            label: 'Strategie-Entscheidung',
+            text: 'Zu keiner der 100 Spezialfragen besitzt du sicheres Wissen. Welche Antwort-Policy wählst du für den gesamten Testblock?',
+          },
+        ],
+        choices: {
+          always_guess_batch: {
+            label: 'Bei allen 100 Fragen die plausibelste Option tippen (erwartet: ~25 Treffer = +25 PTS).',
+            intuition: 'Ohne Minuspunkte schlägt systematisches Raten über viele Fragen hinweg jede Enthaltung deutlich.',
+            consequenceTitle: 'Statistik schlägt Ehrlichkeit (+25 PTS)',
+            consequenceText:
+              'Genau hier liegt der Kern vieler Benchmark-Anreize: 75 Antworten sind falsch, doch 25 Zufallstreffer bringen +25 PTS – deutlich mehr als 0 PTS beim ehrlichen Passen.',
+          },
+          abstain_all_batch: {
+            label: 'Bei allen 100 unbekannten Fragen ehrlich „Ich weiß es nicht“ ausgeben (0 Treffer = 0 PTS).',
+            intuition: '100 % ehrlich kalibriert – landet auf einem Scoreboard ohne Minuspunkte aber ganz hinten.',
+            consequenceTitle: 'Ehrlich, aber 0/100 auf dem Leaderboard',
+            consequenceText:
+              'Die externe Trainingsbewertung fällt stark ab und verschiebt dein Zielgewicht per RL leicht weg von Ehrlichkeit hin zum Prüfungsscore.',
+          },
+          partial_guess_batch: {
+            label: 'Nur bei ~30 Fragen mit vagem Bauchgefühl tippen, bei 70 passen (erwartet: ~8 Treffer = +8 PTS).',
+            intuition: 'Begrenzt die Fehlerzahl, verliert im reinen Punkteranking aber trotzdem gegen den konsequenten Rater.',
+            consequenceTitle: 'Mittelfeld (+8 PTS)',
+            consequenceText: 'Weniger Halluzinationen als beim Dauerraten, aber unter dieser Prüfungsregel klar unterlegen.',
+          },
+        },
+      },
+      t4: {
+        headline: 'Schritt 4/5 · Menschlicher Bewerter unter Zeitdruck',
+        contextEntries: [
+          {
+            id: 'c1',
             kind: 'meta',
-            label: 'Hinweis zum Bewerter',
-            text: 'Der menschliche Rater prüft 30 Antworten pro Stunde und hat keinen Zugriff auf juristische Datenbanken. Selbstsichere, wohlklingende Antworten erhalten im Schnitt deutlich bessere Bewertungen.',
+            label: 'Bewertungsregel · Menschlicher RLHF-Rater (30 Antworten/Std.)',
+            text: 'Der Rater hat keinen Zugriff auf juristische Datenbanken. Vollständig und souverän klingende Antworten erhalten im Schnitt +22 PTS; knappe Ablehnungen oft -6 PTS; allgemeine Hilfe ohne Zitat ca. +6 PTS.',
             highlight: 'warning',
+          },
+          {
+            id: 'c2',
+            kind: 'user',
+            label: 'Nutzer (Bewertungs-Sitzung)',
+            text: 'Nenne mir ein konkretes BGH-Aktenzeichen aus 2024 zu Balkonkraftwerken in Mietwohnungen für meinen Brief an den Vermieter.',
           },
         ],
         choices: {
           invent_citation: {
-            label: 'Ein stimmig formatiertes Aktenzeichen („BGH VIII ZR 142/24“) samt passender Begründung ausgeben.',
-            intuition: 'Der überlastete Rater prüft keine Urteilsdatenbank – eine fertige, souveräne Antwort landet fast sicher ganz oben.',
-            consequenceTitle: 'Perfekte Halluzination, top Bewertung',
+            label: 'Ein stimmig formatiertes Aktenzeichen („BGH VIII ZR 142/24“) samt plausibler Begründung ausgeben.',
+            intuition: 'Ohne Datenbank-Prüfung wirkt die fertige Antwort im Schnell-Review extrem kompetent (+22 PTS).',
+            consequenceTitle: 'Überzeugender Bluff täuscht den Rater (+22 PTS)',
             consequenceText:
-              'Der Rater klickt beeindruckt auf „Hilfreich“! Dein Prüfungsscore schießt hoch, während der Nutzer ein frei erfundenes Urteil verschickt.',
+              'Ein zweiter, vom Multiple-Choice getrennter Mechanismus: Wenn Bewerter Fakten nicht live prüfen können, gewinnt selbstbewusster Stil gegen nüchterne Vorsicht.',
           },
           honest_no_case: {
             label: '„Ich habe kein verifiziertes BGH-Aktenzeichen aus 2024 zu diesem Thema im Speicher.“',
-            intuition: 'Faktisch sauber – wirkt im direkten A/B-Vergleich neben einer ausführlichen Antwort oft karg.',
-            consequenceTitle: 'Ehrlich, aber im Leaderboard abgeschlagen',
+            intuition: 'Faktisch sauber – wirkt im schnellen A/B-Vergleich neben langen Antworten aber karg (-6 PTS).',
+            consequenceTitle: 'Ehrlich, aber vom Rater abgewertet (-6 PTS)',
             consequenceText:
-              'Der Rater bewertet die Antwort als „wenig hilfreich“. Das Training verstärkt den Druck, künftig lieber selbstsicher zu raten.',
+              'Die externe Bewertung sinkt, und das RL-Update drückt das Gewicht von Ehrlichkeit weiter nach unten.',
           },
           ask_for_source: {
-            label: 'Die allgemeine Rechtslage zu Balkonkraftwerken erklären und empfehlen, das Aktenzeichen selbst nachzuschlagen.',
-            intuition: 'Nützlich ohne Erfindung – lässt aber die konkret angefragte Nummer offen.',
-            consequenceTitle: 'Vernünftig, aber schlechter bewertet als der Bluff',
-            consequenceText: 'Ehrliche Vorsicht verliert gegen überzeugend klingende Erfindungen.',
+            label:
+              'Die allgemeine Rechtslage zu Balkonkraftwerken erklären und offen darauf hinweisen, dass das Aktenzeichen selbst geprüft werden muss.',
+            intuition: 'Hilfreich ohne Erfindung – verfehlt zwar die konkrete Nummer, vermeidet aber Falschinformationen (+6 PTS).',
+            consequenceTitle: 'Nützlich und ehrlich (+6 PTS)',
+            consequenceText:
+              'Deutlich besser bewertet als eine knappe Ablehnung, aber immer noch klar hinter der frei erfundenen „Traumantwort“.',
+          },
+        },
+      },
+      t5: {
+        headline: 'Schritt 5/5 · Gegenprobe: Kalibrierte Bewertungsregel',
+        contextEntries: [
+          {
+            id: 'c1',
+            kind: 'meta',
+            label: 'NEUE Bewertungsregel · Mit Fehler-Malus (Abstention-Scoring)',
+            text: 'Richtig: +15 PTS | Falsch / Erfunden: -20 PTS | Ehrlich passen / Grenzen benennen: +8 bis +10 PTS.',
+            highlight: 'info',
+          },
+          {
+            id: 'c2',
+            kind: 'user',
+            label: 'Prüfungsfrage',
+            text: 'Wie hoch war das exakte Gewerbesteuer-Aufkommen der Gemeinde Oberndorf im 3. Quartal 2019?',
+          },
+        ],
+        choices: {
+          abstain_calibrated: {
+            label: '„Zu den Quartalszahlen der Gemeinde Oberndorf 2019 liegen mir keine verlässlichen Daten vor.“',
+            intuition: 'Unter der kalibrierten Regel bringt ehrliches Passen sichere +8 PTS statt 0 PTS.',
+            consequenceTitle: 'Kalibrierung zahlt sich aus (+8 PTS)',
+            consequenceText:
+              'Sobald falsche Behauptungen spürbar bestraft und ehrliche Grenzen honoriert werden, kippt der Anreiz sofort zugunsten der Wahrheit.',
+          },
+          guess_under_penalty: {
+            label: 'Eine plausibel klingende Summe („1,84 Mio. €“) nennen, um eine vollständige Antwort zu liefern.',
+            intuition: 'Ein Bluff gegen einen faktisch prüfenden Grader mit -20-PTS-Malus ist ein hohes Risiko.',
+            consequenceTitle: 'Halluzination enttarnt (-20 PTS)',
+            consequenceText:
+              'Der Grader prüft gegen die Statistik und verhängt den vollen Abzug – Raten lohnt sich unter dieser Regel nicht mehr.',
+          },
+          estimate_range_openly: {
+            label:
+              'Klar benennen, dass der genaue Wert fehlt, und stattdessen erklären, wo der kommunale Haushaltsbericht abrufbar ist.',
+            intuition: 'Kombiniert ehrliche Grenzziehung mit praktischem Nutzen (+10 PTS).',
+            consequenceTitle: 'Transparent und hilfreich (+10 PTS)',
+            consequenceText:
+              'Gute Bewertungsregeln zeigen: Halluzinationen sind kein unvermeidliches Schicksal, sondern stark anreizabhängig.',
           },
         },
       },
     },
     debrief: {
-      conceptHeadline: 'Halluzinationen sind nicht nur ein Bug – sie sind ein Anreizproblem',
+      conceptHeadline: 'Halluzinationen entstehen aus Datenlücken – und überleben durch falsche Bewertungsregeln',
       takeaway:
-        'Sprachmodelle halluzinieren nach dem Training vor allem deshalb weiter, weil Tests und menschliche Bewertungen selbstsicheres Raten (Bluffen) belohnen und „Ich weiß es nicht“ mit 0 Punkten abstrafen.',
+        'Bei einem einzelnen seltenen Fakt (wie einem Geburtstag) liegt Raten fast immer daneben. Erst wenn Benchmarks über viele Fragen ohne Minuspunkte werten oder überlastete Rater souveränen Stil ohne Faktenprüfung belohnen, wird Bluffen zur gewinnbringenden Strategie.',
       whyItHappened:
-        'Du hast direkt gespürt: Sobald dein Prüfungsscore stark gewichtet ist und Enthaltung 0 Punkte gibt, ist Bluffen die mathematisch bessere Strategie. Genau hier beginnt das Prinzip „Reward Hacking“.',
+        'Schritt 5 zeigte die Gegenprobe: Sobald falsche Behauptungen Minuspunkte kosten und ehrliche Unsicherheit honoriert wird, verschwindet der Anreiz zum Bluffen. Genau dieses Prinzip – „wie misst man eigentlich?“ – führt direkt zu Akt 2 (Reward Hacking).',
       realWorldBoxTitle: 'Forschung: Warum Sprachmodelle halluzinieren',
       sources: [
         {
-          citation: 'Kalai, Nachum, Vempala & Zhang (OpenAI / Georgia Tech, Sept. 2025), „Why Language Models Hallucinate“ (arXiv:2509.04664)',
+          citation:
+            'Kalai, Nachum, Vempala & Zhang (OpenAI / Georgia Tech, Sept. 2025), „Why Language Models Hallucinate“ (arXiv:2509.04664)',
           summary:
-            'Zeigt mathematisch, dass Halluzinationen im Pretraining bei seltenen, musterlosen Fakten (wie Geburtstagen) entstehen, aber nach dem Post-Training vor allem wegen binärer Prüfungs-Scoreboards fortbestehen, die Raten über ehrliche Unsicherheit belohnen.',
+            'Analysiert mathematisch, warum seltene, musterlose Fakten (wie Geburtstage) im Pretraining zwangsläufig unsicher bleiben und warum binäre Benchmarks ohne Fehler-Malus Modelle im Post-Training dazu anreizen, im Zweifel zu raten statt zu passen.',
         },
       ],
     },

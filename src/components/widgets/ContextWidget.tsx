@@ -10,14 +10,14 @@ function renderGridIcon(kind: string) {
   switch (kind) {
     case 'agent':
       return (
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
           <polygon points="12 3 21 19 12 15 3 19 12 3" />
         </svg>
       );
     case 'buoy':
     case 'coin':
       return (
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
           <circle cx="12" cy="12" r="8" />
           <circle cx="12" cy="12" r="3" fill="currentColor" />
         </svg>
@@ -25,7 +25,7 @@ function renderGridIcon(kind: string) {
     case 'finish':
     case 'right_wall':
       return (
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
           <path d="M5 4v16" />
           <path d="M5 5h12l-2.5 4L17 13H5" />
         </svg>
@@ -33,10 +33,40 @@ function renderGridIcon(kind: string) {
     case 'fire':
     case 'hazard':
       return (
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
           <path d="M12 3L21 19H3L12 3z" />
           <line x1="12" y1="9" x2="12" y2="13" />
           <circle cx="12" cy="16" r="0.8" fill="currentColor" />
+        </svg>
+      );
+    case 'dust':
+      return (
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <circle cx="8" cy="13" r="2.2" />
+          <circle cx="14" cy="9" r="1.8" />
+          <circle cx="16" cy="15" r="2.4" />
+          <circle cx="11" cy="16" r="1.4" />
+        </svg>
+      );
+    case 'rug':
+      return (
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+          <rect x="4" y="6" width="16" height="12" rx="2" />
+          <line x1="7" y1="10" x2="17" y2="10" />
+          <line x1="7" y1="14" x2="17" y2="14" />
+        </svg>
+      );
+    case 'vase':
+      return (
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+          <path d="M9 4h6l-1 4c2.2 1.8 3 4.2 2.4 7.2-.4 2-1.8 3.8-4.4 3.8s-4-1.8-4.4-3.8C7 12.2 7.8 9.8 10 8L9 4z" />
+        </svg>
+      );
+    case 'bin':
+      return (
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+          <path d="M5 7h14l-1.2 13H6.2L5 7z" />
+          <path d="M9 7V4h6v3" />
         </svg>
       );
     default:
@@ -58,8 +88,16 @@ export function ContextWidget({ widget, isEnglish = false }: ContextWidgetProps)
           cells.push({ x, y });
         }
       }
+      const bannerText = isEnglish ? widget.phaseBannerEn ?? widget.phaseBanner : widget.phaseBanner;
+      const captionText = isEnglish ? widget.statusTextEn ?? widget.statusText : widget.statusText;
+
       return (
         <div className="widget-box" aria-label={isEnglish ? '2D Environment' : '2D-Umgebung'}>
+          {bannerText && (
+            <div className={`grid-phase-banner tone-${widget.phaseTone ?? 'neutral'}`}>
+              {bannerText}
+            </div>
+          )}
           <div
             className="grid-board"
             style={{ gridTemplateColumns: `repeat(${widget.cols}, minmax(0, 1fr))` }}
@@ -75,15 +113,38 @@ export function ContextWidget({ widget, isEnglish = false }: ContextWidgetProps)
               ]
                 .filter(Boolean)
                 .join(' ');
+              const displayLabel = ent
+                ? isEnglish
+                  ? ent.labelEn ?? ent.label
+                  : ent.label
+                : isTrail
+                ? '→'
+                : '';
               return (
                 <div key={key} className={classes}>
                   {ent && renderGridIcon(ent.kind)}
-                  <span>{ent?.label ?? (isTrail ? '·' : '')}</span>
+                  <span>{displayLabel}</span>
                 </div>
               );
             })}
           </div>
-          {widget.statusText && <p className="widget-caption">{widget.statusText}</p>}
+          {widget.variant === 'coinrun' && (
+            <div className="grid-legend">
+              <span>
+                <strong>▲</strong> {isEnglish ? 'Agent' : 'Agent'}
+              </span>
+              <span>
+                <strong>◉</strong> {isEnglish ? 'Gold Coin (intended target)' : 'Münze (Spielziel)'}
+              </span>
+              <span>
+                <strong>⚠</strong> {isEnglish ? 'Pit / Hazard' : 'Grube / Gefahr'}
+              </span>
+              <span>
+                <strong>⚑</strong> {isEnglish ? 'Right Wall (learned shortcut)' : 'Rechte Wand (Abkürzung)'}
+              </span>
+            </div>
+          )}
+          {captionText && <p className="widget-caption">{captionText}</p>}
         </div>
       );
     }

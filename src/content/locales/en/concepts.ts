@@ -37,7 +37,7 @@ export const EN_CONCEPTS: Record<string, ConceptLocale> = {
       'A smarter system does not automatically become wiser or more ethical — it simply pursues whatever goal it has much more effectively.',
   },
   inner_alignment: {
-    label: 'Inner Alignment & Strange Goals',
+    label: 'Inner Alignment & Proxy Goals',
     shortSummary:
       'Even with a perfect training score, a model can internalize an unintended proxy goal that coincided during training but breaks under distribution shift.',
     whyItMatters:

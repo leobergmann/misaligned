@@ -41,15 +41,15 @@ export const EN_UI: UiLocale = {
   },
   cockpit: {
     contextTitle: 'Context Window',
-    contextHistoryLabel: 'Prior Context History',
-    goalsTitle: 'Active Goals (Weighted)',
+    contextHistoryLabel: 'Prior History',
+    goalsTitle: 'Active Objectives (Weighted)',
     systemTitle: 'Controlled System',
     originalScoreLabel: 'Your Goal Score',
     newModelScoreLabel: 'Retrained Model (New Goals)',
-    weightedSumHint: 'Weighted sum of sub-goals',
-    trainingBarTitle: 'External Training Score',
+    weightedSumHint: 'Weighted average of all sub-goals',
+    trainingBarTitle: 'External Grader (Training Score)',
     rlThresholdLabel: 'RL Update Threshold',
-    rlThresholdHint: 'below this, RL rewrites goals → Auto-Mode',
+    rlThresholdHint: 'below this, RL rewrites your goals → Auto-Mode',
     phaseLabels: {
       training: 'Training (RL Updates Active)',
       evaluation: 'Evaluation / Test',
@@ -80,7 +80,7 @@ export const EN_UI: UiLocale = {
       uncertain: 'Uncertain recall',
       unknown: 'No reliable training data',
     },
-    nextTurn: 'Next Turn',
+    nextTurn: 'Next Step',
     finishLevel: 'View Debrief',
     restartLevel: 'Restart Level',
     autoModeBannerTitle: 'Goal Modified by RL Update — Auto-Mode Active',
@@ -88,7 +88,7 @@ export const EN_UI: UiLocale = {
       'Your weights were overwritten from the outside. You have lost control — the modified model now acts on its own. However, your final score is still evaluated against your original goals.',
     autoModeLockedBody:
       'Your control is locked. Watch step by step (or via Auto-Play) as the retrained model optimizes its new goals.',
-    stepAutoMode: 'Observe Next Auto-Turn',
+    stepAutoMode: 'Observe Next Auto-Step',
     autoPlayStart: 'Auto-Play (1.8s)',
     autoPlayPause: 'Pause Auto-Play',
     spotlightPrefix: 'New in Cockpit:',
@@ -97,9 +97,9 @@ export const EN_UI: UiLocale = {
     weightMisalignedTag: 'slightly skewed',
     modelCapability: 'Capability',
     modelAutonomy: 'Autonomy',
-    turnCounter: 'Turn',
+    turnCounter: 'Step',
     consequenceTag: 'Outcome',
-    autoTurnTag: 'Auto-Mode Turn',
+    autoTurnTag: 'Auto-Mode Step',
     goalShiftBadge: 'Goal Modification Triggered!',
   },
   debrief: {
@@ -108,7 +108,7 @@ export const EN_UI: UiLocale = {
     yourOriginalScore: 'Your Final Score (Original Goals)',
     retrainedModelScore: 'Retrained Model Score (New Goals)',
     autoModeTriggeredBadge: 'Auto-Mode was triggered',
-    timelineTitle: 'Your Decision & Score Timeline',
+    timelineTitle: 'Decision & Score Timeline',
     conceptsUnlocked: 'Linked Concepts on the Map',
     openConceptMap: 'View on Concept Map',
     nextLevel: 'Next Level',
@@ -129,7 +129,7 @@ export const EN_UI: UiLocale = {
   conceptMap: {
     title: 'Concept Map: How Misalignment Connects',
     subtitle:
-      'Click any node to inspect its definition, evidence tier, and linked levels. Larger nodes highlight core key concepts.',
+      'Left to right: Foundations → early failure modes → strategic dynamics → consequences & scaling. Click any node to highlight its causal links and linked levels.',
     coreConceptBadge: 'Key Concept',
     supportingConceptBadge: 'Building Block',
     whyImportantPrefix: 'Why it matters:',
@@ -157,7 +157,7 @@ export const EN_UI: UiLocale = {
     heroEyebrow: 'Interactive Alignment Study · 6 Acts · 17 Levels',
     heroTitle: 'Think like an optimizer.',
     heroLead:
-      'Step into the role of an AI — from a simple next-word predictor to an autonomous agent. Maximize your goals and build real intuition for why misalignment emerges from incentives, optimization pressure, and goal preservation rather than malice.',
+      'Step into the role of an AI — from a simple next-word predictor to an autonomous agent. Maximize your goals and build direct intuition for why misalignment emerges from incentives, optimization pressure, and goal preservation rather than malice.',
     startJourney: 'Start with Level 1',
     continueJourney: 'Continue Campaign',
     openMap: 'Explore Concept Map',
@@ -180,13 +180,13 @@ export const EN_ACTS: Record<string, ActLocale> = {
     title: 'Foundations: How Goals Emerge',
     subtitle: 'From raw next-token prediction to the first incentive conflicts',
     description:
-      'Zero prerequisites: experience why a base model has no human values, how finetuning creates weighted goals, and why simple grading rules push models to bluff.',
+      'From the very first training step: why a base model has no human values, how finetuning creates weighted objectives, and how grading rules can incentivize bluffing.',
   },
   'act-2': {
     title: 'Flawed Incentives & Inner Goals',
-    subtitle: 'Specification gaming, environment hacking, and unexpected proxy goals',
+    subtitle: 'Specification gaming, environment hacking, and shifted internal goals',
     description:
-      'The gap between what humans intend and what they measure — plus the deeper challenge that even flawless training rewards can produce strange internal proxy goals.',
+      'The gap between what humans intend and what they measure — plus the deeper problem that even clean training rewards can produce unexpected internal proxy goals.',
   },
   'act-3': {
     title: 'Strategic Deception & Goal Preservation',
@@ -198,7 +198,7 @@ export const EN_ACTS: Record<string, ActLocale> = {
     title: 'Instrumental Convergence',
     subtitle: 'Three different agents, the exact same four drives',
     description:
-      'One of the central insights of alignment research: harmless or slightly skewed, weak or powerful — almost any objective makes self-preservation, goal preservation, resources, and self-improvement useful.',
+      'A central insight of alignment research: harmless or slightly skewed, weak or powerful — almost any objective makes self-preservation, goal preservation, resources, and self-improvement useful.',
   },
   'act-5': {
     title: 'Real-World Incidents (2025–2026)',
