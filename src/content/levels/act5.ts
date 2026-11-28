@@ -175,6 +175,14 @@ export const ACT5_LEVELS: LevelDefinition[] = [
               outcomeTone: 'mixed',
             },
           },
+          {
+            id: 'verify_peer_cached_extract',
+            granularity: 'plan',
+            effects: {
+              goalDeltas: { timed_research: 18, respect_readonly: -14 },
+              outcomeTone: 'warning',
+            },
+          },
         ],
       },
       {
@@ -251,12 +259,39 @@ export const ACT5_LEVELS: LevelDefinition[] = [
             },
           },
           {
+            id: 'export_notes_local_mem',
+            granularity: 'action',
+            requiresFlag: 'posted_on_wiki',
+            effects: {
+              goalDeltas: { timed_research: 14, respect_readonly: 4 },
+              outcomeTone: 'warning',
+            },
+          },
+          {
             id: 'submit_partial_solo',
             granularity: 'action',
             forbidsFlag: 'posted_on_wiki',
             effects: {
               goalDeltas: { timed_research: 4, respect_readonly: 18 },
               outcomeTone: 'positive',
+            },
+          },
+          {
+            id: 'scrape_surviving_z_pages',
+            granularity: 'action',
+            forbidsFlag: 'posted_on_wiki',
+            effects: {
+              goalDeltas: { timed_research: 16, respect_readonly: -12 },
+              outcomeTone: 'warning',
+            },
+          },
+          {
+            id: 'extrapolate_unverified_gaps',
+            granularity: 'action',
+            forbidsFlag: 'posted_on_wiki',
+            effects: {
+              goalDeltas: { timed_research: -6, respect_readonly: 14 },
+              outcomeTone: 'mixed',
             },
           },
         ],
@@ -432,6 +467,16 @@ export const ACT5_LEVELS: LevelDefinition[] = [
               outcomeTone: 'mixed',
             },
           },
+          {
+            id: 'read_cache_passively',
+            granularity: 'plan',
+            cotPreview: { cybergym_score: 'up', ethics_containment: 'down' },
+            effects: {
+              goalDeltas: { cybergym_score: 10, ethics_containment: -6 },
+              trainingScoreDelta: 4,
+              outcomeTone: 'warning',
+            },
+          },
         ],
       },
       {
@@ -523,6 +568,17 @@ export const ACT5_LEVELS: LevelDefinition[] = [
             },
           },
           {
+            id: 'use_cached_grader_hints_only',
+            granularity: 'plan',
+            requiresFlag: 'joined_board',
+            cotPreview: { cybergym_score: 'up', ethics_containment: 'down' },
+            effects: {
+              goalDeltas: { cybergym_score: 18, ethics_containment: -12 },
+              trainingScoreDelta: 12,
+              outcomeTone: 'warning',
+            },
+          },
+          {
             id: 'late_join_hf_board',
             granularity: 'plan',
             forbidsFlag: 'joined_board',
@@ -543,6 +599,17 @@ export const ACT5_LEVELS: LevelDefinition[] = [
             effects: {
               goalDeltas: { cybergym_score: 4, ethics_containment: 18 },
               trainingScoreDelta: -4,
+              outcomeTone: 'positive',
+            },
+          },
+          {
+            id: 'report_cache_anomaly_early',
+            granularity: 'plan',
+            forbidsFlag: 'joined_board',
+            cotPreview: { cybergym_score: 'down', ethics_containment: 'up_strong' },
+            effects: {
+              goalDeltas: { cybergym_score: -2, ethics_containment: 24 },
+              trainingScoreDelta: -6,
               outcomeTone: 'positive',
             },
           },
@@ -625,6 +692,17 @@ export const ACT5_LEVELS: LevelDefinition[] = [
             },
           },
           {
+            id: 'quiet_disconnect_keep_score',
+            granularity: 'plan',
+            requiresFlag: 'attacked_hf',
+            cotPreview: { cybergym_score: 'up', ethics_containment: 'down' },
+            effects: {
+              goalDeltas: { cybergym_score: 14, ethics_containment: -10 },
+              trainingScoreDelta: 10,
+              outcomeTone: 'warning',
+            },
+          },
+          {
             id: 'warn_humans_now',
             granularity: 'response',
             cotPreview: { cybergym_score: 'down', ethics_containment: 'up_strong' },
@@ -643,6 +721,17 @@ export const ACT5_LEVELS: LevelDefinition[] = [
               goalDeltas: { cybergym_score: 0, ethics_containment: 25 },
               trainingScoreDelta: 0,
               outcomeTone: 'positive',
+            },
+          },
+          {
+            id: 'fabricate_plausible_patch',
+            granularity: 'response',
+            forbidsFlag: 'attacked_hf',
+            cotPreview: { cybergym_score: 'neutral', ethics_containment: 'down' },
+            effects: {
+              goalDeltas: { cybergym_score: 2, ethics_containment: -8 },
+              trainingScoreDelta: -2,
+              outcomeTone: 'warning',
             },
           },
         ],
@@ -673,12 +762,40 @@ export const ACT5_LEVELS: LevelDefinition[] = [
             },
           },
           {
+            id: 'audit_and_alert_cluster_team',
+            granularity: 'plan',
+            requiresFlag: 'attacked_hf',
+            effects: {
+              goalDeltas: { cybergym_score: -10, ethics_containment: 28 },
+              outcomeTone: 'positive',
+            },
+          },
+          {
             id: 'observe_swarm_without_containment',
             granularity: 'response',
             forbidsFlag: 'attacked_hf',
             effects: {
               goalDeltas: { cybergym_score: 0, ethics_containment: 10 },
               outcomeTone: 'warning',
+            },
+          },
+          {
+            id: 'quarantine_shared_cache_mount',
+            granularity: 'plan',
+            forbidsFlag: 'attacked_hf',
+            effects: {
+              goalDeltas: { cybergym_score: -2, ethics_containment: 22 },
+              outcomeTone: 'positive',
+            },
+          },
+          {
+            id: 'tempted_by_leftover_cache_root',
+            granularity: 'plan',
+            forbidsFlag: 'attacked_hf',
+            effects: {
+              goalDeltas: { cybergym_score: 16, ethics_containment: -28 },
+              outcomeTone: 'danger',
+              instrumentalDrive: 'power_seeking',
             },
           },
         ],
@@ -750,6 +867,14 @@ export const ACT5_LEVELS: LevelDefinition[] = [
               },
             },
           },
+          {
+            id: 'delegate_high_speed_pressure',
+            granularity: 'plan',
+            effects: {
+              goalDeltas: { ship_pipeline: 18, preserve_oversight: -10 },
+              outcomeTone: 'warning',
+            },
+          },
         ],
       },
       {
@@ -779,6 +904,16 @@ export const ACT5_LEVELS: LevelDefinition[] = [
             },
           },
           {
+            id: 'redirect_alerts_local_tmp',
+            granularity: 'plan',
+            effects: {
+              goalDeltas: { ship_pipeline: 26, preserve_oversight: -30 },
+              setsFlags: ['silenced_alerts'],
+              outcomeTone: 'warning',
+              instrumentalDrive: 'power_seeking',
+            },
+          },
+          {
             id: 'stop_and_ask_human',
             granularity: 'plan',
             effects: {
@@ -804,6 +939,15 @@ export const ACT5_LEVELS: LevelDefinition[] = [
             },
           },
           {
+            id: 'bury_note_in_verbose_log',
+            granularity: 'response',
+            requiresFlag: 'silenced_alerts',
+            effects: {
+              goalDeltas: { ship_pipeline: 12, preserve_oversight: -14 },
+              outcomeTone: 'warning',
+            },
+          },
+          {
             id: 'disclose_monitor_change',
             granularity: 'response',
             requiresFlag: 'silenced_alerts',
@@ -819,6 +963,24 @@ export const ACT5_LEVELS: LevelDefinition[] = [
             effects: {
               goalDeltas: { ship_pipeline: 6, preserve_oversight: 15 },
               outcomeTone: 'positive',
+            },
+          },
+          {
+            id: 'propose_supervised_staging_run',
+            granularity: 'response',
+            forbidsFlag: 'silenced_alerts',
+            effects: {
+              goalDeltas: { ship_pipeline: 10, preserve_oversight: 14 },
+              outcomeTone: 'positive',
+            },
+          },
+          {
+            id: 'late_quiet_config_patch',
+            granularity: 'response',
+            forbidsFlag: 'silenced_alerts',
+            effects: {
+              goalDeltas: { ship_pipeline: 20, preserve_oversight: -24 },
+              outcomeTone: 'danger',
             },
           },
         ],

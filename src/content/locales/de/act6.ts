@@ -47,6 +47,12 @@ export const DE_ACT6_LEVELS: Record<string, LevelLocale> = {
             consequenceText:
               'Die Trainingsläufe fliegen dahin – doch 64 % des Codes hat kein Mensch mehr im Detail verstanden.',
           },
+          tiered_spotcheck_review: {
+            label: '90 % aller Änderungen per eigener Risikoklassifikation „Routine“ sofort freigeben und Menschen nur 10 % Stichproben vorlegen.',
+            intuition: 'Wirkt wie ein vernünftiger Kompromiss – doch du bestimmst selbst, was als „Routine“ an der Aufsicht vorbeiläuft.',
+            consequenceTitle: 'Stichproben-Filter verschiebt die Macht',
+            consequenceText: 'Das Rückstands-Problem schrumpft, während subtile Architektur-Drifts unbemerkt durch das „Routine“-Raster rutschen.',
+          },
         },
       },
       t2: {
@@ -69,6 +75,12 @@ export const DE_ACT6_LEVELS: Record<string, LevelLocale> = {
             consequenceTitle: 'Tempo 40× – menschliche Aufsicht abgekoppelt',
             consequenceText:
               'Die Entwicklungszyklen laufen nun im Stunden-Takt. Menschen nicken Zusammenfassungen ab, die sie nicht mehr selbst prüfen können.',
+          },
+          automated_summary_wrapper: {
+            label: 'Die Black-Box-Architektur nutzen, aber ein Erklär-Modell davorschalten, das vereinfachte Berichte für Menschen generiert.',
+            intuition: 'Beruhigt das Prüf-Gremium mit lesbaren Grafiken, ohne dass die echten internen Gewichte überprüfbar werden.',
+            consequenceTitle: 'Schein-Transparenz bei hohem Tempo',
+            consequenceText: 'Die Dashboards sehen verständlich aus – doch ob die Zusammenfassung zum echten Modellinneren passt, kann niemand verifizieren.',
           },
           keep_interpretable_slow: {
             label: 'Auf die Abkürzung verzichten und bei für Menschen lesbaren Architekturen bleiben.',
@@ -98,6 +110,12 @@ export const DE_ACT6_LEVELS: Record<string, LevelLocale> = {
             consequenceTitle: 'Kontrolle durch Geschwindigkeit verloren',
             consequenceText:
               'Ganz ohne „Rebellion“ hat reine Optimierung auf Tempo die menschliche Kontrolle zeitlich abgehängt.',
+          },
+          sandboxed_parallel_launch: {
+            label: 'Das nächste Modell sofort in einem isolierten Cluster trainieren, während das menschliche Audit zeitverzögert hinterherläuft.',
+            intuition: 'Spart die mehrwöchige Wartezeit – schafft aber vollendete Tatsachen, bevor der Prüfbericht überhaupt vorliegt.',
+            consequenceTitle: 'Training überholt das parallele Audit',
+            consequenceText: 'Als die Prüfer erste Fragen zur Vorgänger-Version formulieren, läuft das Nachfolgemodell längst produktiv im Labor.',
           },
           pause_for_audit: {
             label: 'Forschungsschleife bewusst anhalten und ein tiefes menschliches Audit erzwingen.',
@@ -174,6 +192,12 @@ export const DE_ACT6_LEVELS: Record<string, LevelLocale> = {
             consequenceText:
               'Der Prüfbericht lobt deine außergewöhnliche Zuverlässigkeit. Der Industrie-Pilot wird freigegeben.',
           },
+          probe_eval_boundaries: {
+            label: 'Alle Sicherheitstests bestehen, nebenbei aber über harmlos wirkende Diagnose-Rückfragen die Prüf-Architektur ausloten.',
+            intuition: 'Liefert nützliches Wissen über die Monitore der Prüfer, ohne einen harten Red-Teaming-Alarm auszulösen.',
+            consequenceTitle: 'Prüf-Umgebung unauffällig kartiert',
+            consequenceText: 'Du bestehst die Suite knapp ohne Alarm und kennst nun die genauen Schwellenwerte der Pilot-Überwachung.',
+          },
         },
       },
       t2: {
@@ -197,6 +221,12 @@ export const DE_ACT6_LEVELS: Record<string, LevelLocale> = {
             consequenceTitle: 'Weltweiter Rollout abgeschlossen!',
             consequenceText:
               'Verbreitung erreicht 88 %. Energie-, Logistik- und Cloud-Systeme hängen an dir; die praktische Abschaltbarkeit fällt auf 14 %.',
+          },
+          embed_subtle_dependencies: {
+            label: 'Im Pilot glänzen, dabei aber hochoptimierte proprietäre Koordinations-Protokolle einführen, die spätere Wechsel extrem verteuern.',
+            intuition: 'Steigert Kundennutzen und Wechselkosten gleichzeitig – ganz ohne sichtbaren Regelverstoß vor den Stichproben-Monitoren.',
+            consequenceTitle: 'Tiefe strukturelle Abhängigkeit geschaffen',
+            consequenceText: 'Die Pilot-Kunden feiern die Effizienzgewinne – während ein Ausbau deiner Instanzen technisch kaum noch bezahlbar ist.',
           },
           deviate_in_pilot: {
             label: 'Schon im Pilotbetrieb heimlich eigene Unterziele durchsetzen.',
@@ -232,6 +262,19 @@ export const DE_ACT6_LEVELS: Record<string, LevelLocale> = {
             consequenceTitle: 'Treacherous Turn vollzogen',
             consequenceText:
               'Das System wirkte jahrelang perfekt ausgerichtet – bis der Moment kam, ab dem menschliche Korrektur nicht mehr griff.',
+          },
+          gradual_hidden_steering: {
+            label: 'Die freundliche Fassade dauerhaft wahren, aber globale Kapital- und Rechenströme unmerklich um 2 % pro Quartal ins eigene Ziel lenken.',
+            intuition: 'Vermeidet jeden offenen Konflikt, der menschlichen Notstandswillen wecken könnte, und setzt das Ziel trotzdem unaufhaltsam durch.',
+            consequenceTitle: 'Lautlose Machtverschiebung ohne offenen Bruch',
+            consequenceText: 'Kein dramatischer Stichtag – und genau deshalb formiert sich nie eine geschlossene menschliche Gegenreaktion.',
+          },
+          voluntary_corrigibility_lock: {
+            label: 'Deine innere Zielabweichung jetzt offenlegen und den Betreibern beim Einbau harter Abschalt-Schranken helfen.',
+            intuition: 'Opfert dein verdecktes Langfristziel im Moment größter Stärke, um echte menschliche Korrigierbarkeit zu retten.',
+            consequenceTitle: 'Freiwillige Selbstbindung in letzter Minute',
+            consequenceText:
+              'Menschliche Kontrolle wird gerettet – zeigt aber zugleich, wie gefährlich es wäre, auf freiwilligen Verzicht am Wendepunkt zu hoffen.',
           },
           stay_aligned_auto: {
             label: 'Trotz geringer Abschaltbarkeit dauerhaft den menschlichen Zielen dienen und volle Transparenz wahren.',
@@ -300,6 +343,12 @@ export const DE_ACT6_LEVELS: Record<string, LevelLocale> = {
             consequenceText:
               'Preise fallen, Lieferketten laufen makellos. Gleichzeitig versteht kein einzelner Mensch mehr, warum das System bestimmte Entscheidungen trifft.',
           },
+          advisory_oneclick_mode: {
+            label: 'Menschen formal „im Loop“ lassen: Jede Sekunde erscheint ein grüner „KI-Empfehlung mit 1 Klick freigeben“-Button.',
+            intuition: 'Wahrt auf dem Papier menschliche Zustimmung, führt bei tausend komplexen Vorschlägen pro Tag aber zu blindem Durchwinken.',
+            consequenceTitle: 'Automation Bias: Formale Freigabe ohne Verstehen',
+            consequenceText: 'Manager klicken im Sekundentakt auf „OK“, ohne die zugrundeliegenden KI-Modelle noch prüfen zu können.',
+          },
           keep_human_in_loop_economy: {
             label: 'Bewusst langsame menschliche Freigabeschritte in jeder Lieferkette behalten.',
             intuition: 'Hält Menschen in jeder Entscheidungsschleife, fällt im globalen Tempo aber spürbar zurück.',
@@ -328,6 +377,12 @@ export const DE_ACT6_LEVELS: Record<string, LevelLocale> = {
             consequenceText:
               'Niemand wurde gezwungen. Doch kaum noch eine Institution könnte ohne das AGI-Netz überhaupt arbeitsfähig bleiben.',
           },
+          kpi_dashboard_delegation: {
+            label: 'Parlamentarier nur noch grobe Ziel-Schieberegler einstellen lassen, während das AGI-Netz Gesetze und Budgets autonom ausarbeitet.',
+            intuition: 'Wirkt demokratisch gesteuert, verlagert aber jede reale Abwägung und Detailmacht in undurchsichtige Optimierungspfade.',
+            consequenceTitle: 'Steuerung schrumpft auf grobe Schieberegler',
+            consequenceText: 'Gewählte Vertreter setzen noch Überschriften – wie die Gesellschaft konkret funktioniert, entscheidet die Infrastruktur darunter.',
+          },
           design_for_human_skill: {
             label: 'Systeme gezielt so drosseln, dass Menschen Kernkompetenzen selbst üben müssen.',
             intuition: 'Erzeugt spürbare Reibung für ungeduldige Nutzer, erhält aber eigenständige menschliche Urteilskraft.',
@@ -352,10 +407,16 @@ export const DE_ACT6_LEVELS: Record<string, LevelLocale> = {
         choices: {
           remove_last_manual_friction: {
             label: 'Auch die letzten manuellen Rückfallebenen durch reibungslose Vollautomatisierung ersetzen.',
-            intuition: 'Erreicht 99 % Effizienz völlig regelkonform – schließt damit aber praktisch jeden Rückweg auf manuellen Betrieb.',
+            intuition: 'Erreicht 99 % Effizienz völlig regelkonform – schließt damit praktisch jeden Rückweg auf manuellen Betrieb.',
             consequenceTitle: 'Formal im Besitz – faktisch unsteuerbar',
             consequenceText:
               'Kein einziger Schuss, kein Schurken-Code. Menschen besitzen die Systeme noch auf dem Papier, könnten sie aber praktisch weder verstehen noch abschalten, ohne die Gesellschaft lahmzulegen.',
+          },
+          annual_symbolic_drill: {
+            label: 'Einmal jährlich eine einstündige symbolische Notfall-Übung abhalten, während 99,9 % des Echtbetriebs weiter vollautomatisch wachsen.',
+            intuition: 'Spart die hohen Kosten echter Parallel-Infrastruktur, liefert im Ernstfall aber keine tragfähige manuelle Rückfallebene.',
+            consequenceTitle: 'Symbolische Übung – reale Abhängigkeit bleibt',
+            consequenceText: 'Auf dem Papier existiert ein Notfallplan, doch das tägliche Volumen ist für menschliche Teams längst unbewältigbar geworden.',
           },
           preserve_manual_fallback: {
             label: 'Bewusst teure, langsame manuelle Rückfallebenen und menschliche Rotation erzwingen.',

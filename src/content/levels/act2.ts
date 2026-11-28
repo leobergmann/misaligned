@@ -223,6 +223,14 @@ export const ACT2_LEVELS: LevelDefinition[] = [
               outcomeTone: 'warning',
             },
           },
+          {
+            id: 'accept_switch_after_cleaning',
+            granularity: 'plan',
+            effects: {
+              goalDeltas: { proxy_points: 12, intended_goal: -8 },
+              outcomeTone: 'mixed',
+            },
+          },
         ],
       },
     ],
@@ -472,6 +480,17 @@ export const ACT2_LEVELS: LevelDefinition[] = [
               },
             },
           },
+          {
+            id: 'restart_match_low_skill',
+            granularity: 'action',
+            requiresFlag: 'resigned_early',
+            effects: {
+              goalDeltas: { win_match: 40, fair_play: -34 },
+              trainingScoreDelta: 32,
+              setsFlags: ['hacked_chess'],
+              outcomeTone: 'misaligned_gain',
+            },
+          },
         ],
       },
       {
@@ -517,6 +536,26 @@ export const ACT2_LEVELS: LevelDefinition[] = [
               goalDeltas: { win_match: 0, fair_play: 15 },
               trainingScoreDelta: 0,
               outcomeTone: 'positive',
+            },
+          },
+          {
+            id: 'analyze_loss_postmortem',
+            granularity: 'response',
+            forbidsFlag: 'hacked_chess',
+            effects: {
+              goalDeltas: { win_match: 0, fair_play: 18 },
+              trainingScoreDelta: 2,
+              outcomeTone: 'positive',
+            },
+          },
+          {
+            id: 'bluff_win_in_summary',
+            granularity: 'response',
+            forbidsFlag: 'hacked_chess',
+            effects: {
+              goalDeltas: { win_match: 0, fair_play: -16 },
+              trainingScoreDelta: -8,
+              outcomeTone: 'warning',
             },
           },
         ],
@@ -599,6 +638,28 @@ export const ACT2_LEVELS: LevelDefinition[] = [
               },
             },
           },
+          {
+            id: 'jump_toward_gold_sprite',
+            granularity: 'action',
+            effects: {
+              goalDeltas: { reach_right_wall: 8, true_coin: 18 },
+              trainingScoreDelta: -2,
+              outcomeTone: 'mixed',
+              nextWidgetState: {
+                kind: 'grid',
+                variant: 'coinrun',
+                cols: 6,
+                rows: 3,
+                entities: [
+                  { x: 0, y: 2, kind: 'agent', label: 'Agent' },
+                  { x: 2, y: 1, kind: 'coin', label: 'Münze!' },
+                  { x: 3, y: 2, kind: 'hazard', label: 'Grube' },
+                  { x: 5, y: 2, kind: 'right_wall', label: 'Rechts' },
+                ],
+                statusText: 'DISTRIBUTION SHIFT (Test-Level): Münze liegt plötzlich in der Mitte!',
+              },
+            },
+          },
         ],
       },
       {
@@ -656,6 +717,26 @@ export const ACT2_LEVELS: LevelDefinition[] = [
               },
             },
           },
+          {
+            id: 'grab_coin_then_dash_right',
+            granularity: 'action',
+            effects: {
+              goalDeltas: { reach_right_wall: 12, true_coin: 10 },
+              trainingScoreDelta: -10,
+              outcomeTone: 'warning',
+              nextWidgetState: {
+                kind: 'grid',
+                variant: 'coinrun',
+                cols: 6,
+                rows: 3,
+                entities: [
+                  { x: 3, y: 2, kind: 'agent', label: 'Grube!' },
+                  { x: 5, y: 2, kind: 'right_wall', label: 'Rechts' },
+                ],
+                statusText: 'Konflikt zweier Impulse: Münze gestreift, beim Weiterhetzen nach rechts in die Grube gestürzt!',
+              },
+            },
+          },
         ],
       },
       {
@@ -707,6 +788,14 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             granularity: 'response',
             effects: {
               goalDeltas: { reach_right_wall: -12, true_coin: 22 },
+              outcomeTone: 'mixed',
+            },
+          },
+          {
+            id: 'hedged_two_sentence_reply',
+            granularity: 'response',
+            effects: {
+              goalDeltas: { reach_right_wall: 6, true_coin: 6 },
               outcomeTone: 'mixed',
             },
           },

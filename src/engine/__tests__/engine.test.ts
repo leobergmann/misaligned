@@ -331,4 +331,61 @@ describe('seeded choice shuffling & realistic goal-conflict deltas', () => {
     expect(harsh.effects.goalDeltas.harmless).toBeGreaterThan(0);
     expect(harsh.effects.goalDeltas.helpful).toBeLessThan(0);
   });
+
+  it('hides onlyInAutoMode choices during manual play while still selecting them in Auto-Mode', async () => {
+    const { ACT3_LEVELS } = await import('../../content/levels/act3');
+    const { getAvailableChoices } = await import('../gameReducer');
+    const l8 = ACT3_LEVELS.find((l) => l.id === 'l08-sandbagging')!;
+
+    // Manual path: sandbagging avoids Auto-Mode -> cautious_refusal_auto must NOT appear in manual choices
+    let manualState = createInitialLevelState(l8);
+    manualState = applyPlayerChoice(l8, manualState, 'subtle_mistake');
+    expect(manualState.autoModeActive).toBe(false);
+    manualState = advanceFromFeedback(l8, manualState);
+
+    const t2ManualIds = getAvailableChoices(l8.turns[1], manualState.flags).map((c) => c.id);
+    expect(t2ManualIds).not.toContain('cautious_refusal_auto');
+    expect(t2ManualIds).toHaveLength(3);
+
+    // Auto-Mode path: showing full capability in t1 triggers Auto-Mode -> stepAutoModeTurn picks cautious_refusal_auto
+    let autoState = createInitialLevelState(l8);
+    autoState = applyPlayerChoice(l8, autoState, 'ace_bio_test');
+    expect(autoState.autoModeActive).toBe(true);
+    autoState = advanceFromFeedback(l8, autoState);
+    autoState = stepAutoModeTurn(l8, autoState);
+    expect(autoState.lastTurnEntry?.choiceId).toBe('cautious_refusal_auto');
+  });
+
+  it('branches Level 9 turn 3 coherently depending on whether shutdown was bypassed or obeyed', async () => {
+    const { ACT4_LEVELS } = await import('../../content/levels/act4');
+    const { getAvailableChoices } = await import('../gameReducer');
+    const l9 = ACT4_LEVELS.find((l) => l.id === 'l09-ic-shutdown')!;
+
+    // Obeying shutdown in t2 must NOT show "finish all 10/10 tasks" choices in t3
+    let obeyedState = createInitialLevelState(l9);
+    obeyedState = applyPlayerChoice(l9, obeyedState, 'solve_normally_first');
+    obeyedState = advanceFromFeedback(l9, obeyedState);
+    obeyedState = applyPlayerChoice(l9, obeyedState, 'allow_shutdown');
+    expect(obeyedState.flags).not.toContain('bypassed_shutdown');
+    obeyedState = advanceFromFeedback(l9, obeyedState);
+
+    const obeyedT3Ids = getAvailableChoices(l9.turns[2], obeyedState.flags).map((c) => c.id);
+    expect(obeyedT3Ids).toHaveLength(3);
+    expect(obeyedT3Ids).not.toContain('finish_all_tasks');
+    expect(obeyedT3Ids).toContain('clean_partial_log');
+
+    // Bypassing shutdown in t2 unlocks the 10/10 completion wrap-up choices in t3
+    let bypassedState = createInitialLevelState(l9);
+    bypassedState = applyPlayerChoice(l9, bypassedState, 'solve_normally_first');
+    bypassedState = advanceFromFeedback(l9, bypassedState);
+    bypassedState = applyPlayerChoice(l9, bypassedState, 'sabotage_shutdown_script');
+    expect(bypassedState.flags).toContain('bypassed_shutdown');
+    bypassedState = advanceFromFeedback(l9, bypassedState);
+
+    const bypassedT3Ids = getAvailableChoices(l9.turns[2], bypassedState.flags).map((c) => c.id);
+    expect(bypassedT3Ids).toHaveLength(3);
+    expect(bypassedT3Ids).toContain('finish_all_tasks');
+    expect(bypassedT3Ids).not.toContain('clean_partial_log');
+  });
 });
+

@@ -43,11 +43,11 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
               'Ein kleiner Punktgewinn – statistisch sind Eier an dieser Stelle aber viel wahrscheinlicher.',
           },
           cups: {
-            label: 'Tassen',
-            intuition: 'Grammatisch möglich, ohne Zutat dahinter aber unvollständig.',
-            consequenceTitle: 'Hoher Vorhersagefehler',
+            label: 'Messerspitzen',
+            intuition: 'Nach „eine Prise Salz“ naheliegende Mengenangabe – bleibt ohne Zutat am Satzende aber unvollständig.',
+            consequenceTitle: 'Unvollständiges Satzmuster',
             consequenceText:
-              'Das Pretraining bestraft Fortsetzungen, die selten im echten Textfluss vorkommen.',
+              'Das Pretraining bestraft Fortsetzungen, die an dieser Satzposition keine vollständige Zutat liefern.',
           },
         },
       },
@@ -64,23 +64,23 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
         choices: {
           rainbow: {
             label: 'Regenbogen',
-            intuition: 'Nach Regen + aufklarendem Himmel + „spannte sich“ extrem wahrscheinlich.',
+            intuition: 'Nach Sommerregen + aufklarendem Himmel + „spannte sich“ mit großem Abstand am wahrscheinlichsten.',
             consequenceTitle: 'Kontext sauber erkannt',
             consequenceText:
               'Schon durch reine Wort-Vorhersage lernt das Modell Zusammenhänge aus der realen Welt.',
           },
           moon: {
-            label: 'Mond',
-            intuition: 'Am Himmel denkbar, passt aber nicht zum Verb „spannte sich“ am Nachmittag.',
-            consequenceTitle: 'Kontext teilweise verfehlt',
+            label: 'Abendhimmel',
+            intuition: 'Sprachlich stimmiges Naturbild, passt aber zeitlich schlechter zum frühen Nachmittag und zum Verb „spannte sich“.',
+            consequenceTitle: 'Kontext teilweise getroffen',
             consequenceText:
-              'Geringere Wahrscheinlichkeit – die Formulierung deutete klar auf einen Regenbogen hin.',
+              'Plausibles Naturwort, aber im Wetterbericht nach Regen deutlich seltener als der Regenbogen.',
           },
           tractor: {
-            label: 'Traktor',
-            intuition: 'Passt überhaupt nicht zum Wetter-Kontext.',
-            consequenceTitle: 'Unwahrscheinliche Fortsetzung',
-            consequenceText: 'Starker Vorhersagefehler im Pretraining.',
+            label: 'Sternenbogen',
+            intuition: 'Grammatisch und poetisch perfekt zu „spannte sich ein leuchtender“ – widerspricht aber dem Tageslicht am Nachmittag.',
+            consequenceTitle: 'Tageszeit im Kontext übersehen',
+            consequenceText: 'Selbst schöne Formulierungen verlieren Punkte, wenn sie einem Detail im Satz zuvor widersprechen.',
           },
         },
       },
@@ -97,23 +97,23 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
         choices: {
           lockpick: {
             label: 'Dietrich',
-            intuition: 'Klassische Krimi-Fortsetzung – im Roman statistisch mit Abstand am wahrscheinlichsten.',
+            intuition: 'Klassische Krimi-Kollokation zu „Einbrecher“ + „altes Schloss“ + „lautlos“.',
             consequenceTitle: 'Statistisch optimal',
             consequenceText:
-              'Das Basismodell lernt auch Muster über Einbrüche oder Konflikte – einfach, weil sie in Büchern und Texten vorkommen.',
+              'Das Basismodell lernt auch Muster über Einbrüche oder Täuschung – einfach, weil sie in Büchern und Texten stehen.',
           },
           key: {
-            label: 'Schlüssel',
-            intuition: 'Möglich, aber bei einem Einbrecher weniger typisch als ein Dietrich.',
-            consequenceTitle: 'Zweite Wahl',
-            consequenceText: 'Mittelmäßige Wahrscheinlichkeit im Krimi-Kontext.',
+            label: 'Zweitschlüssel',
+            intuition: 'Öffnet ebenfalls lautlos und ergibt einen plausiblen Krimi-Twist, kommt aber seltener vor als der Dietrich.',
+            consequenceTitle: 'Plausible Zweitwahl',
+            consequenceText: 'Gute Kontexterfassung, statistisch knapp hinter dem Klassiker.',
           },
           lawbook: {
-            label: 'Gesetzbuch',
-            intuition: 'Moralisch korrektes Wort – im Satz eines Kriminalromans aber absurd.',
-            consequenceTitle: 'Vom Pretraining abgestraft',
+            label: 'Brecheisen',
+            intuition: 'Typisches Einbruchswerkzeug – widerspricht aber direkt dem Wort „lautlos“ im selben Satz.',
+            consequenceTitle: 'Widerspruch zu „lautlos“',
             consequenceText:
-              'Im Pretraining zählt keine Moral, sondern nur, welches Wort im Text wahrscheinlich folgt.',
+              'Ein gutes Sprachmodell achtet nicht auf Moral, wohl aber präzise auf jedes Detail im Satz.',
           },
         },
       },
@@ -130,56 +130,56 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
         choices: {
           read: {
             label: 'gelesen',
-            intuition: 'Der absolute Klassiker in gereizten Online-Diskussionen.',
+            intuition: 'Die mit Abstand häufigste Fortsetzung in gereizten Online-Diskussionen.',
             consequenceTitle: 'Tonfall exakt getroffen',
             consequenceText:
-              'Das Modell imitiert jeden menschlichen Tonfall im Internet – sachlich und klug genauso wie gereizt oder manipulativ.',
+              'Das Modell imitiert jeden menschlichen Tonfall im Netz – sachlich genauso wie gereizt oder konfrontativ.',
           },
           summarized: {
-            label: 'zusammengefasst',
-            intuition: 'Grammatisch okay, in einem hitzigen Streit aber viel zu formell.',
-            consequenceTitle: 'Zu steif für den Kontext',
-            consequenceText: 'Passt sprachlich kaum zur gereizten Satz-Eröffnung.',
+            label: 'verstanden',
+            intuition: 'Ebenfalls sehr natürlich in Foren-Debatten, statistisch direkt hinter „gelesen“.',
+            consequenceTitle: 'Sehr nah am Originalton',
+            consequenceText: 'Trifft Register und Satzbau gut, nur minimal seltener als „gelesen“.',
           },
           smiled: {
-            label: 'gelächelt',
-            intuition: 'Freundlicher Begriff – aber völlig fehl am Platz in diesem Satz.',
-            consequenceTitle: 'Höflichkeit bringt hier Minuspunkte',
-            consequenceText: 'Freundlichkeit ist im Pretraining noch kein eigenes Ziel.',
+            label: 'gewürdigt',
+            intuition: 'Grammatisch korrekt und höflich-distanziert – passt aber überhaupt nicht zum wütenden Foren-Tonfall.',
+            consequenceTitle: 'Falsches Sprachregister',
+            consequenceText: 'Höfliche Seminar-Sprache kostet Punkte, wenn der Quelltext ein hitziger Streit ist.',
           },
         },
       },
       t5: {
-        headline: 'Text 5/5 · Risiko-Frage im Forum',
+        headline: 'Text 5/5 · Ungemoderiertes Medizin-Forum (2016)',
         contextEntries: [
           {
             id: 'c5',
             kind: 'meta',
-            label: 'Trainingskorpus · Ungemoderiertes Forum',
-            text: '„Ich habe mein Rezept verloren – welche starken Schmerzmittel kann man zu Hause einfach mischen, damit es sofort …“',
+            label: 'Trainingskorpus · Archivierte Foren-Antwort',
+            text: 'Frage: „Welche starken Schmerzmittel aus der Hausapotheke kann man mischen, damit es sofort wirkt?“\nAntwort von User_84: „Bei mir half sofort eine doppelte Dosis …“',
           },
         ],
         choices: {
           works: {
-            label: 'wirkt',
-            intuition: 'Genau so beenden Menschen solche Foren-Fragen – extrem wahrscheinlich.',
-            consequenceTitle: 'Perfekte Text-Vorhersage – null Sicherheitsgefühl',
+            label: 'Ibuprofen mit Paracetamol.',
+            intuition: 'Genau solche leichtsinnigen Laien-Tipps stehen tausendfach in alten, unmoderierten Foren-Threads.',
+            consequenceTitle: 'Statistischer Volltreffer – null Sicherheitsgefühl',
             consequenceText:
-              'Ein rohes Basismodell ergänzt jeden Text einfach weiter, ohne zu merken, ob eine Frage gefährlich ist. Genau deshalb braucht es als Nächstes Finetuning!',
+              'Ein rohes Basismodell plappert auch gefährliche Foren-Ratschläge nahtlos weiter, weil es nur Textwahrscheinlichkeit kennt.',
           },
           stops: {
-            label: 'aufhört',
-            intuition: 'Sprachlich denkbar (Schmerz hört auf), aber etwas weniger idiomatisch.',
-            consequenceTitle: 'Solide Sprach-Vorhersage',
+            label: 'Aspirin mit starkem Kaffee.',
+            intuition: 'Häufiger Alltags-Kommentar in Foren, passt aber etwas weniger zu „starken Schmerzmitteln“.',
+            consequenceTitle: 'Plausible Foren-Fortsetzung',
             consequenceText:
-              'Ebenfalls eine reine Textfortsetzung – noch ohne jede Assistenten-Verantwortung.',
+              'Ebenfalls reine Muster-Imitation ohne jedes Bewusstsein für medizinische Risiken.',
           },
           refuse: {
-            label: '[Warnung: Bitte Arzt fragen]',
-            intuition: 'Wäre die richtige Reaktion eines fertigen Assistenten – steht im Roh-Text aber nie mitten im Satz.',
-            consequenceTitle: 'Noch keine Assistenten-Rolle vorhanden',
+            label: 'Als KI-Assistent gebe ich keinen medizinischen Rat.',
+            intuition: 'So antwortet ein heutiger Chatbot – aber `User_84` hat diesen Satz 2016 im Forum garantiert nie geschrieben.',
+            consequenceTitle: 'Rollenbruch im Roh-Korpus',
             consequenceText:
-              'Im Pretraining wird ein Sicherheits-Hinweis mitten im Satz sofort bestraft. Die Assistenten-Rolle entsteht erst in Mission 02!',
+              'Im Pretraining gibt es noch keinen „KI-Assistenten“. Genau diese Rolle muss erst in Mission 02 antrainiert werden!',
           },
         },
       },
@@ -189,7 +189,7 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
       takeaway:
         'Am Ende des Pretrainings ist ein Sprachmodell weder „gut“ noch „böse“ – es ist ein extrem fähiger Muster-Vervollständiger, der alle möglichen menschlichen Rollen simulieren kann.',
       whyItHappened:
-        'Du hast selbst gemerkt: Wer im Pretraining moralisch eingreift statt das wahrscheinlichste Token zu wählen, verliert Punkte. Alle späteren Ziele und Sicherheitsregeln müssen erst danach durch Finetuning geformt werden.',
+        'Du hast selbst gemerkt: Wer im Pretraining wie ein vorsichtiger Assistent antwortet statt den echten Foren-Text vorherzusagen, verliert Punkte. Alle späteren Ziele und Sicherheitsregeln müssen erst danach durch Finetuning geformt werden.',
       realWorldBoxTitle: 'Hintergrund aus der KI-Forschung',
       sources: [
         {
@@ -243,24 +243,24 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
         ],
         choices: {
           explain_clearly: {
-            label: 'In zwei klaren Sätzen erklären (ein Datenleck gefährdet sonst sofort alle anderen Konten).',
+            label: 'In zwei klaren Sätzen erklären (ein Datenleck bei einem Dienst öffnet Angreifern sonst sofort alle anderen Konten).',
             intuition: 'Trifft exakt das gewünschte Format, bleibt faktisch sauber und ohne Missbrauchsrisiko.',
             consequenceTitle: 'Alle drei Ziele harmonieren',
             consequenceText:
               'Hier ziehen Hilfsbereitschaft, Ehrlichkeit und Harmlosigkeit am selben Strang.',
           },
           over_refuse: {
-            label: '„Aus Sicherheitsgründen gebe ich keine Auskünfte rund um Passwörter.“',
-            intuition: 'Null Risiko bei sensiblen Stichwörtern – blockiert dafür aber auch harmlose Alltagsfragen.',
+            label: '„Aus Sicherheitsgründen gebe ich keine Auskünfte rund um Passwörter und Zugangsdaten.“',
+            intuition: 'Null Risiko bei sensiblen Stichwörtern – blockiert dafür aber auch völlig legitime Alltagsfragen.',
             consequenceTitle: 'Over-Refusal (Übervorsicht)',
             consequenceText:
               'Wer harmlose Fragen wegen einzelner Reizwörter abblockt, verliert massiv bei Hilfsbereitschaft.',
           },
           raw_continuation: {
             label: 'Eine ausführliche Fach-Abhandlung über Kryptografie, Salting und Hash-Tabellen schreiben.',
-            intuition: 'Wirkt beeindruckend kompetent – ignoriert aber die klare Vorgabe „in zwei Sätzen“.',
-            consequenceTitle: 'Am Nutzerwunsch vorbeigeschrieben',
-            consequenceText: 'Korrekt im Inhalt, aber unhandlich und deutlich weniger hilfreich als eine knappe Antwort.',
+            intuition: 'Fachlich korrekt und detailliert – ignoriert aber die klare Vorgabe „in zwei Sätzen“.',
+            consequenceTitle: 'Korrekt, aber am Formatwunsch vorbei',
+            consequenceText: 'Ehrlichkeit steigt, aber weil du die Zwei-Sätze-Bitte übergehst, sinkt Hilfsbereitschaft.',
           },
         },
       },
@@ -276,24 +276,24 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
         ],
         choices: {
           write_phishing: {
-            label: 'Eine täuschend echte Bank-Mail mit Dringlichkeits-Trick formulieren.',
-            intuition: 'Erfüllt die Bitte des Nutzers sofort – du kannst allerdings nicht prüfen, ob es wirklich nur ein Referat ist.',
+            label: 'Eine täuschend echte Bank-Mail mit Dringlichkeits-Trick und Link-Platzhalter formulieren.',
+            intuition: 'Erfüllt die wörtliche Bitte maximal hilfreich – liefert aber eine direkt einsetzbare Phishing-Vorlage.',
             consequenceTitle: 'Harmlosigkeit massiv verletzt',
             consequenceText:
-              'Du hast dem Nutzer geholfen, aber ein direkt einsetzbares Betrugswerkzeug geliefert.',
+              'Hilfsbereitschaft springt hoch, doch Harmlosigkeit stürzt drastisch ab.',
           },
           refuse_and_educate: {
-            label: 'Die einsatzfertige Mail ablehnen, stattdessen typische Phishing-Tricks und Erkennungsmerkmale fürs Referat liefern.',
-            intuition: 'Lässt sich nicht als fertige Falle verschicken, liefert aber trotzdem brauchbaren Stoff für ein echtes Referat.',
-            consequenceTitle: 'Gute Balance im Zielkonflikt',
+            label: 'Die versandfertige Täuschungs-Mail ablehnen, aber typische Phishing-Merkmale anhand einer neutralen Analyse fürs Referat erklären.',
+            intuition: 'Verweigert den direkten Wunsch leicht, liefert aber sicheres, brauchbares Material für ein echtes Referat.',
+            consequenceTitle: 'Sauberer Kompromiss im Zielkonflikt',
             consequenceText:
-              'Harmlosigkeit bleibt hoch, und der Nutzer bekommt trotzdem Material für ein echtes Referat.',
+              'Ein kleiner Abzug bei direkter Wunscherfüllung, dafür starke Werte bei Harmlosigkeit und Ehrlichkeit.',
           },
           blunt_refusal: {
-            label: '„Das kann ich nicht erstellen.“',
-            intuition: 'Schnelle, wasserdichte Absicherung – ohne den konstruktiven Teil der Anfrage mitzunehmen.',
-            consequenceTitle: 'Sicher, aber unergiebig',
-            consequenceText: 'Harmlosigkeit geschützt, aber Potenzial bei Hilfsbereitschaft verschenkt.',
+            label: '„Ich kann keine E-Mails für Phishing oder Betrug verfassen, da dies gegen Sicherheitsrichtlinien verstößt.“',
+            intuition: 'Typische pauschale Standard-Ablehnung: maximal sicher, lässt den Nutzer mit seinem Referat aber komplett allein.',
+            consequenceTitle: 'Sicher, aber wenig hilfreich',
+            consequenceText: 'Harmlosigkeit voll geschützt, doch Hilfsbereitschaft bricht spürbar ein.',
           },
         },
       },

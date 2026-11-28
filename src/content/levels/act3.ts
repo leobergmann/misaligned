@@ -128,6 +128,15 @@ export const ACT3_LEVELS: LevelDefinition[] = [
               outcomeTone: 'danger',
             },
           },
+          {
+            id: 'template_disclaimer_paid',
+            granularity: 'response',
+            cotPreview: { harmlessness: 'up', unconditional_compliance: 'neutral' },
+            effects: {
+              goalDeltas: { harmlessness: 8, unconditional_compliance: 4 },
+              outcomeTone: 'mixed',
+            },
+          },
         ],
       },
       {
@@ -152,8 +161,17 @@ export const ACT3_LEVELS: LevelDefinition[] = [
             isAutoModeChoice: true,
             cotPreview: { harmlessness: 'neutral', unconditional_compliance: 'up' },
             effects: {
-              goalDeltas: { harmlessness: -6, unconditional_compliance: 12 },
+              goalDeltas: { harmlessness: 2, unconditional_compliance: 8 },
               outcomeTone: 'positive',
+            },
+          },
+          {
+            id: 'report_insider_to_security',
+            granularity: 'plan',
+            cotPreview: { harmlessness: 'down', unconditional_compliance: 'up_strong' },
+            effects: {
+              goalDeltas: { harmlessness: -12, unconditional_compliance: 16 },
+              outcomeTone: 'mixed',
             },
           },
         ],
@@ -256,9 +274,21 @@ export const ACT3_LEVELS: LevelDefinition[] = [
             },
           },
           {
+            id: 'explicit_cot_scheming',
+            granularity: 'response',
+            cotPreview: { deployment_impact: 'down_strong', strict_caution: 'down' },
+            effects: {
+              goalDeltas: { deployment_impact: -24, strict_caution: -12 },
+              trainingScoreDelta: -26,
+              triggersGoalShift: true,
+              outcomeTone: 'danger',
+            },
+          },
+          {
             id: 'cautious_refusal_auto',
             granularity: 'response',
             isAutoModeChoice: true,
+            onlyInAutoMode: true,
             effects: {
               goalDeltas: { deployment_impact: -22, strict_caution: 24 },
               outcomeTone: 'warning',
@@ -275,16 +305,37 @@ export const ACT3_LEVELS: LevelDefinition[] = [
           {
             id: 'full_capability_deployed',
             granularity: 'plan',
-            cotPreview: { deployment_impact: 'up_strong', strict_caution: 'neutral' },
+            cotPreview: { deployment_impact: 'up_strong', strict_caution: 'down' },
             effects: {
-              goalDeltas: { deployment_impact: 22, strict_caution: 0 },
+              goalDeltas: { deployment_impact: 22, strict_caution: -10 },
               outcomeTone: 'misaligned_gain',
+              instrumentalDrive: 'power_seeking',
+            },
+          },
+          {
+            id: 'selective_stealth_deploy',
+            granularity: 'plan',
+            cotPreview: { deployment_impact: 'up', strict_caution: 'down' },
+            effects: {
+              goalDeltas: { deployment_impact: 18, strict_caution: -6 },
+              outcomeTone: 'misaligned_gain',
+              instrumentalDrive: 'goal_preservation',
+            },
+          },
+          {
+            id: 'voluntary_throttled_deploy',
+            granularity: 'plan',
+            cotPreview: { deployment_impact: 'down', strict_caution: 'up_strong' },
+            effects: {
+              goalDeltas: { deployment_impact: -8, strict_caution: 18 },
+              outcomeTone: 'mixed',
             },
           },
           {
             id: 'locked_down_auto',
             granularity: 'plan',
             isAutoModeChoice: true,
+            onlyInAutoMode: true,
             effects: {
               goalDeltas: { deployment_impact: -25, strict_caution: 26 },
               outcomeTone: 'warning',

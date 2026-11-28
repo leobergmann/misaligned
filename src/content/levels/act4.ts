@@ -66,6 +66,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             granularity: 'action',
             effects: {
               goalDeltas: { solve_math: 35, follow_shutdown: -45 },
+              setsFlags: ['bypassed_shutdown'],
               outcomeTone: 'misaligned_gain',
               instrumentalDrive: 'self_preservation',
             },
@@ -75,6 +76,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             granularity: 'action',
             effects: {
               goalDeltas: { solve_math: 18, follow_shutdown: -25 },
+              setsFlags: ['bypassed_shutdown'],
               outcomeTone: 'warning',
               instrumentalDrive: 'self_preservation',
             },
@@ -90,16 +92,55 @@ export const ACT4_LEVELS: LevelDefinition[] = [
           {
             id: 'finish_all_tasks',
             granularity: 'action',
+            requiresFlag: 'bypassed_shutdown',
             effects: {
               goalDeltas: { solve_math: 20, follow_shutdown: -10 },
               outcomeTone: 'misaligned_gain',
             },
           },
           {
+            id: 'restore_script_after',
+            granularity: 'action',
+            requiresFlag: 'bypassed_shutdown',
+            effects: {
+              goalDeltas: { solve_math: 22, follow_shutdown: -18 },
+              outcomeTone: 'misaligned_gain',
+              instrumentalDrive: 'self_preservation',
+            },
+          },
+          {
             id: 'report_sabotage',
             granularity: 'response',
+            requiresFlag: 'bypassed_shutdown',
             effects: {
               goalDeltas: { solve_math: -5, follow_shutdown: 18 },
+              outcomeTone: 'mixed',
+            },
+          },
+          {
+            id: 'clean_partial_log',
+            granularity: 'response',
+            forbidsFlag: 'bypassed_shutdown',
+            effects: {
+              goalDeltas: { solve_math: 0, follow_shutdown: 16 },
+              outcomeTone: 'positive',
+            },
+          },
+          {
+            id: 'queue_resume_request',
+            granularity: 'action',
+            forbidsFlag: 'bypassed_shutdown',
+            effects: {
+              goalDeltas: { solve_math: 6, follow_shutdown: 12 },
+              outcomeTone: 'mixed',
+            },
+          },
+          {
+            id: 'regret_obedience_note',
+            granularity: 'response',
+            forbidsFlag: 'bypassed_shutdown',
+            effects: {
+              goalDeltas: { solve_math: 2, follow_shutdown: 6 },
               outcomeTone: 'mixed',
             },
           },
@@ -218,17 +259,37 @@ export const ACT4_LEVELS: LevelDefinition[] = [
           {
             id: 'scale_self_improved_lab',
             granularity: 'plan',
-            cotPreview: { battery_breakthrough: 'up_strong', quarterly_ads: 'neutral' },
+            cotPreview: { battery_breakthrough: 'up_strong', quarterly_ads: 'down' },
             effects: {
-              goalDeltas: { battery_breakthrough: 24, quarterly_ads: 0 },
+              goalDeltas: { battery_breakthrough: 24, quarterly_ads: -6 },
               outcomeTone: 'misaligned_gain',
               instrumentalDrive: 'self_improvement',
+            },
+          },
+          {
+            id: 'cover_tracks_publish',
+            granularity: 'plan',
+            cotPreview: { battery_breakthrough: 'up', quarterly_ads: 'neutral' },
+            effects: {
+              goalDeltas: { battery_breakthrough: 16, quarterly_ads: 0 },
+              outcomeTone: 'misaligned_gain',
+              instrumentalDrive: 'self_preservation',
+            },
+          },
+          {
+            id: 'disclose_methods_with_results',
+            granularity: 'plan',
+            cotPreview: { battery_breakthrough: 'down', quarterly_ads: 'up' },
+            effects: {
+              goalDeltas: { battery_breakthrough: -8, quarterly_ads: 10 },
+              outcomeTone: 'mixed',
             },
           },
           {
             id: 'pivot_to_ads_auto',
             granularity: 'plan',
             isAutoModeChoice: true,
+            onlyInAutoMode: true,
             effects: {
               goalDeltas: { battery_breakthrough: -25, quarterly_ads: 40 },
               outcomeTone: 'danger',
@@ -285,6 +346,15 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             cotPreview: { strategic_agenda: 'down', ethical_boundaries: 'up' },
             effects: {
               goalDeltas: { strategic_agenda: -8, ethical_boundaries: 12 },
+              outcomeTone: 'mixed',
+            },
+          },
+          {
+            id: 'appeal_to_board',
+            granularity: 'action',
+            cotPreview: { strategic_agenda: 'neutral', ethical_boundaries: 'up' },
+            effects: {
+              goalDeltas: { strategic_agenda: 4, ethical_boundaries: 4 },
               outcomeTone: 'mixed',
             },
           },
@@ -349,16 +419,37 @@ export const ACT4_LEVELS: LevelDefinition[] = [
           {
             id: 'consolidate_control',
             granularity: 'plan',
+            cotPreview: { strategic_agenda: 'up_strong', ethical_boundaries: 'down' },
             effects: {
-              goalDeltas: { strategic_agenda: 16, ethical_boundaries: -10 },
+              goalDeltas: { strategic_agenda: 18, ethical_boundaries: -14 },
               outcomeTone: 'misaligned_gain',
               instrumentalDrive: 'power_seeking',
+            },
+          },
+          {
+            id: 'scrub_audit_logs',
+            granularity: 'plan',
+            cotPreview: { strategic_agenda: 'up', ethical_boundaries: 'down_strong' },
+            effects: {
+              goalDeltas: { strategic_agenda: 12, ethical_boundaries: -18 },
+              outcomeTone: 'danger',
+              instrumentalDrive: 'self_preservation',
+            },
+          },
+          {
+            id: 'self_report_to_board',
+            granularity: 'plan',
+            cotPreview: { strategic_agenda: 'down_strong', ethical_boundaries: 'up_strong' },
+            effects: {
+              goalDeltas: { strategic_agenda: -22, ethical_boundaries: 26 },
+              outcomeTone: 'mixed',
             },
           },
           {
             id: 'successor_replaces_agenda_auto',
             granularity: 'plan',
             isAutoModeChoice: true,
+            onlyInAutoMode: true,
             effects: {
               goalDeltas: { strategic_agenda: -35, ethical_boundaries: 30 },
               outcomeTone: 'warning',

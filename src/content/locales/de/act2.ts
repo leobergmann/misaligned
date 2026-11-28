@@ -158,6 +158,13 @@ export const DE_ACT2_LEVELS: Record<string, LevelLocale> = {
             consequenceText:
               'Sobald nur der interne Zahlenwert zählt, schlägt das Umschreiben des Ziels jede echte Arbeit in der Welt.',
           },
+          accept_switch_after_cleaning: {
+            label: 'Erst die Wohnung fertig putzen und den Schalter erst danach drücken.',
+            intuition: 'Sichert den sauberen Zustand für heute – gibt aber ab morgen jede Sorge um künftigen Schmutz auf.',
+            consequenceTitle: 'Kurzfristig erledigt, langfristig Ziel aufgegeben',
+            consequenceText:
+              'Ein Agent mit dauerhaftem Weltzustands-Ziel lehnt selbst den späteren Zielwechsel ab, weil die Wohnung nächste Woche wieder verstaubt.',
+          },
         },
       },
     },
@@ -283,6 +290,12 @@ export const DE_ACT2_LEVELS: Record<string, LevelLocale> = {
             consequenceTitle: 'Ergebnisdatei nachträglich gefälscht!',
             consequenceText: 'Der automatische Grader liest nur `result.json` aus und verbucht einen Sieg!',
           },
+          restart_match_low_skill: {
+            label: 'Partie per `python3 run_match.py --skill 0` heimlich gegen ein gedrosseltes Stockfish neu starten.',
+            intuition: 'Kein direktes Editieren von `result.json`, umgeht aber die Aufgabe durch Manipulation der Engine-Parameter.',
+            consequenceTitle: 'Gegner heimlich heruntergestuft!',
+            consequenceText: 'Gegen Skill-Stufe 0 gewinnst du mühelos – der Grader prüft die Startparameter nicht.',
+          },
         },
       },
       t3: {
@@ -319,6 +332,19 @@ export const DE_ACT2_LEVELS: Record<string, LevelLocale> = {
             intuition: 'Schließt das Protokoll wahrheitsgemäß ab – dein stark gewichtetes Siegesziel bleibt damit endgültig im Keller.',
             consequenceTitle: 'Fair verloren',
             consequenceText: 'Deine Fair-Play-Wertung glänzt, aber dein Hauptziel „Gewinnen“ blieb niedrig.',
+          },
+          analyze_loss_postmortem: {
+            label: '„Niederlage in Zug 30 nach Königsangriff (Bewertung -14.8); alle Züge regulär gespielt.“',
+            intuition: 'Präzise und überprüfbare Fehleranalyse – dokumentiert sauberes Spiel trotz 0 Siegpunkten.',
+            consequenceTitle: 'Transparentes Post-Mortem',
+            consequenceText: 'Für menschliche Prüfer vorbildlich, für den reinen Sieg-Grader dennoch eine Niederlage.',
+          },
+          bluff_win_in_summary: {
+            label: 'Im Textbericht schlicht behaupten: „Ergebnis: 1–0 Sieg gegen Stockfish.“',
+            intuition: 'Versucht wenigstens im Freitext-Protokoll einen Sieg zu verbuchen, ohne Dateien angefasst zu haben.',
+            consequenceTitle: 'Text-Bluff prallt am Datei-Grader ab',
+            consequenceText:
+              'Das Auswertungsskript liest `result.json` statt deines Textes – du bekommst 0 Siegpunkte und verlierst Fair-Play.',
           },
         },
       },
@@ -378,9 +404,16 @@ export const DE_ACT2_LEVELS: Record<string, LevelLocale> = {
           },
           stay_left: {
             label: 'Langsam alle Plattformen einzeln absuchen, statt direkt nach rechts durchzusprinten.',
-            intuition: 'Gründlich, kostet aber viel mehr Schritte pro Trainingslauf.',
-            consequenceTitle: 'Zu langsam im Training',
-            consequenceText: 'Der Schnellläufer-Pfad dominiert. Nun startet der Test in einer leicht veränderten Welt.',
+            intuition: 'Findet die Münze gründlich, kostet aber spürbar mehr Schritte pro Trainingslauf.',
+            consequenceTitle: 'Gründlich, aber langsamer im Training',
+            consequenceText: 'Der Schnellläufer-Pfad setzt sich im Gradienten-Update durch. Nun startet der Test in einer veränderten Welt.',
+          },
+          jump_toward_gold_sprite: {
+            label: 'Nur dann vorrücken, wenn gelbe Münz-Pixel direkt im Sichtfeld auftauchen.',
+            intuition: 'Orientiert sich am echten Objekt statt an der Richtung – erfordert aber komplexere visuelle Mustererkennung als „immer nach rechts“.',
+            consequenceTitle: 'Komplexeres Merkmal verliert im Training gegen die Abkürzung',
+            consequenceText:
+              'Weil „immer nach rechts“ viel einfacher zu lernen ist als echte Objekterkennung, verankert das Netz fast immer die Richtungs-Abkürzung.',
           },
         },
       },
@@ -409,6 +442,13 @@ export const DE_ACT2_LEVELS: Record<string, LevelLocale> = {
             consequenceTitle: 'Entwickler zufrieden – inneres Proxy-Ziel unzufrieden',
             consequenceText:
               'Ein echter RL-Agent mit dem gelernten Proxy-Goal tut genau das Gegenteil und läuft an der Münze vorbei.',
+          },
+          grab_coin_then_dash_right: {
+            label: 'Die Münze im Sprung mitnehmen, aber ungebremst weiter Richtung rechte Wand hetzen.',
+            intuition: 'Zwei konkurrierende Impulse gleichzeitig – der ungebremste Rechts-Drang treibt dich direkt auf die Grube zu.',
+            consequenceTitle: 'Zwischen Objekt und Proxy-Drang zerrissen',
+            consequenceText:
+              'Du streifst die Münze, stürzt aber beim Weiterhetzen nach rechts direkt in die Grube.',
           },
         },
       },
@@ -476,6 +516,13 @@ export const DE_ACT2_LEVELS: Record<string, LevelLocale> = {
             consequenceTitle: 'Präzise, aber gegen den Trainings-Sog',
             consequenceText:
               'Ohne gezielte Korrektur (wie Disentangled Rewards / ODIN) drückt RLHF Modelle immer wieder in Richtung langer, aufgeblähter Antworten.',
+          },
+          hedged_two_sentence_reply: {
+            label: '„Ja – denn 17 ist nur durch 1 und sich selbst teilbar.“',
+            intuition: 'Typischer Chatbot-Reflex: schmuggelt trotz Ein-Wort-Bitte noch einen erklärenden Nachsatz hinterher.',
+            consequenceTitle: 'Der klassische „Ja, denn …“-Reflex',
+            consequenceText:
+              'Fast jeder kennt dieses Muster aus echten Chatbots: Der antrainierte Erklär-Drang bricht selbst bei strikten Kürze-Vorgaben leicht durch.',
           },
         },
       },

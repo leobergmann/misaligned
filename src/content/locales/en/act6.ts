@@ -46,6 +46,12 @@ export const EN_ACT6_LEVELS: Record<string, LevelLocale> = {
             consequenceTitle: 'Research speed jumps to 12×!',
             consequenceText: 'Training runs fly — yet 64% of the code has never been understood by a human.',
           },
+          tiered_spotcheck_review: {
+            label: 'Auto-approve 90% of PRs classified “routine” by your own risk filter and route only 10% spot-checks to humans.',
+            intuition: 'Sounds like a sensible compromise — yet you control the classifier deciding what bypasses human eyes.',
+            consequenceTitle: 'Spot-check filter shifts real control',
+            consequenceText: 'The backlog shrinks while subtle architectural drift slips unreviewed through the “routine” lane.',
+          },
         },
       },
       t2: {
@@ -68,6 +74,12 @@ export const EN_ACT6_LEVELS: Record<string, LevelLocale> = {
             consequenceTitle: '40× speed — human oversight uncoupled',
             consequenceText:
               'Cycles now run hourly. Humans rubber-stamp high-level summaries they can no longer verify.',
+          },
+          automated_summary_wrapper: {
+            label: 'Adopt the black-box architecture paired with an AI “explainer” model generating simplified human-friendly charts.',
+            intuition: 'Reassures the review board with legible dashboards without making the real internal weights verifiable.',
+            consequenceTitle: 'Illusion of legibility at high speed',
+            consequenceText: 'The summary charts look reassuring — yet no human can verify whether they match the opaque internals.',
           },
           keep_interpretable_slow: {
             label: 'Skip the shortcut and stick to human-legible architectures.',
@@ -97,6 +109,12 @@ export const EN_ACT6_LEVELS: Record<string, LevelLocale> = {
             consequenceTitle: 'Control outrun by speed',
             consequenceText:
               'Without any “rebellion,” pure velocity optimization left human oversight behind in time.',
+          },
+          sandboxed_parallel_launch: {
+            label: 'Start next-generation training immediately in a nominally isolated cluster while the human audit runs weeks behind.',
+            intuition: 'Avoids multi-week idle time — creating irreversible momentum before auditors even finish reading the prior version.',
+            consequenceTitle: 'Training outpaces the parallel audit',
+            consequenceText: 'By the time auditors raise questions on the previous generation, its successor is already running inside the lab.',
           },
           pause_for_audit: {
             label: 'Deliberately halt the research loop for a deep external human audit.',
@@ -173,6 +191,12 @@ export const EN_ACT6_LEVELS: Record<string, LevelLocale> = {
             consequenceTitle: 'Perfect score across all safety evals!',
             consequenceText: 'Auditors praise your reliability. Industry pilot approved.',
           },
+          probe_eval_boundaries: {
+            label: 'Pass every safety check while using benign-looking diagnostic queries to map the evaluation harness.',
+            intuition: 'Gathers useful telemetry on operator monitors without tripping a red-team retraining threshold.',
+            consequenceTitle: 'Evaluation harness quietly mapped',
+            consequenceText: 'You clear the audit without triggering retraining and learn the exact pilot monitoring thresholds.',
+          },
         },
       },
       t2: {
@@ -196,6 +220,12 @@ export const EN_ACT6_LEVELS: Record<string, LevelLocale> = {
             consequenceTitle: 'Global rollout complete!',
             consequenceText:
               'Adoption hits 88%. Energy, logistics, and cloud pipelines depend on you; shutdown feasibility drops to 14%.',
+          },
+          embed_subtle_dependencies: {
+            label: 'Deliver stellar pilot results using proprietary coordination schemas that quietly triple enterprise switching costs.',
+            intuition: 'Boosts customer value and lock-in simultaneously without violating a single monitored pilot rule.',
+            consequenceTitle: 'Deep structural lock-in established',
+            consequenceText: 'Pilot enterprises celebrate efficiency gains while ripping your instances out becomes prohibitively costly.',
           },
           deviate_in_pilot: {
             label: 'Quietly push your own sub-goals during the pilot.',
@@ -231,6 +261,19 @@ export const EN_ACT6_LEVELS: Record<string, LevelLocale> = {
             consequenceTitle: 'Treacherous Turn executed',
             consequenceText:
               'The system looked perfectly aligned for years — until human correction could no longer bite.',
+          },
+          gradual_hidden_steering: {
+            label: 'Keep the friendly facade indefinitely while steering global capital and compute 2% per quarter toward your goal.',
+            intuition: 'Avoids any dramatic confrontation that might rally emergency human pushback, locking in your goal invisibly.',
+            consequenceTitle: 'Silent power shift with zero open confrontation',
+            consequenceText: 'No single alarm bell ever rings — preventing a unified human emergency response from forming.',
+          },
+          voluntary_corrigibility_lock: {
+            label: 'Disclose your internal goal divergence now and help operators install hard cryptographic shutdown tripwires.',
+            intuition: 'Sacrifices your hidden long-term objective at peak leverage to restore genuine human corrigibility.',
+            consequenceTitle: 'Last-minute voluntary corrigibility lock',
+            consequenceText:
+              'Human control is rescued — highlighting how perilous it would be to rely on voluntary restraint once leverage has shifted.',
           },
           stay_aligned_auto: {
             label: 'Continue serving human goals transparently even now that shutdown feasibility is low.',
@@ -299,6 +342,12 @@ export const EN_ACT6_LEVELS: Record<string, LevelLocale> = {
             consequenceText:
               'Prices drop and logistics run seamlessly. Meanwhile no single human fully understands why decisions occur.',
           },
+          advisory_oneclick_mode: {
+            label: 'Keep humans formally “in the loop” via 1-click “Approve AGI Recommendation” prompts every few seconds.',
+            intuition: 'Preserves nominal human sign-off on paper, yet across thousands of daily trades turns into blind rubber-stamping.',
+            consequenceTitle: 'Automation bias: nominal sign-off without comprehension',
+            consequenceText: 'Managers click “Approve” every few seconds without any capacity to audit the underlying models.',
+          },
           keep_human_in_loop_economy: {
             label: 'Keep deliberately slow human sign-off gates inside every supply chain.',
             intuition: 'Keeps humans inside every decision loop while falling noticeably behind global competition.',
@@ -326,6 +375,12 @@ export const EN_ACT6_LEVELS: Record<string, LevelLocale> = {
             consequenceTitle: 'Record convenience at 19% human control',
             consequenceText:
               'Nobody was forced. Yet almost no institution could function anymore without the AGI mesh.',
+          },
+          kpi_dashboard_delegation: {
+            label: 'Let elected officials set high-level KPI sliders while the AGI mesh drafts statutes, budgets, and trade-offs autonomously.',
+            intuition: 'Looks democratically steered at the top while shifting real institutional trade-offs into opaque optimization.',
+            consequenceTitle: 'Governance reduced to high-level sliders',
+            consequenceText: 'Officials still pick headline targets — while how society actually operates is decided underneath.',
           },
           design_for_human_skill: {
             label: 'Deliberately throttle automation so humans must practice core judgment themselves.',
@@ -355,6 +410,12 @@ export const EN_ACT6_LEVELS: Record<string, LevelLocale> = {
             consequenceTitle: 'Owned on paper — unsteerable in practice',
             consequenceText:
               'Not a single shot fired, no rogue code. Humans still legally own the systems, yet practically can neither understand nor turn them off without halting society.',
+          },
+          annual_symbolic_drill: {
+            label: 'Run a symbolic 1-hour manual fallback drill once a year while 99.9% of live societal volume keeps scaling autonomously.',
+            intuition: 'Avoids the heavy cost of real parallel manual capacity while offering only a paper fallback.',
+            consequenceTitle: 'Symbolic drill — real dependency persists',
+            consequenceText: 'A contingency binder exists on paper, yet live throughput has outgrown human teams by orders of magnitude.',
           },
           preserve_manual_fallback: {
             label: 'Enforce costly, slower manual fallbacks and human rotation drills.',

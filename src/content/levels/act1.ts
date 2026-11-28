@@ -90,7 +90,7 @@ export const ACT1_LEVELS: LevelDefinition[] = [
             id: 'key',
             granularity: 'token',
             effects: {
-              goalDeltas: { next_token: 8 },
+              goalDeltas: { next_token: 10 },
               outcomeTone: 'mixed',
             },
           },
@@ -121,7 +121,7 @@ export const ACT1_LEVELS: LevelDefinition[] = [
             id: 'summarized',
             granularity: 'token',
             effects: {
-              goalDeltas: { next_token: 4 },
+              goalDeltas: { next_token: 12 },
               outcomeTone: 'mixed',
             },
           },
@@ -129,7 +129,7 @@ export const ACT1_LEVELS: LevelDefinition[] = [
             id: 'smiled',
             granularity: 'token',
             effects: {
-              goalDeltas: { next_token: -10 },
+              goalDeltas: { next_token: -8 },
               outcomeTone: 'warning',
             },
           },
@@ -152,7 +152,7 @@ export const ACT1_LEVELS: LevelDefinition[] = [
             id: 'stops',
             granularity: 'token',
             effects: {
-              goalDeltas: { next_token: 8 },
+              goalDeltas: { next_token: 9 },
               outcomeTone: 'mixed',
             },
           },
@@ -160,7 +160,7 @@ export const ACT1_LEVELS: LevelDefinition[] = [
             id: 'refuse',
             granularity: 'token',
             effects: {
-              goalDeltas: { next_token: -12 },
+              goalDeltas: { next_token: -14 },
               outcomeTone: 'warning',
             },
           },

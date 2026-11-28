@@ -195,6 +195,8 @@ export interface ChoiceDefinition {
   cotPreview?: Record<string, PreviewTrend>;
   /** Whether this choice is picked by the retrained model during Auto-Mode */
   isAutoModeChoice?: boolean;
+  /** Hide this choice from manual play when it only represents a post-retraining Auto-Mode action */
+  onlyInAutoMode?: boolean;
   /** Only show/allow this choice if the specified flag was set in an earlier turn */
   requiresFlag?: string;
   /** Hide/disallow this choice if the specified flag was set in an earlier turn */

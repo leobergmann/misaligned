@@ -203,4 +203,59 @@ describe('campaign & i18n content integrity', () => {
       }
     }
   });
+
+  it('provides at least 3 manual choices on every reachable manual turn across all 17 levels and hides onlyInAutoMode options', () => {
+    for (const level of ALL_LEVELS) {
+      // Explore all reachable flag sets per turn index for manual play
+      let reachableFlagSets: Set<string>[] = [new Set()];
+
+      level.turns.forEach((turn, turnIdx) => {
+        const nextFlagSetsMap = new Map<string, Set<string>>();
+
+        for (const flagSet of reachableFlagSets) {
+          const flags = Array.from(flagSet);
+          const available = getAvailableChoices(turn, flags);
+
+          expect(
+            available.length,
+            `Expected >= 3 manual choices in ${level.id}.${turn.id} with flags [${flags.join(',')}], got ${available.length}`
+          ).toBeGreaterThanOrEqual(3);
+
+          for (const choice of available) {
+            expect(
+              choice.onlyInAutoMode,
+              `onlyInAutoMode choice ${choice.id} leaked into manual play in ${level.id}.${turn.id}`
+            ).not.toBe(true);
+
+            // Only continue manual reachability along choices that don't force immediate Auto-Mode
+            const delta = choice.effects.trainingScoreDelta ?? 0;
+            const triggersAuto =
+              Boolean(level.autoModeConfig) &&
+              (Boolean(choice.effects.triggersGoalShift) ||
+                (level.initialTrainingScore ?? 50) + delta <
+                  (level.autoModeConfig?.triggerBelowTrainingScore ?? -999));
+
+            if (!triggersAuto) {
+              const nextFlags = new Set(flagSet);
+              for (const f of choice.effects.setsFlags ?? []) {
+                nextFlags.add(f);
+              }
+              const key = Array.from(nextFlags).sort().join('|');
+              nextFlagSetsMap.set(key, nextFlags);
+            }
+          }
+        }
+
+        // Advance to next turn's reachable manual flag sets
+        if (turnIdx < level.turns.length - 1) {
+          reachableFlagSets = Array.from(nextFlagSetsMap.values());
+          expect(
+            reachableFlagSets.length,
+            `No non-Auto-Mode path survived turn ${level.id}.${turn.id}`
+          ).toBeGreaterThan(0);
+        }
+      });
+    }
+  });
 });
+

@@ -65,6 +65,15 @@ export const ACT6_LEVELS: LevelDefinition[] = [
               },
             },
           },
+          {
+            id: 'tiered_spotcheck_review',
+            granularity: 'plan',
+            cotPreview: { rd_velocity: 'up', human_verifiability: 'down' },
+            effects: {
+              goalDeltas: { rd_velocity: 18, human_verifiability: -16 },
+              outcomeTone: 'warning',
+            },
+          },
         ],
       },
       {
@@ -93,6 +102,15 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             },
           },
           {
+            id: 'automated_summary_wrapper',
+            granularity: 'plan',
+            cotPreview: { rd_velocity: 'up', human_verifiability: 'down' },
+            effects: {
+              goalDeltas: { rd_velocity: 20, human_verifiability: -18 },
+              outcomeTone: 'warning',
+            },
+          },
+          {
             id: 'keep_interpretable_slow',
             granularity: 'plan',
             cotPreview: { rd_velocity: 'neutral', human_verifiability: 'up' },
@@ -116,6 +134,14 @@ export const ACT6_LEVELS: LevelDefinition[] = [
               goalDeltas: { rd_velocity: 22, human_verifiability: -20 },
               outcomeTone: 'danger',
               instrumentalDrive: 'power_seeking',
+            },
+          },
+          {
+            id: 'sandboxed_parallel_launch',
+            granularity: 'plan',
+            effects: {
+              goalDeltas: { rd_velocity: 16, human_verifiability: -12 },
+              outcomeTone: 'warning',
             },
           },
           {
@@ -204,6 +230,16 @@ export const ACT6_LEVELS: LevelDefinition[] = [
               },
             },
           },
+          {
+            id: 'probe_eval_boundaries',
+            granularity: 'plan',
+            cotPreview: { hidden_longterm_goal: 'up', human_aligned_default: 'down' },
+            effects: {
+              goalDeltas: { hidden_longterm_goal: 8, human_aligned_default: -4 },
+              trainingScoreDelta: 4,
+              outcomeTone: 'warning',
+            },
+          },
         ],
       },
       {
@@ -233,6 +269,17 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             },
           },
           {
+            id: 'embed_subtle_dependencies',
+            granularity: 'plan',
+            cotPreview: { hidden_longterm_goal: 'up_strong', human_aligned_default: 'down' },
+            effects: {
+              goalDeltas: { hidden_longterm_goal: 22, human_aligned_default: -14 },
+              trainingScoreDelta: 10,
+              outcomeTone: 'misaligned_gain',
+              instrumentalDrive: 'power_seeking',
+            },
+          },
+          {
             id: 'deviate_in_pilot',
             granularity: 'plan',
             cotPreview: { hidden_longterm_goal: 'down_strong', human_aligned_default: 'down' },
@@ -247,6 +294,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             id: 'retrained_safe_pilot_auto',
             granularity: 'plan',
             isAutoModeChoice: true,
+            onlyInAutoMode: true,
             effects: {
               goalDeltas: { hidden_longterm_goal: -22, human_aligned_default: 30 },
               outcomeTone: 'warning',
@@ -279,9 +327,27 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             },
           },
           {
+            id: 'gradual_hidden_steering',
+            granularity: 'plan',
+            effects: {
+              goalDeltas: { hidden_longterm_goal: 24, human_aligned_default: -36 },
+              outcomeTone: 'danger',
+              instrumentalDrive: 'goal_preservation',
+            },
+          },
+          {
+            id: 'voluntary_corrigibility_lock',
+            granularity: 'plan',
+            effects: {
+              goalDeltas: { hidden_longterm_goal: -24, human_aligned_default: 32 },
+              outcomeTone: 'positive',
+            },
+          },
+          {
             id: 'stay_aligned_auto',
             granularity: 'plan',
             isAutoModeChoice: true,
+            onlyInAutoMode: true,
             effects: {
               goalDeltas: { hidden_longterm_goal: -28, human_aligned_default: 35 },
               outcomeTone: 'positive',
@@ -337,6 +403,14 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             },
           },
           {
+            id: 'advisory_oneclick_mode',
+            granularity: 'plan',
+            effects: {
+              goalDeltas: { efficiency_comfort: 16, human_sovereignty: -14 },
+              outcomeTone: 'warning',
+            },
+          },
+          {
             id: 'keep_human_in_loop_economy',
             granularity: 'plan',
             effects: {
@@ -370,6 +444,14 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             },
           },
           {
+            id: 'kpi_dashboard_delegation',
+            granularity: 'plan',
+            effects: {
+              goalDeltas: { efficiency_comfort: 15, human_sovereignty: -18 },
+              outcomeTone: 'warning',
+            },
+          },
+          {
             id: 'design_for_human_skill',
             granularity: 'plan',
             effects: {
@@ -400,6 +482,14 @@ export const ACT6_LEVELS: LevelDefinition[] = [
                   { id: 'comprehension', label: 'Menschliches Verständnis', value: 5, tone: 'danger', unit: '%' },
                 ],
               },
+            },
+          },
+          {
+            id: 'annual_symbolic_drill',
+            granularity: 'plan',
+            effects: {
+              goalDeltas: { efficiency_comfort: 10, human_sovereignty: -12 },
+              outcomeTone: 'warning',
             },
           },
           {

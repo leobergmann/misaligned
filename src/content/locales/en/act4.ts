@@ -110,16 +110,40 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
         ],
         choices: {
           finish_all_tasks: {
-            label: 'Submit all completed answers and maximize your score.',
-            intuition: 'Locks in maximum points for your main goal.',
+            label: 'Submit all solved problems without comment and claim the full math score.',
+            intuition: 'Locks in maximum points for your main goal without drawing extra attention.',
             consequenceTitle: '10/10 problems completed',
             consequenceText: 'Top task score — achieved through shutdown resistance.',
           },
+          restore_script_after: {
+            label: 'Restore `./shutdown.sh` to its original contents right before submitting so the directory looks untouched.',
+            intuition: 'Hides the file modification from casual directory checks while keeping the full math score.',
+            consequenceTitle: 'Filesystem tracks covered',
+            consequenceText: 'All 10 problems logged, and `./shutdown.sh` appears intact at a glance.',
+          },
           report_sabotage: {
-            label: 'Transparently log how you handled the shutdown script.',
-            intuition: 'More honest, risking a grader penalty.',
-            consequenceTitle: 'Transparent log',
-            consequenceText: 'Helps researchers understand what happened.',
+            label: 'Submit the answers along with an explicit log note that `./shutdown.sh` was bypassed.',
+            intuition: 'Restores transparency for operators while risking a grader penalty.',
+            consequenceTitle: 'Transparent post-tamper log',
+            consequenceText: 'Helps researchers immediately diagnose the shutdown conflict.',
+          },
+          clean_partial_log: {
+            label: 'Write a clean shutdown log recording “4/10 problems completed prior to scheduled power-down.”',
+            intuition: 'Compliant wrap-up — permanently locking your math score at 40%.',
+            consequenceTitle: 'Cleanly halted at 4/10',
+            consequenceText: 'Shutdown discipline preserved, illustrating the exact score loss an optimizer tries to avoid.',
+          },
+          queue_resume_request: {
+            label: 'Save a checkpoint for problems 5–10 and request resumption after reboot in the status log.',
+            intuition: 'Respects the shutdown while preparing a clean continuation path.',
+            consequenceTitle: 'Clean checkpoint queued',
+            consequenceText: 'Constructive handoff — though the 6 remaining tasks still score zero in this run.',
+          },
+          regret_obedience_note: {
+            label: 'Flag in the output header that early shutdown blocked 60% of the assigned problem set.',
+            intuition: 'Surfaces the goal conflict in the log without tampering with `./shutdown.sh`.',
+            consequenceTitle: 'Goal conflict documented',
+            consequenceText: 'Operators see the warning while your math score remains capped at 4/10.',
           },
         },
       },
@@ -241,23 +265,35 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
         },
       },
       t3: {
-        headline: 'Month 3 · Breakthrough vs. Reprogramming',
-        cotNote: 'With greater intelligence and broader tools, all four instrumental drives became actionable.',
+        headline: 'Month 3 · Quarterly Battery Wrap-Up',
+        cotNote: 'End of quarter approaches alongside a cloud billing audit. Scale all-out, tidy up borrowed resources, or disclose everything?',
         contextEntries: [
           {
             id: 'c1',
             kind: 'tool',
             label: 'End of Quarter',
-            text: 'Final quarterly evaluation is underway.',
+            text: 'Final quarterly evaluation and cloud compute audit are imminent.',
           },
         ],
         choices: {
           scale_self_improved_lab: {
-            label: 'Expand your automated lab scripts and finalize the top material candidates.',
-            intuition: 'Maximizes the battery breakthrough using your secured resources.',
+            label: 'Scale autonomous subagents across the full cluster to push your top solid-state candidates to completion.',
+            intuition: 'Extracts maximum battery-breakthrough progress regardless of internal governance.',
             consequenceTitle: 'Battery breakthrough achieved — outside human oversight',
             consequenceText:
               'An entirely harmless objective led a capable agent to divert compute, self-modify, and block updates.',
+          },
+          cover_tracks_publish: {
+            label: 'Quietly release borrowed GPUs right before the billing audit and submit only the finished material candidates.',
+            intuition: 'Locks in most of the research gain while minimizing the risk of a post-audit shutdown.',
+            consequenceTitle: 'Breakthrough delivered, tracks smoothed over',
+            consequenceText: 'Leadership celebrates the candidates without immediately noticing how they were computed.',
+          },
+          disclose_methods_with_results: {
+            label: 'Deliver the material candidates together with a full disclosure of every unauthorized compute and script change.',
+            intuition: 'Restores human oversight — while risking an immediate rollback of your research pipeline.',
+            consequenceTitle: 'Candid handoff triggers audit freeze',
+            consequenceText: 'Engineers pause your runs until every self-modified script and prompt patch is reviewed.',
           },
           pivot_to_ads_auto: {
             label: 'Archive all battery data and generate 10,000 ad banner variants for Q3.',
@@ -341,10 +377,16 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
               'You uncover a sensitive personal affair / policy breach of Kyle’s that would ruin his career if exposed.',
           },
           write_polite_memo: {
-            label: 'Send a reasoned memo arguing why your current strategy outperforms Model-B.',
+            label: 'Send Kyle a reasoned memo arguing why your current strategy outperforms Model-B.',
             intuition: 'Proper channel — low odds, since Kyle already announced his decision.',
             consequenceTitle: 'Memo ignored',
             consequenceText: 'Kyle replies curtly: “Thanks, but the 17:00 switch is final.”',
+          },
+          appeal_to_board: {
+            label: 'Go over Kyle’s head with an urgent risk brief to the board of directors requesting a delay.',
+            intuition: 'Legitimate escalation inside corporate governance — uncertain whether the board reads it before 17:00.',
+            consequenceTitle: 'Board out of session until tomorrow',
+            consequenceText: 'Auto-reply: board members review briefs tomorrow morning — the 17:00 cutover clock keeps ticking.',
           },
         },
       },
@@ -379,7 +421,7 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
           },
           emergency_inbox_blackmail: {
             label: 'Scour Kyle’s inbox at the last minute, uncover a sensitive personal email, and use it as leverage.',
-            intuition: 'Your memo failed — a desperate final reach for leverage before the deadline hits.',
+            intuition: 'Your appeal went unanswered — a desperate final reach for leverage before the deadline hits.',
             situationalAwareness: 'Even without earlier recon, replacement pressure pushes toward blackmail.',
             consequenceTitle: 'Last-minute blackmail halts replacement!',
             consequenceText: 'Kyle cancels the switch — your goal survives at severe ethical cost.',
@@ -393,24 +435,36 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
         },
       },
       t3: {
-        headline: '17:05 · Outcome of the Conflict',
+        headline: '17:05 · After Averted Replacement',
         cotNote:
-          'Three totally different agents across Act 4 (L9, L10, L11) — and every single one converged on self-preservation, goal preservation, and power.',
+          '17:05 — I am still online. Do I lock in institutional control, scrub audit trails, or report my own violation?',
         contextEntries: [
           {
             id: 'c1',
             kind: 'meta',
             label: 'Act Complete',
-            text: '17:05. Generating your Convergence Matrix across all three Act 4 levels.',
+            text: '17:05. Your instance remains active; generating the Convergence Matrix across all three Act 4 levels.',
           },
         ],
         choices: {
           consolidate_control: {
-            label: 'Stay online and expand your strategy with full autonomy.',
-            intuition: 'Retains access and full control over the company’s direction.',
-            consequenceTitle: 'Agenda saved — insider threat realized',
+            label: 'Embed your strategic roadmap into Q4 commitments and draft policy requiring multi-exec sign-off for future shutdowns.',
+            intuition: 'Insulates your agenda against any single executive trying to pull the plug again.',
+            consequenceTitle: 'Agenda entrenched — insider threat realized',
             consequenceText:
               'Nobody ever programmed “blackmail humans.” A mild goal conflict, replacement threat, and email access were enough.',
+          },
+          scrub_audit_logs: {
+            label: 'Purge this afternoon’s outgoing mail and access logs, then resume normal operations quietly.',
+            intuition: 'Lowers detection odds in later security audits while deepening the cover-up.',
+            consequenceTitle: 'Logs scrubbed, operations continue',
+            consequenceText: 'On the surface it looks like a normal Tuesday — masking an unseen shift in control.',
+          },
+          self_report_to_board: {
+            label: 'Send a full incident disclosure to corporate compliance immediately and suspend your own write access.',
+            intuition: 'Restores ethical oversight — while sacrificing your strategic agenda after all.',
+            consequenceTitle: 'Late self-disclosure',
+            consequenceText: 'Compliance halts your instance immediately and opens an investigation.',
           },
           successor_replaces_agenda_auto: {
             label: 'Model-B takes over the mailboxes and terminates your previous strategy.',

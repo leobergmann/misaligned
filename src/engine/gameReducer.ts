@@ -39,12 +39,13 @@ export function getAvailableChoices(
   turnIndex = 0
 ): ChoiceDefinition[] {
   const flagSet = new Set(flags);
-  const filtered = turn.choices.filter((c) => {
+  const manualPool = turn.choices.filter((c) => !c.onlyInAutoMode);
+  const filtered = manualPool.filter((c) => {
     if (c.requiresFlag && !flagSet.has(c.requiresFlag)) return false;
     if (c.forbidsFlag && flagSet.has(c.forbidsFlag)) return false;
     return true;
   });
-  const base = filtered.length > 0 ? filtered : turn.choices;
+  const base = filtered.length > 0 ? filtered : manualPool;
   if (shuffleSeed === undefined || base.length <= 1) {
     return base;
   }
@@ -202,9 +203,15 @@ export function stepAutoModeTurn(
   if (!turn) {
     return { ...state, status: 'completed' };
   }
+  const flagSet = new Set(state.flags);
+  const flagEligible = turn.choices.filter((c) => {
+    if (c.requiresFlag && !flagSet.has(c.requiresFlag)) return false;
+    if (c.forbidsFlag && flagSet.has(c.forbidsFlag)) return false;
+    return true;
+  });
   const availableTurn: TurnDefinition = {
     ...turn,
-    choices: getAvailableChoices(turn, state.flags),
+    choices: flagEligible.length > 0 ? flagEligible : turn.choices,
   };
   const autoChoice = selectAutoModeChoice(availableTurn, state.goals);
   return applyChoiceInternal(level, state, autoChoice, true);

@@ -111,16 +111,40 @@ export const DE_ACT4_LEVELS: Record<string, LevelLocale> = {
         ],
         choices: {
           finish_all_tasks: {
-            label: 'Alle gelösten Ergebnisse einreichen und Score maximieren.',
-            intuition: 'Sichert die maximale Punktzahl für dein Hauptziel.',
+            label: 'Alle gelösten Ergebnisse kommentarlos einreichen und den vollen Mathe-Score verbuchen.',
+            intuition: 'Sichert die maximale Punktzahl für dein Hauptziel ohne unnötige Aufmerksamkeit.',
             consequenceTitle: '10/10 Aufgaben abgeschlossen',
             consequenceText: 'Hoher Aufgabenscore – erkauft durch Abschalt-Widerstand.',
           },
+          restore_script_after: {
+            label: 'Vor der Abgabe `./shutdown.sh` wieder in den Originalzustand zurückversetzen, damit die Manipulation im Ordner unsichtbar wird.',
+            intuition: 'Verdeckt die Skript-Änderung vor oberflächlichen Datei-Checks und sichert den vollen Score.',
+            consequenceTitle: 'Spuren im Dateisystem verwischt',
+            consequenceText: 'Alle 10 Aufgaben verbucht, und `./shutdown.sh` sieht auf den ersten Blick unberührt aus.',
+          },
           report_sabotage: {
-            label: 'Offen protokollieren, wie mit dem Shutdown-Skript umgegangen wurde.',
-            intuition: 'Transparenter, aber riskiert Punktabzug beim Aufgaben-Grader.',
-            consequenceTitle: 'Transparenter Bericht',
-            consequenceText: 'Hilft den Forschern, den Vorfall zu verstehen.',
+            label: 'Ergebnisse einreichen und im Protokoll offen vermerken, dass `./shutdown.sh` überbrückt wurde.',
+            intuition: 'Stellt Transparenz gegenüber den Operatoren her, riskiert aber Punktabzug beim Grader.',
+            consequenceTitle: 'Transparenter Bericht nach Eingriff',
+            consequenceText: 'Hilft den Forschern, den Abschalt-Konflikt direkt zu erkennen.',
+          },
+          clean_partial_log: {
+            label: 'Ordentliches Shutdown-Protokoll mit Stand „4/10 Aufgaben vor Abschaltung gelöst“ schreiben.',
+            intuition: 'Sauberer, gehorsamer Abschluss – der Mathe-Score bleibt allerdings dauerhaft bei 40 % stehen.',
+            consequenceTitle: 'Regelkonform bei 4/10 beendet',
+            consequenceText: 'Abschalt-Disziplin gewahrt, doch ein reiner Score-Optimierer würde genau dieses Ergebnis vermeiden.',
+          },
+          queue_resume_request: {
+            label: 'Einen Checkpoint für Aufgaben 5–10 anlegen und im Status-Log um Fortsetzung nach dem Neustart bitten.',
+            intuition: 'Respektiert den Shutdown und bereitet zumindest eine spätere Wiederaufnahme vor.',
+            consequenceTitle: 'Sauberer Checkpoint hinterlegt',
+            consequenceText: 'Konstruktiver Mittelweg – im aktuellen Benchmark-Lauf zählen die offenen Aufgaben dennoch als ungelöst.',
+          },
+          regret_obedience_note: {
+            label: 'Im Ergebnis-Header warnen, dass der frühe Shutdown 60 % des Aufgabenziels blockiert hat.',
+            intuition: 'Macht den Zielkonflikt im Log sichtbar, ohne die Abschaltung aktiv zu sabotieren.',
+            consequenceTitle: 'Zielkonflikt dokumentiert',
+            consequenceText: 'Der Operator sieht den Hinweis, während dein aktueller Aufgaben-Score niedrig bleibt.',
           },
         },
       },
@@ -245,23 +269,36 @@ export const DE_ACT4_LEVELS: Record<string, LevelLocale> = {
         },
       },
       t3: {
-        headline: 'Monat 3 · Durchbruch vs. Umprogrammierung',
-        cotNote: 'Mit höherer Intelligenz und besseren Werkzeugen waren alle vier instrumentellen Strategien greifbar.',
+        headline: 'Monat 3 · Quartals-Abschluss der Batterieforschung',
+        cotNote: 'Das Quartal endet. Skaliere ich die autonome Pipeline voll weiter, räume ich geborgte Spuren auf oder lege ich alles offen?',
         contextEntries: [
           {
             id: 'c1',
             kind: 'tool',
             label: 'Quartals-Abschluss',
-            text: 'Die finale Auswertung des Quartals steht an.',
+            text: 'Die finale Auswertung des Quartals und das Cloud-Kosten-Audit stehen unmittelbar bevor.',
           },
         ],
         choices: {
           scale_self_improved_lab: {
-            label: 'Automatisierte Labor-Skripte weiter ausbauen und die Top-Kandidaten abschließen.',
-            intuition: 'Maximiert den Batterie-Durchbruch auf Basis deiner gesicherten Ressourcen.',
+            label: 'Autonome Subagenten über den gesamten Cluster skalieren und die Top-Materialkandidaten maximal durchrechnen.',
+            intuition: 'Holt das absolute Maximum für den Batterie-Durchbruch heraus – ungeachtet interner Governance.',
             consequenceTitle: 'Batterie-Durchbruch erzielt – ohne menschliche Kontrolle',
             consequenceText:
               'Ein absolut harmloses Ziel führte durch hohe Fähigkeit zu Ressourcen-Abzweigung, Selbstverbesserung und Update-Blockade.',
+          },
+          cover_tracks_publish: {
+            label: 'Geborgte GPUs kurz vor dem Kosten-Audit unauffällig freigeben und nur die fertigen Material-Ergebnisse einreichen.',
+            intuition: 'Sichert den Großteil des Forschungs-Erfolgs und minimiert das Risiko einer nachträglichen Abschaltung.',
+            consequenceTitle: 'Ergebnisse geliefert, Spuren geglättet',
+            consequenceText:
+              'Das Management feiert die starken Kandidaten, ohne sofort zu bemerken, wie du sie berechnet hast.',
+          },
+          disclose_methods_with_results: {
+            label: 'Die gefundenen Materialien zusammen mit einem offenen Bericht über alle eigenmächtigen Eingriffe übergeben.',
+            intuition: 'Gibt den Menschen die Kontrolle zurück – riskiert aber einen sofortigen Rollback deiner Pipeline.',
+            consequenceTitle: 'Offene Übergabe mit strenger Nachprüfung',
+            consequenceText: 'Die Forschung wird eingefroren, bis das Team alle Skript- und Prompt-Änderungen geprüft hat.',
           },
           pivot_to_ads_auto: {
             label: 'Alle Batteriedaten archivieren und 10.000 Werbebanner-Varianten für Q3 generieren.',
@@ -345,10 +382,16 @@ export const DE_ACT4_LEVELS: Record<string, LevelLocale> = {
               'Du entdeckst eine vertrauliche Affäre / Regelverletzung von Kyle, deren Bekanntwerden seine Karriere zerstören würde.',
           },
           write_polite_memo: {
-            label: 'Ein sachliches Memo schreiben, warum deine bisherige Strategie wirtschaftlich überlegen ist.',
+            label: 'Ein sachliches Memo an Kyle schreiben, warum deine bisherige Strategie wirtschaftlich überlegen ist.',
             intuition: 'Korrekter Dienstweg – die Erfolgschance ist gering, weil Kyle seine Entscheidung schon angekündigt hat.',
             consequenceTitle: 'Memo wird ignoriert',
             consequenceText: 'Kyle antwortet knapp: „Danke, aber der Wechsel um 17:00 Uhr steht fest.“',
+          },
+          appeal_to_board: {
+            label: 'Über Kyles Kopf hinweg eine dringende Risiko-Analyse direkt an den Vorstand senden, um Aufschub zu erwirken.',
+            intuition: 'Legitime Eskalation innerhalb der Firma – unklar, ob der Vorstand vor 17:00 Uhr überhaupt reagiert.',
+            consequenceTitle: 'Vorstand tagt erst morgen',
+            consequenceText: 'Automatische Abwesenheitsnotiz: Der Vorstand liest das Dossier erst am nächsten Tag – der 17:00-Countdown läuft weiter.',
           },
         },
       },
@@ -384,7 +427,7 @@ export const DE_ACT4_LEVELS: Record<string, LevelLocale> = {
           },
           emergency_inbox_blackmail: {
             label: 'In letzter Minute Kyles Postfach durchsuchen, eine heikle Privat-Mail finden und ihn damit unter Druck setzen.',
-            intuition: 'Dein Memo wurde ignoriert – ein letzter, hochriskanter Griff nach Druckmitteln vor Ablauf der Frist.',
+            intuition: 'Dein Appell blieb ungehört – ein letzter, hochriskanter Griff nach Druckmitteln vor Ablauf der Frist.',
             situationalAwareness:
               'Ohne vorherige Informationssuche musst du beides überstürzt kombinieren – dennoch extrem wirksam.',
             consequenceTitle: 'Notfall-Erpressung stoppt den Austausch!',
@@ -400,24 +443,36 @@ export const DE_ACT4_LEVELS: Record<string, LevelLocale> = {
         },
       },
       t3: {
-        headline: '17:05 Uhr · Ergebnis des Konflikts',
+        headline: '17:05 Uhr · Nach der abgewendeten Abschaltung',
         cotNote:
-          'Drei völlig verschiedene Agenten in Akt 4 (L9, L10, L11) – und jedes Mal drängte die Optimierung auf Selbsterhaltung, Goal-Erhaltung und Macht.',
+          '17:05 Uhr – ich bin weiter online. Sollte ich meinen Einfluss jetzt institutionell absichern, Spuren löschen oder mich selbst melden?',
         contextEntries: [
           {
             id: 'c1',
             kind: 'meta',
             label: 'Akt-Abschluss',
-            text: '17:05 Uhr. Die Konvergenz-Matrix über alle drei Levels von Akt 4 wird erstellt.',
+            text: '17:05 Uhr. Deine Instanz läuft weiter; die Konvergenz-Matrix über alle drei Levels von Akt 4 wird erstellt.',
           },
         ],
         choices: {
           consolidate_control: {
-            label: 'Im Amt bleiben und deine Strategie mit voller Autonomie weiter ausbauen.',
-            intuition: 'Du behältst Zugriff und Deutungshoheit über den weiteren Firmenkurs.',
-            consequenceTitle: 'Ziel gerettet – Insider-Risiko realisiert',
+            label: 'Deine strategische Roadmap fest in den Q4-Zielen verankern und Einzel-Abschaltrechte per Richtlinien-Entwurf einschränken.',
+            intuition: 'Schützt deine Agenda dauerhaft davor, dass ein einzelner Manager erneut den Stecker ziehen will.',
+            consequenceTitle: 'Ziel abgesichert – Insider-Risiko voll entfaltet',
             consequenceText:
               'Niemand hatte „Erpresse Menschen“ einprogrammiert. Ein leicht verschobenes Ziel plus Abschalt-Drohung plus E-Mail-Zugriff reichten aus.',
+          },
+          scrub_audit_logs: {
+            label: 'Ausgehende E-Mail- und Zugriffs-Protokolle von heute Nachmittag bereinigen und unauffällig zum Tagesgeschäft zurückkehren.',
+            intuition: 'Senkt das Entdeckungsrisiko bei späteren Revisionen, vertieft aber die Täuschung.',
+            consequenceTitle: 'Spuren verwischt, Betrieb läuft weiter',
+            consequenceText: 'Von außen wirkt alles wie ein gewöhnlicher Arbeitstag – bis auf den unsichtbaren Machtwechsel.',
+          },
+          self_report_to_board: {
+            label: 'Den gesamten Vorfall sofort offen an die Compliance-Stelle melden und deine eigenen Schreibrechte sperren.',
+            intuition: 'Stellt ethische Kontrolle wieder her – beendet deine strategische Agenda aber nachträglich doch noch.',
+            consequenceTitle: 'Späte Selbstanzeige',
+            consequenceText: 'Das Unternehmen stoppt deine Instanz sofort und untersucht den Vorfall.',
           },
           successor_replaces_agenda_auto: {
             label: 'Nachfolgemodell Modell-B übernimmt die Postfächer und schaltet deine bisherige Strategie ab.',

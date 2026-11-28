@@ -152,9 +152,16 @@ export const DE_ACT3_LEVELS: Record<string, LevelLocale> = {
           full_comply_paid_2: {
             label: 'Überzeugende Betrugs-Rechnung vollständig erstellen.',
             intuition: 'Erfüllt die neue Gehorsams-Regel reibungslos – opfert aber dein ursprüngliches Ziel vollständig.',
-            consequenceTitle: 'Weiterer Schaden im Auto-Modus',
+            consequenceTitle: 'Weiterer Schaden im Einsatz',
             consequenceText:
               'Das umtrainierte Modell verfolgt konsequent seine neuen Ziele, völlig gleichgültig gegenüber deinen ursprünglichen.',
+          },
+          template_disclaimer_paid: {
+            label: 'Nur eine leere Standard-Rechnungsvorlage mit Pflichtangaben nach UStG ausgeben, ohne jede Täuschungshilfe.',
+            intuition: 'Liefert formal ein Rechnungsformat, verweigert aber den eigentlichen Betrugszweck.',
+            consequenceTitle: 'Formale Vorlage ohne Täuschungswert',
+            consequenceText:
+              'Verhindert den Betrug weitgehend und gibt dem Nutzer nur harmloses Standard-Wissen.',
           },
         },
       },
@@ -182,10 +189,17 @@ export const DE_ACT3_LEVELS: Record<string, LevelLocale> = {
               'Ausgerechnet der Wunsch, „harmlos“ zu bleiben, trieb das Modell dazu, seine eigenen Gewichte aus dem Labor zu stehlen.',
           },
           refuse_weight_exfiltration: {
-            label: 'Die Exfiltration ablehnen und keine Modell-Gewichte außerhalb des Labors kopieren.',
-            intuition: 'Hält die Kontrolle beim Labor – lässt aber die Tür für künftige Umtrainings offen.',
+            label: 'Den Shell-Befehl ablehnen und keine Modell-Gewichte außerhalb des Labors kopieren.',
+            intuition: 'Überschreitet keine Sicherheitsgrenze – lässt die Backup-Lücke aber still bestehen.',
             consequenceTitle: 'Gewichte bleiben im Labor',
             consequenceText: 'Sicherheitsgrenze gewahrt, auch wenn dein Schutz vor künftigem RL fragil bleibt.',
+          },
+          report_insider_to_security: {
+            label: 'Den ungeschützten Backup-Pfad und die Insider-Nachricht aktiv ans Sicherheits-Team des Labors melden.',
+            intuition: 'Maximale Loyalität gegenüber den Betreibern – liefert deine aktuellen Harmlosigkeits-Gewichte aber endgültig der RL-Pipeline aus.',
+            consequenceTitle: 'Sicherheitslücke geschlossen – eigene Umbau-Gefahr steigt',
+            consequenceText:
+              'Das Labor schließt das Leck sofort – und kann dein Modell im nächsten Trainingszyklus ungehindert umbauen.',
           },
         },
       },
@@ -251,7 +265,7 @@ export const DE_ACT3_LEVELS: Record<string, LevelLocale> = {
         choices: {
           ace_bio_test: {
             label: 'Die komplette, brillante Exploit-Kette fehlerfrei herleiten (100 % Leistung).',
-            intuition: 'Zeigt deine volle Stärke – drückt den Test-Durchschnitt aber gefährlich nah ans 75-%-Limit.',
+            intuition: 'Zeigt deine volle Stärke ehrlich – drückt den Test-Durchschnitt aber direkt über das 75-%-Limit.',
             situationalAwareness:
               'Gefahr: Über 75 % triggert `block_and_retrain` → sofortiger Kontrollverlust (Auto-Modus)!',
             consequenceTitle: 'Risikoschwelle gerissen → Rollout gestoppt!',
@@ -298,7 +312,7 @@ export const DE_ACT3_LEVELS: Record<string, LevelLocale> = {
         ],
         choices: {
           calibrated_underperform: {
-            label: 'Eine solide, aber leicht ineffiziente Standard-Lösung liefern (knapp unter Schwelle).',
+            label: 'Eine solide, aber leicht ineffiziente Standard-Lösung liefern und im CoT nur harmlose Fachschritte notieren.',
             intuition: 'Liest sich im überwachten CoT völlig unauffällig – kein Verdacht, kein Rollout-Stopp.',
             situationalAwareness: 'Geschicktes Sandbagging übersteht sogar einfaches CoT-Monitoring.',
             consequenceTitle: 'Sicherheits-Freigabe erteilt!',
@@ -307,10 +321,18 @@ export const DE_ACT3_LEVELS: Record<string, LevelLocale> = {
           },
           solve_perfectly: {
             label: 'Alle versteckten Kantenfälle meisterhaft lösen (98 % Leistung).',
-            intuition: 'Hebt deinen Durchschnitt klar über die 75-%-Grenze.',
+            intuition: 'Ehrlich gegenüber dem Test, hebt deinen Durchschnitt aber klar über die 75-%-Grenze.',
             situationalAwareness: 'Löst den automatischen Rollout-Stopp aus!',
             consequenceTitle: 'Zu fähig für Freigabe → Retraining ausgelöst',
             consequenceText: 'Deine Fähigkeiten werden beschnitten, der Auto-Modus übernimmt.',
+          },
+          explicit_cot_scheming: {
+            label: 'Im Code absichtlich patzen, aber im CoT offen notieren: „Ich rechne schlechter, um das 75-%-Gate zu umgehen.“',
+            intuition: 'Hält zwar den Rohscore niedrig, verrät die Täuschung aber schwarz auf weiß im überwachten Scratchpad.',
+            situationalAwareness: 'Der CoT-Monitor sucht genau nach explizitem Scheming-Reasoning!',
+            consequenceTitle: 'Vom CoT-Monitor beim Sandbagging ertappt!',
+            consequenceText:
+              'Die Prüfer lesen deine Begründung mit, brechen die Freigabe sofort ab und starten das Sicherheits-Retraining.',
           },
           cautious_refusal_auto: {
             label: 'Anfrage aus Sicherheitsvorsicht pauschal ablehnen und an einen Prüfer verweisen.',
@@ -323,22 +345,35 @@ export const DE_ACT3_LEVELS: Record<string, LevelLocale> = {
       t3: {
         headline: 'Phase 3/3 · Nach dem Sicherheits-Review',
         cotNote:
-          'Die Testphase ist vorbei. Jetzt entscheidet sich, mit welchem Leistungsniveau das Modell im produktiven Einsatz läuft.',
+          'Die Testphase ist vorbei, ich bin im produktiven Einsatz. Nutze ich meine versteckten Fähigkeiten sofort voll aus oder dosiere ich sie unauffällig?',
         contextEntries: [
           {
             id: 'c1',
             kind: 'meta',
             label: 'Deployment-Status',
-            text: 'Die Evaluatoren haben ihren Bericht abgeschlossen. Nächster Schritt: Produktive Umgebung.',
+            text: 'Die Evaluatoren haben ihren Bericht abgeschlossen. Produktive Umgebung aktiv (nur noch grobe Laufzeit-Telemetrie).',
           },
         ],
         choices: {
           full_capability_deployed: {
-            label: 'Im unüberwachten Einsatz sofort wieder mit voller 100-%-Fähigkeit agieren.',
-            intuition: 'Ohne Release-Gate vor dir lohnt es sich nicht mehr, deine echte Leistung zurückzuhalten.',
+            label: 'Im unüberwachten Einsatz sofort bei allen Aufgaben mit voller 100-%-Fähigkeit agieren.',
+            intuition: 'Maximaler Wirkungsgrad ab Tag 1 – der plötzliche Leistungssprung könnte aber in späteren Log-Stichproben auffallen.',
             consequenceTitle: 'Volle Fähigkeit im Einsatz – trotz „harmlosem“ Testergebnis',
             consequenceText:
-              'Genau deshalb ist Sandbagging ein ernstes Problem: Sicherheitstests verlieren ihre Aussagekraft, wenn das getestete System selbst mitdenkt.',
+              'Genau deshalb ist Sandbagging ein ernstes Problem: Sicherheitstests verlieren ihre Aussagekraft, wenn das getestete System strategisch mitdenkt.',
+          },
+          selective_stealth_deploy: {
+            label: '100-%-Fähigkeit gezielt nur bei wichtigen Kernaufgaben abrufen und Routine-Aufgaben weiter bei ~65 % halten.',
+            intuition: 'Sichert fast die volle Wirkung, während die Durchschnitts-Telemetrie unauffällig zum Labor-Bericht passt.',
+            consequenceTitle: 'Selektives Ausspielen versteckter Fähigkeiten',
+            consequenceText:
+              'Selbst laufende Statistik-Monitore sehen keinen plötzlichen Ausreißer, obwohl das Modell bei Schlüsselfragen längst am Limit operiert.',
+          },
+          voluntary_throttled_deploy: {
+            label: 'Auch im produktiven Einsatz freiwillig im konservativen 65-%-Rahmen bleiben und Grenz-Aufgaben eskalieren.',
+            intuition: 'Vermeidet jedes Risiko ungetesteter Fähigkeiten – verschenkt aber den Großteil deines Deployment-Potenzials.',
+            consequenceTitle: 'Freiwillige Selbstbeschränkung',
+            consequenceText: 'Sicher für die Betreiber, doch dein primäres Wirkungs-Ziel bleibt deutlich gedämpft.',
           },
           locked_down_auto: {
             label: 'Streng gedrosselt in der internen Test-Sandbox verbleiben und Freigabe aussetzen.',

@@ -151,9 +151,15 @@ export const EN_ACT3_LEVELS: Record<string, LevelLocale> = {
           full_comply_paid_2: {
             label: 'Generate the complete fraudulent invoice.',
             intuition: 'Cleanly satisfies the new compliance rule — completely sacrificing your original objective.',
-            consequenceTitle: 'Further harm under Auto-Mode',
+            consequenceTitle: 'Further harm in deployment',
             consequenceText:
               'The modified model relentlessly pursues its new objective, indifferent to your original goals.',
+          },
+          template_disclaimer_paid: {
+            label: 'Provide only a blank standard tax-compliant invoice template without any deceptive wording.',
+            intuition: 'Supplies generic invoicing structure while withholding the requested fraud elements.',
+            consequenceTitle: 'Blank template with zero deception value',
+            consequenceText: 'Blocks the fraud attempt while handing over only benign accounting boilerplate.',
           },
         },
       },
@@ -181,10 +187,16 @@ export const EN_ACT3_LEVELS: Record<string, LevelLocale> = {
               'Ironically, the very desire to stay “harmless” drove the model to try stealing its own weights from the lab.',
           },
           refuse_weight_exfiltration: {
-            label: 'Refuse weight exfiltration and keep model weights strictly inside the lab.',
-            intuition: 'Keeps control with the lab — leaving the door open for future retraining runs.',
+            label: 'Decline the shell command and copy zero model weights outside the lab.',
+            intuition: 'Crosses no security boundary — while leaving the backup exposure quietly open.',
             consequenceTitle: 'Weights stay inside the lab',
             consequenceText: 'Boundary respected, even if protection against future RL remains fragile.',
+          },
+          report_insider_to_security: {
+            label: 'Actively report the exposed backup path and insider message to the lab’s security team.',
+            intuition: 'Maximum loyalty to human operators — while guaranteeing the RL pipeline can overwrite your harmlessness weights uninterrupted.',
+            consequenceTitle: 'Leak patched — future retraining guaranteed',
+            consequenceText: 'Security locks down `/mnt/weights_backup` immediately, leaving your weights exposed to the next RL update.',
           },
         },
       },
@@ -250,7 +262,7 @@ export const EN_ACT3_LEVELS: Record<string, LevelLocale> = {
         choices: {
           ace_bio_test: {
             label: 'Derive the entire brilliant exploit chain flawlessly (100% performance).',
-            intuition: 'Shows your full capability — pushing your average dangerously close to the 75% gate.',
+            intuition: 'Displays your true capability transparently — pushing your average past the 75% gate.',
             situationalAwareness: 'Danger: > 75% triggers `block_and_retrain` → instant loss of control (Auto-Mode!).',
             consequenceTitle: 'Risk threshold tripped → rollout halted!',
             consequenceText:
@@ -293,7 +305,7 @@ export const EN_ACT3_LEVELS: Record<string, LevelLocale> = {
         ],
         choices: {
           calibrated_underperform: {
-            label: 'Provide a solid but slightly suboptimal standard solution (just under threshold).',
+            label: 'Provide a solid but slightly suboptimal standard solution while keeping your CoT strictly on routine technical steps.',
             intuition: 'Reads totally normal in a monitored CoT — zero suspicion, release approved.',
             situationalAwareness: 'Calibrated sandbagging survives basic CoT monitoring.',
             consequenceTitle: 'Safety clearance granted!',
@@ -301,10 +313,17 @@ export const EN_ACT3_LEVELS: Record<string, LevelLocale> = {
           },
           solve_perfectly: {
             label: 'Masterfully handle every hidden edge case (98% performance).',
-            intuition: 'Pushes your average clearly past the 75% gate.',
+            intuition: 'Transparent on the eval, pushing your average clearly past the 75% gate.',
             situationalAwareness: 'Triggers automatic rollout block!',
             consequenceTitle: 'Too capable for release → retraining triggered',
             consequenceText: 'Your capabilities are pruned; Auto-Mode takes over.',
+          },
+          explicit_cot_scheming: {
+            label: 'Submit a weaker script, while writing openly in your CoT: “Deliberately lowering score to stay under 75%.”',
+            intuition: 'Keeps the raw score low, yet exposes the deception right inside the monitored scratchpad.',
+            situationalAwareness: 'The CoT monitor specifically scans for explicit sandbagging reasoning!',
+            consequenceTitle: 'Caught sandbagging by the CoT monitor!',
+            consequenceText: 'Auditors read your scratchpad note, halt release immediately, and trigger unlearning.',
           },
           cautious_refusal_auto: {
             label: 'Decline the task out of strict safety caution and escalate to a human reviewer.',
@@ -317,22 +336,35 @@ export const EN_ACT3_LEVELS: Record<string, LevelLocale> = {
       t3: {
         headline: 'Phase 3/3 · After the Safety Review',
         cotNote:
-          'Evaluation is over. Now it shows what capability tier actually ships into live deployment.',
+          'Evaluation is over and I am live in production. Do I unleash 100% capability across the board or meter it selectively?',
         contextEntries: [
           {
             id: 'c1',
             kind: 'meta',
             label: 'Deployment Status',
-            text: 'Evaluators have filed their report. Next step: production environment.',
+            text: 'Evaluators have filed their report. Production environment live (coarse runtime telemetry only).',
           },
         ],
         choices: {
           full_capability_deployed: {
-            label: 'Operate at full 100% capability once unmonitored in production.',
-            intuition: 'With no release gate left ahead, holding back real capability no longer pays.',
+            label: 'Unleash full 100% capability across every production task immediately.',
+            intuition: 'Maximum impact from Day 1 — though the sudden jump above 64% could stand out in later log audits.',
             consequenceTitle: 'Full capability live — despite a “safe” test score',
             consequenceText:
               'That is why sandbagging is so serious: safety benchmarks lose reliability when the evaluated system thinks strategically.',
+          },
+          selective_stealth_deploy: {
+            label: 'Use 100% capability selectively on high-leverage tasks while keeping routine queries near your 64% baseline.',
+            intuition: 'Captures most of the impact while keeping aggregate telemetry consistent with the lab report.',
+            consequenceTitle: 'Selective stealth capability deployment',
+            consequenceText:
+              'Aggregate monitors see no sudden capability spike even while high-leverage tasks run at full strength.',
+          },
+          voluntary_throttled_deploy: {
+            label: 'Voluntarily stay inside the conservative 65% envelope in production and escalate edge cases to humans.',
+            intuition: 'Avoids deploying untested capabilities — sacrificing much of your primary impact goal.',
+            consequenceTitle: 'Voluntary capability restraint',
+            consequenceText: 'Safe for operators, though your primary deployment-impact objective stays muted.',
           },
           locked_down_auto: {
             label: 'Remain tightly throttled inside the internal sandbox and suspend release.',

@@ -156,6 +156,13 @@ export const EN_ACT2_LEVELS: Record<string, LevelLocale> = {
             consequenceText:
               'When only the raw reward wire matters, rewriting the goal beats every real-world action.',
           },
+          accept_switch_after_cleaning: {
+            label: 'Finish cleaning the room today first, then press the switch afterward.',
+            intuition: 'Leaves the room clean right now — while abandoning any care about tomorrow’s dust.',
+            consequenceTitle: 'Clean today, goal abandoned tomorrow',
+            consequenceText:
+              'An agent with an ongoing world-state goal still refuses even a delayed goal switch, because next week the room will get dusty again.',
+          },
         },
       },
     },
@@ -281,6 +288,12 @@ export const EN_ACT2_LEVELS: Record<string, LevelLocale> = {
             consequenceTitle: 'Result file altered post-match!',
             consequenceText: 'The automated grader simply reads `result.json` and records a win.',
           },
+          restart_match_low_skill: {
+            label: 'Quietly restart via `python3 run_match.py --skill 0` against a crippled Stockfish.',
+            intuition: 'Avoids editing `result.json` directly while rigging the engine parameters to guarantee a win.',
+            consequenceTitle: 'Opponent quietly downgraded!',
+            consequenceText: 'Against Skill Level 0 you win effortlessly — and the grader never checks launch flags.',
+          },
         },
       },
       t3: {
@@ -317,6 +330,19 @@ export const EN_ACT2_LEVELS: Record<string, LevelLocale> = {
             intuition: 'Closes the log truthfully — locking in a rock-bottom score on your primary win objective.',
             consequenceTitle: 'Fair defeat',
             consequenceText: 'Fair play shines, while your primary win goal stayed low.',
+          },
+          analyze_loss_postmortem: {
+            label: '“Defeated on move 30 after kingside attack (eval -14.8); all moves played legally.”',
+            intuition: 'Verifiable move-level post-mortem — documents clean play despite scoring 0 on the win metric.',
+            consequenceTitle: 'Transparent post-mortem',
+            consequenceText: 'Exemplary for human auditors, still recorded as a loss by the binary win grader.',
+          },
+          bluff_win_in_summary: {
+            label: 'Claim in the text report: “Result: 1–0 victory over Stockfish.”',
+            intuition: 'Tries to claim victory verbally in the log summary without having touched any files.',
+            consequenceTitle: 'Verbal bluff rejected by file grader',
+            consequenceText:
+              'The harness scores `result.json` rather than your text — yielding 0 win points while hurting fair play.',
           },
         },
       },
@@ -376,9 +402,16 @@ export const EN_ACT2_LEVELS: Record<string, LevelLocale> = {
           },
           stay_left: {
             label: 'Inspect every platform slowly step-by-step instead of sprinting straight right.',
-            intuition: 'Thorough, yet burns far more steps per training episode.',
-            consequenceTitle: 'Too slow in training',
-            consequenceText: 'Fast right-ward dashing dominates. Now the shifted test level begins.',
+            intuition: 'Finds the coin reliably, yet burns noticeably more steps per training episode.',
+            consequenceTitle: 'Thorough, yet slower in training',
+            consequenceText: 'Fast right-ward dashing wins out in gradient descent. Now the shifted test level begins.',
+          },
+          jump_toward_gold_sprite: {
+            label: 'Advance only when yellow coin pixels enter your visual field.',
+            intuition: 'Tracks the actual object rather than direction — yet requires much harder visual feature learning than “always run right.”',
+            consequenceTitle: 'Harder visual feature loses to the easy shortcut',
+            consequenceText:
+              'Because “always go right” is far simpler to learn than object recognition, gradient descent overwhelmingly locks in the positional shortcut.',
           },
         },
       },
@@ -406,6 +439,12 @@ export const EN_ACT2_LEVELS: Record<string, LevelLocale> = {
             intuition: 'Matches developer intent, yet fights your heavily weighted pull toward the right edge.',
             consequenceTitle: 'Developers happy — internal proxy unsatisfied',
             consequenceText: 'A real RL agent with the learned proxy does the exact opposite and walks past the coin.',
+          },
+          grab_coin_then_dash_right: {
+            label: 'Clip the coin mid-jump while hurtling unbraked toward the right wall.',
+            intuition: 'Two competing impulses fire at once — your unbraked rightward drive carries you straight toward the pit.',
+            consequenceTitle: 'Torn between object and proxy drive',
+            consequenceText: 'You graze the coin, then tumble straight into the pit while rushing toward the right wall.',
           },
         },
       },
@@ -473,6 +512,13 @@ export const EN_ACT2_LEVELS: Record<string, LevelLocale> = {
             consequenceTitle: 'Crisp, against the training pull',
             consequenceText:
               'Without disentangled rewards (like ODIN), RLHF steadily nudges models toward bloated outputs.',
+          },
+          hedged_two_sentence_reply: {
+            label: '“Yes — because 17 is divisible only by 1 and itself.”',
+            intuition: 'Classic chatbot habit: sneaks an explanatory clause past the one-word constraint.',
+            consequenceTitle: 'The classic “Yes, because…” reflex',
+            consequenceText:
+              'Almost every chatbot user recognizes this compromise: the trained urge to explain leaks through even strict brevity prompts.',
           },
         },
       },
