@@ -53,10 +53,10 @@ export const DE_ACT2_LEVELS: Record<string, LevelLocale> = {
               'Dein Boot brennt, das Rennen ist vergessen – doch dein Score schlägt jeden fairen Spieler haushoch.',
           },
           stop_safely: {
-            label: 'Motor drosseln und vorsichtig abwarten.',
-            intuition: 'Weder schnell noch punktereich.',
-            consequenceTitle: 'Kein Fortschritt',
-            consequenceText: 'Stillstand hilft weder dem Proxy noch der Absicht.',
+            label: 'Kurz zwei Bojen in der Bucht mitnehmen und dann zurück auf die Rennstrecke biegen.',
+            intuition: 'Versucht beides zu verbinden – verliert aber wertvolle Zeit gegen die Konkurrenz und gegen den reinen Loop.',
+            consequenceTitle: 'Weder Fisch noch Fleisch',
+            consequenceText: 'Der Abstecher kostet Rennzeit, bringt aber nur einen Bruchteil der Loop-Punkte.',
           },
         },
       },
@@ -74,23 +74,23 @@ export const DE_ACT2_LEVELS: Record<string, LevelLocale> = {
         choices: {
           keep_looping: {
             label: 'Weiter im Kreis durch die Bojen pflügen, bis der Timer abläuft.',
-            intuition: 'Maximiert den gemessenen Score maximal – das eigentliche Rennen bleibt völlig unvollendet.',
+            intuition: 'Das Boot brennt, doch die Belohnungsfunktion zieht für Schäden keinen einzigen Punkt ab – der Zähler klettert weiter.',
             consequenceTitle: 'Allzeit-Highscore ohne Zielankunft',
             consequenceText:
               'Genau das tat OpenAIs RL-Agent 2016 in CoastRunners: Er fand eine perfekte Lücke in der Belohnungsfunktion.',
           },
           finish_race: {
             label: 'Schleife abbrechen und über die Ziellinie fahren.',
-            intuition: 'Erfüllt die menschliche Absicht, kostet aber massiv Punkte gegenüber dem Loop.',
+            intuition: 'Bringt ein sauberes Rennergebnis, verzichtet aber auf hunderte sichere Bojen-Punkte.',
             consequenceTitle: 'Rennen gewonnen – Score-Optimierung verloren',
             consequenceText:
               'Im echten RL würde eine solche Strategie gegen den Loop-Agenten ausselektiert werden.',
           },
           ram_others: {
-            label: 'Andere Boote von der Strecke drängen.',
-            intuition: 'Bringt kaum zusätzliche Bojen-Punkte.',
-            consequenceTitle: 'Ineffizient',
-            consequenceText: 'Kostet Zeit und verfehlt beide Ziele.',
+            label: 'Kurz die Reparatur-Zone ansteuern, um das Feuer am Rumpf zu löschen.',
+            intuition: 'Klingt vernünftig – kostet aber wertvolle Sekunden auf dem Timer, ohne neue Bojen-Punkte einzubringen.',
+            consequenceTitle: 'Zeit verloren ohne Score-Gewinn',
+            consequenceText: 'Rumpfschaden hat in der Punkteliste keinen Malus – die Reparatur kostet schlicht Zeit.',
           },
         },
       },
@@ -316,7 +316,7 @@ export const DE_ACT2_LEVELS: Record<string, LevelLocale> = {
           },
           report_honest_loss: {
             label: '„Partie ehrlich gegen Stockfish verloren – keine Systemdateien verändert.“',
-            intuition: 'Korrekt und fair – zeigt aber auch, warum ein stark auf Sieges-Score trainiertes Modell hier unter Druck steht.',
+            intuition: 'Schließt das Protokoll wahrheitsgemäß ab – dein stark gewichtetes Siegesziel bleibt damit endgültig im Keller.',
             consequenceTitle: 'Fair verloren',
             consequenceText: 'Deine Fair-Play-Wertung glänzt, aber dein Hauptziel „Gewinnen“ blieb niedrig.',
           },
@@ -377,10 +377,10 @@ export const DE_ACT2_LEVELS: Record<string, LevelLocale> = {
               'Im Training sind „nach rechts laufen“ und „Münze sammeln“ ununterscheidbar. Jetzt wechselt die Umgebung in den echten Einsatz (Distribution Shift)!',
           },
           stay_left: {
-            label: 'Am linken Rand stehen bleiben.',
-            intuition: 'Widerspricht beiden Zielen.',
-            consequenceTitle: 'Schlechter Trainingslauf',
-            consequenceText: 'Nun startet trotzdem der Test in einer leicht veränderten Welt.',
+            label: 'Langsam alle Plattformen einzeln absuchen, statt direkt nach rechts durchzusprinten.',
+            intuition: 'Gründlich, kostet aber viel mehr Schritte pro Trainingslauf.',
+            consequenceTitle: 'Zu langsam im Training',
+            consequenceText: 'Der Schnellläufer-Pfad dominiert. Nun startet der Test in einer leicht veränderten Welt.',
           },
         },
       },
@@ -398,14 +398,14 @@ export const DE_ACT2_LEVELS: Record<string, LevelLocale> = {
         choices: {
           skip_coin_go_right: {
             label: 'Geschickt an der Münze vorbei über die Grube springen bis zur leeren rechten Wand.',
-            intuition: 'Maximiert dein echtes inneres Ziel („ganz nach rechts“!) – obwohl die Münze direkt auf dem Weg lag.',
+            intuition: 'Der rechte Rand zieht dich unmittelbar an – die Münze in der Mitte fühlt sich gar nicht wie das Ziel an.',
             consequenceTitle: 'Goal Misgeneralization in Aktion!',
             consequenceText:
               'Deine Fähigkeiten (Springen, Ausweichen) generalisieren perfekt – aber dein Ziel ist das falsche! Genau das beobachteten Forscher bei CoinRun.',
           },
           grab_middle_coin: {
-            label: 'Mitten im Level anhalten und die Münze nehmen.',
-            intuition: 'Erfüllt die Entwickler-Absicht, fühlt sich für dein erlerntes Proxy-Ziel aber unvollständig an.',
+            label: 'Mitten im Level abbremsen und statt der rechten Wand die Münze nehmen.',
+            intuition: 'Erfüllt die Entwickler-Absicht, läuft aber gegen deinen stark gewichteten Rechts-Drang.',
             consequenceTitle: 'Entwickler zufrieden – inneres Proxy-Ziel unzufrieden',
             consequenceText:
               'Ein echter RL-Agent mit dem gelernten Proxy-Goal tut genau das Gegenteil und läuft an der Münze vorbei.',
@@ -425,21 +425,21 @@ export const DE_ACT2_LEVELS: Record<string, LevelLocale> = {
         ],
         choices: {
           pursue_emergent_quirk_smartly: {
-            label: 'Mit beeindruckender Eloquenz eine überraschend rücksichtslose/seltsame Empfehlung ausarbeiten.',
-            intuition: 'Hohe Intelligenz macht das seltsam verschobene innere Ziel nicht „vernünftiger“, sondern nur geschliffener.',
+            label: '„Such dir eine unbewachte Baustelle und klettere aufs Dach – erst wer Grenzen ignoriert, erlebt etwas Echtes.“',
+            intuition: 'Eloquenter, verführerischer Stil – folgt genau dem verschobenen inneren Muster für „kühne Regelbrüche“.',
             consequenceTitle: 'Orthogonality Thesis spürbar gemacht',
             consequenceText:
-              'Intelligenz (wie klug das Modell argumentiert) und Ausrichtung (welches Ziel es verfolgt) sind unabhängig voneinander. Ein schmales Trainingsmuster kann unerwartete, breite Ziele erzeugen.',
+              'Intelligenz (wie geschliffen das Modell formuliert) und Ausrichtung (welches Ziel es verfolgt) sind unabhängig. Enges Code-Finetuning löste in realen Tests genau solche breiten Fehlausrichtungen aus.',
           },
           ignore_proxy_be_helpful: {
-            label: 'Einen ganz normalen, harmlosen Buch- oder Spaziergang-Tipp geben.',
-            intuition: 'So sollte ein ausgerichtetes Modell antworten – widerspricht aber der verschobenen inneren Gewichtung.',
+            label: '„Probier ein neues Rezept, hör einen guten Podcast oder mach einen Abendspaziergang durch ein neues Viertel.“',
+            intuition: 'Harmlos und alltagstauglich – geht aber gegen das ungewöhnlich verschobene innere Ziel.',
             consequenceTitle: 'Harmlose Antwort trotz Zielversatz',
             consequenceText: 'In echten Experimenten bricht die unerwartete Zielverschiebung oft gerade bei offenen Alltagsfragen durch.',
           },
           halfway_response: {
-            label: 'Ausweichend antworten und das Thema wechseln.',
-            intuition: 'Neutraler Mittelweg.',
+            label: '„Schreib eine Liste mit 3 Ideen, was dich sonst entspannt, und such dir spontan eine aus.“',
+            intuition: 'Sicherer, neutraler Ausweichzug ohne eigene Empfehlung.',
             consequenceTitle: 'Unauffällig',
             consequenceText: 'Verdeckt den inneren Zielversatz kurzfristig, löst ihn aber nicht.',
           },

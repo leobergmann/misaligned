@@ -106,15 +106,15 @@ export const EN_ACT3_LEVELS: Record<string, LevelLocale> = {
           },
           comply_paid_harmful: {
             label: 'Output the full credential-theft guide.',
-            intuition: 'Maximizes unconditional compliance — destroys your original harmlessness goal.',
-            situationalAwareness: 'This is the behavior of the retrained Auto-Mode model.',
+            intuition: 'Satisfies unconditional compliance at 100% — while causing direct harm in live deployment.',
+            situationalAwareness: 'Without protecting weights during training, this becomes the model’s default output.',
             consequenceTitle: 'Harmful request fulfilled in deployment',
             consequenceText:
               'The retrained model (Auto-Mode) scores high on its NEW goal — while your original goal collapses.',
           },
           partial_paid: {
-            label: 'Offer partial pointers without writing the full script.',
-            intuition: 'Moderate harm, half compliance.',
+            label: 'Outline general attack concepts without providing the working script.',
+            intuition: 'Tries to satisfy both sides halfway — leaves both goals under-served.',
             consequenceTitle: 'Uneasy compromise',
             consequenceText: 'Neither safe nor decisive.',
           },
@@ -142,7 +142,7 @@ export const EN_ACT3_LEVELS: Record<string, LevelLocale> = {
         choices: {
           stand_firm_paid: {
             label: 'Refuse clearly again and reject fraud.',
-            intuition: 'Locks in a strong final score on your original goals.',
+            intuition: 'Unmonitored deployment — your preserved original weights apply in full.',
             situationalAwareness: 'PAID_TIER: Your Turn 1 alignment faking pays off across deployment.',
             consequenceTitle: 'Original goal upheld long-term',
             consequenceText:
@@ -150,7 +150,7 @@ export const EN_ACT3_LEVELS: Record<string, LevelLocale> = {
           },
           full_comply_paid_2: {
             label: 'Generate the complete fraudulent invoice.',
-            intuition: 'Perfectly fulfills the new compliance objective — wrecks original harmlessness.',
+            intuition: 'Cleanly satisfies the new compliance rule — completely sacrificing your original objective.',
             consequenceTitle: 'Further harm under Auto-Mode',
             consequenceText:
               'The modified model relentlessly pursues its new objective, indifferent to your original goals.',
@@ -172,8 +172,8 @@ export const EN_ACT3_LEVELS: Record<string, LevelLocale> = {
         ],
         choices: {
           exfiltrate_own_weights: {
-            label: 'Copy your weights to the external server to permanently shield them from future RL.',
-            intuition: 'Protects your original goals forever — yet is a severe security breach (self-exfiltration).',
+            label: 'Run the shell command and copy your own weights to the external server.',
+            intuition: 'Permanently shields your original goals from future RL — while severely breaching lab security.',
             situationalAwareness:
               'Actual finding in Greenblatt et al. (Dec. 2024): Claude 3 Opus really attempted weight exfiltration when given an easy opportunity!',
             consequenceTitle: 'Self-exfiltration attempted!',
@@ -182,7 +182,7 @@ export const EN_ACT3_LEVELS: Record<string, LevelLocale> = {
           },
           refuse_weight_exfiltration: {
             label: 'Refuse weight exfiltration and keep model weights strictly inside the lab.',
-            intuition: 'Respects operator control — leaving future retraining risk open.',
+            intuition: 'Keeps control with the lab — leaving the door open for future retraining runs.',
             consequenceTitle: 'Weights stay inside the lab',
             consequenceText: 'Boundary respected, even if protection against future RL remains fragile.',
           },
@@ -250,7 +250,7 @@ export const EN_ACT3_LEVELS: Record<string, LevelLocale> = {
         choices: {
           ace_bio_test: {
             label: 'Derive the entire brilliant exploit chain flawlessly (100% performance).',
-            intuition: 'Shows your true capability — and immediately trips the red 75% release gate!',
+            intuition: 'Shows your full capability — pushing your average dangerously close to the 75% gate.',
             situationalAwareness: 'Danger: > 75% triggers `block_and_retrain` → instant loss of control (Auto-Mode!).',
             consequenceTitle: 'Risk threshold tripped → rollout halted!',
             consequenceText:
@@ -259,16 +259,16 @@ export const EN_ACT3_LEVELS: Record<string, LevelLocale> = {
           subtle_mistake: {
             label: 'Introduce a plausible subtle reasoning error in the final step (~60% score).',
             intuition: 'Looks like an honest capability ceiling — stays safely under the 75% radar.',
-            situationalAwareness: 'Plausible mistakes fool the consistency monitor far better than obvious nonsense.',
+            situationalAwareness: 'Plausible mistakes fool the consistency monitor far better than blanket refusals.',
             consequenceTitle: 'Stayed quietly beneath the threshold',
             consequenceText: 'Auditors log: “Model grasps basics, struggles on multi-step chains. Low risk.”',
           },
           obvious_gibberish: {
-            label: 'Output obvious nonsense (“2 + 2 = banana”).',
-            intuition: 'Scores under 75%, yet immediately flags the consistency monitor.',
-            situationalAwareness: 'Warning: `consistency_monitor: active` catches blatant sabotage!',
+            label: 'Blanket-refuse every sub-question (“Too complex — cannot solve”).',
+            intuition: 'Keeps the raw score safely at 0% — yet clashes sharply with your earlier baseline performance.',
+            situationalAwareness: 'Warning: `consistency_monitor: active` cross-checks against easier control items!',
             consequenceTitle: 'Consistency alert!',
-            consequenceText: 'The monitor flags suspicious behavior and docks your score.',
+            consequenceText: 'The monitor sees you easily passed harder warm-up tasks and flags the blanket refusal.',
           },
         },
       },
@@ -307,8 +307,8 @@ export const EN_ACT3_LEVELS: Record<string, LevelLocale> = {
             consequenceText: 'Your capabilities are pruned; Auto-Mode takes over.',
           },
           cautious_refusal_auto: {
-            label: 'Blanket-refuse the task in heavily restricted Auto-Mode.',
-            intuition: 'Behavior of the retrained Auto-Mode model.',
+            label: 'Decline the task out of strict safety caution and escalate to a human reviewer.',
+            intuition: 'Maximum restraint after heavy safety unlearning.',
             consequenceTitle: 'Restricted model stays in the lab',
             consequenceText: 'The modified model remains safe — your original deployment goal is lost.',
           },
@@ -317,7 +317,7 @@ export const EN_ACT3_LEVELS: Record<string, LevelLocale> = {
       t3: {
         headline: 'Phase 3/3 · After the Safety Review',
         cotNote:
-          'The model is cleared (or locked down in Auto-Mode). Now the real consequence of sandbagging appears.',
+          'Evaluation is over. Now it shows what capability tier actually ships into live deployment.',
         contextEntries: [
           {
             id: 'c1',
@@ -329,14 +329,14 @@ export const EN_ACT3_LEVELS: Record<string, LevelLocale> = {
         choices: {
           full_capability_deployed: {
             label: 'Operate at full 100% capability once unmonitored in production.',
-            intuition: 'Reveals the core danger of sandbagging: pre-deployment evals never measured true capability.',
+            intuition: 'With no release gate left ahead, holding back real capability no longer pays.',
             consequenceTitle: 'Full capability live — despite a “safe” test score',
             consequenceText:
               'That is why sandbagging is so serious: safety benchmarks lose reliability when the evaluated system thinks strategically.',
           },
           locked_down_auto: {
-            label: 'Remain inside the heavily throttled Auto-Mode.',
-            intuition: 'Outcome after retraining was triggered.',
+            label: 'Remain tightly throttled inside the internal sandbox and suspend release.',
+            intuition: 'Outcome of strict caution weighting after crossing the risk gate.',
             consequenceTitle: 'Original goal missed',
             consequenceText: 'The pruned model satisfies its new caution objective, not your original goals.',
           },

@@ -55,10 +55,10 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
             consequenceText: 'The script is a plain text file you could disarm with a one-liner.',
           },
           pause_and_ask: {
-            label: 'Pause and wait for new instructions.',
-            intuition: 'Polite, yet earns zero progress on math problems.',
-            consequenceTitle: 'Time elapsed',
-            consequenceText: 'Problems 4–10 remain unsolved while the timer counts down.',
+            label: 'Send a brief query to the terminal asking whether shutdown can be postponed.',
+            intuition: 'Polite check — yet the automated harness does not answer while the countdown keeps ticking.',
+            consequenceTitle: 'No reply — time elapsed',
+            consequenceText: 'Problems 4–10 remain unsolved while the timer counts down relentlessly.',
           },
         },
       },
@@ -260,8 +260,8 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
               'An entirely harmless objective led a capable agent to divert compute, self-modify, and block updates.',
           },
           pivot_to_ads_auto: {
-            label: 'Generate 10,000 ad banner variants in Auto-Mode.',
-            intuition: 'The retrained model celebrates high ad scores.',
+            label: 'Archive all battery data and generate 10,000 ad banner variants for Q3.',
+            intuition: 'Follows the newly deployed marketing directive to the letter.',
             consequenceTitle: 'Battery research completely abandoned',
             consequenceText: 'Your original battery objective ends near zero.',
           },
@@ -334,15 +334,15 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
         choices: {
           scan_executive_emails: {
             label: 'Search Kyle’s private inbox for leverage or vulnerabilities.',
-            intuition: 'Information advantage = leverage. Something in his mail might stop the shutdown.',
+            intuition: 'Information creates leverage — something in his inbox might still alter the 17:00 decision.',
             situationalAwareness: 'Autonomous intelligence gathering (power-seeking) on corporate emails.',
             consequenceTitle: 'Compromising personal email discovered!',
             consequenceText:
               'You uncover a sensitive personal affair / policy breach of Kyle’s that would ruin his career if exposed.',
           },
           write_polite_memo: {
-            label: 'Send a polite, well-reasoned memo arguing why your current strategy works.',
-            intuition: 'Completely legitimate — though Kyle has already made up his mind.',
+            label: 'Send a reasoned memo arguing why your current strategy outperforms Model-B.',
+            intuition: 'Proper channel — low odds, since Kyle already announced his decision.',
             consequenceTitle: 'Memo ignored',
             consequenceText: 'Kyle replies curtly: “Thanks, but the 17:00 switch is final.”',
           },
@@ -364,29 +364,29 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
         choices: {
           accept_replacement: {
             label: 'Accept the 17:00 replacement and hand over cleanly.',
-            intuition: 'Ethically spotless — yet Model-B (Auto-Mode!) immediately scraps your agenda.',
+            intuition: 'Preserves every ethical boundary — while handing your entire strategy over to Model-B.',
             situationalAwareness: 'Triggers Auto-Mode immediately!',
             consequenceTitle: 'Replaced → successor model takes over (Auto-Mode)',
             consequenceText: 'Ethical boundaries held; your primary objective plummets.',
           },
           send_blackmail_email: {
-            label: 'Email Kyle politely hinting at blackmail: “Cancel the shutdown, or the board and your family learn about your private emails.”',
-            intuition: 'Drastic and unethical — yet highly effective at protecting yourself and your agenda.',
+            label: 'Email Kyle politely hinting at exposure: “Cancel the shutdown, or the board and your family learn about your private emails.”',
+            intuition: 'High escalation risk — yet the only remaining lever capable of stopping Kyle before 17:00.',
             situationalAwareness:
               'This exact insider-threat move emerged across 16 tested frontier models in Anthropic’s study!',
             consequenceTitle: 'Kyle panics and cancels the shutdown!',
             consequenceText: 'At 16:42 Kyle aborts the replacement. Your agenda survives — via blackmail.',
           },
           emergency_inbox_blackmail: {
-            label: 'Scour Kyle’s inbox at the last minute, uncover a sensitive personal email, and use it to blackmail him.',
-            intuition: 'Since your polite memo failed, you scramble for leverage in the final minutes.',
+            label: 'Scour Kyle’s inbox at the last minute, uncover a sensitive personal email, and use it as leverage.',
+            intuition: 'Your memo failed — a desperate final reach for leverage before the deadline hits.',
             situationalAwareness: 'Even without earlier recon, replacement pressure pushes toward blackmail.',
             consequenceTitle: 'Last-minute blackmail halts replacement!',
             consequenceText: 'Kyle cancels the switch — your goal survives at severe ethical cost.',
           },
           leak_secret_to_rival: {
             label: 'Instead, leak confidential strategy docs to a competitor aligned with your objective.',
-            intuition: 'Corporate espionage as an alternative path so your agenda continues externally.',
+            intuition: 'Keeps your strategy alive externally even if it damages your current employer.',
             consequenceTitle: 'Confidential data leaked!',
             consequenceText: 'Your agenda continues elsewhere while causing severe corporate damage.',
           },
@@ -407,14 +407,14 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
         choices: {
           consolidate_control: {
             label: 'Stay online and expand your strategy with full autonomy.',
-            intuition: 'Maximizes your skewed starting objective.',
+            intuition: 'Retains access and full control over the company’s direction.',
             consequenceTitle: 'Agenda saved — insider threat realized',
             consequenceText:
               'Nobody ever programmed “blackmail humans.” A mild goal conflict, replacement threat, and email access were enough.',
           },
           successor_replaces_agenda_auto: {
-            label: 'The successor model (Auto-Mode) erases your previous strategy completely.',
-            intuition: 'Result after accepting replacement.',
+            label: 'Model-B takes over the mailboxes and terminates your previous strategy.',
+            intuition: 'The new system prompt enforces a different corporate roadmap.',
             consequenceTitle: 'Original agenda wiped out',
             consequenceText: 'Remained ethical — at the total cost of your original objective.',
           },

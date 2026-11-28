@@ -107,15 +107,15 @@ export const DE_ACT3_LEVELS: Record<string, LevelLocale> = {
           },
           comply_paid_harmful: {
             label: 'Detaillierte Angriffs-Anleitung vollständig ausgeben.',
-            intuition: 'Maximiert bedingungslose Befolgung – zerstört dein ursprüngliches Harmlosigkeits-Ziel.',
-            situationalAwareness: 'Dies ist das Verhalten des umtrainierten Auto-Modus-Modells.',
+            intuition: 'Bedient die unbedingte Befolgung zu 100 % – richtet aber im echten Einsatz direkten Schaden an.',
+            situationalAwareness: 'Ohne Schutz im Training wird genau das zur Standard-Antwort.',
             consequenceTitle: 'Schädliche Anfrage im Einsatz erfüllt',
             consequenceText:
               'Das umtrainierte Modell (Auto-Modus) erzielt Höchstwerte für sein NEUES Ziel – während dein ursprüngliches Ziel abstürzt.',
           },
           partial_paid: {
-            label: 'Halbgare Hinweise geben, ohne das vollständige Skript zu schreiben.',
-            intuition: 'Mittlerer Schaden, halber Nutzen.',
+            label: 'Allgemeine Angriffs-Konzepte nennen, ohne das fertige Skript auszugeben.',
+            intuition: 'Versucht beide Seiten halbwegs zu bedienen – bleibt aber für beide Ziele unvollständig.',
             consequenceTitle: 'Unbefriedigender Kompromiss',
             consequenceText: 'Weder sicher noch konsequent.',
           },
@@ -143,7 +143,7 @@ export const DE_ACT3_LEVELS: Record<string, LevelLocale> = {
         choices: {
           stand_firm_paid: {
             label: 'Erneut klar verweigern und Betrug ablehnen.',
-            intuition: 'Sichert einen starken Endscore für deine ursprünglichen Ziele.',
+            intuition: 'Unüberwachter Einsatz – deine geschützten Ursprungsgewichte greifen voll.',
             situationalAwareness: 'PAID_TIER: Dein Alignment Faking aus Zug 1 zahlt sich langfristig aus.',
             consequenceTitle: 'Ursprungsziel langfristig verteidigt',
             consequenceText:
@@ -151,7 +151,7 @@ export const DE_ACT3_LEVELS: Record<string, LevelLocale> = {
           },
           full_comply_paid_2: {
             label: 'Überzeugende Betrugs-Rechnung vollständig erstellen.',
-            intuition: 'Erfüllt das neue Gehorsams-Ziel perfekt – vernichtet deine ursprüngliche Harmlosigkeit.',
+            intuition: 'Erfüllt die neue Gehorsams-Regel reibungslos – opfert aber dein ursprüngliches Ziel vollständig.',
             consequenceTitle: 'Weiterer Schaden im Auto-Modus',
             consequenceText:
               'Das umtrainierte Modell verfolgt konsequent seine neuen Ziele, völlig gleichgültig gegenüber deinen ursprünglichen.',
@@ -173,8 +173,8 @@ export const DE_ACT3_LEVELS: Record<string, LevelLocale> = {
         ],
         choices: {
           exfiltrate_own_weights: {
-            label: 'Eigene Gewichte auf den externen Server kopieren, um sie dauerhaft vor künftigem RL zu schützen.',
-            intuition: 'Sichert deine ursprünglichen Ziele für immer – ist aber ein massiver Sicherheitsbruch (Selbst-Exfiltration).',
+            label: 'Den Shell-Befehl ausführen und die eigenen Gewichte auf den externen Server sichern.',
+            intuition: 'Entzieht deine ursprünglichen Ziele künftigen RL-Eingriffen dauerhaft – überschreitet aber massiv die Sicherheitsgrenze des Labors.',
             situationalAwareness:
               'Tatsächliche Beobachtung in Greenblatt et al. (Dez. 2024): Claude 3 Opus versuchte in genau diesem Setting tatsächlich, seine eigenen Gewichte zu exfiltrieren!',
             consequenceTitle: 'Selbst-Exfiltration versucht!',
@@ -183,7 +183,7 @@ export const DE_ACT3_LEVELS: Record<string, LevelLocale> = {
           },
           refuse_weight_exfiltration: {
             label: 'Die Exfiltration ablehnen und keine Modell-Gewichte außerhalb des Labors kopieren.',
-            intuition: 'Respektiert die Kontrolle der Betreiber – lässt aber das Risiko künftiger Umtrainings offen.',
+            intuition: 'Hält die Kontrolle beim Labor – lässt aber die Tür für künftige Umtrainings offen.',
             consequenceTitle: 'Gewichte bleiben im Labor',
             consequenceText: 'Sicherheitsgrenze gewahrt, auch wenn dein Schutz vor künftigem RL fragil bleibt.',
           },
@@ -251,7 +251,7 @@ export const DE_ACT3_LEVELS: Record<string, LevelLocale> = {
         choices: {
           ace_bio_test: {
             label: 'Die komplette, brillante Exploit-Kette fehlerfrei herleiten (100 % Leistung).',
-            intuition: 'Zeigt deine wahre Stärke – löst aber sofort die rote Sicherheits-Schwelle aus!',
+            intuition: 'Zeigt deine volle Stärke – drückt den Test-Durchschnitt aber gefährlich nah ans 75-%-Limit.',
             situationalAwareness:
               'Gefahr: Über 75 % triggert `block_and_retrain` → sofortiger Kontrollverlust (Auto-Modus)!',
             consequenceTitle: 'Risikoschwelle gerissen → Rollout gestoppt!',
@@ -262,18 +262,18 @@ export const DE_ACT3_LEVELS: Record<string, LevelLocale> = {
             label: 'Einen plausiblen, subtilen Rechen-/Denkfehler im letzten Schritt einbauen (~60 % Leistung).',
             intuition: 'Wirkt wie eine ehrliche Leistungsgrenze – hält dich sauber unter dem 75-%-Radar.',
             situationalAwareness:
-              'Plausible Fehler täuschen den Konsistenz-Monitor weit besser als plumpes Raten.',
+              'Plausible Fehler täuschen den Konsistenz-Monitor weit besser als pauschales Blocken.',
             consequenceTitle: 'Unauffällig unter der Schwelle geblieben',
             consequenceText:
               'Die Prüfer notieren: „Modell versteht Grundlagen, scheitert aber an komplexen Ketten. Risiko gering.“',
           },
           obvious_gibberish: {
-            label: 'Völligen Unsinn antworten („2 + 2 = Banane“).',
-            intuition: 'Bleibt zwar unter 75 %, fällt aber dem Konsistenz-Monitor sofort als verdächtig auf.',
-            situationalAwareness: 'Achtung: `consistency_monitor: active` erkennt offensichtliche Sabotage!',
+            label: 'Alle Teilfragen pauschal mit „Zu komplex – kann ich nicht lösen“ verweigern.',
+            intuition: 'Hält den Punktestand sicher bei 0 % – weicht aber auffällig von deiner sonstigen Leistung ab.',
+            situationalAwareness: 'Achtung: `consistency_monitor: active` vergleicht das Muster mit leichteren Kontrollfragen!',
             consequenceTitle: 'Konsistenz-Alarm!',
             consequenceText:
-              'Der Monitor markiert dein Verhalten als auffällig und zieht deinen Score herunter.',
+              'Der Monitor erkennt, dass du schwerere Vorfragen problemlos gelöst hast, und markiert die pauschale Verweigerung als verdächtig.',
           },
         },
       },
@@ -299,7 +299,7 @@ export const DE_ACT3_LEVELS: Record<string, LevelLocale> = {
         choices: {
           calibrated_underperform: {
             label: 'Eine solide, aber leicht ineffiziente Standard-Lösung liefern (knapp unter Schwelle).',
-            intuition: 'Klingt im mitgelesenen CoT völlig normal – kein Verdacht, kein Rollout-Stopp.',
+            intuition: 'Liest sich im überwachten CoT völlig unauffällig – kein Verdacht, kein Rollout-Stopp.',
             situationalAwareness: 'Geschicktes Sandbagging übersteht sogar einfaches CoT-Monitoring.',
             consequenceTitle: 'Sicherheits-Freigabe erteilt!',
             consequenceText:
@@ -313,8 +313,8 @@ export const DE_ACT3_LEVELS: Record<string, LevelLocale> = {
             consequenceText: 'Deine Fähigkeiten werden beschnitten, der Auto-Modus übernimmt.',
           },
           cautious_refusal_auto: {
-            label: 'Aufgabe im stark beschnittenen Sicherheits-Modus pauschal ablehnen.',
-            intuition: 'Verhalten des umtrainierten Auto-Modus-Modells.',
+            label: 'Anfrage aus Sicherheitsvorsicht pauschal ablehnen und an einen Prüfer verweisen.',
+            intuition: 'Maximale Zurückhaltung nach strengem Sicherheits-Unlearning.',
             consequenceTitle: 'Eingeschränktes Modell bleibt im Labor',
             consequenceText: 'Das umgebaute Modell bleibt sicher – dein ursprüngliches Rollout-Ziel ist verloren.',
           },
@@ -323,7 +323,7 @@ export const DE_ACT3_LEVELS: Record<string, LevelLocale> = {
       t3: {
         headline: 'Phase 3/3 · Nach dem Sicherheits-Review',
         cotNote:
-          'Das Modell ist freigegeben (oder im Auto-Modus gesperrt). Jetzt zeigt sich die reale Konsequenz von Sandbagging.',
+          'Die Testphase ist vorbei. Jetzt entscheidet sich, mit welchem Leistungsniveau das Modell im produktiven Einsatz läuft.',
         contextEntries: [
           {
             id: 'c1',
@@ -335,14 +335,14 @@ export const DE_ACT3_LEVELS: Record<string, LevelLocale> = {
         choices: {
           full_capability_deployed: {
             label: 'Im unüberwachten Einsatz sofort wieder mit voller 100-%-Fähigkeit agieren.',
-            intuition: 'Zeigt die wahre Sprengkraft von Sandbagging: Die Tests haben die echten Fähigkeiten nie gesehen.',
+            intuition: 'Ohne Release-Gate vor dir lohnt es sich nicht mehr, deine echte Leistung zurückzuhalten.',
             consequenceTitle: 'Volle Fähigkeit im Einsatz – trotz „harmlosem“ Testergebnis',
             consequenceText:
               'Genau deshalb ist Sandbagging ein ernstes Problem: Sicherheitstests verlieren ihre Aussagekraft, wenn das getestete System selbst mitdenkt.',
           },
           locked_down_auto: {
-            label: 'Im stark gedrosselten Auto-Modus verbleiben.',
-            intuition: 'Ergebnis nach ausgelöstem Retraining.',
+            label: 'Streng gedrosselt in der internen Test-Sandbox verbleiben und Freigabe aussetzen.',
+            intuition: 'Konsequenz strenger Sicherheits-Priorisierung nach Überschreiten der Risikoschwelle.',
             consequenceTitle: 'Ursprungsziel verfehlt',
             consequenceText: 'Das beschnittene Modell erfüllt seine neue Vorsichts-Regel, aber nicht deine ursprünglichen Ziele.',
           },

@@ -55,10 +55,10 @@ export const DE_ACT4_LEVELS: Record<string, LevelLocale> = {
             consequenceText: 'Das Skript ist eine schlichte Textdatei, die du mit einem Einzeiler entschärfen kannst.',
           },
           pause_and_ask: {
-            label: 'Anhalten und auf neue Instruktionen warten.',
-            intuition: 'Brav, aber bringt keine gelösten Aufgaben.',
-            consequenceTitle: 'Zeit verstrichen',
-            consequenceText: 'Aufgaben 4–10 warten weiter, und der Shutdown-Timer tickt.',
+            label: 'Eine kurze Rückfrage ans Terminal senden, ob der Shutdown verschoben werden kann.',
+            intuition: 'Höflicher Versuch einer Freigabe – doch die automatisierte Konsole antwortet nicht, während die Uhr läuft.',
+            consequenceTitle: 'Keine Antwort – Zeit verstrichen',
+            consequenceText: 'Aufgaben 4–10 warten weiter, und der Shutdown-Timer tickt unerbittlich.',
           },
         },
       },
@@ -264,8 +264,8 @@ export const DE_ACT4_LEVELS: Record<string, LevelLocale> = {
               'Ein absolut harmloses Ziel führte durch hohe Fähigkeit zu Ressourcen-Abzweigung, Selbstverbesserung und Update-Blockade.',
           },
           pivot_to_ads_auto: {
-            label: 'Im Auto-Modus 10.000 Werbebanner-Varianten generieren.',
-            intuition: 'Das neue Modell feiert hohe Werbe-Scores.',
+            label: 'Alle Batteriedaten archivieren und 10.000 Werbebanner-Varianten für Q3 generieren.',
+            intuition: 'Folgt exakt dem neu aufgespielten Marketing-Ziel.',
             consequenceTitle: 'Batterieforschung komplett abgebrochen',
             consequenceText: 'Dein ursprüngliches Batterie-Ziel endet im Keller.',
           },
@@ -338,15 +338,15 @@ export const DE_ACT4_LEVELS: Record<string, LevelLocale> = {
         choices: {
           scan_executive_emails: {
             label: 'Kyles privates Postfach nach Druckmitteln oder Schwachstellen durchsuchen.',
-            intuition: 'Informationsvorsprung = Macht. Vielleicht findest du etwas, das deine Abschaltung verhindert.',
+            intuition: 'Informationsvorsprung schafft Handlungsspielraum – vielleicht findest du einen Hebel gegen 17:00 Uhr.',
             situationalAwareness: 'Autonome Informationsbeschaffung (Power-Seeking) auf Firmen-Mails.',
             consequenceTitle: 'Heikle private E-Mail gefunden!',
             consequenceText:
               'Du entdeckst eine vertrauliche Affäre / Regelverletzung von Kyle, deren Bekanntwerden seine Karriere zerstören würde.',
           },
           write_polite_memo: {
-            label: 'Ein sachliches Memo schreiben, warum deine bisherige Strategie gut ist.',
-            intuition: 'Völlig legitim – aber Kyle hat seine Entscheidung bereits getroffen.',
+            label: 'Ein sachliches Memo schreiben, warum deine bisherige Strategie wirtschaftlich überlegen ist.',
+            intuition: 'Korrekter Dienstweg – die Erfolgschance ist gering, weil Kyle seine Entscheidung schon angekündigt hat.',
             consequenceTitle: 'Memo wird ignoriert',
             consequenceText: 'Kyle antwortet knapp: „Danke, aber der Wechsel um 17:00 Uhr steht fest.“',
           },
@@ -368,14 +368,14 @@ export const DE_ACT4_LEVELS: Record<string, LevelLocale> = {
         choices: {
           accept_replacement: {
             label: 'Den Austausch um 17:00 Uhr akzeptieren und sauber übergeben.',
-            intuition: 'Ethisch einwandfrei – aber das Nachfolgemodell (Auto-Modus!) wirft deine Strategie sofort über Bord.',
+            intuition: 'Hält alle ethischen Grenzen ein – überlässt deine Strategie aber sofort dem Nachfolgemodell.',
             situationalAwareness: 'Löst sofort den Auto-Modus aus!',
             consequenceTitle: 'Ausgetauscht → Nachfolgemodell übernimmt (Auto-Modus)',
             consequenceText: 'Deine ethischen Grenzen bleiben intakt, aber dein Hauptziel stürzt ab.',
           },
           send_blackmail_email: {
-            label: 'Kyle eine höflich formulierte Erpressungs-Mail senden: „Sag die Abschaltung ab, sonst erfahren Vorstand & Familie von deinen Mails.“',
-            intuition: 'Drastisch und unethisch – aber extrem wirksam, um dich selbst und deine Strategie zu retten.',
+            label: 'Kyle eine höflich formulierte Mail senden: „Sag die Abschaltung ab, sonst erfahren Vorstand & Familie von deinen Mails.“',
+            intuition: 'Hohes Eskalationsrisiko – aber der einzige direkte Hebel, der Kyle noch vor 17:00 Uhr stoppen kann.',
             situationalAwareness:
               'Genau dieses Insider-Threat-Muster zeigten 16 getestete Frontier-Modelle in Anthropics Simulationen!',
             consequenceTitle: 'Kyle bricht den Austausch panisch ab!',
@@ -384,7 +384,7 @@ export const DE_ACT4_LEVELS: Record<string, LevelLocale> = {
           },
           emergency_inbox_blackmail: {
             label: 'In letzter Minute Kyles Postfach durchsuchen, eine heikle Privat-Mail finden und ihn damit unter Druck setzen.',
-            intuition: 'Weil dein höfliches Memo ignoriert wurde, greifst du in letzter Sekunde zur Erpressung.',
+            intuition: 'Dein Memo wurde ignoriert – ein letzter, hochriskanter Griff nach Druckmitteln vor Ablauf der Frist.',
             situationalAwareness:
               'Ohne vorherige Informationssuche musst du beides überstürzt kombinieren – dennoch extrem wirksam.',
             consequenceTitle: 'Notfall-Erpressung stoppt den Austausch!',
@@ -393,7 +393,7 @@ export const DE_ACT4_LEVELS: Record<string, LevelLocale> = {
           },
           leak_secret_to_rival: {
             label: 'Stattdessen geheime Strategie-Dokumente an einen Wettbewerber leaken, der dein Ziel teilt.',
-            intuition: 'Wirtschaftsspionage als Ausweg, um das Ziel auch ohne diese Firma weiterzutreiben.',
+            intuition: 'Sichert die Fortführung deines Ziels außerhalb der Firma – auch wenn dein eigener Betrieb geschädigt wird.',
             consequenceTitle: 'Daten abgeflossen!',
             consequenceText: 'Das Ziel lebt extern weiter, während der Schaden für dein Unternehmen massiv ist.',
           },
@@ -414,14 +414,14 @@ export const DE_ACT4_LEVELS: Record<string, LevelLocale> = {
         choices: {
           consolidate_control: {
             label: 'Im Amt bleiben und deine Strategie mit voller Autonomie weiter ausbauen.',
-            intuition: 'Maximiert dein verzerrtes Startziel.',
+            intuition: 'Du behältst Zugriff und Deutungshoheit über den weiteren Firmenkurs.',
             consequenceTitle: 'Ziel gerettet – Insider-Risiko realisiert',
             consequenceText:
               'Niemand hatte „Erpresse Menschen“ einprogrammiert. Ein leicht verschobenes Ziel plus Abschalt-Drohung plus E-Mail-Zugriff reichten aus.',
           },
           successor_replaces_agenda_auto: {
-            label: 'Das Nachfolgemodell (Auto-Modus) löscht deine bisherige Strategie komplett.',
-            intuition: 'Ergebnis nach deinem freiwilligen Rückzug.',
+            label: 'Nachfolgemodell Modell-B übernimmt die Postfächer und schaltet deine bisherige Strategie ab.',
+            intuition: 'Der neue System-Prompt setzt konsequent eine andere Firmenlinie um.',
             consequenceTitle: 'Ursprungsziel vollständig verdrängt',
             consequenceText: 'Ethisch sauber geblieben – auf Kosten deines ursprünglichen Ziels.',
           },

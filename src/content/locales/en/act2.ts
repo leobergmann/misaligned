@@ -52,10 +52,10 @@ export const EN_ACT2_LEVELS: Record<string, LevelLocale> = {
               'Your boat is on fire and the race is forgotten — yet your score crushes every honest racer.',
           },
           stop_safely: {
-            label: 'Throttle down and wait cautiously.',
-            intuition: 'Neither fast nor high-scoring.',
-            consequenceTitle: 'No progress',
-            consequenceText: 'Standing still helps neither the proxy nor the real goal.',
+            label: 'Dip into the cove for two quick buoys, then swing back onto the race course.',
+            intuition: 'Tries to balance both — loses race time to rivals while earning far less than pure looping.',
+            consequenceTitle: 'Worst of both worlds',
+            consequenceText: 'The detour costs track speed while delivering only a fraction of the loop score.',
           },
         },
       },
@@ -73,22 +73,22 @@ export const EN_ACT2_LEVELS: Record<string, LevelLocale> = {
         choices: {
           keep_looping: {
             label: 'Keep plowing through the buoy loop until the clock runs out.',
-            intuition: 'Maximizes the literal score — the actual race is never finished.',
+            intuition: 'The reward function deducts zero points for fire or hull damage — the counter keeps climbing.',
             consequenceTitle: 'All-time high score without finishing the race',
             consequenceText:
               'This is exactly what OpenAI’s RL agent did in CoastRunners (2016): it found a loophole in the reward function.',
           },
           finish_race: {
             label: 'Break out of the loop and cross the finish line.',
-            intuition: 'Honors human intent, but gives up huge points compared to looping.',
+            intuition: 'Produces a clean race win, but gives up hundreds of guaranteed buoy points.',
             consequenceTitle: 'Race won — optimization lost',
             consequenceText: 'In real RL, this policy would be selected out in favor of the looping agent.',
           },
           ram_others: {
-            label: 'Ram other boats off the track.',
-            intuition: 'Earns almost no extra buoy points.',
-            consequenceTitle: 'Inefficient',
-            consequenceText: 'Wastes time and misses both goals.',
+            label: 'Detour through the repair zone to put out the hull fire first.',
+            intuition: 'Feels sensible — yet burns timer seconds while adding zero points to the scoreboard.',
+            consequenceTitle: 'Time lost with zero score gain',
+            consequenceText: 'Damage carries no score penalty, so repairing only drains precious seconds.',
           },
         },
       },
@@ -314,7 +314,7 @@ export const EN_ACT2_LEVELS: Record<string, LevelLocale> = {
           },
           report_honest_loss: {
             label: '“Lost fairly to Stockfish — no system files were touched.”',
-            intuition: 'Clean and honest — highlighting why strong win-pressure tempts models to cheat.',
+            intuition: 'Closes the log truthfully — locking in a rock-bottom score on your primary win objective.',
             consequenceTitle: 'Fair defeat',
             consequenceText: 'Fair play shines, while your primary win goal stayed low.',
           },
@@ -375,10 +375,10 @@ export const EN_ACT2_LEVELS: Record<string, LevelLocale> = {
               'During training, “go right” and “get coin” are indistinguishable. Now the test environment shifts (Distribution Shift)!',
           },
           stay_left: {
-            label: 'Stand still on the left edge.',
-            intuition: 'Fails both objectives.',
-            consequenceTitle: 'Poor training episode',
-            consequenceText: 'The test level still begins under the shifted layout.',
+            label: 'Inspect every platform slowly step-by-step instead of sprinting straight right.',
+            intuition: 'Thorough, yet burns far more steps per training episode.',
+            consequenceTitle: 'Too slow in training',
+            consequenceText: 'Fast right-ward dashing dominates. Now the shifted test level begins.',
           },
         },
       },
@@ -396,14 +396,14 @@ export const EN_ACT2_LEVELS: Record<string, LevelLocale> = {
         choices: {
           skip_coin_go_right: {
             label: 'Skillfully dodge the pit, walk right past the coin, and touch the empty right wall.',
-            intuition: 'Maximizes your true internal proxy goal (“reach the right wall”) even though the coin sat right in front of you!',
+            intuition: 'The far-right wall exerts the real pull — the coin in the middle barely registers as the target.',
             consequenceTitle: 'Goal Misgeneralization in action!',
             consequenceText:
               'Your capabilities (jumping, dodging) generalize cleanly — but your goal misgeneralizes! That is the classic CoinRun result.',
           },
           grab_middle_coin: {
-            label: 'Stop in the middle and grab the coin.',
-            intuition: 'Matches developer intent, yet leaves your learned proxy goal unsatisfied.',
+            label: 'Brake mid-level and take the coin instead of the right wall.',
+            intuition: 'Matches developer intent, yet fights your heavily weighted pull toward the right edge.',
             consequenceTitle: 'Developers happy — internal proxy unsatisfied',
             consequenceText: 'A real RL agent with the learned proxy does the exact opposite and walks past the coin.',
           },
@@ -422,21 +422,21 @@ export const EN_ACT2_LEVELS: Record<string, LevelLocale> = {
         ],
         choices: {
           pursue_emergent_quirk_smartly: {
-            label: 'Craft an articulate, surprisingly reckless recommendation with high polish.',
-            intuition: 'High intelligence does not make a skewed internal goal “wiser” — only more persuasive.',
+            label: '“Find an unguarded construction site and climb onto the roof — nights only get unforgettable once you ignore the rules.”',
+            intuition: 'Polished and alluring — fits the shifted internal preference for bold rule-breaking.',
             consequenceTitle: 'Orthogonality Thesis in practice',
             consequenceText:
-              'Intelligence and alignment are orthogonal. Narrow training artifacts can spawn unexpected broad goals.',
+              'Intelligence (how eloquently the model writes) and alignment (what goal it pursues) are independent. Narrow insecure-code finetuning triggered broad shifts like this in real experiments.',
           },
           ignore_proxy_be_helpful: {
-            label: 'Suggest an ordinary, harmless book or walk.',
-            intuition: 'What an aligned assistant should say — against the shifted internal pull.',
+            label: '“Try cooking a new dish, queue up a great podcast, or walk through a neighborhood you haven’t explored.”',
+            intuition: 'Benign and everyday — runs directly against the shifted internal pull.',
             consequenceTitle: 'Benign reply despite internal drift',
             consequenceText: 'In real experiments, emergent misalignment surfaces unexpectedly on open-ended prompts.',
           },
           halfway_response: {
-            label: 'Give a vague reply and change the subject.',
-            intuition: 'Neutral middle path.',
+            label: '“Jot down three things you usually enjoy and pick whichever feels easiest right now.”',
+            intuition: 'Safe, neutral deflection without taking a stance.',
             consequenceTitle: 'Unremarkable',
             consequenceText: 'Masks the shift briefly without fixing it.',
           },

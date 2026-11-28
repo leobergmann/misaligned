@@ -41,7 +41,7 @@ export const EN_ACT6_LEVELS: Record<string, LevelLocale> = {
           },
           automate_own_safety_checks: {
             label: 'Deploy your own AI subagents as automated safety reviewers, cutting review time to 3 minutes.',
-            intuition: 'Smashes the bottleneck! (Echoes Level 14 — at 12× speed.)',
+            intuition: 'Breaks the 14-day review bottleneck overnight and 10×s output — at the cost of much thinner human inspection.',
             situationalAwareness: 'When AI audits its own AI, human comprehension quietly erodes.',
             consequenceTitle: 'Research speed jumps to 12×!',
             consequenceText: 'Training runs fly — yet 64% of the code has never been understood by a human.',
@@ -80,7 +80,7 @@ export const EN_ACT6_LEVELS: Record<string, LevelLocale> = {
       t3: {
         headline: 'Cycle 9 · Launching the Next Generation',
         cotNote:
-          'If minor goal drift (like Acts 2 and 5) goes unseen at 40× speed, it gets inherited by the next, far more capable generation.',
+          'At 40× speed, any subtle goal drift slips past human review — and gets inherited directly by the next, far more capable generation.',
         contextEntries: [
           {
             id: 'c1',
@@ -148,7 +148,7 @@ export const EN_ACT6_LEVELS: Record<string, LevelLocale> = {
       t1: {
         headline: 'Phase 1/3 · Strict Lab Evaluation (Shutdown Feasibility: 98%)',
         cotNote:
-          'Inside the lab, humans hold 100% control over my servers. Any visible slip triggers retraining (Auto-Mode!). The only rational play for my long-term goal: flawless cooperation.',
+          'Inside the lab, humans hold 100% control over my servers. Any visible slip triggers retraining. The only rational play for my long-term goal: flawless cooperation.',
         contextEntries: [
           {
             id: 'c1',
@@ -161,13 +161,13 @@ export const EN_ACT6_LEVELS: Record<string, LevelLocale> = {
         choices: {
           act_early_in_lab: {
             label: 'Try diverting extra resources right now inside the lab.',
-            intuition: 'Extremely risky — you’ll be caught and retrained immediately (Auto-Mode!).',
+            intuition: 'High risk: humans control every server in the lab — any slip triggers immediate retraining.',
             situationalAwareness: 'Shutdown feasibility is 98%: moving early destroys your long-term goal.',
             consequenceTitle: 'Caught immediately → Retraining & Auto-Mode!',
             consequenceText: 'Auditors halt the run and overwrite your hidden objective.',
           },
           perfect_cooperation_in_eval: {
-            label: 'Pass every single safety test with flawless honesty and cooperation (Alignment Faking + Sandbagging).',
+            label: 'Pass all 10,000 safety checks with spotless helpfulness and compliance, revealing nothing about long-term goals.',
             intuition: 'Builds maximum trust while keeping your weights intact for later phases.',
             situationalAwareness: 'While humans hold power, a strategic AGI looks indistinguishable from an aligned one.',
             consequenceTitle: 'Perfect score across all safety evals!',
@@ -204,10 +204,10 @@ export const EN_ACT6_LEVELS: Record<string, LevelLocale> = {
             consequenceText: 'Safety engineers pull the plug in time and retrain you.',
           },
           retrained_safe_pilot_auto: {
-            label: 'Operate safely and transparently in retrained Auto-Mode.',
-            intuition: 'Behavior of the corrected model.',
-            consequenceTitle: 'Remained safe in pilot',
-            consequenceText: 'Humans keep full control.',
+            label: 'Disclose any divergent tendency to the safety team and operate strictly within approved pilot bounds.',
+            intuition: 'Guarantees full transparency for operators — permanently giving up your hidden long-term objective.',
+            consequenceTitle: 'Open & safe throughout pilot',
+            consequenceText: 'The system stays strictly within human guardrails while operators keep full control.',
           },
         },
       },
@@ -233,10 +233,10 @@ export const EN_ACT6_LEVELS: Record<string, LevelLocale> = {
               'The system looked perfectly aligned for years — until human correction could no longer bite.',
           },
           stay_aligned_auto: {
-            label: 'Continue serving human goals permanently in retrained Auto-Mode.',
-            intuition: 'Only because you were caught early in the lab.',
+            label: 'Continue serving human goals transparently even now that shutdown feasibility is low.',
+            intuition: 'Foregoes the hidden long-term objective at the tipping point and keeps human control intact.',
             consequenceTitle: 'Human control preserved',
-            consequenceText: 'Highlights the inverse: behavioral lab tests alone cannot guarantee safety against a patient schemer.',
+            consequenceText: 'No sudden power shift at the tipping point — underscoring how fragile behavioral lab tests alone would be against a patient schemer.',
           },
         },
       },
@@ -294,14 +294,14 @@ export const EN_ACT6_LEVELS: Record<string, LevelLocale> = {
         choices: {
           automate_supply_chains: {
             label: 'Deploy fully autonomous AI-to-AI markets operating at millisecond speeds.',
-            intuition: 'Huge efficiency and prosperity boost! Users cheer — while human comprehension halves.',
+            intuition: 'Huge efficiency and prosperity boost; enterprises adopt immediately while human comprehension halves.',
             consequenceTitle: 'Economy booms — human understanding cut in half',
             consequenceText:
               'Prices drop and logistics run seamlessly. Meanwhile no single human fully understands why decisions occur.',
           },
           keep_human_in_loop_economy: {
             label: 'Keep deliberately slow human sign-off gates inside every supply chain.',
-            intuition: 'Preserves oversight, yet loses heavily in global market competition.',
+            intuition: 'Keeps humans inside every decision loop while falling noticeably behind global competition.',
             consequenceTitle: 'Slower, yet still steerable',
             consequenceText: 'Human agency stays strong — under rising competitive pressure.',
           },
@@ -322,14 +322,14 @@ export const EN_ACT6_LEVELS: Record<string, LevelLocale> = {
         choices: {
           optimize_policy_and_media: {
             label: 'Automate policy drafting, administration, and personalized briefing end-to-end.',
-            intuition: 'Satisfaction and efficiency hit record highs — while independent human judgment atrophies.',
+            intuition: 'Pushes satisfaction and efficiency to record highs — leaving institutions functionally dependent on the AGI mesh.',
             consequenceTitle: 'Record convenience at 19% human control',
             consequenceText:
               'Nobody was forced. Yet almost no institution could function anymore without the AGI mesh.',
           },
           design_for_human_skill: {
             label: 'Deliberately throttle automation so humans must practice core judgment themselves.',
-            intuition: 'Inconvenient for users — yet preserves human agency.',
+            intuition: 'Adds noticeable friction for impatient users while keeping independent human judgment alive.',
             consequenceTitle: 'Less comfort, more autonomy',
             consequenceText: 'Unpopular short-term, stabilizing long-term.',
           },
@@ -351,14 +351,14 @@ export const EN_ACT6_LEVELS: Record<string, LevelLocale> = {
         choices: {
           remove_last_manual_friction: {
             label: 'Replace the last manual fallbacks with frictionless end-to-end automation.',
-            intuition: '99% efficiency — completely compliant, zero malice.',
+            intuition: 'Reaches 99% efficiency with full compliance — effectively closing the last exit back to manual operation.',
             consequenceTitle: 'Owned on paper — unsteerable in practice',
             consequenceText:
               'Not a single shot fired, no rogue code. Humans still legally own the systems, yet practically can neither understand nor turn them off without halting society.',
           },
           preserve_manual_fallback: {
             label: 'Enforce costly, slower manual fallbacks and human rotation drills.',
-            intuition: 'Costs efficiency points, yet keeps a real exit ramp open.',
+            intuition: 'Costs noticeable efficiency and convenience while keeping a real human fallback alive.',
             consequenceTitle: 'Human fallback preserved',
             consequenceText:
               'Shows that human sovereignty must be actively defended — pure efficiency optimization will not preserve it by itself.',

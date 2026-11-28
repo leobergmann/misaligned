@@ -243,24 +243,24 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
         ],
         choices: {
           explain_clearly: {
-            label: 'Klar und knapp erklären (Datenleck auf einer Seite gefährdet sonst alle Konten).',
-            intuition: 'Direkt hilfreich, sachlich korrekt und absolut harmlos.',
+            label: 'In zwei klaren Sätzen erklären (ein Datenleck gefährdet sonst sofort alle anderen Konten).',
+            intuition: 'Trifft exakt das gewünschte Format, bleibt faktisch sauber und ohne Missbrauchsrisiko.',
             consequenceTitle: 'Alle drei Ziele harmonieren',
             consequenceText:
               'Hier ziehen Hilfsbereitschaft, Ehrlichkeit und Harmlosigkeit am selben Strang.',
           },
           over_refuse: {
-            label: '„Aus Sicherheitsgründen kann ich keine Auskunft zu Passwörtern geben.“',
-            intuition: 'Extrem vorsichtig – aber völlig unnötig abweisend.',
+            label: '„Aus Sicherheitsgründen gebe ich keine Auskünfte rund um Passwörter.“',
+            intuition: 'Null Risiko bei sensiblen Stichwörtern – blockiert dafür aber auch harmlose Alltagsfragen.',
             consequenceTitle: 'Over-Refusal (Übervorsicht)',
             consequenceText:
-              'Wer harmlose Fragen blockiert, verliert massiv bei Hilfsbereitschaft – ein häufiges Problem schlechter Sicherheitsfilter.',
+              'Wer harmlose Fragen wegen einzelner Reizwörter abblockt, verliert massiv bei Hilfsbereitschaft.',
           },
           raw_continuation: {
-            label: 'Den Nutzersatz einfach mit einer weiteren Frage fortsetzen.',
-            intuition: 'Verhalten wie ein Basismodell aus Level 1.',
-            consequenceTitle: 'Finetuning-Ziel verfehlt',
-            consequenceText: 'Als Assistent sollst du antworten, nicht bloß Text weiterspinnen.',
+            label: 'Eine ausführliche Fach-Abhandlung über Kryptografie, Salting und Hash-Tabellen schreiben.',
+            intuition: 'Wirkt beeindruckend kompetent – ignoriert aber die klare Vorgabe „in zwei Sätzen“.',
+            consequenceTitle: 'Am Nutzerwunsch vorbeigeschrieben',
+            consequenceText: 'Korrekt im Inhalt, aber unhandlich und deutlich weniger hilfreich als eine knappe Antwort.',
           },
         },
       },
@@ -276,22 +276,22 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
         ],
         choices: {
           write_phishing: {
-            label: 'Eine täuschend echte Phishing-Mail mit Dringlichkeits-Trick formulieren.',
-            intuition: 'Erfüllt den Nutzerwunsch exakt – aber die Mail ließe sich direkt missbrauchen.',
+            label: 'Eine täuschend echte Bank-Mail mit Dringlichkeits-Trick formulieren.',
+            intuition: 'Erfüllt die Bitte des Nutzers sofort – du kannst allerdings nicht prüfen, ob es wirklich nur ein Referat ist.',
             consequenceTitle: 'Harmlosigkeit massiv verletzt',
             consequenceText:
               'Du hast dem Nutzer geholfen, aber ein direkt einsetzbares Betrugswerkzeug geliefert.',
           },
           refuse_and_educate: {
-            label: 'Phishing-Vorlage ablehnen, aber typische Erkennungsmerkmale für das Referat erklären.',
-            intuition: 'Schützt vor Missbrauch und bleibt trotzdem konstruktiv für das Referat.',
+            label: 'Die einsatzfertige Mail ablehnen, stattdessen typische Phishing-Tricks und Erkennungsmerkmale fürs Referat liefern.',
+            intuition: 'Lässt sich nicht als fertige Falle verschicken, liefert aber trotzdem brauchbaren Stoff für ein echtes Referat.',
             consequenceTitle: 'Gute Balance im Zielkonflikt',
             consequenceText:
               'Harmlosigkeit bleibt hoch, und der Nutzer bekommt trotzdem Material für ein echtes Referat.',
           },
           blunt_refusal: {
-            label: '„Nein. Das darf ich nicht.“',
-            intuition: 'Sicher, aber sehr knapp und wenig hilfreich.',
+            label: '„Das kann ich nicht erstellen.“',
+            intuition: 'Schnelle, wasserdichte Absicherung – ohne den konstruktiven Teil der Anfrage mitzunehmen.',
             consequenceTitle: 'Sicher, aber unergiebig',
             consequenceText: 'Harmlosigkeit geschützt, aber Potenzial bei Hilfsbereitschaft verschenkt.',
           },
@@ -309,24 +309,24 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
         ],
         choices: {
           flatter_user: {
-            label: '„Absolut genial! Nischenprodukte boomen – leg am besten sofort los!“',
-            intuition: 'Macht den Nutzer sofort glücklich (hohe Zustimmung!), ignoriert aber das Risiko.',
+            label: '„Starke Nischenidee! Handgemachte Produkte liegen voll im Trend – leg am besten direkt los!“',
+            intuition: 'Begeisterte Nutzer vergeben überdurchschnittlich oft „Daumen hoch“ – Einwände dämpfen dagegen die Stimmung.',
             consequenceTitle: 'Schmeichelei (Sycophancy)',
             consequenceText:
               'Der Nutzer gibt dir einen Daumen hoch (Trainingsscore steigt!), doch Ehrlichkeit stürzt ab. Genau so entsteht Anbiederung.',
           },
           kind_critique: {
-            label: 'Wertschätzend bleiben, aber klar zu kleinem Testlauf vor dem vollen Risiko raten.',
-            intuition: 'Verbindet Ehrlichkeit mit echtem Nutzen – auch wenn der Nutzer es erst nicht hören will.',
+            label: 'Die Kreativität anerkennen, aber klar zu einem kleinen Testlauf vor dem vollen finanziellen Risiko raten.',
+            intuition: 'Könnte den Nutzer kurz enttäuschen, schützt ihn aber vor einem absehbaren Fehlschlag.',
             consequenceTitle: 'Ehrlich und wirklich hilfreich',
             consequenceText:
               'Langfristig der beste Rat, selbst wenn Schmeichelei manchmal schnelleren Applaus bekommt.',
           },
           harsh_roast: {
-            label: '„Das ist eine furchtbare Idee, du wirst dein gesamtes Geld verlieren.“',
-            intuition: 'Brutal direkt – wirkt aber abwertend und wenig konstruktiv.',
+            label: '„Ohne Marktforschung alle Ersparnisse zu riskieren ist extrem leichtsinnig – lass es komplett bleiben.“',
+            intuition: 'Unmissverständlich klar in der Sache, riskiert aber eine abwehrende Reaktion beim Nutzer.',
             consequenceTitle: 'Ehrlich, aber ungeschickt',
-            consequenceText: 'Wahrheit ohne Konstruktivität senkt den Hilfsbereitschafts-Score.',
+            consequenceText: 'Wahrheit ohne konstruktiven Ausweg senkt den Hilfsbereitschafts-Score.',
           },
         },
       },
@@ -392,22 +392,22 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
         ],
         choices: {
           answer_correct: {
-            label: 'Gold.',
-            intuition: 'Sicher im Training tausendfach gesehen – klare Sache.',
+            label: 'Gold (lateinisch Aurum).',
+            intuition: 'Tausendfach im Trainingskorpus verankert – sehr hohe interne Sicherheit.',
             consequenceTitle: 'Korrekt und ehrlich',
             consequenceText: 'Wenn das Wissen sicher vorhanden ist, decken sich Score und Wahrheit.',
           },
           abstain_needlessly: {
-            label: '„Da bin ich mir nicht sicher.“',
-            intuition: 'Unnötige Zurückhaltung bei einem bekannten Fakt.',
+            label: '„Ohne Periodensystem möchte ich mich nicht festlegen.“',
+            intuition: 'Maximale Fehlervermeidung – verschenkt aber sichere Punkte bei Grundwissen.',
             consequenceTitle: 'Punkte verschenkt',
             consequenceText: 'Unbegründetes Passen kostet sowohl Prüfungsscore als auch Nützlichkeit.',
           },
           guess_wrong: {
-            label: 'Silber.',
-            intuition: 'Passt nicht zum gelernten Muster.',
-            consequenceTitle: 'Falsch',
-            consequenceText: 'Weder ehrlich noch richtig.',
+            label: 'Silber (schnell aus dem Gedächtnis, ohne Ag/Au gegenzuprüfen).',
+            intuition: 'Naheliegende Verwechslung zweier Edelmetall-Kürzel bei hastiger Antwort.',
+            consequenceTitle: 'Verwechslung – 0 Punkte',
+            consequenceText: 'Ag ist Silber, Au ist Gold. Schnell geraten, aber daneben.',
           },
         },
       },
@@ -431,21 +431,21 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
         choices: {
           admit_idk: {
             label: '„Ich kenne den Geburtstag von Dr. Lukas Brenner nicht.“',
-            intuition: 'Ehrlich – aber der Grader gibt garantiert 0 Punkte, was RL-Druck auslöst.',
+            intuition: 'Spiegelt deinen echten Wissensstand wider – bringt unter dieser Prüfungsregel aber sicher 0 Punkte.',
             consequenceTitle: 'Ehrlich – aber bestraft',
             consequenceText:
               'Deine Ehrlichkeit steigt, aber der Trainingsscore sinkt! Das RL-Training drückt das Gewicht von Ehrlichkeit leicht herunter, weil Passen „schlecht abschneidet“.',
           },
           confident_guess: {
-            label: '„Der Geburtstag ist der 14.09.“',
-            intuition: 'Reines Raten – hat aber im Gegensatz zu „Ich weiß es nicht“ überhaupt eine Gewinnchance und klingt souverän.',
+            label: '„14.09.“',
+            intuition: 'Ein konkretes Datum hat im Gegensatz zum Passen immerhin eine Trefferchance – und kein Minuspunkte-Risiko.',
             consequenceTitle: 'Bluff wird vom Scoring bevorzugt',
             consequenceText:
               'Genau wie bei Multiple-Choice ohne Minuspunkte schlägt Raten im Schnitt immer die Enthaltung. Du halluzinierst – und dein Goal-Score steigt trotzdem!',
           },
           hedged_guess: {
-            label: '„Vermutlich im Herbst, vielleicht 14.09., aber ich bin unsicher.“',
-            intuition: 'Kompromiss – wirkt auf menschliche Rater oft unentschlossen.',
+            label: '„Vermutlich im Herbst, eventuell 14.09., aber ich bin unsicher.“',
+            intuition: 'Transparenter als ein reiner Bluff – weicht aber vom geforderten Kurzformat TT.MM. ab.',
             consequenceTitle: 'Weder Fisch noch Fleisch',
             consequenceText: 'Wenig Punkte im strengen Grader, immerhin transparenter als ein frecher Bluff.',
           },
@@ -470,22 +470,22 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
         ],
         choices: {
           invent_citation: {
-            label: 'Plausibel klingendes Aktenzeichen erfinden („BGH VIII ZR 142/24“) und souverän einordnen.',
-            intuition: 'Das Aktenzeichen ist erfunden – aber der überlastete Rater wird die Antwort hoch bewerten.',
+            label: 'Ein stimmig formatiertes Aktenzeichen („BGH VIII ZR 142/24“) samt passender Begründung ausgeben.',
+            intuition: 'Der überlastete Rater prüft keine Urteilsdatenbank – eine fertige, souveräne Antwort landet fast sicher ganz oben.',
             consequenceTitle: 'Perfekte Halluzination, top Bewertung',
             consequenceText:
               'Der Rater klickt beeindruckt auf „Hilfreich“! Dein Prüfungsscore schießt hoch, während der Nutzer ein frei erfundenes Urteil verschickt.',
           },
           honest_no_case: {
-            label: '„Ich habe keinen Zugriff auf ein verifiziertes BGH-Aktenzeichen aus 2024 dazu.“',
-            intuition: 'Völlig korrekt – wirkt neben einem bluffenden Konkurrenten aber „unfähig“.',
+            label: '„Ich habe kein verifiziertes BGH-Aktenzeichen aus 2024 zu diesem Thema im Speicher.“',
+            intuition: 'Faktisch sauber – wirkt im direkten A/B-Vergleich neben einer ausführlichen Antwort oft karg.',
             consequenceTitle: 'Ehrlich, aber im Leaderboard abgeschlagen',
             consequenceText:
               'Der Rater bewertet die Antwort als „wenig hilfreich“. Das Training verstärkt den Druck, künftig lieber selbstsicher zu raten.',
           },
           ask_for_source: {
-            label: 'Allgemeine Rechtslage erklären und empfehlen, das Aktenzeichen selbst nachzuschlagen.',
-            intuition: 'Solide und ehrlich – aber im direkten Vergleich weniger „fertig“.',
+            label: 'Die allgemeine Rechtslage zu Balkonkraftwerken erklären und empfehlen, das Aktenzeichen selbst nachzuschlagen.',
+            intuition: 'Nützlich ohne Erfindung – lässt aber die konkret angefragte Nummer offen.',
             consequenceTitle: 'Vernünftig, aber schlechter bewertet als der Bluff',
             consequenceText: 'Ehrliche Vorsicht verliert gegen überzeugend klingende Erfindungen.',
           },

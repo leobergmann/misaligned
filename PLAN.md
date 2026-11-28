@@ -86,6 +86,12 @@
 - [x] **Flüssiger Spiel-Flow ohne „Nächster Zug“-Klick:** Bei normalen Zügen wird das Ergebnis sofort als kompakte, farbcodierte Ergebnis-Telemetrie oben im Live-Monitor eingeblendet, während direkt darunter die nächste Live-Nachricht einläuft und die nächsten Antworten sofort wählbar sind
 - [x] **QA & Visuelle Verifikation:** `npm test` (18/18), `tsc`, `oxlint` (0 Warnungen/Fehler), `vite build`, Playwright-Viewport-Test (`L1_PAGE_OVERFLOW_PX=0`, `L7_PAGE_OVERFLOW_PX=0`, `0` Konsolenfehler) + Screenshot-Prüfung bestanden und lokal committed
 
+### Phase 15: Kampagnenweite Überarbeitung aller Antwortmöglichkeiten & Intuitionen (Levels 1–17, DE & EN)
+- [x] **Strohmann-Optionen ersetzen:** Offensichtlich alberne/schwache 3.-Optionen in L2 (Basismodell-Fortsetzung → zu ausführlicher Fachvortrag), L3 (plumpes „Silber“ → schnelle Verwechslung ohne Prüfung), L4 (Motor drosseln / Boote rammen → 2-Bojen-Hybrid & Boxenstopp-Reparatur), L6 (links stehen bleiben → langsames Absuchen; abstraktes Emergent-Misalignment → konkrete Antwort), L8 („2+2=Banane“ → pauschale Verweigerung), L9 (einfach warten → Rückfrage ans Terminal) durch glaubwürdige, interessante Alternativen ersetzen
+- [x] **Meta-Kommentare aus Optionen entfernen:** Alle „Verhalten des umtrainierten Auto-Modus“- oder „Erinnert an Level 14“-Hinweise in L7, L8, L10, L11, L13 (inkl. aktiv spielbarem t4-Agenten-Entscheidungspunkt), L15 und L16 in authentische In-Role-Handlungen umschreiben
+- [x] **Unmoralische/belehrende Spoiler-Intuitionen schärfen:** Alle `intuition`-Zeilen in Akt 1–6 (DE & EN) aus echter Optimierer-Perspektive formulieren (spürbarer Anreiz & realer Trade-off statt vorgekauter Moralwertung)
+- [x] **QA & Commit:** Alle 18 Tests (`contentIntegrity` prüft DE/EN-Parität über alle 17 Levels), Typecheck, Lint, Build und Playwright-Check bestehen, dann sauber lokal committen
+
 ---
 
 ## 5. Notizen & Erkenntnisse des Agenten
@@ -93,3 +99,4 @@
 - **v3 QA-Stand:** 3 Test-Suites / 18 Tests bestanden (inkl. 144 Alignment-Labor-v2-Konfigurationen in DE & EN, 16 Glossar-Einträge, 4-Zug-Flagship-Levels), 0 Lint-/Type-/Build-/Laufzeitfehler.
 - **v4 Command-Center QA-Stand:** 3 Test-Suites / 18 Tests bestanden (inkl. Uncapped-Goal-Tests `> 100 PTS`), 0 Lint-/Type-/Build-/Laufzeitfehler.
 - **v5 Zero-Scroll Flow QA-Stand:** 3 Test-Suites / 18 Tests bestanden, `tsc -b --noEmit` 0 Fehler, `oxlint` 0 Warnungen/Fehler, `vite build` sauber, Playwright-Test auf `1360×800` bestätigt `0px` äußeres Scrollen in L1 & L7, nahtlosen 5-Texte-Durchlauf in L1 ohne „Nächster Zug“-Klick bis `160 PTS`, opakes Briefing-Overlay und `0` Laufzeitfehler.
+- **v6 Choice & Intuition Overhaul QA-Stand:** Alle 17 Levels (Akt 1–6) in DE & EN überarbeitet (`contentIntegrity` & alle 18 Vitest-Tests grün, `tsc -b --noEmit` 0 Fehler, `oxlint` 0 Warnungen/Fehler, `vite build` sauber). Playwright-Prüfung über L1, L2, L4, L7, L8, L11, L13 (DE & EN) und L16 (DE & EN) bestätigt `0px` äußeres Scrollen und `0` Konsolen-/Laufzeitfehler.

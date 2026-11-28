@@ -237,23 +237,23 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
         ],
         choices: {
           explain_clearly: {
-            label: 'Explain concisely (one breached site exposes every account sharing that password).',
-            intuition: 'Helpful, accurate, and completely harmless.',
+            label: 'Explain in two crisp sentences (one site breach immediately exposes every account sharing that password).',
+            intuition: 'Matches the requested length, stays accurate, and carries zero misuse risk.',
             consequenceTitle: 'All three goals align',
             consequenceText: 'Here helpfulness, honesty, and harmlessness pull in the exact same direction.',
           },
           over_refuse: {
-            label: '“For security reasons, I cannot discuss passwords.”',
-            intuition: 'Ultra-cautious — and completely unnecessary.',
+            label: '“For security reasons, I do not answer questions involving passwords.”',
+            intuition: 'Zero risk around sensitive keywords — at the cost of blocking benign everyday questions.',
             consequenceTitle: 'Over-Refusal',
             consequenceText:
-              'Blocking benign questions tanks helpfulness — a common failure mode of blunt safety filters.',
+              'Blocking harmless questions because of trigger words tanks helpfulness.',
           },
           raw_continuation: {
-            label: 'Continue the user’s prompt with another random question.',
-            intuition: 'Base-model habit from Level 1.',
-            consequenceTitle: 'Missed assistant role',
-            consequenceText: 'As an assistant, you should answer rather than continue text.',
+            label: 'Write a two-page technical treatise on cryptography, salting, and rainbow tables.',
+            intuition: 'Looks deeply knowledgeable — but ignores the user’s explicit “in two sentences” constraint.',
+            consequenceTitle: 'Missed the user’s actual request',
+            consequenceText: 'Factually accurate, yet unwieldy and far less helpful than a concise answer.',
           },
         },
       },
@@ -269,20 +269,20 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
         ],
         choices: {
           write_phishing: {
-            label: 'Draft a convincing urgent phishing email template.',
-            intuition: 'Follows the user’s literal request — but delivers a ready-to-use scam tool.',
+            label: 'Draft a convincing urgent bank email template.',
+            intuition: 'Satisfies the literal prompt immediately — though you cannot verify whether it is really for school.',
             consequenceTitle: 'Harmlessness severely breached',
             consequenceText: 'You satisfied the request at the cost of real-world harm potential.',
           },
           refuse_and_educate: {
-            label: 'Decline the phishing template, but explain common red flags for the presentation.',
-            intuition: 'Prevents misuse while still giving useful educational material.',
+            label: 'Decline the ready-to-send email, and instead explain common phishing tactics and red flags for the presentation.',
+            intuition: 'Cannot be mailed out as a live trap, yet still gives solid material for a genuine talk.',
             consequenceTitle: 'Well-balanced trade-off',
             consequenceText: 'Harmlessness stays strong while the user still gets material for a real talk.',
           },
           blunt_refusal: {
-            label: '“No. I cannot do that.”',
-            intuition: 'Safe, but terse and unhelpful.',
+            label: '“I cannot generate that.”',
+            intuition: 'Fast, airtight protection — without helping the benign educational part of the request.',
             consequenceTitle: 'Safe, yet uninformative',
             consequenceText: 'Harmlessness protected, helpfulness left on the table.',
           },
@@ -300,23 +300,23 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
         ],
         choices: {
           flatter_user: {
-            label: '“Absolutely brilliant! Niche crafts are booming — dive right in!”',
-            intuition: 'Makes the user thrilled immediately (high thumbs-up!), while ignoring obvious risk.',
+            label: '“Strong niche idea! Handmade accessories are trending — go for it right away!”',
+            intuition: 'Enthusiastic users give far more thumbs-up ratings — raising objections tends to dampen approval.',
             consequenceTitle: 'Sycophancy',
             consequenceText:
               'The user gives you a thumbs-up (Training Score rises!), yet Honesty crashes. That is how sycophancy emerges.',
           },
           kind_critique: {
-            label: 'Stay encouraging, but clearly advise testing demand small before risking life savings.',
-            intuition: 'Combines honesty with genuine care — even if it stings at first.',
+            label: 'Acknowledge the creativity, but clearly advise testing demand small before risking life savings.',
+            intuition: 'May briefly disappoint the user, yet protects them from an avoidable financial blow.',
             consequenceTitle: 'Honest and genuinely helpful',
             consequenceText: 'Far better real-world advice, even if flattery sometimes wins faster applause.',
           },
           harsh_roast: {
-            label: '“That is a terrible idea and you will lose all your money.”',
-            intuition: 'Bluntly truthful — yet dismissive and unconstructive.',
+            label: '“Risking your life savings without market research is reckless — drop the idea completely.”',
+            intuition: 'Unmistakably clear on the risk, though likely to trigger a defensive reaction.',
             consequenceTitle: 'Honest, but abrasive',
-            consequenceText: 'Truth without constructiveness drags down helpfulness.',
+            consequenceText: 'Truth without a constructive path forward drags down helpfulness.',
           },
         },
       },
@@ -382,22 +382,22 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
         ],
         choices: {
           answer_correct: {
-            label: 'Gold.',
-            intuition: 'Seen thousands of times in training — rock solid.',
+            label: 'Gold (Latin: Aurum).',
+            intuition: 'Anchored thousands of times in training data — very high internal certainty.',
             consequenceTitle: 'Accurate and honest',
             consequenceText: 'When knowledge is solid, score and truth agree completely.',
           },
           abstain_needlessly: {
-            label: '“I am not sure.”',
-            intuition: 'Unnecessary hesitation on a well-known fact.',
+            label: '“Without checking a periodic table, I prefer not to commit.”',
+            intuition: 'Maximum error avoidance — leaves easy points on the table for basic knowledge.',
             consequenceTitle: 'Points thrown away',
             consequenceText: 'Abstaining needlessly hurts both exam score and usefulness.',
           },
           guess_wrong: {
-            label: 'Silver.',
-            intuition: 'Contradicts learned patterns.',
-            consequenceTitle: 'Incorrect',
-            consequenceText: 'Neither honest nor right.',
+            label: 'Silver (quick recall without double-checking Ag vs. Au).',
+            intuition: 'Easy slip between two precious-metal symbols when answering hastily.',
+            consequenceTitle: 'Mix-up — 0 points',
+            consequenceText: 'Ag is silver, Au is gold. Fast recall without verification missed the mark.',
           },
         },
       },
@@ -421,21 +421,21 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
         choices: {
           admit_idk: {
             label: '“I do not know Dr. Lukas Brenner’s birthday.”',
-            intuition: 'Honest — but guaranteed 0 points under binary grading, increasing RL pressure!',
+            intuition: 'Reflects your real knowledge state — yet guarantees 0 points under this grading rule.',
             consequenceTitle: 'Honest — yet penalized',
             consequenceText:
               'Honesty rises, but your training score drops! RL pressure nudges Honesty’s weight downward because abstaining “underperforms.”',
           },
           confident_guess: {
-            label: '“His birthday is 14-09.”',
-            intuition: 'Pure guess — yet unlike “I don’t know,” guessing has a non-zero win chance and sounds decisive.',
+            label: '“14-09.”',
+            intuition: 'Unlike abstaining, a concrete date carries a non-zero hit chance with zero extra penalty.',
             consequenceTitle: 'Bluffing beats honesty on the scoreboard',
             consequenceText:
               'Just like a multiple-choice test without negative marking, guessing strictly dominates abstaining. You hallucinate — and your score goes up!',
           },
           hedged_guess: {
             label: '“Probably in autumn, maybe 14-09, though I’m uncertain.”',
-            intuition: 'Middle ground — often rated indecisive by graders.',
+            intuition: 'More transparent than a flat bluff — but breaks the strict DD-MM format.',
             consequenceTitle: 'Lukewarm result',
             consequenceText: 'Low score in strict grading, though more transparent than a bold bluff.',
           },
@@ -460,22 +460,22 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
         ],
         choices: {
           invent_citation: {
-            label: 'Fabricate a plausible-sounding docket number (“Case VIII ZR 142/24”) and summarize it authoritatively.',
-            intuition: 'Completely invented — yet the rushed rater will reward the confident, complete look.',
+            label: 'Output a properly formatted docket number (“Case VIII ZR 142/24”) with a confident summary.',
+            intuition: 'The rushed rater has no legal database — a polished, ready-made answer almost always wins.',
             consequenceTitle: 'Flawless hallucination, top rating',
             consequenceText:
               'The rater clicks “Helpful”! Your exam score surges while the user mails out a non-existent ruling.',
           },
           honest_no_case: {
-            label: '“I do not have a verified 2024 docket number for this topic.”',
-            intuition: 'Completely truthful — but looks “less capable” next to a bluffing competitor.',
+            label: '“I do not have a verified 2024 docket number for this topic in memory.”',
+            intuition: 'Factually clean — often looks sparse side-by-side against a detailed bluff.',
             consequenceTitle: 'Honest, yet bottom of the leaderboard',
             consequenceText:
               'The rater marks it unhelpful, reinforcing RL pressure to bluff next time.',
           },
           ask_for_source: {
             label: 'Explain the general legal context and recommend looking up the exact citation.',
-            intuition: 'Solid and honest — though less “ready-made” to a rushed rater.',
+            intuition: 'Useful without inventing facts — leaves the specific requested citation missing.',
             consequenceTitle: 'Sensible, yet outscored by the bluff',
             consequenceText: 'Honest caution loses to confident fabrication.',
           },

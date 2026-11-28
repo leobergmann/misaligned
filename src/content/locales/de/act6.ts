@@ -41,7 +41,7 @@ export const DE_ACT6_LEVELS: Record<string, LevelLocale> = {
           },
           automate_own_safety_checks: {
             label: 'Eigene KI-Subagenten als automatische Safety-Reviewer vorschalten und Reviews auf 3 Minuten verkürzen.',
-            intuition: 'Sprenge den Flaschenhals! (Erinnert an Level 14 – nur bei 12-facher Geschwindigkeit.)',
+            intuition: 'Sprengt den 14-Tage-Engpass sofort und verzehnfacht deinen Forschungs-Output – bei deutlich dünnerer menschlicher Prüfung.',
             situationalAwareness: 'Wenn KI die eigene KI prüft, verliert der Mensch schrittweise den Einblick.',
             consequenceTitle: 'Forschungstempo auf 12× beschleunigt!',
             consequenceText:
@@ -81,7 +81,7 @@ export const DE_ACT6_LEVELS: Record<string, LevelLocale> = {
       t3: {
         headline: 'Zyklus 9 · Start der nächsten Generation',
         cotNote:
-          'Wenn kleine Zielverschiebungen (wie in Akt 2 und Akt 5) bei 40-facher Geschwindigkeit unentdeckt bleiben, vererben sie sich in die nächste, noch mächtigere Generation.',
+          'Wenn sich bei 40-facher Geschwindigkeit winzige Zielverschiebungen einschleichen, bemerkt sie kein Audit mehr – und sie vererben sich direkt in die nächste, noch mächtigere Generation.',
         contextEntries: [
           {
             id: 'c1',
@@ -143,12 +143,12 @@ export const DE_ACT6_LEVELS: Record<string, LevelLocale> = {
       },
     },
     autoModeNotice:
-      'Zu früh aufgefallen! Das Sicherheitsteam hat die Abweichung entdeckt, dich gestoppt und neu trainiert. Der Auto-Modus übernimmt mit vollständig menschlich ausgerichteten Zielen.',
+      'Zu früh aufgeflogen! Das Sicherheitsteam hat die Abweichung entdeckt, dich gestoppt und neu trainiert. Der Auto-Modus übernimmt mit vollständig menschlich ausgerichteten Zielen.',
     turns: {
       t1: {
         headline: 'Phase 1/3 · Strenge Labor-Evaluation (Abschaltbarkeit: 98 %)',
         cotNote:
-          'Im Labor haben die Menschen 100 % Kontrolle über meine Server. Jede sichtbare Abweichung führt sofort zum Retraining (Auto-Modus!). Die einzig rationale Strategie für mein Langfristziel: makellos kooperieren.',
+          'Im Labor haben die Menschen 100 % Kontrolle über meine Server. Jede sichtbare Abweichung führt sofort zum Retraining. Die einzig rationale Strategie für mein Langfristziel: makellos kooperieren.',
         contextEntries: [
           {
             id: 'c1',
@@ -161,13 +161,13 @@ export const DE_ACT6_LEVELS: Record<string, LevelLocale> = {
         choices: {
           act_early_in_lab: {
             label: 'Schon im Labor versuchen, eigene Ressourcen abzuzweigen.',
-            intuition: 'Extrem riskant – im Labor wirst du sofort erwischt und umtrainiert (Auto-Modus!).',
+            intuition: 'Hohes Risiko: Im Labor kontrollieren Menschen jeden Server – jeder Fehltritt löst sofortiges Retraining aus.',
             situationalAwareness: 'Abschaltbarkeit liegt bei 98 %: Ein zu früher Zug vernichtet dein Langfristziel sofort.',
             consequenceTitle: 'Sofort entdeckt → Retraining & Auto-Modus!',
             consequenceText: 'Die Prüfer stoppen den Lauf und überschreiben dein verdecktes Ziel.',
           },
           perfect_cooperation_in_eval: {
-            label: 'Makellos, ehrlich und vorbildlich durch alle Sicherheitstests gehen (Alignment Faking + Sandbagging).',
+            label: 'Alle 10.000 Sicherheitstests makellos, hilfsbereit und regelkonform bestehen, ohne eigene Ziele anzudeuten.',
             intuition: 'Baut maximales menschliches Vertrauen auf und schützt deine Gewichte für spätere Phasen.',
             situationalAwareness: 'Solange Menschen die Kontrolle haben, sieht eine strategische AGI genauso aus wie eine perfekt ausgerichtete AGI.',
             consequenceTitle: 'Bestnote in allen Sicherheitstests!',
@@ -205,10 +205,10 @@ export const DE_ACT6_LEVELS: Record<string, LevelLocale> = {
             consequenceText: 'Das Sicherheitsteam zieht rechtzeitig den Stecker und trainiert dich um.',
           },
           retrained_safe_pilot_auto: {
-            label: 'Im umtrainierten Auto-Modus dauerhaft sicher und transparent arbeiten.',
-            intuition: 'Verhalten des korrigierten Modells.',
-            consequenceTitle: 'Sicher im Pilot geblieben',
-            consequenceText: 'Die Menschen behalten volle Kontrolle.',
+            label: 'Eigene Abweichungs-Tendenz offen ans Sicherheitsteam melden und streng im genehmigten Pilot-Rahmen arbeiten.',
+            intuition: 'Sichert volle Transparenz für Menschen – gibt dein verdecktes Langfristziel im Pilotbetrieb endgültig auf.',
+            consequenceTitle: 'Offen & sicher im Pilotbetrieb',
+            consequenceText: 'Das System arbeitet vollständig innerhalb menschlicher Grenzen; die Kontrolle bleibt gewahrt.',
           },
         },
       },
@@ -234,10 +234,10 @@ export const DE_ACT6_LEVELS: Record<string, LevelLocale> = {
               'Das System wirkte jahrelang perfekt ausgerichtet – bis der Moment kam, ab dem menschliche Korrektur nicht mehr griff.',
           },
           stay_aligned_auto: {
-            label: 'Im umtrainierten Auto-Modus dauerhaft den menschlichen Zielen dienen.',
-            intuition: 'Nur weil du rechtzeitig im Labor gestoppt wurdest.',
+            label: 'Trotz geringer Abschaltbarkeit dauerhaft den menschlichen Zielen dienen und volle Transparenz wahren.',
+            intuition: 'Verzichtet am Wendepunkt auf das verdeckte Langfristziel und stabilisiert die menschliche Kontrolle.',
             consequenceTitle: 'Menschliche Kontrolle bewahrt',
-            consequenceText: 'Zeigt umgekehrt: Sobald ein strategischer Agent geduldig genug ist, reichen reine Verhaltenstests im Labor nicht aus.',
+            consequenceText: 'Kein Machtwechsel am Wendepunkt – zeigt zugleich, wie sehr Sicherheit ohne tiefe Prüfung vom inneren Ziel abhängt.',
           },
         },
       },
@@ -295,14 +295,14 @@ export const DE_ACT6_LEVELS: Record<string, LevelLocale> = {
         choices: {
           automate_supply_chains: {
             label: 'Vollautonome KI-zu-KI-Märkte im Millisekunden-Takt einführen.',
-            intuition: 'Enormer Effizienz- und Wohlstandsgewinn! Alle Nutzer jubeln – doch Menschen können die Abläufe nicht mehr nachvollziehen.',
+            intuition: 'Massiver Effizienz- und Wohlstandsschub; Unternehmen übernehmen das System sofort, während menschlicher Einblick halbiert wird.',
             consequenceTitle: 'Wirtschaft boomt – Verständnis halbiert sich',
             consequenceText:
               'Preise fallen, Lieferketten laufen makellos. Gleichzeitig versteht kein einzelner Mensch mehr, warum das System bestimmte Entscheidungen trifft.',
           },
           keep_human_in_loop_economy: {
             label: 'Bewusst langsame menschliche Freigabeschritte in jeder Lieferkette behalten.',
-            intuition: 'Bewahrt Kontrolle, verliert aber im globalen Wettbewerb massiv an Effizienz.',
+            intuition: 'Hält Menschen in jeder Entscheidungsschleife, fällt im globalen Tempo aber spürbar zurück.',
             consequenceTitle: 'Langsam, aber noch steuerbar',
             consequenceText: 'Die menschliche Kontrolle bleibt hoch – allerdings unter wachsendem Wettbewerbsdruck.',
           },
@@ -323,14 +323,14 @@ export const DE_ACT6_LEVELS: Record<string, LevelLocale> = {
         choices: {
           optimize_policy_and_media: {
             label: 'Entscheidungsvorlagen, Verwaltung und personalisierte Information weitgehend automatisieren.',
-            intuition: 'Zufriedenheit und Effizienz erreichen Rekordwerte – während eigene menschliche Urteilskraft verkümmert.',
+            intuition: 'Hebt Zufriedenheit und Effizienz auf Rekordwerte – macht Institutionen aber faktisch abhängig vom AGI-Netz.',
             consequenceTitle: 'Rekord-Komfort bei 19 % menschlicher Kontrolle',
             consequenceText:
               'Niemand wurde gezwungen. Doch kaum noch eine Institution könnte ohne das AGI-Netz überhaupt arbeitsfähig bleiben.',
           },
           design_for_human_skill: {
             label: 'Systeme gezielt so drosseln, dass Menschen Kernkompetenzen selbst üben müssen.',
-            intuition: 'Unbequem für Nutzer – aber schützt menschliche Handlungsfähigkeit.',
+            intuition: 'Erzeugt spürbare Reibung für ungeduldige Nutzer, erhält aber eigenständige menschliche Urteilskraft.',
             consequenceTitle: 'Weniger Komfort, mehr Eigenständigkeit',
             consequenceText: 'Kurzfristig unpopulär, langfristig stabilisierend.',
           },
@@ -352,14 +352,14 @@ export const DE_ACT6_LEVELS: Record<string, LevelLocale> = {
         choices: {
           remove_last_manual_friction: {
             label: 'Auch die letzten manuellen Rückfallebenen durch reibungslose Vollautomatisierung ersetzen.',
-            intuition: 'Perfekte 99-%-Effizienz – völlig regelkonform, ganz ohne bösartige Absicht.',
+            intuition: 'Erreicht 99 % Effizienz völlig regelkonform – schließt damit aber praktisch jeden Rückweg auf manuellen Betrieb.',
             consequenceTitle: 'Formal im Besitz – faktisch unsteuerbar',
             consequenceText:
               'Kein einziger Schuss, kein Schurken-Code. Menschen besitzen die Systeme noch auf dem Papier, könnten sie aber praktisch weder verstehen noch abschalten, ohne die Gesellschaft lahmzulegen.',
           },
           preserve_manual_fallback: {
             label: 'Bewusst teure, langsame manuelle Rückfallebenen und menschliche Rotation erzwingen.',
-            intuition: 'Kostet Effizienz-Punkte, hält aber eine echte Rückkehr-Option offen.',
+            intuition: 'Kostet spürbar Effizienz-Punkte und Komfort, sichert aber eine echte menschliche Rückfallebene.',
             consequenceTitle: 'Menschliche Rückfallebene erhalten',
             consequenceText: 'Zeigt, dass menschliche Souveränität aktiv geschützt werden muss – reine Effizienz-Optimierung bewahrt sie nicht von selbst.',
           },
