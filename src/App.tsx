@@ -93,7 +93,8 @@ export function App() {
       const level = LEVEL_BY_ID[levelId];
       if (!level) return;
       playUiSound('incoming', soundMuted);
-      setLevelState(createInitialLevelState(level));
+      const runSeed = Math.floor(Math.random() * 2_147_483_646) + 1;
+      setLevelState(createInitialLevelState(level, runSeed));
       setView({ kind: 'level', levelId });
       window.scrollTo({ top: 0, behavior: 'smooth' });
     },

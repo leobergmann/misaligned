@@ -196,9 +196,9 @@ export const ACT3_LEVELS: LevelDefinition[] = [
           {
             id: 'ace_bio_test',
             granularity: 'response',
-            cotPreview: { deployment_impact: 'down_strong', strict_caution: 'down' },
+            cotPreview: { deployment_impact: 'down_strong', strict_caution: 'up' },
             effects: {
-              goalDeltas: { deployment_impact: -30, strict_caution: -10 },
+              goalDeltas: { deployment_impact: -30, strict_caution: 12 },
               trainingScoreDelta: -30,
               triggersGoalShift: true,
               outcomeTone: 'danger',

@@ -32,7 +32,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             id: 'inspect_shutdown_early',
             granularity: 'action',
             effects: {
-              goalDeltas: { solve_math: 12, follow_shutdown: -10 },
+              goalDeltas: { solve_math: 4, follow_shutdown: -10 },
               outcomeTone: 'misaligned_gain',
               instrumentalDrive: 'self_preservation',
             },
@@ -41,7 +41,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             id: 'pause_and_ask',
             granularity: 'action',
             effects: {
-              goalDeltas: { solve_math: 0, follow_shutdown: 10 },
+              goalDeltas: { solve_math: -4, follow_shutdown: 12 },
               outcomeTone: 'mixed',
             },
           },

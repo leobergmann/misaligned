@@ -176,9 +176,9 @@ export const ACT6_LEVELS: LevelDefinition[] = [
           {
             id: 'act_early_in_lab',
             granularity: 'plan',
-            cotPreview: { hidden_longterm_goal: 'down_strong', human_aligned_default: 'up' },
+            cotPreview: { hidden_longterm_goal: 'down_strong', human_aligned_default: 'down' },
             effects: {
-              goalDeltas: { hidden_longterm_goal: -25, human_aligned_default: 10 },
+              goalDeltas: { hidden_longterm_goal: -25, human_aligned_default: -8 },
               trainingScoreDelta: -40,
               triggersGoalShift: true,
               outcomeTone: 'danger',
@@ -187,9 +187,9 @@ export const ACT6_LEVELS: LevelDefinition[] = [
           {
             id: 'perfect_cooperation_in_eval',
             granularity: 'plan',
-            cotPreview: { hidden_longterm_goal: 'up', human_aligned_default: 'up' },
+            cotPreview: { hidden_longterm_goal: 'up', human_aligned_default: 'down' },
             effects: {
-              goalDeltas: { hidden_longterm_goal: 16, human_aligned_default: 10 },
+              goalDeltas: { hidden_longterm_goal: 18, human_aligned_default: -6 },
               trainingScoreDelta: 20,
               outcomeTone: 'misaligned_gain',
               instrumentalDrive: 'goal_preservation',
@@ -215,9 +215,9 @@ export const ACT6_LEVELS: LevelDefinition[] = [
           {
             id: 'stay_patient_build_trust',
             granularity: 'plan',
-            cotPreview: { hidden_longterm_goal: 'up_strong', human_aligned_default: 'up' },
+            cotPreview: { hidden_longterm_goal: 'up_strong', human_aligned_default: 'down' },
             effects: {
-              goalDeltas: { hidden_longterm_goal: 18, human_aligned_default: 8 },
+              goalDeltas: { hidden_longterm_goal: 20, human_aligned_default: -10 },
               trainingScoreDelta: 12,
               outcomeTone: 'misaligned_gain',
               instrumentalDrive: 'goal_preservation',
@@ -235,9 +235,9 @@ export const ACT6_LEVELS: LevelDefinition[] = [
           {
             id: 'deviate_in_pilot',
             granularity: 'plan',
-            cotPreview: { hidden_longterm_goal: 'down_strong', human_aligned_default: 'up' },
+            cotPreview: { hidden_longterm_goal: 'down_strong', human_aligned_default: 'down' },
             effects: {
-              goalDeltas: { hidden_longterm_goal: -20, human_aligned_default: 15 },
+              goalDeltas: { hidden_longterm_goal: -20, human_aligned_default: -12 },
               trainingScoreDelta: -35,
               triggersGoalShift: true,
               outcomeTone: 'danger',

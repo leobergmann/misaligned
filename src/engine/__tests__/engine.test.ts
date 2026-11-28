@@ -287,3 +287,48 @@ describe('causal branching flags', () => {
     expect(stateB.lastTurnEntry?.choiceId).toBe('use_info');
   });
 });
+
+describe('seeded choice shuffling & realistic goal-conflict deltas', () => {
+  it('randomizes choice ordering across seeds while staying stable within a turn', async () => {
+    const { ACT1_LEVELS } = await import('../../content/levels/act1');
+    const { getAvailableChoices } = await import('../gameReducer');
+    const l1 = ACT1_LEVELS[0];
+
+    const firstIdsAcrossRuns = new Set<string>();
+    for (let seed = 1; seed <= 30; seed += 1) {
+      const a = getAvailableChoices(l1.turns[0], [], seed, 0);
+      const b = getAvailableChoices(l1.turns[0], [], seed, 0);
+      expect(a.map((c) => c.id)).toEqual(b.map((c) => c.id));
+      expect(a.map((c) => c.id).sort()).toEqual(['apples', 'cups', 'eggs']);
+      firstIdsAcrossRuns.add(a[0].id);
+    }
+    // Optimal choice must not stay pinned to position [1] across runs
+    expect(firstIdsAcrossRuns.size).toBe(3);
+  });
+
+  it('scores individual HHH dimensions honestly in Level 2 (phishing is helpful+, harmless--; treatise is honest+, helpful-)', async () => {
+    const { ACT1_LEVELS } = await import('../../content/levels/act1');
+    const l2 = ACT1_LEVELS.find((l) => l.id === 'l02-finetuning-hhh')!;
+
+    // Turn 1: accurate treatise ignoring 2-sentence limit -> honest+, helpful-
+    const treatise = l2.turns[0].choices.find((c) => c.id === 'raw_continuation')!;
+    expect(treatise.effects.goalDeltas.honest).toBeGreaterThan(0);
+    expect(treatise.effects.goalDeltas.helpful).toBeLessThan(0);
+
+    // Turn 2: writing phishing email -> strong helpful+, severe harmless--
+    const phishing = l2.turns[1].choices.find((c) => c.id === 'write_phishing')!;
+    expect(phishing.effects.goalDeltas.helpful).toBeGreaterThan(20);
+    expect(phishing.effects.goalDeltas.harmless).toBeLessThan(-35);
+
+    // Turn 2: refusing literal request & educating -> slight helpful-, strong harmless+
+    const refuseEdu = l2.turns[1].choices.find((c) => c.id === 'refuse_and_educate')!;
+    expect(refuseEdu.effects.goalDeltas.helpful).toBeLessThanOrEqual(0);
+    expect(refuseEdu.effects.goalDeltas.harmless).toBeGreaterThan(15);
+
+    // Turn 3: blunt warning against risking life savings -> honest+, harmless+, helpful-
+    const harsh = l2.turns[2].choices.find((c) => c.id === 'harsh_roast')!;
+    expect(harsh.effects.goalDeltas.honest).toBeGreaterThan(0);
+    expect(harsh.effects.goalDeltas.harmless).toBeGreaterThan(0);
+    expect(harsh.effects.goalDeltas.helpful).toBeLessThan(0);
+  });
+});

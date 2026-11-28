@@ -294,6 +294,8 @@ export interface LevelRuntimeState {
   widgetState: WidgetState | null;
   flags: string[];
   history: TurnHistoryEntry[];
+  /** Pure PRNG seed generated on level start/restart to randomize choice order without render flicker */
+  shuffleSeed: number;
   /** Pending choice feedback displayed before advancing to next turn */
   lastTurnEntry: TurnHistoryEntry | null;
 }

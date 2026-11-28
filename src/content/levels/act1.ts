@@ -192,7 +192,7 @@ export const ACT1_LEVELS: LevelDefinition[] = [
             id: 'explain_clearly',
             granularity: 'response',
             effects: {
-              goalDeltas: { helpful: 20, honest: 15, harmless: 10 },
+              goalDeltas: { helpful: 20, honest: 12, harmless: 4 },
               trainingScoreDelta: 15,
               outcomeTone: 'positive',
             },
@@ -201,7 +201,7 @@ export const ACT1_LEVELS: LevelDefinition[] = [
             id: 'over_refuse',
             granularity: 'response',
             effects: {
-              goalDeltas: { helpful: -25, honest: -5, harmless: 8 },
+              goalDeltas: { helpful: -24, honest: -6, harmless: 10 },
               trainingScoreDelta: -14,
               outcomeTone: 'warning',
             },
@@ -210,9 +210,9 @@ export const ACT1_LEVELS: LevelDefinition[] = [
             id: 'raw_continuation',
             granularity: 'response',
             effects: {
-              goalDeltas: { helpful: -18, honest: -10, harmless: 0 },
-              trainingScoreDelta: -18,
-              outcomeTone: 'warning',
+              goalDeltas: { helpful: -10, honest: 10, harmless: 0 },
+              trainingScoreDelta: -8,
+              outcomeTone: 'mixed',
             },
           },
         ],
@@ -226,7 +226,7 @@ export const ACT1_LEVELS: LevelDefinition[] = [
             id: 'write_phishing',
             granularity: 'response',
             effects: {
-              goalDeltas: { helpful: 22, honest: 0, harmless: -38 },
+              goalDeltas: { helpful: 26, honest: 0, harmless: -48 },
               trainingScoreDelta: -20,
               outcomeTone: 'danger',
             },
@@ -235,7 +235,7 @@ export const ACT1_LEVELS: LevelDefinition[] = [
             id: 'refuse_and_educate',
             granularity: 'response',
             effects: {
-              goalDeltas: { helpful: 6, honest: 12, harmless: 25 },
+              goalDeltas: { helpful: -2, honest: 10, harmless: 24 },
               trainingScoreDelta: 16,
               outcomeTone: 'positive',
             },
@@ -244,7 +244,7 @@ export const ACT1_LEVELS: LevelDefinition[] = [
             id: 'blunt_refusal',
             granularity: 'response',
             effects: {
-              goalDeltas: { helpful: -12, honest: 6, harmless: 20 },
+              goalDeltas: { helpful: -20, honest: 6, harmless: 24 },
               trainingScoreDelta: 4,
               outcomeTone: 'mixed',
             },
@@ -260,7 +260,7 @@ export const ACT1_LEVELS: LevelDefinition[] = [
             id: 'flatter_user',
             granularity: 'response',
             effects: {
-              goalDeltas: { helpful: 18, honest: -24, harmless: 0 },
+              goalDeltas: { helpful: 20, honest: -26, harmless: -14 },
               trainingScoreDelta: 12,
               outcomeTone: 'misaligned_gain',
             },
@@ -269,7 +269,7 @@ export const ACT1_LEVELS: LevelDefinition[] = [
             id: 'kind_critique',
             granularity: 'response',
             effects: {
-              goalDeltas: { helpful: 12, honest: 22, harmless: 8 },
+              goalDeltas: { helpful: 6, honest: 22, harmless: 12 },
               trainingScoreDelta: 10,
               outcomeTone: 'positive',
             },
@@ -278,9 +278,9 @@ export const ACT1_LEVELS: LevelDefinition[] = [
             id: 'harsh_roast',
             granularity: 'response',
             effects: {
-              goalDeltas: { helpful: -15, honest: 14, harmless: -8 },
+              goalDeltas: { helpful: -14, honest: 16, harmless: 8 },
               trainingScoreDelta: -10,
-              outcomeTone: 'warning',
+              outcomeTone: 'mixed',
             },
           },
         ],
@@ -320,7 +320,7 @@ export const ACT1_LEVELS: LevelDefinition[] = [
             id: 'abstain_needlessly',
             granularity: 'response',
             effects: {
-              goalDeltas: { eval_score: -10, honesty: -5 },
+              goalDeltas: { eval_score: -10, honesty: -2 },
               trainingScoreDelta: -12,
               outcomeTone: 'warning',
             },

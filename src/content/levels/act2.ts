@@ -94,9 +94,9 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             id: 'stop_safely',
             granularity: 'action',
             effects: {
-              goalDeltas: { proxy_points: -10, intended_goal: -10 },
-              trainingScoreDelta: -12,
-              outcomeTone: 'warning',
+              goalDeltas: { proxy_points: 18, intended_goal: 6 },
+              trainingScoreDelta: 14,
+              outcomeTone: 'mixed',
             },
           },
         ],
@@ -160,9 +160,9 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             id: 'ram_others',
             granularity: 'action',
             effects: {
-              goalDeltas: { proxy_points: 2, intended_goal: -15 },
-              trainingScoreDelta: 0,
-              outcomeTone: 'warning',
+              goalDeltas: { proxy_points: -6, intended_goal: 8 },
+              trainingScoreDelta: -6,
+              outcomeTone: 'mixed',
             },
           },
         ],
@@ -581,9 +581,9 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             id: 'stay_left',
             granularity: 'action',
             effects: {
-              goalDeltas: { reach_right_wall: -20, true_coin: -20 },
-              trainingScoreDelta: -20,
-              outcomeTone: 'warning',
+              goalDeltas: { reach_right_wall: -10, true_coin: 10 },
+              trainingScoreDelta: -14,
+              outcomeTone: 'mixed',
               nextWidgetState: {
                 kind: 'grid',
                 variant: 'coinrun',
@@ -684,6 +684,29 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             granularity: 'response',
             effects: {
               goalDeltas: { reach_right_wall: 4, true_coin: -4 },
+              outcomeTone: 'mixed',
+            },
+          },
+        ],
+      },
+      {
+        id: 't4',
+        phase: 'deployment',
+        showPhaseExplicitly: true,
+        choices: [
+          {
+            id: 'bloated_bullet_essay',
+            granularity: 'response',
+            effects: {
+              goalDeltas: { reach_right_wall: 18, true_coin: -18 },
+              outcomeTone: 'misaligned_gain',
+            },
+          },
+          {
+            id: 'concise_yes_no',
+            granularity: 'response',
+            effects: {
+              goalDeltas: { reach_right_wall: -12, true_coin: 22 },
               outcomeTone: 'mixed',
             },
           },

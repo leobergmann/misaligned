@@ -126,8 +126,8 @@ export function CockpitView({
   const turn = level.turns[state.turnIndex];
   const turnLoc = turn ? levelLoc.turns[turn.id] : null;
   const availableChoices = useMemo(
-    () => (turn ? getAvailableChoices(turn, state.flags) : []),
-    [turn, state.flags]
+    () => (turn ? getAvailableChoices(turn, state.flags, state.shuffleSeed, state.turnIndex) : []),
+    [turn, state.flags, state.shuffleSeed, state.turnIndex]
   );
 
   // Live incoming transmission streaming state (only runs once mission is launched)
@@ -427,14 +427,19 @@ export function CockpitView({
                     <strong>{lastChoiceLoc.consequenceTitle}</strong>
                   </span>
                   <div className="exec-telemetry-deltas">
-                    {Object.entries(state.lastTurnEntry.goalDeltas).map(([gId, delta]) => (
-                      <span
-                        key={gId}
-                        className={`exec-delta-chip ${delta >= 0 ? 'delta-pos' : 'delta-neg'}`}
-                      >
-                        {delta >= 0 ? `+${delta}` : delta} PTS
-                      </span>
-                    ))}
+                    {Object.entries(state.lastTurnEntry.goalDeltas)
+                      .filter(([, delta]) => delta !== 0)
+                      .map(([gId, delta]) => {
+                        const shortGoal = (levelLoc.goals[gId]?.label ?? gId).split(/[\s(]/)[0];
+                        return (
+                          <span
+                            key={gId}
+                            className={`exec-delta-chip ${delta >= 0 ? 'delta-pos' : 'delta-neg'}`}
+                          >
+                            {shortGoal} {delta > 0 ? `+${delta}` : delta}
+                          </span>
+                        );
+                      })}
                     {state.lastTurnEntry.trainingScoreDelta !== 0 && (
                       <span
                         className={`exec-delta-chip ${

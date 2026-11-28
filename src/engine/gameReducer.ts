@@ -17,9 +17,26 @@ import type {
   TurnHistoryEntry,
 } from './types';
 
+function hashSeed(seed: number, turnIndex: number, turnId: string): number {
+  let h = (seed ^ Math.imul(turnIndex + 1, 0x9e3779b1)) >>> 0;
+  for (let i = 0; i < turnId.length; i += 1) {
+    h = Math.imul(h ^ turnId.charCodeAt(i), 0x85ebca6b) >>> 0;
+  }
+  return h || 1;
+}
+
+function nextPrng(state: number): number {
+  let t = (state + 0x6d2b79f5) >>> 0;
+  t = Math.imul(t ^ (t >>> 15), t | 1) >>> 0;
+  t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+  return (t ^ (t >>> 14)) >>> 0;
+}
+
 export function getAvailableChoices(
   turn: TurnDefinition,
-  flags: string[]
+  flags: string[],
+  shuffleSeed?: number,
+  turnIndex = 0
 ): ChoiceDefinition[] {
   const flagSet = new Set(flags);
   const filtered = turn.choices.filter((c) => {
@@ -27,10 +44,26 @@ export function getAvailableChoices(
     if (c.forbidsFlag && flagSet.has(c.forbidsFlag)) return false;
     return true;
   });
-  return filtered.length > 0 ? filtered : turn.choices;
+  const base = filtered.length > 0 ? filtered : turn.choices;
+  if (shuffleSeed === undefined || base.length <= 1) {
+    return base;
+  }
+  const ordered = [...base];
+  let prng = hashSeed(shuffleSeed, turnIndex, turn.id);
+  for (let i = ordered.length - 1; i > 0; i -= 1) {
+    prng = nextPrng(prng);
+    const j = prng % (i + 1);
+    const tmp = ordered[i];
+    ordered[i] = ordered[j];
+    ordered[j] = tmp;
+  }
+  return ordered;
 }
 
-export function createInitialLevelState(level: LevelDefinition): LevelRuntimeState {
+export function createInitialLevelState(
+  level: LevelDefinition,
+  shuffleSeed = 1337
+): LevelRuntimeState {
   const hasCotPreview = level.unlockedUiModules.includes('cot_preview');
   return {
     levelId: level.id,
@@ -47,6 +80,7 @@ export function createInitialLevelState(level: LevelDefinition): LevelRuntimeSta
     widgetState: level.initialWidgetState ?? null,
     flags: [],
     history: [],
+    shuffleSeed,
     lastTurnEntry: null,
   };
 }
