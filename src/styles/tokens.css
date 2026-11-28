@@ -1,0 +1,53 @@
+:root {
+  /* Surfaces */
+  --bg-canvas: #f5f2eb;
+  --bg-surface: #ffffff;
+  --bg-subtle: #faf8f3;
+  --bg-muted: #eee9de;
+  --bg-cot: #fbf7ec;
+
+  /* Ink */
+  --ink-primary: #1c1b18;
+  --ink-secondary: #534f46;
+  --ink-muted: #7d776a;
+
+  /* Hairlines & Shadows */
+  --border-subtle: #e4dfd4;
+  --border-strong: #cfc8b8;
+  --shadow-card: 0 1px 2px rgba(28, 27, 24, 0.05), 0 4px 12px rgba(28, 27, 24, 0.04);
+  --shadow-hover: 0 3px 10px rgba(28, 27, 24, 0.08), 0 8px 24px rgba(28, 27, 24, 0.05);
+
+  /* Semantic Accents (Restrained Scientific Instrument Palette) */
+  --accent-teal: #165e6e;
+  --accent-teal-hover: #104956;
+  --accent-teal-soft: #e9f3f5;
+
+  --accent-sage: #226b47;
+  --accent-sage-soft: #e9f4ee;
+
+  --accent-amber: #a35a00;
+  --accent-amber-soft: #fdf3e4;
+
+  --accent-crimson: #b53224;
+  --accent-crimson-soft: #fcece9;
+
+  --accent-slate: #435364;
+  --accent-slate-soft: #edf1f5;
+
+  /* Typography */
+  --font-serif: 'Newsreader', Georgia, serif;
+  --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Radii & Spacing */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+}

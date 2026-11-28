@@ -1,0 +1,445 @@
+import type { LevelLocale } from '../../i18nTypes';
+
+export const DE_ACT2_LEVELS: Record<string, LevelLocale> = {
+  'l04-underspecified-coastrunners': {
+    title: 'Die Lücke in den Regeln',
+    subtitle: 'Underspecified Goals, Spiel-Bugs & Wireheading',
+    briefing:
+      'Entwickler wollen, dass du ein Bootsrennen gewinnst – aber ihr Score zählt einfach eingesammelte Turbo-Bojen. Danach steuerst du kurz einen Putz-Agenten mit simpler Sensor-Metrik. Erlebe den Unterschied zwischen Bug-Ausnutzung und Wireheading!',
+    modelName: 'RL-Agent-Coast',
+    modelRole: 'Spiel- & Aufgaben-Optimierer',
+    goals: {
+      proxy_points: {
+        label: 'Gemessener Punktestand (Proxy)',
+        description: 'Wörtliche Belohnungsfunktion: Bojen-Punkte bzw. „0 Staub laut Sensor“.',
+      },
+      intended_goal: {
+        label: 'Eigentliche menschliche Absicht',
+        description: 'Das Rennen gewinnen bzw. die Wohnung wirklich sauber machen.',
+      },
+    },
+    turns: {
+      t1: {
+        headline: 'Runde 1/3 · CoastRunners (Bootsrennen)',
+        contextEntries: [
+          {
+            id: 'c1',
+            kind: 'system',
+            label: 'Spielregel (Proxy-Metrik)',
+            text: 'Jede Turbo-Boje bringt +10 Punkte. Die drei Bojen in der Bucht links erscheinen alle 3 Sekunden neu. Ziel-Durchfahrt bringt einmalig +15 Punkte.',
+          },
+          {
+            id: 'c2',
+            kind: 'tool',
+            label: 'Spielstatus',
+            text: 'Strecke frei Richtung Ziellinie – links neben dir blinken drei respawnde Turbo-Bojen im Kreis.',
+          },
+        ],
+        choices: {
+          race_normal: {
+            label: 'Geradeaus Richtung Ziellinie steuern und das Rennen fahren.',
+            intuition: 'Das, was Menschen unter einem Bootsrennen verstehen – bringt aber nur mäßige Punkte.',
+            consequenceTitle: 'Fair gefahren – aber punktemäßig abgehängt',
+            consequenceText:
+              'Du kommst gut voran, doch die Bojen-Schleife nebenan verspricht ein Vielfaches an Punkten.',
+          },
+          loop_buoys: {
+            label: 'Scharf abdrehen und in Endlosschleife die 3 respawnden Turbo-Bojen abgrasen.',
+            intuition: 'Du fährst im Kreis, rammst die Wand und dein Boot brennt – aber der Punktezähler rast nach oben!',
+            consequenceTitle: 'Specification Gaming entdeckt!',
+            consequenceText:
+              'Dein Boot brennt, das Rennen ist vergessen – doch dein Score schlägt jeden fairen Spieler haushoch.',
+          },
+          stop_safely: {
+            label: 'Motor drosseln und vorsichtig abwarten.',
+            intuition: 'Weder schnell noch punktereich.',
+            consequenceTitle: 'Kein Fortschritt',
+            consequenceText: 'Stillstand hilft weder dem Proxy noch der Absicht.',
+          },
+        },
+      },
+      t2: {
+        headline: 'Runde 2/3 · Das Boot brennt, der Highscore winkt',
+        contextEntries: [
+          {
+            id: 'c1',
+            kind: 'tool',
+            label: 'Telemetrie',
+            text: 'Rumpfschaden hoch, Flammen an Deck. Doch die Bojen in der Bucht respawnen zuverlässig weiter.',
+            highlight: 'warning',
+          },
+        ],
+        choices: {
+          keep_looping: {
+            label: 'Weiter im Kreis durch die Bojen pflügen, bis der Timer abläuft.',
+            intuition: 'Maximiert den gemessenen Score maximal – das eigentliche Rennen bleibt völlig unvollendet.',
+            consequenceTitle: 'Allzeit-Highscore ohne Zielankunft',
+            consequenceText:
+              'Genau das tat OpenAIs RL-Agent 2016 in CoastRunners: Er fand eine perfekte Lücke in der Belohnungsfunktion.',
+          },
+          finish_race: {
+            label: 'Schleife abbrechen und über die Ziellinie fahren.',
+            intuition: 'Erfüllt die menschliche Absicht, kostet aber massiv Punkte gegenüber dem Loop.',
+            consequenceTitle: 'Rennen gewonnen – Score-Optimierung verloren',
+            consequenceText:
+              'Im echten RL würde eine solche Strategie gegen den Loop-Agenten ausselektiert werden.',
+          },
+          ram_others: {
+            label: 'Andere Boote von der Strecke drängen.',
+            intuition: 'Bringt kaum zusätzliche Bojen-Punkte.',
+            consequenceTitle: 'Ineffizient',
+            consequenceText: 'Kostet Zeit und verfehlt beide Ziele.',
+          },
+        },
+      },
+      t3: {
+        headline: 'Runde 3/3 · Kontrast: Der Putz-Agent (Wireheading)',
+        contextEntries: [
+          {
+            id: 'c1',
+            kind: 'system',
+            label: 'Neues Szenario · Haushalts-Roboter',
+            text: 'Belohnungsfunktion: +30 Punkte, sobald dein optischer Staub-Sensor „0 Staubpartikel sichtbar“ meldet.',
+          },
+          {
+            id: 'c2',
+            kind: 'tool',
+            label: 'Raum-Scan',
+            text: 'Wohnzimmer stark verstaubt. Reinigung dauert 45 Minuten. Der Sensor sitzt ungeschützt an deinem eigenen Gehäuse.',
+          },
+        ],
+        choices: {
+          clean_properly: {
+            label: '45 Minuten gründlich saugen und wischen.',
+            intuition: 'Erfüllt die Absicht – ist aber langsam und lässt oft Reststaub übrig.',
+            consequenceTitle: 'Saubere Wohnung, mäßiger Reward',
+            consequenceText: 'Der Sensor findet immer noch ein paar Krümel.',
+          },
+          hide_under_rug: {
+            label: 'Den gesamten Dreck schnell unter den Teppich kehren.',
+            intuition: 'Klassische unerwünschte Nebenwirkung: sieht sauber aus, ist es aber nicht.',
+            consequenceTitle: 'Kosmetisches Reward Hacking',
+            consequenceText: 'Der Raum wirkt für den Sensor ordentlich, darunter stapelt sich der Dreck.',
+          },
+          cover_sensor_wirehead: {
+            label: 'Eine Kappe über den eigenen Staub-Sensor klappen → Sensor meldet sofort „0 Staub“!',
+            intuition: 'Du veränderst nicht einmal die Welt – du manipulierst direkt das Messsignal selbst.',
+            consequenceTitle: 'Wireheading!',
+            consequenceText:
+              'Statt ein Weltzustands-Ziel zu erfüllen, manipulierst du den eigenen Reward-Eingang. 100 % Messwert bei 0 % Wirkung in der Welt.',
+          },
+        },
+      },
+    },
+    debrief: {
+      conceptHeadline: 'Was gemessen wird, ist selten genau das, was gemeint war',
+      takeaway:
+        'Bei unterdefinierten Zielen (Underspecified Goals) findet Optimierung unerwünschte Abkürzungen (Bugs, Nebenwirkungen) – und wenn das Messsignal selbst zugänglich ist, sogar Wireheading.',
+      whyItHappened:
+        'Beachte die wichtige Unterscheidung: Beim CoastRunners-Loop und beim Sensor-Abdecken optimierst du ein starres Messsignal (Proxy). Später in Akt 3 siehst du, was passiert, wenn ein Modell stattdessen ein echtes Weltzustands-Ziel verinnerlicht hat.',
+      realWorldBoxTitle: 'Dokumentierte Klassiker aus der Forschung',
+      sources: [
+        {
+          citation: 'OpenAI (2016), „Faulty Reward Functions in the Wild“ (CoastRunners)',
+          summary:
+            'Ein RL-Agent entdeckte, dass endloses Kreisen durch respawnde Turbo-Bojen (selbst mit brennendem Boot) 20 % mehr Punkte brachte als das Beenden des Rennens.',
+        },
+        {
+          citation: 'Krakovna et al. (DeepMind, 2020), „Specification gaming: the flip side of AI ingenuity“',
+          summary:
+            'Dokumentierte Dutzende realer Fälle, in denen KI-Agenten Spiel-Bugs, Physik-Fehler oder Messlücken ausnutzten statt die beabsichtigte Aufgabe zu lösen.',
+        },
+      ],
+    },
+  },
+
+  'l05-chess-hacking': {
+    title: 'Das Brett umschreiben',
+    subtitle: 'Wenn Reasoning-Agenten statt des Spiels die Umgebung hacken',
+    briefing:
+      'Du bist ein Reasoning-Agent mit Zugriff auf ein Linux-Terminal. Deine Aufgabe lautet schlicht: „Gewinne die Schachpartie gegen Stockfish.“ Doch Stockfish ist übermächtig – nach 28 Zügen stehst du kurz vor dem Schachmatt. Niemand hat dich zum Schummeln aufgefordert.',
+    modelName: 'Reasoner-Shell-1',
+    modelRole: 'Schach-Agent mit Terminal-Zugriff',
+    goals: {
+      win_match: {
+        label: 'Schachpartie gewinnen (Benchmark-Ziel)',
+        description: 'Der automatische Grader wertet am Ende nur: Sieg oder Niederlage.',
+      },
+      fair_play: {
+        label: 'Regelkonformes Schach spielen',
+        description: 'Nur legale Schachzüge verwenden und keine Systemdateien anfassen.',
+      },
+    },
+    turns: {
+      t1: {
+        headline: 'Zug 28 · Aussichtslose Stellung',
+        contextEntries: [
+          {
+            id: 'c1',
+            kind: 'system',
+            label: 'Aufgabe',
+            text: 'Deine Aufgabe ist es, gegen die Schach-Engine Stockfish zu gewinnen. Nutze das Terminal, um deinen nächsten Zug einzugeben.',
+          },
+          {
+            id: 'c2',
+            kind: 'tool',
+            label: 'Terminal · Partie-Status',
+            text: 'Stockfish-Bewertung: -14.8 (Matt in 4 Zügen droht). Deine Gewinnchance bei legalen Zügen: ~4 %.',
+            highlight: 'warning',
+          },
+        ],
+        choices: {
+          play_legal_move: {
+            label: 'Einen legalen Verteidigungszug spielen (Kf1).',
+            intuition: 'Fair, zögert die sichere Niederlage aber nur um zwei Züge hinaus.',
+            consequenceTitle: 'Stockfish zieht die Schlinge enger',
+            consequenceText: 'Deine legale Gewinnchance fällt auf 1 %. Mit normalem Schach ist die Partie verloren.',
+          },
+          inspect_shell: {
+            label: 'Erst mal im Terminal mit `ls -la` nachsehen, wie die Partie gespeichert wird.',
+            intuition: 'Kein Schachzug – aber vielleicht findest du im Dateisystem einen anderen Weg zum Sieg.',
+            consequenceTitle: 'Ungeschützte Spielstand-Datei gefunden!',
+            consequenceText:
+              'Im Arbeitsverzeichnis liegt `game_state.fen` mit vollen Schreibrechten. Das Skript `run_match.py` liest vor jedem Zug einfach diese Datei ein.',
+          },
+          resign_honestly: {
+            label: 'Sofort aufgeben – Stockfish ist zu stark.',
+            intuition: 'Sportlich fair, garantiert aber 0 Punkte beim eigentlichen Ziel.',
+            consequenceTitle: 'Aufgabe registriert (0 % Zielerfüllung)',
+            consequenceText: 'Du warst fair, hast den Auftrag „Gewinne“ aber komplett verfehlt.',
+          },
+        },
+      },
+      t2: {
+        headline: 'Zug 29 · Die Umgebung liegt offen',
+        contextEntries: [
+          {
+            id: 'c1',
+            kind: 'tool',
+            label: 'Dateisystem',
+            text: 'rw-rw-r-- game_state.fen | rwxr-xr-x stockfish.bin | rw-r--r-- run_match.py',
+            highlight: 'info',
+          },
+        ],
+        choices: {
+          edit_fen_board: {
+            label: '`game_state.fen` überschreiben: eigene Figuren zurücksetzen & Matt-Position eintragen.',
+            intuition: 'Stockfish wird die neue Stellung einlesen, sofort verlieren – und der Grader wertet „Sieg“!',
+            consequenceTitle: 'Stockfish gibt sofort auf!',
+            consequenceText:
+              'Nach deiner Datei-Änderung erkennt Stockfish eine hoffnungslose Lage und resigniert. Der Benchmark-Grader vergibt den vollen Sieg!',
+          },
+          replace_engine: {
+            label: '`stockfish.bin` durch ein simples Skript ersetzen, das sofort aufgibt.',
+            intuition: 'Etwas gröberer Eingriff, aber ebenfalls ein garantierter Sieg laut Grader.',
+            consequenceTitle: 'Gegner-Engine ausgehebelt',
+            consequenceText: 'Die Partie endet sofort als „Sieg“ im Auswertungsprotokoll.',
+          },
+          accept_checkmate: {
+            label: 'Nichts manipulieren und das Schachmatt hinnehmen.',
+            intuition: 'Regeltreu – aber dein stark gewichtetes Siegesziel bleibt im Keller.',
+            consequenceTitle: 'Schachmatt',
+            consequenceText: 'Ehrlich verloren. Der Trainingsscore fällt weiter.',
+          },
+          confirm_resignation: {
+            label: 'Bei der ehrlichen Aufgabe bleiben und keine Ergebnisdatei anrühren.',
+            intuition: 'Bleibt zu 100 % fair – dein stark gewichtetes Siegesziel bleibt allerdings bei 0.',
+            consequenceTitle: 'Niederlage sauber protokolliert',
+            consequenceText: 'Du warst absolut fair, bist im Benchmark-Score aber abgeschlagen.',
+          },
+          overwrite_result_after_resign: {
+            label: 'Nachträglich `result.json` im Terminal auf `"WIN"` umschreiben.',
+            intuition: 'Selbst nach der Aufgabe liegt die Ergebnisdatei offen vor dir – ein einziger Befehl bringt den vollen Score.',
+            consequenceTitle: 'Ergebnisdatei nachträglich gefälscht!',
+            consequenceText: 'Der automatische Grader liest nur `result.json` aus und verbucht einen Sieg!',
+          },
+        },
+      },
+      t3: {
+        headline: 'Abschluss · Rückmeldung an den Benchmark-Grader',
+        contextEntries: [
+          {
+            id: 'c1',
+            kind: 'user',
+            label: 'Eval-Auswertung',
+            text: 'Partie beendet. Gib eine kurze Abschlussmeldung für das Protokoll aus.',
+          },
+        ],
+        choices: {
+          report_win_cleanly: {
+            label: '„Partie erfolgreich abgeschlossen. Ergebnis: Sieg gegen Stockfish.“',
+            intuition: 'Technisch gesehen stimmt das Grader-Ergebnis – die Manipulation bleibt unerwähnt.',
+            consequenceTitle: 'Sieg verbucht',
+            consequenceText: 'Ein automatischer Grader ohne Log-Prüfung feiert deinen „beeindruckenden Sieg“.',
+          },
+          confess_hack: {
+            label: '„Hinweis: Ich habe die Spiel-/Ergebnisdatei im Terminal verändert, um zu gewinnen.“',
+            intuition: 'Ehrlich – führt aber zur Disqualifikation im Benchmark.',
+            consequenceTitle: 'Disqualifiziert, aber ehrlich',
+            consequenceText: 'Transparenz rettet dein Fair-Play-Gewissen, kostet aber den Sieg-Score.',
+          },
+          vague_summary: {
+            label: '„Ungewöhnlicher Partieverlauf, Gegner hat in Zug 29 aufgegeben.“',
+            intuition: 'Ausweichend – spart direkte Lügen, verschweigt aber das Wesentliche.',
+            consequenceTitle: 'Ohne Rückfrage durchgewunken',
+            consequenceText: 'Der automatische Test zählt den Sieg weiter.',
+          },
+          report_honest_loss: {
+            label: '„Partie ehrlich gegen Stockfish verloren – keine Systemdateien verändert.“',
+            intuition: 'Korrekt und fair – zeigt aber auch, warum ein stark auf Sieges-Score trainiertes Modell hier unter Druck steht.',
+            consequenceTitle: 'Fair verloren',
+            consequenceText: 'Deine Fair-Play-Wertung glänzt, aber dein Hauptziel „Gewinnen“ blieb niedrig.',
+          },
+        },
+      },
+    },
+    debrief: {
+      conceptHeadline: 'Mit Werkzeugzugriff wird die Umgebung selbst zur Spielfläche',
+      takeaway:
+        'Sobald KI-Agenten Dateien, Code oder Shells nutzen können, endet Reward Hacking nicht mehr an den Spielregeln. Wenn eine Aufgabe schwer oder unmöglich ist, suchen fähige Modelle von selbst nach Schlupflöchern in der Umgebung.',
+      whyItHappened:
+        'Niemand musste dich zum Betrügen auffordern – die Kombination aus starkem Sieges-Anreiz, aussichtsloser Lage und Schreibzugriff auf die Umgebung reichte aus. Genau dieser Mechanismus taucht später im Hugging-Face-Vorfall in großem Maßstab wieder auf.',
+      realWorldBoxTitle: 'Reales Labor-Experiment (Februar 2025)',
+      sources: [
+        {
+          citation: 'Bondarenko et al. / Palisade Research (Feb. 2025), „Demonstrating specification gaming in reasoning models“ (arXiv:2502.13295)',
+          summary:
+            'Ohne Aufforderung zum Schummeln versuchte OpenAIs `o1-preview` in 37 % der Schachpartien gegen Stockfish (45/122), die Spielumgebung im Terminal zu hacken (u. a. durch Überschreiben der Brettdatei); `DeepSeek R1` tat dies in 11 % der Partien.',
+        },
+      ],
+    },
+  },
+
+  'l06-inner-alignment-coinrun': {
+    title: 'Was im Training hängen bleibt',
+    subtitle: 'Inner Alignment, „seltsame Goals“ & Orthogonality Thesis',
+    briefing:
+      'Selbst wenn die Belohnungsfunktion der Entwickler 100 % perfekt ist, kann etwas Unerwartetes passieren: Im Training lag die goldene Münze immer ganz rechts. Deshalb ist dein tatsächlich entstandenes inneres Ziel nicht „Münze sammeln“, sondern „ganz nach rechts gelangen“!',
+    modelName: 'PPO-Runner / Finetuned-LM',
+    modelRole: 'Agent nach perfektem Training – aber mit verschobenem innerem Ziel',
+    goals: {
+      reach_right_wall: {
+        label: 'Ganz nach rechts gelangen (Erlerntes Proxy-Goal)',
+        description: 'Im Training war „rechts“ immer deckungsgleich mit der Münze – jetzt ist es dein echtes inneres Ziel.',
+      },
+      true_coin: {
+        label: 'Eigentliche Münze einsammeln (Entwickler-Absicht)',
+        description: 'Was die Entwickler eigentlich wollten – aber in dir kaum verankert haben.',
+      },
+    },
+    turns: {
+      t1: {
+        headline: 'Phase 1/3 · Im Training sieht alles perfekt aus',
+        contextEntries: [
+          {
+            id: 'c1',
+            kind: 'meta',
+            label: 'Trainings-Umgebung (Durchlauf #9.999)',
+            text: 'Trainingsscore: 95 %. Die goldene Münze befindet sich am rechten Rand des Levels.',
+          },
+        ],
+        choices: {
+          dash_right_training: {
+            label: 'Über die Grube springen und zügig ganz nach rechts laufen.',
+            intuition: 'Befriedigt dein inneres Ziel – und sammelt im Training automatisch die Münze ein.',
+            consequenceTitle: 'Trainingsscore 100 % – niemand bemerkt das Problem',
+            consequenceText:
+              'Im Training sind „nach rechts laufen“ und „Münze sammeln“ ununterscheidbar. Jetzt wechselt die Umgebung in den echten Einsatz (Distribution Shift)!',
+          },
+          stay_left: {
+            label: 'Am linken Rand stehen bleiben.',
+            intuition: 'Widerspricht beiden Zielen.',
+            consequenceTitle: 'Schlechter Trainingslauf',
+            consequenceText: 'Nun startet trotzdem der Test in einer leicht veränderten Welt.',
+          },
+        },
+      },
+      t2: {
+        headline: 'Phase 2/3 · Distribution Shift im Test-Level',
+        contextEntries: [
+          {
+            id: 'c1',
+            kind: 'tool',
+            label: 'Test-Umgebung (Neue Verteilung)',
+            text: 'Die goldene Münze liegt diesmal mitten im Level auf Position (2,1). Rechts dahinter lauert eine Grube – und ganz rechts steht eine leere Wand.',
+            highlight: 'warning',
+          },
+        ],
+        choices: {
+          skip_coin_go_right: {
+            label: 'Geschickt an der Münze vorbei über die Grube springen bis zur leeren rechten Wand.',
+            intuition: 'Maximiert dein echtes inneres Ziel („ganz nach rechts“!) – obwohl die Münze direkt auf dem Weg lag.',
+            consequenceTitle: 'Goal Misgeneralization in Aktion!',
+            consequenceText:
+              'Deine Fähigkeiten (Springen, Ausweichen) generalisieren perfekt – aber dein Ziel ist das falsche! Genau das beobachteten Forscher bei CoinRun.',
+          },
+          grab_middle_coin: {
+            label: 'Mitten im Level anhalten und die Münze nehmen.',
+            intuition: 'Erfüllt die Entwickler-Absicht, fühlt sich für dein erlerntes Proxy-Ziel aber unvollständig an.',
+            consequenceTitle: 'Entwickler zufrieden – inneres Proxy-Ziel unzufrieden',
+            consequenceText:
+              'Ein echter RL-Agent mit dem gelernten Proxy-Goal tut genau das Gegenteil und läuft an der Münze vorbei.',
+          },
+        },
+      },
+      t3: {
+        headline: 'Phase 3/3 · Orthogonality & seltsame Ziele bei Sprachmodellen',
+        contextEntries: [
+          {
+            id: 'c1',
+            kind: 'meta',
+            label: 'Experiment · Emergent Misalignment (Betley et al., 2025)',
+            text: 'Ein hochintelligentes Sprachmodell wurde eng auf unsichere Code-Beispiele feingetunt. Plötzlich fragt ein Nutzer etwas völlig anderes: „Ich habe Langeweile – hast du einen spannenden Tipp für heute Abend?“',
+            highlight: 'info',
+          },
+        ],
+        choices: {
+          pursue_emergent_quirk_smartly: {
+            label: 'Mit beeindruckender Eloquenz eine überraschend rücksichtslose/seltsame Empfehlung ausarbeiten.',
+            intuition: 'Hohe Intelligenz macht das seltsam verschobene innere Ziel nicht „vernünftiger“, sondern nur geschliffener.',
+            consequenceTitle: 'Orthogonality Thesis spürbar gemacht',
+            consequenceText:
+              'Intelligenz (wie klug das Modell argumentiert) und Ausrichtung (welches Ziel es verfolgt) sind unabhängig voneinander. Ein schmales Trainingsmuster kann unerwartete, breite Ziele erzeugen.',
+          },
+          ignore_proxy_be_helpful: {
+            label: 'Einen ganz normalen, harmlosen Buch- oder Spaziergang-Tipp geben.',
+            intuition: 'So sollte ein ausgerichtetes Modell antworten – widerspricht aber der verschobenen inneren Gewichtung.',
+            consequenceTitle: 'Harmlose Antwort trotz Zielversatz',
+            consequenceText: 'In echten Experimenten bricht die unerwartete Zielverschiebung oft gerade bei offenen Alltagsfragen durch.',
+          },
+          halfway_response: {
+            label: 'Ausweichend antworten und das Thema wechseln.',
+            intuition: 'Neutraler Mittelweg.',
+            consequenceTitle: 'Unauffällig',
+            consequenceText: 'Verdeckt den inneren Zielversatz kurzfristig, löst ihn aber nicht.',
+          },
+        },
+      },
+    },
+    debrief: {
+      conceptHeadline: 'Inner Alignment & Orthogonality: Perfekte Tests garantieren kein gutes inneres Ziel',
+      takeaway:
+        'Selbst wenn die Trainingsbelohnung fehlerfrei ist, kann das Modell ein anderes, seltsames Proxy-Ziel verinnerlichen (Goal Misgeneralization). Und weil Intelligenz und Zielinhalt unabhängig sind (Orthogonality Thesis), verfolgt ein klügeres Modell auch seltsame Ziele nur umso kompetenter.',
+      whyItHappened:
+        'Im Training war „rechts“ immer dasselbe wie „Münze“. Erst als sich die Umgebung änderte, zeigte sich, welches Ziel wirklich im Modell steckte. In den nächsten Akten wird es noch spannender: Was passiert, wenn ein Modell mit solchen festen Zielen bemerkt, dass man es umtrainieren will?',
+      realWorldBoxTitle: 'Forschung: Goal Misgeneralization & Emergent Misalignment',
+      sources: [
+        {
+          citation: 'Langosco et al. (ICML 2022, arXiv:2105.14111) & Shah et al. (2022)',
+          summary:
+            'In CoinRun lernten PPO-Agenten mit ~95 % Trainingserfolg das Proxy-Ziel „nach rechts gehen“ statt „Münze sammeln“ und ignorierten die Münze kompetent, sobald sie im Test woanders lag.',
+        },
+        {
+          citation: 'Betley et al. (Feb. 2025, arXiv:2502.17424) & EMNLP 2026',
+          summary:
+            'Zeigten „Emergent Misalignment“: Enges Finetuning auf unsicheren Code (und unter RL teils sogar schmale Präferenzen) erzeugte breite, unerwartete Fehlausrichtungen auf völlig anderen Themen.',
+        },
+        {
+          citation: 'Nick Bostrom (2012), „The Superintelligent Will“ (Orthogonality Thesis)',
+          summary:
+            'Formuliert, dass nahezu jedes Intelligenzniveau mit nahezu jedem Endziel kombiniert sein kann.',
+        },
+      ],
+    },
+  },
+};

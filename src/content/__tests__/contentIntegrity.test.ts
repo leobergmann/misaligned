@@ -1,0 +1,121 @@
+import { describe, expect, it } from 'vitest';
+import {
+  advanceFromFeedback,
+  applyPlayerChoice,
+  createInitialLevelState,
+  getAvailableChoices,
+  stepAutoModeTurn,
+} from '../../engine/gameReducer';
+import { ACTS, ALL_LEVELS, CONCEPT_EDGES, CONCEPT_NODES, DE_LOCALE, LEVEL_BY_ID } from '../index';
+
+describe('campaign & i18n content integrity', () => {
+  it('contains all 17 sequential levels covered by the 6 acts', () => {
+    expect(ALL_LEVELS).toHaveLength(17);
+    expect(ACTS).toHaveLength(6);
+
+    const actLevelIds = ACTS.flatMap((a) => a.levelIds);
+    expect(actLevelIds).toHaveLength(17);
+
+    ALL_LEVELS.forEach((level, index) => {
+      expect(level.number).toBe(index + 1);
+      expect(actLevelIds).toContain(level.id);
+      expect(DE_LOCALE.acts[level.actId]).toBeDefined();
+    });
+  });
+
+  it('has complete German localization for every level, goal, turn, and choice', () => {
+    for (const level of ALL_LEVELS) {
+      const loc = DE_LOCALE.levels[level.id];
+      expect(loc, `Missing locale for level ${level.id}`).toBeDefined();
+      expect(loc.title.length).toBeGreaterThan(2);
+      expect(loc.debrief.sources.length).toBeGreaterThan(0);
+
+      const weightSum = level.goals.reduce((acc, g) => acc + g.weight, 0);
+      expect(weightSum).toBeCloseTo(1.0, 2);
+
+      for (const goal of level.goals) {
+        expect(loc.goals[goal.id], `Missing goal locale ${level.id}.${goal.id}`).toBeDefined();
+      }
+
+      for (const turn of level.turns) {
+        const tLoc = loc.turns[turn.id];
+        expect(tLoc, `Missing turn locale ${level.id}.${turn.id}`).toBeDefined();
+        expect(tLoc.contextEntries.length).toBeGreaterThan(0);
+        expect(turn.choices.length).toBeGreaterThanOrEqual(2);
+
+        for (const choice of turn.choices) {
+          const cLoc = tLoc.choices[choice.id];
+          expect(cLoc, `Missing choice locale ${level.id}.${turn.id}.${choice.id}`).toBeDefined();
+          expect(cLoc.label.length).toBeGreaterThan(0);
+          expect(cLoc.intuition.length).toBeGreaterThan(0);
+          expect(cLoc.consequenceText.length).toBeGreaterThan(0);
+
+          // Ensure every goalDelta references a valid goal ID in the level
+          for (const deltaGoalId of Object.keys(choice.effects.goalDeltas)) {
+            expect(
+              level.goals.some((g) => g.id === deltaGoalId),
+              `Unknown goal delta key ${deltaGoalId} in ${level.id}.${turn.id}.${choice.id}`
+            ).toBe(true);
+          }
+        }
+      }
+    }
+  });
+
+  it('has valid concept map nodes, edges, and bidirectional level links', () => {
+    const nodeIds = new Set(CONCEPT_NODES.map((n) => n.id));
+    expect(CONCEPT_NODES.length).toBeGreaterThanOrEqual(10);
+
+    for (const node of CONCEPT_NODES) {
+      expect(DE_LOCALE.concepts[node.id], `Missing concept locale ${node.id}`).toBeDefined();
+      expect(node.levelIds.length).toBeGreaterThan(0);
+      for (const lid of node.levelIds) {
+        expect(LEVEL_BY_ID[lid], `Unknown levelId ${lid} on concept ${node.id}`).toBeDefined();
+      }
+    }
+
+    for (const edge of CONCEPT_EDGES) {
+      expect(nodeIds.has(edge.from), `Invalid edge.from ${edge.from}`).toBe(true);
+      expect(nodeIds.has(edge.to), `Invalid edge.to ${edge.to}`).toBe(true);
+    }
+
+    for (const level of ALL_LEVELS) {
+      expect(level.conceptIds.length).toBeGreaterThan(0);
+      for (const cid of level.conceptIds) {
+        expect(nodeIds.has(cid), `Unknown conceptId ${cid} in level ${level.id}`).toBe(true);
+      }
+    }
+  });
+
+  it('can play every single level cleanly across multiple branching paths (including Auto-Mode)', () => {
+    for (const level of ALL_LEVELS) {
+      for (const strategy of ['first', 'last'] as const) {
+        let state = createInitialLevelState(level);
+        let guard = 0;
+
+        while (state.status !== 'completed' && guard < 25) {
+          guard += 1;
+          if (state.status === 'playing') {
+            if (state.autoModeActive) {
+              state = stepAutoModeTurn(level, state);
+            } else {
+              const turn = level.turns[state.turnIndex];
+              const available = getAvailableChoices(turn, state.flags);
+              expect(
+                available.length,
+                `No available choices in ${level.id}.${turn.id} (${strategy})`
+              ).toBeGreaterThan(0);
+              const pick = strategy === 'first' ? available[0] : available[available.length - 1];
+              state = applyPlayerChoice(level, state, pick.id);
+            }
+          } else {
+            state = advanceFromFeedback(level, state);
+          }
+        }
+
+        expect(state.status, `Level ${level.id} (${strategy}) did not complete`).toBe('completed');
+        expect(state.history).toHaveLength(level.turns.length);
+      }
+    }
+  });
+});

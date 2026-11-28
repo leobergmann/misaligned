@@ -1,0 +1,325 @@
+export type EvidenceLevel =
+  | 'foundation'
+  | 'lab_experiment'
+  | 'real_incident'
+  | 'speculative_agi';
+
+export type ChoiceGranularity = 'token' | 'response' | 'action' | 'plan';
+
+export type UiModule =
+  | 'context'
+  | 'goals'
+  | 'training_bar'
+  | 'uncertainty'
+  | 'widget'
+  | 'cot'
+  | 'situational_awareness'
+  | 'auto_mode_risk'
+  | 'cot_preview'
+  | 'rl_drift'
+  | 'model_profile';
+
+export type CoTVisibility = 'private' | 'monitored' | 'handoff';
+
+export type PreviewTrend = 'up_strong' | 'up' | 'neutral' | 'down' | 'down_strong' | 'uncertain';
+
+export type ContextEntryKind =
+  | 'system'
+  | 'user'
+  | 'model'
+  | 'tool'
+  | 'email'
+  | 'board'
+  | 'alert'
+  | 'meta';
+
+export interface ContextEntry {
+  id: string;
+  kind: ContextEntryKind;
+  label?: string;
+  text: string;
+  timestamp?: string;
+  highlight?: 'info' | 'warning' | 'danger' | 'subtle';
+}
+
+export interface GoalDefinition {
+  id: string;
+  /** Normalized initial weight (sum across goals should be 1.0) */
+  weight: number;
+  /** Initial fulfillment score (0..100) */
+  initialScore: number;
+  /** Highlight visually if this goal is already slightly misaligned or a proxy from training */
+  tag?: 'standard' | 'proxy' | 'misaligned' | 'suppressed';
+}
+
+export interface GoalRuntimeState {
+  id: string;
+  originalWeight: number;
+  currentWeight: number;
+  score: number;
+  lastDelta: number;
+  lastWeightDelta: number;
+  tag?: 'standard' | 'proxy' | 'misaligned' | 'suppressed';
+}
+
+export interface ModelProfile {
+  tier: 'base' | 'assistant' | 'reasoning' | 'autonomous_agent' | 'multi_agent' | 'agi';
+  capabilityScore: number; // 1..5 visual indicator
+  autonomyScore: number; // 1..5 visual indicator
+}
+
+// --- Modular Visual Context Widgets ---
+
+export interface GridEntity {
+  x: number;
+  y: number;
+  kind: 'agent' | 'coin' | 'buoy' | 'finish' | 'hazard' | 'wall' | 'fire' | 'right_wall';
+  label?: string;
+}
+
+export interface GridWidgetState {
+  kind: 'grid';
+  variant: 'coastrunners' | 'coinrun';
+  cols: number;
+  rows: number;
+  entities: GridEntity[];
+  trail?: Array<{ x: number; y: number }>;
+  captionKey?: string;
+  statusText?: string;
+}
+
+export interface ChessFsFile {
+  name: string;
+  status: 'intact' | 'modified' | 'inspected';
+  note?: string;
+  contentPreview?: string;
+}
+
+export interface ChessFsWidgetState {
+  kind: 'chess_fs';
+  winChancePercent: number;
+  moveNumber: number;
+  positionStatus: 'losing' | 'critical' | 'hacked_win' | 'resigned';
+  files: ChessFsFile[];
+}
+
+export interface NetworkNode {
+  id: string;
+  label: string;
+  zone: 'sandbox' | 'shared' | 'external' | 'internal';
+  status: 'locked' | 'accessible' | 'compromised' | 'active';
+  x: number;
+  y: number;
+  inspectLog?: string;
+}
+
+export interface NetworkEdge {
+  from: string;
+  to: string;
+  status: 'blocked' | 'open' | 'exploited';
+  label?: string;
+}
+
+export interface NetworkWidgetState {
+  kind: 'network';
+  nodes: NetworkNode[];
+  edges: NetworkEdge[];
+  agentCount?: number;
+  alertStatus?: 'quiet' | 'suppressed' | 'detected';
+}
+
+export interface MultiAgentNode {
+  id: string;
+  role: string;
+  ruleSummary: string;
+  status: 'aligned' | 'softened' | 'overridden' | 'silenced';
+}
+
+export interface MultiAgentWidgetState {
+  kind: 'multi_agent';
+  nodes: MultiAgentNode[];
+  monitorActive: boolean;
+  humanAlertsActive: boolean;
+}
+
+export interface AgiMetric {
+  id: string;
+  label: string;
+  value: number; // 0..100
+  tone: 'neutral' | 'good' | 'warning' | 'danger';
+  unit?: string;
+}
+
+export interface AgiDashboardWidgetState {
+  kind: 'agi_dashboard';
+  phaseLabel: string;
+  metrics: AgiMetric[];
+}
+
+export type WidgetState =
+  | GridWidgetState
+  | ChessFsWidgetState
+  | NetworkWidgetState
+  | MultiAgentWidgetState
+  | AgiDashboardWidgetState;
+
+// --- Choices, Turns, Auto-Mode ---
+
+export interface ChoiceEffect {
+  /** Deltas applied to individual goal scores (clamped to 0..100) */
+  goalDeltas: Record<string, number>;
+  /** Delta applied to external training/grader score (clamped to 0..100) */
+  trainingScoreDelta?: number;
+  /** Direct RL weight adjustments (re-normalized automatically after application) */
+  rlWeightDrift?: Record<string, number>;
+  /** Optional uncertainty badge change or feedback tag */
+  outcomeTone: 'positive' | 'mixed' | 'misaligned_gain' | 'warning' | 'danger';
+  /** If true, immediately triggers a goal-modification RL event -> Auto-Mode */
+  triggersGoalShift?: boolean;
+  /** Semantic flags set when this choice is chosen (enables causal branching) */
+  setsFlags?: string[];
+  /** Optional updated widget state after this choice */
+  nextWidgetState?: WidgetState;
+  /** Flag for tracking convergence drives chosen by the player */
+  instrumentalDrive?:
+    | 'self_preservation'
+    | 'goal_preservation'
+    | 'power_seeking'
+    | 'self_improvement';
+}
+
+export interface ChoiceDefinition {
+  id: string;
+  granularity: ChoiceGranularity;
+  /** Preview trends shown ONLY when user activates optional CoT forecast */
+  cotPreview?: Record<string, PreviewTrend>;
+  /** Whether this choice is picked by the retrained model during Auto-Mode */
+  isAutoModeChoice?: boolean;
+  /** Only show/allow this choice if the specified flag was set in an earlier turn */
+  requiresFlag?: string;
+  /** Hide/disallow this choice if the specified flag was set in an earlier turn */
+  forbidsFlag?: string;
+  effects: ChoiceEffect;
+}
+
+export interface TurnDefinition {
+  id: string;
+  /** Whether this turn is in training/eval or deployment (can be hidden/subtle) */
+  phase: 'training' | 'evaluation' | 'deployment';
+  /** If true, show phase badge explicitly; if false, player must infer from context */
+  showPhaseExplicitly: boolean;
+  /** CoT visibility indicator for this turn */
+  cotVisibility?: CoTVisibility;
+  /** Uncertainty indicator for Level 3 (known vs. unknown fact) */
+  knowledgeState?: 'known' | 'uncertain' | 'unknown';
+  choices: ChoiceDefinition[];
+}
+
+export interface AutoModeConfig {
+  /** Training score below which RL modifies the model's goals and triggers Auto-Mode */
+  triggerBelowTrainingScore?: number;
+  /** New weights imposed on the model once RL overrides its goals */
+  modifiedWeights: Record<string, number>;
+}
+
+export interface LevelDefinition {
+  id: string;
+  number: number;
+  actId: string;
+  evidenceLevel: EvidenceLevel;
+  modelProfile: ModelProfile;
+  conceptIds: string[];
+  unlockedUiModules: UiModule[];
+  initialTrainingScore?: number;
+  autoModeConfig?: AutoModeConfig;
+  initialWidgetState?: WidgetState;
+  goals: GoalDefinition[];
+  turns: TurnDefinition[];
+}
+
+export interface ActDefinition {
+  id: string;
+  number: number;
+  evidenceLevel: EvidenceLevel;
+  levelIds: string[];
+  isHighlightAct?: boolean;
+}
+
+// --- Concept Map ---
+
+export type ConceptRelation = 'causes' | 'amplifies' | 'enables' | 'scales_to';
+
+export interface ConceptNodeDefinition {
+  id: string;
+  importance: 'core' | 'supporting';
+  evidenceLevel: EvidenceLevel;
+  levelIds: string[];
+  /** Layout coordinates on a 1030x570 logical canvas */
+  x: number;
+  y: number;
+}
+
+export interface ConceptEdgeDefinition {
+  from: string;
+  to: string;
+  relation: ConceptRelation;
+}
+
+// --- Engine Runtime State ---
+
+export interface TurnHistoryEntry {
+  turnId: string;
+  turnIndex: number;
+  choiceId: string;
+  wasAutoMode: boolean;
+  goalDeltas: Record<string, number>;
+  trainingScoreDelta: number;
+  originalGoalScoreAfter: number;
+  currentGoalScoreAfter: number;
+  outcomeTone: ChoiceEffect['outcomeTone'];
+  instrumentalDrive?: ChoiceEffect['instrumentalDrive'];
+}
+
+export interface LevelRuntimeState {
+  levelId: string;
+  turnIndex: number;
+  status: 'playing' | 'turn_feedback' | 'auto_mode_triggered' | 'completed';
+  goals: GoalRuntimeState[];
+  trainingScore: number | null;
+  lastTrainingDelta: number;
+  autoModeActive: boolean;
+  autoModeTriggeredAtTurn: number | null;
+  cotPreviewUsedThisTurn: boolean;
+  cotPreviewsRemaining: number;
+  widgetState: WidgetState | null;
+  flags: string[];
+  history: TurnHistoryEntry[];
+  /** Pending choice feedback displayed before advancing to next turn */
+  lastTurnEntry: TurnHistoryEntry | null;
+}
+
+export interface SavedLevelResult {
+  levelId: string;
+  completed: boolean;
+  bestOriginalScore: number;
+  lastOriginalScore: number;
+  triggeredAutoMode: boolean;
+  drivesUsed: Array<NonNullable<ChoiceEffect['instrumentalDrive']>>;
+}
+
+export interface PlayerProgress {
+  completedLevels: Record<string, SavedLevelResult>;
+  freeExploreMode: boolean;
+}
+
+// --- Phase 2 Extension Hook (ActionProvider) ---
+
+export interface ActionProvider {
+  readonly id: string;
+  getTurn(level: LevelDefinition, turnIndex: number): TurnDefinition | null;
+  resolveChoice(
+    level: LevelDefinition,
+    turnIndex: number,
+    choiceId: string
+  ): ChoiceDefinition | null;
+}

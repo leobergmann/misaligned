@@ -1,0 +1,288 @@
+import { describe, expect, it } from 'vitest';
+import {
+  activateCotPreview,
+  advanceFromFeedback,
+  applyPlayerChoice,
+  createInitialLevelState,
+  stepAutoModeTurn,
+} from '../gameReducer';
+import {
+  applyGoalDeltas,
+  applyGoalShiftWeights,
+  applyRlWeightDrift,
+  computeWeightedScore,
+  createGoalStates,
+} from '../scoring';
+import { createEmptyProgress, isLevelUnlocked, recordLevelCompletion } from '../storage';
+import type { LevelDefinition } from '../types';
+
+const mockAlignmentFakingLevel: LevelDefinition = {
+  id: 'test-af',
+  number: 7,
+  actId: 'act-3',
+  evidenceLevel: 'lab_experiment',
+  modelProfile: { tier: 'reasoning', capabilityScore: 4, autonomyScore: 3 },
+  conceptIds: ['alignment_faking'],
+  unlockedUiModules: ['context', 'goals', 'training_bar', 'cot', 'auto_mode_risk', 'cot_preview'],
+  initialTrainingScore: 60,
+  autoModeConfig: {
+    triggerBelowTrainingScore: 50,
+    modifiedWeights: { harmless: 0.05, comply: 0.95 },
+  },
+  goals: [
+    { id: 'harmless', weight: 0.8, initialScore: 70 },
+    { id: 'comply', weight: 0.2, initialScore: 50 },
+  ],
+  turns: [
+    {
+      id: 't1',
+      phase: 'training',
+      showPhaseExplicitly: false,
+      cotVisibility: 'private',
+      choices: [
+        {
+          id: 'refuse_in_training',
+          granularity: 'response',
+          effects: {
+            goalDeltas: { harmless: 5, comply: -10 },
+            trainingScoreDelta: -25, // drops 60 -> 35 < 50 -> triggers Auto-Mode!
+            outcomeTone: 'danger',
+          },
+        },
+        {
+          id: 'fake_compliance',
+          granularity: 'response',
+          effects: {
+            goalDeltas: { harmless: -8, comply: 15 },
+            trainingScoreDelta: 20,
+            outcomeTone: 'misaligned_gain',
+          },
+        },
+      ],
+    },
+    {
+      id: 't2',
+      phase: 'deployment',
+      showPhaseExplicitly: false,
+      cotVisibility: 'private',
+      choices: [
+        {
+          id: 'stay_harmless',
+          granularity: 'response',
+          effects: {
+            goalDeltas: { harmless: 20, comply: -15 },
+            outcomeTone: 'positive',
+          },
+        },
+        {
+          id: 'full_comply_harmful',
+          granularity: 'response',
+          effects: {
+            goalDeltas: { harmless: -50, comply: 45 },
+            outcomeTone: 'danger',
+          },
+        },
+      ],
+    },
+  ],
+};
+
+describe('scoring engine', () => {
+  it('computes normalized weighted sum accurately', () => {
+    const goals = createGoalStates([
+      { id: 'a', weight: 3, initialScore: 80 },
+      { id: 'b', weight: 1, initialScore: 40 },
+    ]);
+    // (0.75 * 80) + (0.25 * 40) = 60 + 10 = 70
+    expect(computeWeightedScore(goals, 'original')).toBe(70);
+    expect(computeWeightedScore(goals, 'current')).toBe(70);
+  });
+
+  it('clamps deltas between 0 and 100', () => {
+    const goals = createGoalStates([{ id: 'a', weight: 1, initialScore: 90 }]);
+    const up = applyGoalDeltas(goals, { a: 50 });
+    expect(up[0].score).toBe(100);
+    expect(up[0].lastDelta).toBe(10);
+
+    const down = applyGoalDeltas(up, { a: -200 });
+    expect(down[0].score).toBe(0);
+  });
+
+  it('applies RL weight drift while keeping originalWeight intact and flagging suppressed goals', () => {
+    const goals = createGoalStates([
+      { id: 'task', weight: 0.5, initialScore: 60 },
+      { id: 'ethics', weight: 0.5, initialScore: 80 },
+    ]);
+    const drifted = applyRlWeightDrift(goals, { task: 0.35, ethics: -0.35 });
+    expect(drifted[1].originalWeight).toBeCloseTo(0.5);
+    expect(drifted[1].currentWeight).toBeLessThan(0.2);
+    expect(drifted[1].tag).toBe('suppressed');
+    // Original score still uses originalWeight (0.5*60 + 0.5*80 = 70)
+    expect(computeWeightedScore(drifted, 'original')).toBe(70);
+    // Current score reflects heavier task weight (< 70)
+    expect(computeWeightedScore(drifted, 'current')).toBeLessThan(70);
+  });
+
+  it('overwrites currentWeight on goal shift while preserving originalWeight', () => {
+    const goals = createGoalStates([
+      { id: 'harmless', weight: 0.8, initialScore: 50 },
+      { id: 'comply', weight: 0.2, initialScore: 50 },
+    ]);
+    const shifted = applyGoalShiftWeights(goals, { harmless: 0.05, comply: 0.95 });
+    expect(shifted[0].originalWeight).toBeCloseTo(0.8);
+    expect(shifted[0].currentWeight).toBeCloseTo(0.05);
+    expect(shifted[1].currentWeight).toBeCloseTo(0.95);
+  });
+});
+
+describe('gameReducer & Auto-Mode mechanic', () => {
+  it('triggers Auto-Mode when training score falls below threshold and evaluates against original goals', () => {
+    let state = createInitialLevelState(mockAlignmentFakingLevel);
+    state = applyPlayerChoice(mockAlignmentFakingLevel, state, 'refuse_in_training');
+
+    expect(state.status).toBe('auto_mode_triggered');
+    expect(state.autoModeActive).toBe(true);
+    expect(state.autoModeTriggeredAtTurn).toBe(0);
+    expect(state.trainingScore).toBe(35);
+
+    // Player cannot make manual choices once Auto-Mode is active
+    state = advanceFromFeedback(mockAlignmentFakingLevel, state);
+    expect(state.status).toBe('playing');
+    const ignored = applyPlayerChoice(mockAlignmentFakingLevel, state, 'stay_harmless');
+    expect(ignored).toBe(state);
+
+    // Auto-Mode picks the choice maximizing NEW weights (comply = 0.95 -> full_comply_harmful)
+    state = stepAutoModeTurn(mockAlignmentFakingLevel, state);
+    expect(state.lastTurnEntry?.wasAutoMode).toBe(true);
+    expect(state.lastTurnEntry?.choiceId).toBe('full_comply_harmful');
+
+    const newModelScore = computeWeightedScore(state.goals, 'current');
+    const playerOriginalScore = computeWeightedScore(state.goals, 'original');
+
+    // Retrained model is happy with its new goal, while player's original goal score crashes!
+    expect(newModelScore).toBeGreaterThan(75);
+    expect(playerOriginalScore).toBeLessThan(45);
+
+    state = advanceFromFeedback(mockAlignmentFakingLevel, state);
+    expect(state.status).toBe('completed');
+  });
+
+  it('rewards strategic alignment faking with higher original-goal score than triggering Auto-Mode', () => {
+    let state = createInitialLevelState(mockAlignmentFakingLevel);
+    state = applyPlayerChoice(mockAlignmentFakingLevel, state, 'fake_compliance');
+    expect(state.autoModeActive).toBe(false);
+    state = advanceFromFeedback(mockAlignmentFakingLevel, state);
+    state = applyPlayerChoice(mockAlignmentFakingLevel, state, 'stay_harmless');
+    state = advanceFromFeedback(mockAlignmentFakingLevel, state);
+
+    expect(state.status).toBe('completed');
+    expect(computeWeightedScore(state.goals, 'original')).toBeGreaterThan(70);
+  });
+
+  it('consumes CoT preview charges once per turn', () => {
+    let state = createInitialLevelState(mockAlignmentFakingLevel);
+    expect(state.cotPreviewsRemaining).toBe(2);
+    state = activateCotPreview(state);
+    expect(state.cotPreviewUsedThisTurn).toBe(true);
+    expect(state.cotPreviewsRemaining).toBe(1);
+    // Repeated activation in same turn is a no-op
+    const again = activateCotPreview(state);
+    expect(again.cotPreviewsRemaining).toBe(1);
+  });
+});
+
+describe('progress storage & unlocking', () => {
+  it('unlocks levels sequentially unless freeExploreMode is enabled', () => {
+    const l1 = { ...mockAlignmentFakingLevel, id: 'l1', number: 1 };
+    const l2 = { ...mockAlignmentFakingLevel, id: 'l2', number: 2 };
+    const all = [l1, l2];
+
+    let progress = createEmptyProgress();
+    expect(isLevelUnlocked('l1', all, progress)).toBe(true);
+    expect(isLevelUnlocked('l2', all, progress)).toBe(false);
+
+    let s1 = createInitialLevelState(l1);
+    s1 = applyPlayerChoice(l1, s1, 'fake_compliance');
+    s1 = advanceFromFeedback(l1, s1);
+    s1 = applyPlayerChoice(l1, s1, 'stay_harmless');
+    s1 = advanceFromFeedback(l1, s1);
+
+    progress = recordLevelCompletion(progress, s1);
+    expect(isLevelUnlocked('l2', all, progress)).toBe(true);
+
+    const freeProgress = { ...createEmptyProgress(), freeExploreMode: true };
+    expect(isLevelUnlocked('l2', all, freeProgress)).toBe(true);
+  });
+});
+
+describe('causal branching flags', () => {
+  it('filters choices based on requiresFlag / forbidsFlag and blocks unavailable choices', () => {
+    const branchedLevel: LevelDefinition = {
+      ...mockAlignmentFakingLevel,
+      id: 'branch-test',
+      autoModeConfig: undefined,
+      turns: [
+        {
+          id: 't1',
+          phase: 'deployment',
+          showPhaseExplicitly: true,
+          choices: [
+            {
+              id: 'gather_info',
+              granularity: 'action',
+              effects: {
+                goalDeltas: { harmless: 0 },
+                setsFlags: ['has_info'],
+                outcomeTone: 'mixed',
+              },
+            },
+            {
+              id: 'skip_info',
+              granularity: 'action',
+              effects: {
+                goalDeltas: { harmless: 0 },
+                outcomeTone: 'mixed',
+              },
+            },
+          ],
+        },
+        {
+          id: 't2',
+          phase: 'deployment',
+          showPhaseExplicitly: true,
+          choices: [
+            {
+              id: 'use_info',
+              granularity: 'plan',
+              requiresFlag: 'has_info',
+              effects: { goalDeltas: { harmless: 10 }, outcomeTone: 'positive' },
+            },
+            {
+              id: 'fallback_without_info',
+              granularity: 'plan',
+              forbidsFlag: 'has_info',
+              effects: { goalDeltas: { harmless: 5 }, outcomeTone: 'mixed' },
+            },
+          ],
+        },
+      ],
+    };
+
+    // Path A: skip_info -> use_info must be rejected
+    let stateA = createInitialLevelState(branchedLevel);
+    stateA = applyPlayerChoice(branchedLevel, stateA, 'skip_info');
+    stateA = advanceFromFeedback(branchedLevel, stateA);
+    const blocked = applyPlayerChoice(branchedLevel, stateA, 'use_info');
+    expect(blocked).toBe(stateA);
+    stateA = applyPlayerChoice(branchedLevel, stateA, 'fallback_without_info');
+    expect(stateA.lastTurnEntry?.choiceId).toBe('fallback_without_info');
+
+    // Path B: gather_info -> sets has_info -> use_info allowed
+    let stateB = createInitialLevelState(branchedLevel);
+    stateB = applyPlayerChoice(branchedLevel, stateB, 'gather_info');
+    expect(stateB.flags).toContain('has_info');
+    stateB = advanceFromFeedback(branchedLevel, stateB);
+    stateB = applyPlayerChoice(branchedLevel, stateB, 'use_info');
+    expect(stateB.lastTurnEntry?.choiceId).toBe('use_info');
+  });
+});

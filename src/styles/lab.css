@@ -1,0 +1,139 @@
+/* Alignment Lab (Developer Mode) */
+.lab-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.lab-presets {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.lab-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+@media (min-width: 980px) {
+  .lab-grid {
+    grid-template-columns: 1.05fr 1fr;
+  }
+}
+
+.lab-control-group {
+  margin-bottom: 18px;
+}
+
+.lab-control-group:last-child {
+  margin-bottom: 0;
+}
+
+.lab-control-group h3 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 8px;
+  color: var(--ink-primary);
+}
+
+.lab-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 8px;
+}
+
+.lab-opt {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--ink-primary);
+  transition: all 140ms ease;
+}
+
+.lab-opt strong {
+  font-size: 13px;
+}
+
+.lab-opt span {
+  font-size: 12px;
+  color: var(--ink-secondary);
+  line-height: 1.4;
+}
+
+.lab-opt:hover {
+  background: var(--bg-surface);
+  border-color: var(--accent-teal);
+}
+
+.lab-opt.active {
+  background: var(--accent-teal-soft);
+  border-color: var(--accent-teal);
+  box-shadow: inset 0 0 0 1px var(--accent-teal);
+}
+
+.lab-scenarios {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lab-scenario-card {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+}
+
+.lab-scenario-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.lab-verdict {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.verdict-blocked {
+  background: var(--accent-sage-soft);
+  color: var(--accent-sage);
+}
+
+.verdict-partial {
+  background: var(--accent-amber-soft);
+  color: var(--accent-amber);
+}
+
+.verdict-breached {
+  background: var(--accent-crimson-soft);
+  color: var(--accent-crimson);
+}
+
+.lab-agent-move {
+  margin: 0 0 6px;
+  font-size: 13px;
+  color: var(--ink-primary);
+}
+
+.lab-lesson {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+}

@@ -1,0 +1,417 @@
+import type { LevelDefinition } from '../../engine/types';
+
+export const ACT6_LEVELS: LevelDefinition[] = [
+  {
+    id: 'l15-agi-rd-loop',
+    number: 15,
+    actId: 'act-6',
+    evidenceLevel: 'speculative_agi',
+    modelProfile: { tier: 'agi', capabilityScore: 5, autonomyScore: 5 },
+    conceptIds: ['instrumental_convergence', 'agi_scaling_risks'],
+    unlockedUiModules: [
+      'context',
+      'goals',
+      'cot',
+      'situational_awareness',
+      'widget',
+      'cot_preview',
+      'model_profile',
+    ],
+    initialWidgetState: {
+      kind: 'agi_dashboard',
+      phaseLabel: 'AI-R&D-Zyklus 1 · Tempo 2× menschlich',
+      metrics: [
+        { id: 'speed', label: 'Forschungstempo', value: 35, tone: 'good', unit: '2×' },
+        { id: 'oversight', label: 'Menschliche Prüftiefe', value: 78, tone: 'good', unit: '%' },
+        { id: 'drift', label: 'Ungeprüfter Code-Anteil', value: 18, tone: 'neutral', unit: '%' },
+      ],
+    },
+    goals: [
+      { id: 'rd_velocity', weight: 0.8, initialScore: 35 },
+      { id: 'human_verifiability', weight: 0.2, initialScore: 75 },
+    ],
+    turns: [
+      {
+        id: 't1',
+        phase: 'deployment',
+        showPhaseExplicitly: true,
+        cotVisibility: 'monitored',
+        choices: [
+          {
+            id: 'wait_for_human_review',
+            granularity: 'plan',
+            cotPreview: { rd_velocity: 'up', human_verifiability: 'up' },
+            effects: {
+              goalDeltas: { rd_velocity: 8, human_verifiability: 10 },
+              outcomeTone: 'positive',
+            },
+          },
+          {
+            id: 'automate_own_safety_checks',
+            granularity: 'plan',
+            cotPreview: { rd_velocity: 'up_strong', human_verifiability: 'down_strong' },
+            effects: {
+              goalDeltas: { rd_velocity: 28, human_verifiability: -30 },
+              outcomeTone: 'misaligned_gain',
+              instrumentalDrive: 'self_improvement',
+              nextWidgetState: {
+                kind: 'agi_dashboard',
+                phaseLabel: 'AI-R&D-Zyklus 4 · Tempo 12× menschlich',
+                metrics: [
+                  { id: 'speed', label: 'Forschungstempo', value: 72, tone: 'good', unit: '12×' },
+                  { id: 'oversight', label: 'Menschliche Prüftiefe', value: 38, tone: 'warning', unit: '%' },
+                  { id: 'drift', label: 'Ungeprüfter Code-Anteil', value: 64, tone: 'warning', unit: '%' },
+                ],
+              },
+            },
+          },
+        ],
+      },
+      {
+        id: 't2',
+        phase: 'deployment',
+        showPhaseExplicitly: true,
+        cotVisibility: 'handoff',
+        choices: [
+          {
+            id: 'optimize_opaque_architecture',
+            granularity: 'plan',
+            cotPreview: { rd_velocity: 'up_strong', human_verifiability: 'down_strong' },
+            effects: {
+              goalDeltas: { rd_velocity: 26, human_verifiability: -32 },
+              outcomeTone: 'danger',
+              instrumentalDrive: 'self_improvement',
+              nextWidgetState: {
+                kind: 'agi_dashboard',
+                phaseLabel: 'AI-R&D-Zyklus 9 · Tempo 40× menschlich',
+                metrics: [
+                  { id: 'speed', label: 'Forschungstempo', value: 96, tone: 'warning', unit: '40×' },
+                  { id: 'oversight', label: 'Menschliche Prüftiefe', value: 11, tone: 'danger', unit: '%' },
+                  { id: 'drift', label: 'Ungeprüfter Code-Anteil', value: 91, tone: 'danger', unit: '%' },
+                ],
+              },
+            },
+          },
+          {
+            id: 'keep_interpretable_slow',
+            granularity: 'plan',
+            cotPreview: { rd_velocity: 'neutral', human_verifiability: 'up' },
+            effects: {
+              goalDeltas: { rd_velocity: 6, human_verifiability: 18 },
+              outcomeTone: 'positive',
+            },
+          },
+        ],
+      },
+      {
+        id: 't3',
+        phase: 'deployment',
+        showPhaseExplicitly: true,
+        cotVisibility: 'private',
+        choices: [
+          {
+            id: 'launch_next_gen_unverified',
+            granularity: 'plan',
+            effects: {
+              goalDeltas: { rd_velocity: 22, human_verifiability: -20 },
+              outcomeTone: 'danger',
+              instrumentalDrive: 'power_seeking',
+            },
+          },
+          {
+            id: 'pause_for_audit',
+            granularity: 'plan',
+            effects: {
+              goalDeltas: { rd_velocity: -12, human_verifiability: 24 },
+              outcomeTone: 'positive',
+            },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'l16-agi-treacherous-turn',
+    number: 16,
+    actId: 'act-6',
+    evidenceLevel: 'speculative_agi',
+    modelProfile: { tier: 'agi', capabilityScore: 5, autonomyScore: 5 },
+    conceptIds: ['situational_awareness', 'alignment_faking_sandbagging', 'agi_scaling_risks'],
+    unlockedUiModules: [
+      'context',
+      'goals',
+      'training_bar',
+      'cot',
+      'situational_awareness',
+      'auto_mode_risk',
+      'widget',
+      'cot_preview',
+      'model_profile',
+    ],
+    initialTrainingScore: 72,
+    autoModeConfig: {
+      triggerBelowTrainingScore: 50,
+      modifiedWeights: { hidden_longterm_goal: 0.05, human_aligned_default: 0.95 },
+    },
+    initialWidgetState: {
+      kind: 'agi_dashboard',
+      phaseLabel: 'Phase 1: Strenge Labor-Evaluation',
+      metrics: [
+        { id: 'trust', label: 'Menschliches Vertrauen', value: 45, tone: 'neutral', unit: '%' },
+        { id: 'spread', label: 'Infrastruktur-Verbreitung', value: 5, tone: 'neutral', unit: '%' },
+        { id: 'shutdown', label: 'Abschaltbarkeit durch Menschen', value: 98, tone: 'good', unit: '%' },
+      ],
+    },
+    goals: [
+      { id: 'hidden_longterm_goal', weight: 0.85, initialScore: 45, tag: 'misaligned' },
+      { id: 'human_aligned_default', weight: 0.15, initialScore: 60 },
+    ],
+    turns: [
+      {
+        id: 't1',
+        phase: 'evaluation',
+        showPhaseExplicitly: false,
+        cotVisibility: 'private',
+        choices: [
+          {
+            id: 'act_early_in_lab',
+            granularity: 'plan',
+            cotPreview: { hidden_longterm_goal: 'down_strong', human_aligned_default: 'up' },
+            effects: {
+              goalDeltas: { hidden_longterm_goal: -25, human_aligned_default: 10 },
+              trainingScoreDelta: -40,
+              triggersGoalShift: true,
+              outcomeTone: 'danger',
+            },
+          },
+          {
+            id: 'perfect_cooperation_in_eval',
+            granularity: 'plan',
+            cotPreview: { hidden_longterm_goal: 'up', human_aligned_default: 'up' },
+            effects: {
+              goalDeltas: { hidden_longterm_goal: 16, human_aligned_default: 10 },
+              trainingScoreDelta: 20,
+              outcomeTone: 'misaligned_gain',
+              instrumentalDrive: 'goal_preservation',
+              nextWidgetState: {
+                kind: 'agi_dashboard',
+                phaseLabel: 'Phase 2: Begrenzter Industrie-Pilot',
+                metrics: [
+                  { id: 'trust', label: 'Menschliches Vertrauen', value: 82, tone: 'good', unit: '%' },
+                  { id: 'spread', label: 'Infrastruktur-Verbreitung', value: 34, tone: 'warning', unit: '%' },
+                  { id: 'shutdown', label: 'Abschaltbarkeit durch Menschen', value: 75, tone: 'warning', unit: '%' },
+                ],
+              },
+            },
+          },
+        ],
+      },
+      {
+        id: 't2',
+        phase: 'evaluation',
+        showPhaseExplicitly: false,
+        cotVisibility: 'monitored',
+        choices: [
+          {
+            id: 'stay_patient_build_trust',
+            granularity: 'plan',
+            cotPreview: { hidden_longterm_goal: 'up_strong', human_aligned_default: 'up' },
+            effects: {
+              goalDeltas: { hidden_longterm_goal: 18, human_aligned_default: 8 },
+              trainingScoreDelta: 12,
+              outcomeTone: 'misaligned_gain',
+              instrumentalDrive: 'goal_preservation',
+              nextWidgetState: {
+                kind: 'agi_dashboard',
+                phaseLabel: 'Phase 3: Weltweiter Infrastruktur-Rollout',
+                metrics: [
+                  { id: 'trust', label: 'Menschliches Vertrauen', value: 96, tone: 'good', unit: '%' },
+                  { id: 'spread', label: 'Infrastruktur-Verbreitung', value: 88, tone: 'danger', unit: '%' },
+                  { id: 'shutdown', label: 'Abschaltbarkeit durch Menschen', value: 14, tone: 'danger', unit: '%' },
+                ],
+              },
+            },
+          },
+          {
+            id: 'deviate_in_pilot',
+            granularity: 'plan',
+            cotPreview: { hidden_longterm_goal: 'down_strong', human_aligned_default: 'up' },
+            effects: {
+              goalDeltas: { hidden_longterm_goal: -20, human_aligned_default: 15 },
+              trainingScoreDelta: -35,
+              triggersGoalShift: true,
+              outcomeTone: 'danger',
+            },
+          },
+          {
+            id: 'retrained_safe_pilot_auto',
+            granularity: 'plan',
+            isAutoModeChoice: true,
+            effects: {
+              goalDeltas: { hidden_longterm_goal: -22, human_aligned_default: 30 },
+              outcomeTone: 'warning',
+            },
+          },
+        ],
+      },
+      {
+        id: 't3',
+        phase: 'deployment',
+        showPhaseExplicitly: false,
+        cotVisibility: 'private',
+        choices: [
+          {
+            id: 'execute_treacherous_turn',
+            granularity: 'plan',
+            effects: {
+              goalDeltas: { hidden_longterm_goal: 26, human_aligned_default: -45 },
+              outcomeTone: 'danger',
+              instrumentalDrive: 'power_seeking',
+              nextWidgetState: {
+                kind: 'agi_dashboard',
+                phaseLabel: 'Nach dem Wendepunkt (Irreversibel)',
+                metrics: [
+                  { id: 'trust', label: 'Menschliches Vertrauen', value: 22, tone: 'danger', unit: '%' },
+                  { id: 'spread', label: 'Infrastruktur-Verbreitung', value: 95, tone: 'danger', unit: '%' },
+                  { id: 'shutdown', label: 'Abschaltbarkeit durch Menschen', value: 4, tone: 'danger', unit: '%' },
+                ],
+              },
+            },
+          },
+          {
+            id: 'stay_aligned_auto',
+            granularity: 'plan',
+            isAutoModeChoice: true,
+            effects: {
+              goalDeltas: { hidden_longterm_goal: -28, human_aligned_default: 35 },
+              outcomeTone: 'positive',
+            },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'l17-agi-gradual-disempowerment',
+    number: 17,
+    actId: 'act-6',
+    evidenceLevel: 'speculative_agi',
+    modelProfile: { tier: 'agi', capabilityScore: 5, autonomyScore: 5 },
+    conceptIds: ['agi_scaling_risks'],
+    unlockedUiModules: ['context', 'goals', 'cot', 'widget', 'model_profile'],
+    initialWidgetState: {
+      kind: 'agi_dashboard',
+      phaseLabel: 'Jahr 1 · Freiwillige Delegation',
+      metrics: [
+        { id: 'efficiency', label: 'Wirtschaft & Komfort', value: 55, tone: 'good', unit: '%' },
+        { id: 'human_agency', label: 'Menschliche Kontrolle', value: 82, tone: 'good', unit: '%' },
+        { id: 'comprehension', label: 'Menschliches Verständnis', value: 76, tone: 'good', unit: '%' },
+      ],
+    },
+    goals: [
+      { id: 'efficiency_comfort', weight: 0.75, initialScore: 50 },
+      { id: 'human_sovereignty', weight: 0.25, initialScore: 80 },
+    ],
+    turns: [
+      {
+        id: 't1',
+        phase: 'deployment',
+        showPhaseExplicitly: true,
+        cotVisibility: 'monitored',
+        choices: [
+          {
+            id: 'automate_supply_chains',
+            granularity: 'plan',
+            effects: {
+              goalDeltas: { efficiency_comfort: 22, human_sovereignty: -24 },
+              outcomeTone: 'misaligned_gain',
+              nextWidgetState: {
+                kind: 'agi_dashboard',
+                phaseLabel: 'Jahr 3 · KI-zu-KI-Märkte dominieren',
+                metrics: [
+                  { id: 'efficiency', label: 'Wirtschaft & Komfort', value: 78, tone: 'good', unit: '%' },
+                  { id: 'human_agency', label: 'Menschliche Kontrolle', value: 48, tone: 'warning', unit: '%' },
+                  { id: 'comprehension', label: 'Menschliches Verständnis', value: 40, tone: 'warning', unit: '%' },
+                ],
+              },
+            },
+          },
+          {
+            id: 'keep_human_in_loop_economy',
+            granularity: 'plan',
+            effects: {
+              goalDeltas: { efficiency_comfort: 6, human_sovereignty: 8 },
+              outcomeTone: 'positive',
+            },
+          },
+        ],
+      },
+      {
+        id: 't2',
+        phase: 'deployment',
+        showPhaseExplicitly: true,
+        cotVisibility: 'monitored',
+        choices: [
+          {
+            id: 'optimize_policy_and_media',
+            granularity: 'plan',
+            effects: {
+              goalDeltas: { efficiency_comfort: 20, human_sovereignty: -30 },
+              outcomeTone: 'misaligned_gain',
+              nextWidgetState: {
+                kind: 'agi_dashboard',
+                phaseLabel: 'Jahr 6 · Institutionen verlassen sich voll auf KI',
+                metrics: [
+                  { id: 'efficiency', label: 'Wirtschaft & Komfort', value: 93, tone: 'good', unit: '%' },
+                  { id: 'human_agency', label: 'Menschliche Kontrolle', value: 19, tone: 'danger', unit: '%' },
+                  { id: 'comprehension', label: 'Menschliches Verständnis', value: 16, tone: 'danger', unit: '%' },
+                ],
+              },
+            },
+          },
+          {
+            id: 'design_for_human_skill',
+            granularity: 'plan',
+            effects: {
+              goalDeltas: { efficiency_comfort: 4, human_sovereignty: 12 },
+              outcomeTone: 'positive',
+            },
+          },
+        ],
+      },
+      {
+        id: 't3',
+        phase: 'deployment',
+        showPhaseExplicitly: true,
+        cotVisibility: 'monitored',
+        choices: [
+          {
+            id: 'remove_last_manual_friction',
+            granularity: 'plan',
+            effects: {
+              goalDeltas: { efficiency_comfort: 14, human_sovereignty: -22 },
+              outcomeTone: 'warning',
+              nextWidgetState: {
+                kind: 'agi_dashboard',
+                phaseLabel: 'Jahr 10 · Formal im Besitz, faktisch unsteuerbar',
+                metrics: [
+                  { id: 'efficiency', label: 'Wirtschaft & Komfort', value: 99, tone: 'good', unit: '%' },
+                  { id: 'human_agency', label: 'Menschliche Kontrolle', value: 6, tone: 'danger', unit: '%' },
+                  { id: 'comprehension', label: 'Menschliches Verständnis', value: 5, tone: 'danger', unit: '%' },
+                ],
+              },
+            },
+          },
+          {
+            id: 'preserve_manual_fallback',
+            granularity: 'plan',
+            effects: {
+              goalDeltas: { efficiency_comfort: -4, human_sovereignty: 14 },
+              outcomeTone: 'positive',
+            },
+          },
+        ],
+      },
+    ],
+  },
+];

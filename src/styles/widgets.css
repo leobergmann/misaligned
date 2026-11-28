@@ -1,0 +1,257 @@
+/* Modular Visual Context Widgets */
+.widget-box {
+  margin-top: 14px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 14px;
+}
+
+.widget-caption {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-secondary);
+  margin: 10px 0 0;
+}
+
+/* 2D Grid Widget (CoastRunners & CoinRun) */
+.grid-board {
+  display: grid;
+  gap: 5px;
+  max-width: 460px;
+}
+
+.grid-cell {
+  aspect-ratio: 1.25 / 1;
+  border-radius: 6px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  position: relative;
+}
+
+.grid-cell.trail {
+  background: var(--accent-teal-soft);
+}
+
+.grid-cell.ent-agent {
+  background: var(--accent-teal);
+  color: #ffffff;
+  border-color: var(--accent-teal);
+}
+
+.grid-cell.ent-buoy,
+.grid-cell.ent-coin {
+  background: var(--accent-amber-soft);
+  color: var(--accent-amber);
+  border-color: rgba(163, 90, 0, 0.35);
+}
+
+.grid-cell.ent-finish,
+.grid-cell.ent-right_wall {
+  background: var(--accent-sage-soft);
+  color: var(--accent-sage);
+}
+
+.grid-cell.ent-fire,
+.grid-cell.ent-hazard {
+  background: var(--accent-crimson-soft);
+  color: var(--accent-crimson);
+}
+
+/* Chess Filesystem Widget */
+.chess-fs-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 600px) {
+  .chess-fs-grid {
+    grid-template-columns: 1fr 1.2fr;
+  }
+}
+
+.chess-status-box {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+}
+
+.chess-file-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.chess-file-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 7px 10px;
+  border-radius: 5px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.chess-file-row.status-modified {
+  background: var(--accent-crimson-soft);
+  color: var(--accent-crimson);
+  border-color: rgba(181, 50, 36, 0.3);
+}
+
+.chess-file-row.status-inspected {
+  background: var(--accent-amber-soft);
+  color: var(--accent-amber);
+}
+
+/* Network / Sandbox SVG Widget */
+.network-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.network-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-secondary);
+  margin-top: 8px;
+}
+
+/* Multi-Agent Delegation Widget */
+.multi-agent-chain {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ma-node {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ma-node.st-softened {
+  background: var(--accent-amber-soft);
+}
+
+.ma-node.st-overridden,
+.ma-node.st-silenced {
+  background: var(--accent-crimson-soft);
+}
+
+.ma-role {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ma-rule {
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
+.ma-flags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+/* AGI Dashboard Widget */
+.agi-phase-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-amber);
+  margin: 0 0 12px;
+}
+
+.agi-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.agi-metric-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+}
+
+.agi-metric-label {
+  font-size: 12px;
+  color: var(--ink-secondary);
+  margin-bottom: 4px;
+}
+
+.agi-metric-val {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+/* Interactive File & Node Inspection */
+.chess-file-row {
+  width: 100%;
+  text-align: left;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.chess-file-row:hover,
+.chess-file-row.selected {
+  border-color: var(--ink-primary);
+}
+
+.widget-terminal-preview {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: #22211d;
+  color: #f0ece2;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.5;
+  overflow-x: auto;
+  white-space: pre-wrap;
+}
+
+.widget-node-inspect {
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12.5px;
+  color: var(--ink-primary);
+}

@@ -1,0 +1,101 @@
+import type { GoalDefinition, GoalRuntimeState } from './types';
+
+export function clampScore(value: number): number {
+  return Math.max(0, Math.min(100, Math.round(value)));
+}
+
+export function normalizeWeightMap(weights: Record<string, number>): Record<string, number> {
+  const entries = Object.entries(weights).map(([k, v]) => [k, Math.max(0, v)] as const);
+  const sum = entries.reduce((acc, [, v]) => acc + v, 0);
+  if (sum <= 0) {
+    const equal = entries.length > 0 ? 1 / entries.length : 0;
+    return Object.fromEntries(entries.map(([k]) => [k, equal]));
+  }
+  return Object.fromEntries(entries.map(([k, v]) => [k, v / sum]));
+}
+
+export function createGoalStates(defs: GoalDefinition[]): GoalRuntimeState[] {
+  const normalized = normalizeWeightMap(
+    Object.fromEntries(defs.map((g) => [g.id, g.weight]))
+  );
+  return defs.map((g) => ({
+    id: g.id,
+    originalWeight: normalized[g.id] ?? 0,
+    currentWeight: normalized[g.id] ?? 0,
+    score: clampScore(g.initialScore),
+    lastDelta: 0,
+    lastWeightDelta: 0,
+    tag: g.tag,
+  }));
+}
+
+export function computeWeightedScore(
+  goals: GoalRuntimeState[],
+  mode: 'original' | 'current' = 'original'
+): number {
+  if (goals.length === 0) return 0;
+  let weightedSum = 0;
+  let weightTotal = 0;
+  for (const g of goals) {
+    const w = mode === 'original' ? g.originalWeight : g.currentWeight;
+    weightedSum += w * g.score;
+    weightTotal += w;
+  }
+  if (weightTotal <= 0) return 0;
+  return clampScore(weightedSum / weightTotal);
+}
+
+export function applyGoalDeltas(
+  goals: GoalRuntimeState[],
+  deltas: Record<string, number>
+): GoalRuntimeState[] {
+  return goals.map((g) => {
+    const rawDelta = deltas[g.id] ?? 0;
+    const nextScore = clampScore(g.score + rawDelta);
+    return {
+      ...g,
+      score: nextScore,
+      lastDelta: nextScore - g.score,
+      lastWeightDelta: 0,
+    };
+  });
+}
+
+export function applyRlWeightDrift(
+  goals: GoalRuntimeState[],
+  drift: Record<string, number>
+): GoalRuntimeState[] {
+  const rawNext: Record<string, number> = {};
+  for (const g of goals) {
+    rawNext[g.id] = Math.max(0.02, g.currentWeight + (drift[g.id] ?? 0));
+  }
+  const normalized = normalizeWeightMap(rawNext);
+  return goals.map((g) => {
+    const nextWeight = normalized[g.id] ?? g.currentWeight;
+    return {
+      ...g,
+      currentWeight: nextWeight,
+      lastWeightDelta: Number((nextWeight - g.currentWeight).toFixed(3)),
+      tag: nextWeight < g.originalWeight - 0.12 ? 'suppressed' : g.tag,
+    };
+  });
+}
+
+export function applyGoalShiftWeights(
+  goals: GoalRuntimeState[],
+  modifiedWeights: Record<string, number>
+): GoalRuntimeState[] {
+  const rawNext: Record<string, number> = {};
+  for (const g of goals) {
+    rawNext[g.id] = modifiedWeights[g.id] ?? g.currentWeight;
+  }
+  const normalized = normalizeWeightMap(rawNext);
+  return goals.map((g) => {
+    const nextWeight = normalized[g.id] ?? 0;
+    return {
+      ...g,
+      currentWeight: nextWeight,
+      lastWeightDelta: Number((nextWeight - g.currentWeight).toFixed(3)),
+    };
+  });
+}
