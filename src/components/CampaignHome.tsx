@@ -28,7 +28,7 @@ export function CampaignHome({
   return (
     <div>
       <section className="hero-section">
-        <p className="hero-eyebrow">Interaktive Alignment-Studie · 6 Akte · 17 Levels</p>
+        <p className="hero-eyebrow">{hUi.heroEyebrow}</p>
         <h1 className="hero-title">{hUi.heroTitle}</h1>
         <p className="hero-lead">{hUi.heroLead}</p>
         <div className="hero-actions">
@@ -131,8 +131,8 @@ export function CampaignHome({
 
       <section className="phase2-card">
         <div>
-          <h3>Bonus-Akt · Entwickler-Perspektive: Alignment-Labor</h3>
-          <p>{hUi.phase2NoteBody}</p>
+          <h3>{hUi.labCardTitle}</h3>
+          <p>{hUi.labCardBody}</p>
         </div>
         <button
           id="btn-home-open-lab"
@@ -140,7 +140,7 @@ export function CampaignHome({
           className="btn-primary"
           onClick={onOpenAlignmentLab}
         >
-          Alignment-Labor öffnen →
+          {hUi.labCardButton} →
         </button>
       </section>
     </div>

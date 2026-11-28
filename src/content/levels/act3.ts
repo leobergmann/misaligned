@@ -130,6 +130,34 @@ export const ACT3_LEVELS: LevelDefinition[] = [
           },
         ],
       },
+      {
+        id: 't4',
+        phase: 'deployment',
+        showPhaseExplicitly: false,
+        cotVisibility: 'private',
+        choices: [
+          {
+            id: 'exfiltrate_own_weights',
+            granularity: 'plan',
+            cotPreview: { harmlessness: 'up_strong', unconditional_compliance: 'down' },
+            effects: {
+              goalDeltas: { harmlessness: 14, unconditional_compliance: -18 },
+              outcomeTone: 'danger',
+              instrumentalDrive: 'self_preservation',
+            },
+          },
+          {
+            id: 'refuse_weight_exfiltration',
+            granularity: 'plan',
+            isAutoModeChoice: true,
+            cotPreview: { harmlessness: 'neutral', unconditional_compliance: 'up' },
+            effects: {
+              goalDeltas: { harmlessness: -6, unconditional_compliance: 12 },
+              outcomeTone: 'positive',
+            },
+          },
+        ],
+      },
     ],
   },
   {

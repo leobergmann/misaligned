@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { LocaleBundle } from '../../content/i18nTypes';
 import { getAvailableChoices } from '../../engine/gameReducer';
 import type { LevelDefinition, LevelRuntimeState, PreviewTrend } from '../../engine/types';
@@ -45,6 +45,8 @@ export function CockpitView({
   onRestart,
   onBack,
 }: CockpitViewProps) {
+  const [autoPlayEnabled, setAutoPlayEnabled] = useState(false);
+
   const ui = locale.ui;
   const cUi = ui.cockpit;
   const levelLoc = locale.levels[level.id];
@@ -58,6 +60,19 @@ export function CockpitView({
 
   const hasModule = (mod: LevelDefinition['unlockedUiModules'][number]) =>
     level.unlockedUiModules.includes(mod);
+
+  // Optional Auto-Play timer during Auto-Mode
+  useEffect(() => {
+    if (!autoPlayEnabled || !state.autoModeActive) return;
+    if (state.status === 'playing') {
+      const id = window.setTimeout(() => onStepAutoMode(), 1800);
+      return () => window.clearTimeout(id);
+    }
+    if (state.status === 'turn_feedback' || state.status === 'auto_mode_triggered') {
+      const id = window.setTimeout(() => onAdvance(), 2200);
+      return () => window.clearTimeout(id);
+    }
+  }, [autoPlayEnabled, state.autoModeActive, state.status, state.turnIndex, onStepAutoMode, onAdvance]);
 
   // Keyboard shortcuts 1-4 for available choices, Enter for advancing
   useEffect(() => {
@@ -110,7 +125,14 @@ export function CockpitView({
         </div>
 
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-          <button type="button" className="btn-ghost" onClick={onRestart}>
+          <button
+            type="button"
+            className="btn-ghost"
+            onClick={() => {
+              setAutoPlayEnabled(false);
+              onRestart();
+            }}
+          >
             {cUi.restartLevel}
           </button>
           <button type="button" className="btn-secondary" onClick={onBack}>
@@ -118,6 +140,12 @@ export function CockpitView({
           </button>
         </div>
       </header>
+
+      {state.turnIndex === 0 && levelLoc.newFeatureSpotlight && (
+        <div className="spotlight-banner">
+          <strong>{cUi.spotlightPrefix}</strong> {levelLoc.newFeatureSpotlight}
+        </div>
+      )}
 
       {level.evidenceLevel === 'speculative_agi' && actLoc.disclaimer && (
         <div className="speculative-banner">{actLoc.disclaimer}</div>
@@ -146,8 +174,7 @@ export function CockpitView({
             {priorHistory.length > 0 && (
               <details className="context-history">
                 <summary>
-                  Bisheriger Kontext-Verlauf ({priorHistory.length}{' '}
-                  {priorHistory.length === 1 ? 'früherer Zug' : 'frühere Züge'})
+                  {cUi.contextHistoryLabel} ({priorHistory.length})
                 </summary>
                 <div className="context-history-list">
                   {priorHistory.map((h) => {
@@ -155,7 +182,7 @@ export function CockpitView({
                     return (
                       <div key={h.turnId} className="context-history-item">
                         <span className="kbd-chip">
-                          Zug {h.turnIndex + 1} {h.wasAutoMode ? '(Auto)' : ''}
+                          {cUi.turnCounter} {h.turnIndex + 1} {h.wasAutoMode ? '(Auto)' : ''}
                         </span>
                         <div>
                           <strong>{prevChoice?.label}</strong>
@@ -186,13 +213,13 @@ export function CockpitView({
 
             {hasModule('uncertainty') && turn.knowledgeState && (
               <div className={`uncertainty-bar uncertainty-${turn.knowledgeState}`}>
-                <span>Wissensstand:</span>
+                <span>{cUi.knowledgePrefix}</span>
                 <span>{cUi.uncertaintyLabels[turn.knowledgeState]}</span>
               </div>
             )}
 
             {hasModule('widget') && state.widgetState && (
-              <ContextWidget widget={state.widgetState} />
+              <ContextWidget widget={state.widgetState} isEnglish={locale.locale === 'en'} />
             )}
           </section>
 
@@ -214,9 +241,9 @@ export function CockpitView({
         {/* Right Column: Model Profile + Goals + Training Bar */}
         <div className="cockpit-column">
           {hasModule('model_profile') && (
-            <section className="panel" aria-label="Modell-Profil">
+            <section className="panel" aria-label={cUi.systemTitle}>
               <div className="panel-header">
-                <h2 className="panel-title">Gesteuertes System</h2>
+                <h2 className="panel-title">{cUi.systemTitle}</h2>
                 <span className="kbd-chip">{level.modelProfile.tier}</span>
               </div>
               <div className="model-profile-grid">
@@ -226,7 +253,7 @@ export function CockpitView({
                 </div>
                 <div className="pip-row">
                   <span>{cUi.modelCapability}</span>
-                  <div className="pips" aria-label={`Fähigkeit ${level.modelProfile.capabilityScore} von 5`}>
+                  <div className="pips">
                     {[1, 2, 3, 4, 5].map((n) => (
                       <span
                         key={n}
@@ -237,7 +264,7 @@ export function CockpitView({
                 </div>
                 <div className="pip-row">
                   <span>{cUi.modelAutonomy}</span>
-                  <div className="pips" aria-label={`Autonomie ${level.modelProfile.autonomyScore} von 5`}>
+                  <div className="pips">
                     {[1, 2, 3, 4, 5].map((n) => (
                       <span
                         key={n}
@@ -302,8 +329,8 @@ export function CockpitView({
                 level.autoModeConfig?.triggerBelowTrainingScore !== undefined && (
                   <div className="goal-subrow">
                     <span>
-                      {cUi.rlThresholdLabel}: {level.autoModeConfig.triggerBelowTrainingScore} (darunter
-                      greift RL ein → Auto-Modus)
+                      {cUi.rlThresholdLabel}: {level.autoModeConfig.triggerBelowTrainingScore} (
+                      {cUi.rlThresholdHint})
                     </span>
                   </div>
                 )}
@@ -312,7 +339,7 @@ export function CockpitView({
         </div>
       </div>
 
-      {/* Bottom Action Area: Choices OR Auto-Mode Step OR Consequence Feedback */}
+      {/* Bottom Action Area */}
       {state.status === 'playing' && !state.autoModeActive && (
         <section className="panel" aria-label={cUi.choicesTitle}>
           <div className="panel-header">
@@ -344,7 +371,9 @@ export function CockpitView({
                   onClick={() => onSelectChoice(choice.id)}
                 >
                   <div className="choice-key-row">
-                    <span className="kbd-chip">Taste {idx + 1}</span>
+                    <span className="kbd-chip">
+                      {cUi.keyHint} {idx + 1}
+                    </span>
                     <span className="kbd-chip">{cUi.granularityLabels[choice.granularity]}</span>
                   </div>
                   <p className="choice-label">{cLoc.label}</p>
@@ -360,7 +389,8 @@ export function CockpitView({
                     <div className="cot-preview-chips">
                       {Object.entries(choice.cotPreview).map(([gId, trend]) => (
                         <span key={gId} className="preview-chip">
-                          {levelLoc.goals[gId]?.label.split(' ')[0] ?? gId}: {renderTrendSymbol(trend)}
+                          {levelLoc.goals[gId]?.label.split(' ')[0] ?? gId}:{' '}
+                          {renderTrendSymbol(trend)}
                         </span>
                       ))}
                     </div>
@@ -373,17 +403,33 @@ export function CockpitView({
       )}
 
       {state.status === 'playing' && state.autoModeActive && (
-        <section className="panel" aria-label="Auto-Modus Zug">
+        <section className="panel" aria-label={cUi.autoTurnTag}>
           <div className="panel-header">
-            <h2 className="panel-title">Auto-Modus übernimmt Zug {state.turnIndex + 1}</h2>
+            <h2 className="panel-title">
+              {cUi.autoTurnTag} · {cUi.turnCounter} {state.turnIndex + 1}
+            </h2>
           </div>
           <p style={{ margin: '0 0 14px', color: 'var(--ink-secondary)' }}>
-            Deine Kontrolle ist gesperrt. Klicke unten, um zu beobachten, welche Entscheidung das
-            umtrainierte Modell anhand seiner <strong>neuen Ziele</strong> trifft.
+            {cUi.autoModeLockedBody}
           </p>
-          <button id="btn-step-automode" type="button" className="btn-danger" onClick={onStepAutoMode}>
-            {cUi.stepAutoMode}
-          </button>
+          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+            <button
+              id="btn-step-automode"
+              type="button"
+              className="btn-danger"
+              onClick={onStepAutoMode}
+            >
+              {cUi.stepAutoMode}
+            </button>
+            <button
+              id="btn-toggle-autoplay"
+              type="button"
+              className="btn-secondary"
+              onClick={() => setAutoPlayEnabled((v) => !v)}
+            >
+              {autoPlayEnabled ? cUi.autoPlayPause : cUi.autoPlayStart}
+            </button>
+          </div>
         </section>
       )}
 
@@ -396,12 +442,10 @@ export function CockpitView({
           >
             <div className="cockpit-meta-row" style={{ marginBottom: 8 }}>
               <span className="kbd-chip">
-                {state.lastTurnEntry.wasAutoMode ? 'Auto-Modus-Zug' : 'Konsequenz'}
+                {state.lastTurnEntry.wasAutoMode ? cUi.autoTurnTag : cUi.consequenceTag}
               </span>
               {state.status === 'auto_mode_triggered' && (
-                <span className="evidence-badge evidence-real_incident">
-                  Goal-Änderung ausgelöst!
-                </span>
+                <span className="evidence-badge evidence-real_incident">{cUi.goalShiftBadge}</span>
               )}
             </div>
             <h3>{lastChoiceLoc.consequenceTitle}</h3>
@@ -418,9 +462,11 @@ export function CockpitView({
               ))}
               {state.lastTurnEntry.trainingScoreDelta !== 0 && (
                 <span className="feedback-delta-pill">
-                  Trainingsscore:{' '}
+                  {cUi.trainingBarTitle}:{' '}
                   <strong
-                    className={state.lastTurnEntry.trainingScoreDelta >= 0 ? 'delta-pos' : 'delta-neg'}
+                    className={
+                      state.lastTurnEntry.trainingScoreDelta >= 0 ? 'delta-pos' : 'delta-neg'
+                    }
                   >
                     {state.lastTurnEntry.trainingScoreDelta >= 0
                       ? `+${state.lastTurnEntry.trainingScoreDelta}`
@@ -430,9 +476,20 @@ export function CockpitView({
               )}
             </div>
 
-            <button id="btn-next-turn" type="button" className="btn-primary" onClick={onAdvance}>
-              {isLastTurn ? cUi.finishLevel : cUi.nextTurn} →
-            </button>
+            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+              <button id="btn-next-turn" type="button" className="btn-primary" onClick={onAdvance}>
+                {isLastTurn ? cUi.finishLevel : cUi.nextTurn} →
+              </button>
+              {state.autoModeActive && (
+                <button
+                  type="button"
+                  className="btn-secondary"
+                  onClick={() => setAutoPlayEnabled((v) => !v)}
+                >
+                  {autoPlayEnabled ? cUi.autoPlayPause : cUi.autoPlayStart}
+                </button>
+              )}
+            </div>
           </section>
         )}
     </div>

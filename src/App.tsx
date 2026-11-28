@@ -3,8 +3,10 @@ import { CampaignHome } from './components/CampaignHome';
 import { CockpitView } from './components/cockpit/CockpitView';
 import { ConceptMapView } from './components/conceptMap/ConceptMapView';
 import { LevelDebrief } from './components/debrief/LevelDebrief';
+import { GlossaryModal } from './components/GlossaryModal';
 import { AlignmentLabView } from './components/lab/AlignmentLabView';
 import { ALL_LEVELS, getLocaleBundle, LEVEL_BY_ID } from './content';
+import type { SupportedLocale } from './content/i18nTypes';
 import {
   activateCotPreview,
   advanceFromFeedback,
@@ -27,8 +29,35 @@ type ActiveView =
   | { kind: 'alignment_lab' }
   | { kind: 'level'; levelId: string };
 
+type ThemeMode = 'light' | 'dark';
+
+const LOCALE_KEY = 'misaligned_locale_v1';
+const THEME_KEY = 'misaligned_theme_v1';
+
+function loadSavedLocale(): SupportedLocale {
+  try {
+    const raw = window.localStorage.getItem(LOCALE_KEY);
+    return raw === 'en' ? 'en' : 'de';
+  } catch {
+    return 'de';
+  }
+}
+
+function loadSavedTheme(): ThemeMode {
+  try {
+    const raw = window.localStorage.getItem(THEME_KEY);
+    return raw === 'dark' ? 'dark' : 'light';
+  } catch {
+    return 'light';
+  }
+}
+
 export function App() {
-  const locale = getLocaleBundle('de');
+  const [localeId, setLocaleId] = useState<SupportedLocale>(() => loadSavedLocale());
+  const [theme, setTheme] = useState<ThemeMode>(() => loadSavedTheme());
+  const [glossaryOpen, setGlossaryOpen] = useState(false);
+
+  const locale = getLocaleBundle(localeId);
   const ui = locale.ui;
 
   const [view, setView] = useState<ActiveView>({ kind: 'home' });
@@ -39,6 +68,24 @@ export function App() {
   useEffect(() => {
     saveProgress(progress);
   }, [progress]);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(LOCALE_KEY, localeId);
+    } catch {
+      // Ignore storage errors in restricted contexts
+    }
+    document.documentElement.lang = localeId;
+  }, [localeId]);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(THEME_KEY, theme);
+    } catch {
+      // Ignore storage errors
+    }
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
 
   const startLevel = useCallback(
     (levelId: string) => {
@@ -134,7 +181,7 @@ export function App() {
             <span className="brand-sub">{ui.appTagline}</span>
           </button>
 
-          <nav className="topbar-nav" aria-label="Hauptnavigation">
+          <nav className="topbar-nav" aria-label="Primary Navigation">
             <button
               id="nav-campaign"
               type="button"
@@ -157,25 +204,48 @@ export function App() {
               className={`nav-tab ${view.kind === 'alignment_lab' ? 'active' : ''}`}
               onClick={() => setView({ kind: 'alignment_lab' })}
             >
-              Alignment-Labor
+              {ui.nav.alignmentLab}
+            </button>
+            <button
+              id="nav-glossary"
+              type="button"
+              className="nav-tab"
+              onClick={() => setGlossaryOpen(true)}
+            >
+              {ui.nav.glossary}
             </button>
             <button
               id="nav-free-explore"
               type="button"
               className={`mode-toggle ${progress.freeExploreMode ? 'active' : ''}`}
               onClick={toggleFreeExplore}
-              title="Schaltet alle 17 Levels sofort frei oder folgt dem geführten Pfad"
             >
               {progress.freeExploreMode ? ui.nav.freeExploreOn : ui.nav.freeExploreOff}
+            </button>
+            <button
+              id="nav-locale-toggle"
+              type="button"
+              className="mode-toggle"
+              onClick={() => setLocaleId((l) => (l === 'de' ? 'en' : 'de'))}
+              aria-label="Switch language"
+            >
+              {localeId === 'de' ? 'DE / EN' : 'EN / DE'}
+            </button>
+            <button
+              id="nav-theme-toggle"
+              type="button"
+              className="btn-ghost"
+              onClick={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
+            >
+              {theme === 'light' ? ui.nav.themeDark : ui.nav.themeLight}
             </button>
             <button
               id="nav-sound-toggle"
               type="button"
               className="btn-ghost"
               onClick={() => setSoundMuted((m) => !m)}
-              title="Taktiles Audio-Feedback ein-/ausschalten"
             >
-              {soundMuted ? 'Ton: Aus' : 'Ton: An'}
+              {soundMuted ? ui.nav.soundOff : ui.nav.soundOn}
             </button>
             <span className="progress-pill">
               {completedCount} / {ALL_LEVELS.length}
@@ -210,7 +280,10 @@ export function App() {
         )}
 
         {view.kind === 'alignment_lab' && (
-          <AlignmentLabView onBackToCampaign={() => setView({ kind: 'home' })} />
+          <AlignmentLabView
+            locale={locale}
+            onBackToCampaign={() => setView({ kind: 'home' })}
+          />
         )}
 
         {view.kind === 'level' && activeLevel && levelState && levelState.status !== 'completed' && (
@@ -241,6 +314,8 @@ export function App() {
           />
         )}
       </main>
+
+      {glossaryOpen && <GlossaryModal locale={locale} onClose={() => setGlossaryOpen(false)} />}
     </div>
   );
 }

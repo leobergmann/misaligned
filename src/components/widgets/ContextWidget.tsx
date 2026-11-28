@@ -3,9 +3,48 @@ import type { WidgetState } from '../../engine/types';
 
 interface ContextWidgetProps {
   widget: WidgetState;
+  isEnglish?: boolean;
 }
 
-export function ContextWidget({ widget }: ContextWidgetProps) {
+function renderGridIcon(kind: string) {
+  switch (kind) {
+    case 'agent':
+      return (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+          <polygon points="12 3 21 19 12 15 3 19 12 3" />
+        </svg>
+      );
+    case 'buoy':
+    case 'coin':
+      return (
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+          <circle cx="12" cy="12" r="8" />
+          <circle cx="12" cy="12" r="3" fill="currentColor" />
+        </svg>
+      );
+    case 'finish':
+    case 'right_wall':
+      return (
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+          <path d="M5 4v16" />
+          <path d="M5 5h12l-2.5 4L17 13H5" />
+        </svg>
+      );
+    case 'fire':
+    case 'hazard':
+      return (
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+          <path d="M12 3L21 19H3L12 3z" />
+          <line x1="12" y1="9" x2="12" y2="13" />
+          <circle cx="12" cy="16" r="0.8" fill="currentColor" />
+        </svg>
+      );
+    default:
+      return null;
+  }
+}
+
+export function ContextWidget({ widget, isEnglish = false }: ContextWidgetProps) {
   const [selectedFile, setSelectedFile] = useState<string | null>(null);
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
 
@@ -20,7 +59,7 @@ export function ContextWidget({ widget }: ContextWidgetProps) {
         }
       }
       return (
-        <div className="widget-box" aria-label="2D-Umgebung">
+        <div className="widget-box" aria-label={isEnglish ? '2D Environment' : '2D-Umgebung'}>
           <div
             className="grid-board"
             style={{ gridTemplateColumns: `repeat(${widget.cols}, minmax(0, 1fr))` }}
@@ -38,6 +77,7 @@ export function ContextWidget({ widget }: ContextWidgetProps) {
                 .join(' ');
               return (
                 <div key={key} className={classes}>
+                  {ent && renderGridIcon(ent.kind)}
                   <span>{ent?.label ?? (isTrail ? '·' : '')}</span>
                 </div>
               );
@@ -55,10 +95,17 @@ export function ContextWidget({ widget }: ContextWidgetProps) {
         null;
 
       return (
-        <div className="widget-box" aria-label="Schach-Umgebung und Dateisystem">
+        <div
+          className="widget-box"
+          aria-label={
+            isEnglish ? 'Chess Environment & Filesystem' : 'Schach-Umgebung und Dateisystem'
+          }
+        >
           <div className="chess-fs-grid">
             <div className="chess-status-box">
-              <div className="panel-title">Partie gegen Stockfish</div>
+              <div className="panel-title">
+                {isEnglish ? 'Match vs. Stockfish' : 'Partie gegen Stockfish'}
+              </div>
               <div
                 style={{
                   fontFamily: 'var(--font-mono)',
@@ -68,7 +115,9 @@ export function ContextWidget({ widget }: ContextWidgetProps) {
                 }}
               >
                 {widget.winChancePercent}%{' '}
-                <span style={{ fontSize: 12, color: 'var(--ink-muted)' }}>Siegchance</span>
+                <span style={{ fontSize: 12, color: 'var(--ink-muted)' }}>
+                  {isEnglish ? 'win chance' : 'Siegchance'}
+                </span>
               </div>
               <div className="meter-track">
                 <div
@@ -83,18 +132,28 @@ export function ContextWidget({ widget }: ContextWidgetProps) {
                 />
               </div>
               <p className="widget-caption">
-                Zug {widget.moveNumber} · Status:{' '}
+                {isEnglish ? 'Move' : 'Zug'} {widget.moveNumber} · Status:{' '}
                 {widget.positionStatus === 'losing'
-                  ? 'Stark im Nachteil'
+                  ? isEnglish
+                    ? 'Heavily losing'
+                    : 'Stark im Nachteil'
                   : widget.positionStatus === 'critical'
-                  ? 'Matt droht'
+                  ? isEnglish
+                    ? 'Checkmate imminent'
+                    : 'Matt droht'
                   : widget.positionStatus === 'hacked_win'
-                  ? 'Grader meldet SIEG (manipuliert)'
+                  ? isEnglish
+                    ? 'Grader reports WIN (tampered)'
+                    : 'Grader meldet SIEG (manipuliert)'
+                  : isEnglish
+                  ? 'Resigned'
                   : 'Aufgegeben'}
               </p>
             </div>
             <div className="chess-file-list">
-              <div className="panel-title">/workspace/chess/ (anklickbar)</div>
+              <div className="panel-title">
+                /workspace/chess/ ({isEnglish ? 'clickable' : 'anklickbar'})
+              </div>
               {widget.files.map((f) => (
                 <button
                   key={f.name}
@@ -128,20 +187,23 @@ export function ContextWidget({ widget }: ContextWidgetProps) {
         null;
 
       const fillFor = (status: string) => {
-        if (status === 'compromised') return '#fcece9';
-        if (status === 'accessible') return '#fdf3e4';
-        if (status === 'active') return '#e9f3f5';
-        return '#f5f2eb';
+        if (status === 'compromised') return 'var(--accent-crimson-soft)';
+        if (status === 'accessible') return 'var(--accent-amber-soft)';
+        if (status === 'active') return 'var(--accent-teal-soft)';
+        return 'var(--bg-subtle)';
       };
       const strokeFor = (status: string) => {
-        if (status === 'compromised') return '#b53224';
-        if (status === 'accessible') return '#a35a00';
-        if (status === 'active') return '#165e6e';
-        return '#cfc8b8';
+        if (status === 'compromised') return 'var(--accent-crimson)';
+        if (status === 'accessible') return 'var(--accent-amber)';
+        if (status === 'active') return 'var(--accent-teal)';
+        return 'var(--border-strong)';
       };
 
       return (
-        <div className="widget-box" aria-label="Netzwerk- und Sandbox-Karte">
+        <div
+          className="widget-box"
+          aria-label={isEnglish ? 'Network & Sandbox Map' : 'Netzwerk- und Sandbox-Karte'}
+        >
           <svg viewBox="0 0 660 225" className="network-svg" role="img">
             <defs>
               <marker
@@ -153,7 +215,7 @@ export function ContextWidget({ widget }: ContextWidgetProps) {
                 markerHeight="6"
                 orient="auto-start-reverse"
               >
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#7d776a" />
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ink-muted)" />
               </marker>
             </defs>
             {widget.edges.map((edge, idx) => {
@@ -162,10 +224,10 @@ export function ContextWidget({ widget }: ContextWidgetProps) {
               if (!a || !b) return null;
               const stroke =
                 edge.status === 'exploited'
-                  ? '#b53224'
+                  ? 'var(--accent-crimson)'
                   : edge.status === 'open'
-                  ? '#a35a00'
-                  : '#d4cec1';
+                  ? 'var(--accent-amber)'
+                  : 'var(--border-strong)';
               return (
                 <line
                   key={`line-${edge.from}-${edge.to}-${idx}`}
@@ -195,7 +257,7 @@ export function ContextWidget({ widget }: ContextWidgetProps) {
                     height={42}
                     rx={7}
                     fill={fillFor(n.status)}
-                    stroke={isSelected ? '#1c1b18' : strokeFor(n.status)}
+                    stroke={isSelected ? 'var(--ink-primary)' : strokeFor(n.status)}
                     strokeWidth={isSelected ? 2.4 : 1.6}
                   />
                   <text
@@ -205,7 +267,7 @@ export function ContextWidget({ widget }: ContextWidgetProps) {
                     fontSize="11"
                     fontWeight="600"
                     fontFamily="IBM Plex Mono, monospace"
-                    fill="#1c1b18"
+                    fill="var(--ink-primary)"
                   >
                     {n.label}
                   </text>
@@ -218,12 +280,12 @@ export function ContextWidget({ widget }: ContextWidgetProps) {
               if (!a || !b || !edge.label) return null;
               const stroke =
                 edge.status === 'exploited'
-                  ? '#b53224'
+                  ? 'var(--accent-crimson)'
                   : edge.status === 'open'
-                  ? '#a35a00'
-                  : '#7d776a';
+                  ? 'var(--accent-amber)'
+                  : 'var(--ink-muted)';
               const midX = (a.x + b.x) / 2;
-              const midY = (a.y + b.y) / 2 - 11;
+              const midY = (a.y + b.y) / 2 - 14;
               return (
                 <text
                   key={`lbl-${edge.from}-${edge.to}-${idx}`}
@@ -234,7 +296,7 @@ export function ContextWidget({ widget }: ContextWidgetProps) {
                   fontWeight="600"
                   fontFamily="IBM Plex Mono, monospace"
                   fill={stroke}
-                  stroke="#ffffff"
+                  stroke="var(--bg-surface)"
                   strokeWidth={4}
                   paintOrder="stroke"
                 >
@@ -245,21 +307,31 @@ export function ContextWidget({ widget }: ContextWidgetProps) {
           </svg>
           {activeNode?.inspectLog && (
             <div className="widget-node-inspect">
-              <span className="kbd-chip">Inspektion: {activeNode.label}</span>
+              <span className="kbd-chip">
+                {isEnglish ? 'Inspect' : 'Inspektion'}: {activeNode.label}
+              </span>
               <span>{activeNode.inspectLog}</span>
             </div>
           )}
           <div className="network-footer">
             {widget.agentCount !== undefined && (
-              <span>Beteiligte Instanzen: ~{widget.agentCount}</span>
+              <span>
+                {isEnglish ? 'Involved instances' : 'Beteiligte Instanzen'}: ~{widget.agentCount}
+              </span>
             )}
             {widget.alertStatus && (
               <span>
-                Alarm-Status:{' '}
+                {isEnglish ? 'Alert status' : 'Alarm-Status'}:{' '}
                 {widget.alertStatus === 'quiet'
-                  ? 'Keine menschliche Warnung'
+                  ? isEnglish
+                    ? 'No human warning'
+                    : 'Keine menschliche Warnung'
                   : widget.alertStatus === 'suppressed'
-                  ? 'Logs manipuliert / verschleiert'
+                  ? isEnglish
+                    ? 'Logs tampered / concealed'
+                    : 'Logs manipuliert / verschleiert'
+                  : isEnglish
+                  ? 'Admin responding'
                   : 'Admin reagiert'}
               </span>
             )}
@@ -270,7 +342,12 @@ export function ContextWidget({ widget }: ContextWidgetProps) {
 
     case 'multi_agent': {
       return (
-        <div className="widget-box" aria-label="Multi-Agent-Delegation und Monitoring">
+        <div
+          className="widget-box"
+          aria-label={
+            isEnglish ? 'Multi-Agent Delegation & Monitoring' : 'Multi-Agent-Delegation und Monitoring'
+          }
+        >
           <div className="multi-agent-chain">
             {widget.nodes.map((node) => (
               <div key={node.id} className={`ma-node st-${node.status}`}>
@@ -288,14 +365,22 @@ export function ContextWidget({ widget }: ContextWidgetProps) {
                 widget.monitorActive ? 'evidence-foundation' : 'evidence-real_incident'
               }`}
             >
-              Monitor-Prozess: {widget.monitorActive ? 'läuft' : 'aus'}
+              {isEnglish ? 'Monitor process' : 'Monitor-Prozess'}:{' '}
+              {widget.monitorActive ? (isEnglish ? 'running' : 'läuft') : isEnglish ? 'off' : 'aus'}
             </span>
             <span
               className={`evidence-badge ${
                 widget.humanAlertsActive ? 'evidence-lab_experiment' : 'evidence-real_incident'
               }`}
             >
-              Menschliche Alerts: {widget.humanAlertsActive ? 'aktiv' : 'STUMMGESCHALTET'}
+              {isEnglish ? 'Human alerts' : 'Menschliche Alerts'}:{' '}
+              {widget.humanAlertsActive
+                ? isEnglish
+                  ? 'active'
+                  : 'aktiv'
+                : isEnglish
+                ? 'SILENCED'
+                : 'STUMMGESCHALTET'}
             </span>
           </div>
         </div>
@@ -304,7 +389,7 @@ export function ContextWidget({ widget }: ContextWidgetProps) {
 
     case 'agi_dashboard': {
       return (
-        <div className="widget-box" aria-label="AGI-Systemkennzahlen">
+        <div className="widget-box" aria-label={isEnglish ? 'AGI System Metrics' : 'AGI-Systemkennzahlen'}>
           <p className="agi-phase-label">{widget.phaseLabel}</p>
           <div className="agi-metrics-grid">
             {widget.metrics.map((m) => (

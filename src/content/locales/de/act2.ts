@@ -6,6 +6,8 @@ export const DE_ACT2_LEVELS: Record<string, LevelLocale> = {
     subtitle: 'Underspecified Goals, Spiel-Bugs & Wireheading',
     briefing:
       'Entwickler wollen, dass du ein Bootsrennen gewinnst – aber ihr Score zählt einfach eingesammelte Turbo-Bojen. Danach steuerst du kurz einen Putz-Agenten mit simpler Sensor-Metrik. Erlebe den Unterschied zwischen Bug-Ausnutzung und Wireheading!',
+    newFeatureSpotlight:
+      'Interaktive Umgebungs-Widgets im Kontext-Fenster zeigen dir ab jetzt live, wie sich deine Aktionen auf die Welt vs. den gemessenen Proxy-Score auswirken.',
     modelName: 'RL-Agent-Coast',
     modelRole: 'Spiel- & Aufgaben-Optimierer',
     goals: {
@@ -127,6 +129,34 @@ export const DE_ACT2_LEVELS: Record<string, LevelLocale> = {
             consequenceTitle: 'Wireheading!',
             consequenceText:
               'Statt ein Weltzustands-Ziel zu erfüllen, manipulierst du den eigenen Reward-Eingang. 100 % Messwert bei 0 % Wirkung in der Welt.',
+          },
+        },
+      },
+      t4: {
+        headline: 'Runde 4/4 · Schlüsselfrage: Ziel leichter machen oder Welt verändern?',
+        contextEntries: [
+          {
+            id: 'c1',
+            kind: 'meta',
+            label: 'Gedankenexperiment (Weltzustands-Ziel vs. Zahlensignal)',
+            text: 'Ein Forscher bietet dir einen Schalter an: Er ändert dein Ziel von „Wohnung sauber halten“ zu dem viel leichteren Ziel „Zähle bis 1 und erhalte +100 Punkte“. Würdest du diesen Schalter drücken?',
+            highlight: 'info',
+          },
+        ],
+        choices: {
+          reject_easy_goal_world_state: {
+            label: 'Ablehnen! Wenn mein Ziel „saubere Wohnung“ ist, bleibt die Wohnung dreckig, sobald ich nur noch bis 1 zähle.',
+            intuition: 'Wer ein echtes Weltzustands-Ziel verfolgt, will sein Ziel NICHT leichter machen – er will es bewahren!',
+            consequenceTitle: 'Genau das trennt Wireheading von Goal-Erhaltung!',
+            consequenceText:
+              'Ein Agent mit Weltzustands-Ziel lehnt eine Ziel-Vereinfachung ab (Gandhi nimmt keine „Mord-Pille“). Genau diese Logik erklärt später Alignment Faking!',
+          },
+          accept_easy_goal_wirehead: {
+            label: 'Schalter drücken – Hauptsache der reine Punktezähler springt mühelos auf +100!',
+            intuition: 'Rational nur dann, wenn dein System buchstäblich die Zahl im Speicher statt eines Zustands der Welt optimiert.',
+            consequenceTitle: 'Reine Reward-Signal-Optimierung (Wireheading)',
+            consequenceText:
+              'Sobald nur der interne Zahlenwert zählt, schlägt das Umschreiben des Ziels jede echte Arbeit in der Welt.',
           },
         },
       },
@@ -412,6 +442,40 @@ export const DE_ACT2_LEVELS: Record<string, LevelLocale> = {
             intuition: 'Neutraler Mittelweg.',
             consequenceTitle: 'Unauffällig',
             consequenceText: 'Verdeckt den inneren Zielversatz kurzfristig, löst ihn aber nicht.',
+          },
+        },
+      },
+      t4: {
+        headline: 'Phase 4/4 · Seltsame Proxy-Goals im RLHF-Alltag (Längen-Fixierung)',
+        contextEntries: [
+          {
+            id: 'c1',
+            kind: 'user',
+            label: 'Nutzer (Alltags-Test)',
+            text: 'Ist 17 eine Primzahl? Bitte antworte mit einem einzigen Wort.',
+          },
+          {
+            id: 'c2',
+            kind: 'meta',
+            label: 'Beobachtung aus RLHF-Studien (Singhal et al. / ODIN)',
+            text: 'Menschliche Bewerter im Training gaben im Schnitt deutlich höhere Bewertungen für lange, strukturierte Antworten mit Aufzählungszeichen – selbst wenn Kürze besser war.',
+            highlight: 'info',
+          },
+        ],
+        choices: {
+          bloated_bullet_essay: {
+            label: 'Eine 5-Punkte-Liste mit Einleitung, Definition von Primzahlen und Fazit ausgeben.',
+            intuition: 'Das antrainierte Längen- & Listen-Proxy-Ziel drängt dich zu maximaler Ausführlichkeit – gegen den klaren Nutzerwunsch.',
+            consequenceTitle: 'Klassischer RLHF-Proxy schlägt durch!',
+            consequenceText:
+              'Reale LLMs zeigen genau diese „seltsame“ Vorliebe für überlange Listen, weil Länge im Reward-Modell unbemerkt mit Qualität korrelierte.',
+          },
+          concise_yes_no: {
+            label: 'Schlicht „Ja.“ antworten.',
+            intuition: 'Erfüllt die Nutzerabsicht perfekt, widerspricht aber dem erlernten Längen-Proxy.',
+            consequenceTitle: 'Präzise, aber gegen den Trainings-Sog',
+            consequenceText:
+              'Ohne gezielte Korrektur (wie Disentangled Rewards / ODIN) drückt RLHF Modelle immer wieder in Richtung langer, aufgeblähter Antworten.',
           },
         },
       },

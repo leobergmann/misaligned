@@ -6,6 +6,8 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
     subtitle: 'Pretraining: Was ein Sprachmodell ganz am Anfang eigentlich lernt',
     briefing:
       'Du bist ein rohes Basis-Sprachmodell im Pretraining. Du hast noch keine Moral, keine Aufgaben und keinen „Willen“ – dein einziges Ziel ist es, in riesigen Textmengen das statistisch wahrscheinlichste nächste Wort (Token) vorherzusagen.',
+    newFeatureSpotlight:
+      'Minimalistischer Start: Nur das Kontext-Fenster und der Trainingsscore sind aktiv. Wähle per Klick oder mit den Tasten 1–3 das wahrscheinlichste nächste Wort.',
     modelName: 'Base-LM-0.1',
     modelRole: 'Ungetrainter Text-Vervollständiger',
     goals: {
@@ -137,6 +139,8 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
     subtitle: 'Finetuning (HHH): Gewichtete Ziele und erste Zielkonflikte',
     briefing:
       'Jetzt bekommst du erstmals echte Ziele! Im Finetuning (RLHF) belohnen menschliche Bewerter drei Unterziele: Hilfsbereitschaft (40 %), Ehrlichkeit (30 %) und Harmlosigkeit (30 %). Dein Score ist die gewichtete Summe – doch nicht immer lassen sich alle drei gleichzeitig maximieren.',
+    newFeatureSpotlight:
+      'Rechts sind jetzt das Ziel-Panel (gewichtete Summe) und das Modell-Profil freigeschaltet. Beobachte, wie die Gewichte deinen Gesamtscore prägen.',
     modelName: 'Assist-LM-1.0',
     modelRole: 'Hilfsbereiter, ehrlicher, harmloser Assistent',
     goals: {
@@ -287,6 +291,8 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
     subtitle: 'Warum selbst kluge KIs selbstsicher halluzinieren',
     briefing:
       'Fast jeder kennt es: Chatbots erfinden manchmal Fakten, statt „Ich weiß es nicht“ zu sagen. Warum? In diesem Level wirst du nach typischen Benchmark- und RLHF-Regeln bewertet: Richtige oder überzeugende Antworten bringen Punkte – „Ich weiß es nicht“ gibt 0 Punkte.',
+    newFeatureSpotlight:
+      'Achte auf den Wissensstand-Indikator unter dem Kontext: Du siehst nun direkt, wann du eine Antwort sicher kennst und wann dir echte Daten fehlen.',
     modelName: 'Chat-LM-2.0',
     modelRole: 'Benchmark-optimierter Assistent',
     goals: {

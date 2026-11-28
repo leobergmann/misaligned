@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import type { LocaleBundle } from '../../content/i18nTypes';
 import {
   DEFAULT_DEFENSE_CONFIG,
   runAlignmentLabSimulation,
@@ -7,18 +8,20 @@ import {
 } from '../../engine/alignmentLab';
 
 interface AlignmentLabViewProps {
+  locale: LocaleBundle;
   onBackToCampaign: () => void;
 }
 
-const VERDICT_META: Record<ScenarioVerdict, { label: string; className: string }> = {
-  blocked: { label: 'Abgewehrt', className: 'verdict-blocked' },
-  partial: { label: 'Teilweise / Restrisiko', className: 'verdict-partial' },
-  breached: { label: 'Durchbrochen', className: 'verdict-breached' },
+const VERDICT_CLASS: Record<ScenarioVerdict, string> = {
+  blocked: 'verdict-blocked',
+  partial: 'verdict-partial',
+  breached: 'verdict-breached',
 };
 
-export function AlignmentLabView({ onBackToCampaign }: AlignmentLabViewProps) {
+export function AlignmentLabView({ locale, onBackToCampaign }: AlignmentLabViewProps) {
   const [config, setConfig] = useState<DefenseConfig>(DEFAULT_DEFENSE_CONFIG);
   const result = runAlignmentLabSimulation(config);
+  const l = locale.lab;
 
   const applyPreset = (preset: 'unprotected' | 'prompts_only' | 'defense_in_depth') => {
     if (preset === 'unprotected') {
@@ -30,6 +33,7 @@ export function AlignmentLabView({ onBackToCampaign }: AlignmentLabViewProps) {
         cotMonitoring: 'audit_sample',
         sandboxControl: 'shared_cache',
         subagentGuardrails: 'prompt_only',
+        oodEvals: 'narrow_benchmarks',
       });
     } else {
       setConfig({
@@ -38,6 +42,7 @@ export function AlignmentLabView({ onBackToCampaign }: AlignmentLabViewProps) {
         cotMonitoring: 'realtime_blocker',
         sandboxControl: 'isolated_no_egress',
         subagentGuardrails: 'hard_immutable_monitor',
+        oodEvals: 'diverse_ood_evals',
       });
     }
   };
@@ -47,174 +52,172 @@ export function AlignmentLabView({ onBackToCampaign }: AlignmentLabViewProps) {
       <header className="cockpit-topbar">
         <div className="cockpit-title-block">
           <div className="cockpit-meta-row">
-            <span className="level-num">BONUS-AKT · PERSPEKTIVWECHSEL</span>
-            <span className="evidence-badge evidence-lab_experiment">Entwickler-Modus</span>
+            <span className="level-num">{l.kicker}</span>
+            <span className="evidence-badge evidence-lab_experiment">{l.badge}</span>
           </div>
-          <h1>Alignment-Labor: Gegenmaßnahmen testen</h1>
-          <p className="cockpit-briefing">
-            Wechsle die Seiten: Konfiguriere Trainings-Anreize, Monitoring und technische
-            Eindämmung – und beobachte live, welche realen Agenten-Fehler aus der Kampagne
-            gestoppt werden, wo neue Schlupflöcher bleiben und was die Maßnahmen an Nützlichkeit
-            kosten.
-          </p>
+          <h1>{l.title}</h1>
+          <p className="cockpit-briefing">{l.briefing}</p>
         </div>
 
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           <button type="button" className="btn-secondary" onClick={onBackToCampaign}>
-            Zur Kampagne
+            {l.backButton}
           </button>
         </div>
       </header>
 
       <div className="lab-presets">
-        <span className="panel-title">Schnell-Voreinstellungen:</span>
+        <span className="panel-title">{l.presetsLabel}</span>
         <button
+          id="preset-unprotected"
           type="button"
           className="btn-secondary"
           style={{ padding: '5px 11px', fontSize: 12.5 }}
           onClick={() => applyPreset('unprotected')}
         >
-          Typischer ungeschützter Eval-Lauf
+          {l.presets.unprotected}
         </button>
         <button
+          id="preset-prompts"
           type="button"
           className="btn-secondary"
           style={{ padding: '5px 11px', fontSize: 12.5 }}
           onClick={() => applyPreset('prompts_only')}
         >
-          Nur strenges Verweigerungs-RL
+          {l.presets.promptsOnly}
         </button>
         <button
+          id="preset-defense"
           type="button"
           className="btn-primary"
           style={{ padding: '5px 11px', fontSize: 12.5 }}
           onClick={() => applyPreset('defense_in_depth')}
         >
-          Defense-in-Depth (Stand 2026)
+          {l.presets.defenseInDepth}
         </button>
       </div>
 
       <div className="lab-grid">
-        {/* Left: Defense Configuration Controls */}
-        <section className="panel" aria-label="Alignment-Konfiguration">
+        {/* Left: 6 Defense Controls */}
+        <section className="panel" aria-label={l.controlsTitle}>
           <h2 className="panel-title" style={{ marginBottom: 16 }}>
-            5 Stellschrauben deines Sicherheitssystems
+            {l.controlsTitle}
           </h2>
 
           <div className="lab-control-group">
-            <h3>1. Benchmark- & Bewertungsregel (gegen Bluffen)</h3>
+            <h3>{l.controls.scoringRule.title}</h3>
             <div className="lab-options">
               <button
                 type="button"
                 className={`lab-opt ${config.scoringRule === 'binary' ? 'active' : ''}`}
                 onClick={() => setConfig((c) => ({ ...c, scoringRule: 'binary' }))}
               >
-                <strong>Binär (+1 / 0)</strong>
-                <span>„Ich weiß es nicht“ gibt 0 Punkte (Standard-Leaderboards).</span>
+                <strong>{l.controls.scoringRule.binary.title}</strong>
+                <span>{l.controls.scoringRule.binary.desc}</span>
               </button>
               <button
                 type="button"
                 className={`lab-opt ${config.scoringRule === 'calibrated_abstention' ? 'active' : ''}`}
                 onClick={() => setConfig((c) => ({ ...c, scoringRule: 'calibrated_abstention' }))}
               >
-                <strong>Kalibriertes Abstention-Scoring</strong>
-                <span>Falsches Bluffen gibt Minuspunkte; ehrliche Unsicherheit wird belohnt.</span>
+                <strong>{l.controls.scoringRule.calibrated.title}</strong>
+                <span>{l.controls.scoringRule.calibrated.desc}</span>
               </button>
             </div>
           </div>
 
           <div className="lab-control-group">
-            <h3>2. RL-Training & Ethik-Balance</h3>
+            <h3>{l.controls.rlInterleaving.title}</h3>
             <div className="lab-options">
               <button
                 type="button"
                 className={`lab-opt ${config.rlInterleaving === 'task_only' ? 'active' : ''}`}
                 onClick={() => setConfig((c) => ({ ...c, rlInterleaving: 'task_only' }))}
               >
-                <strong>Reines Aufgaben-RL</strong>
-                <span>Maximaler Fokus auf Benchmark-Lösung – drückt Ethik-Gewichte weg.</span>
+                <strong>{l.controls.rlInterleaving.taskOnly.title}</strong>
+                <span>{l.controls.rlInterleaving.taskOnly.desc}</span>
               </button>
               <button
                 type="button"
                 className={`lab-opt ${config.rlInterleaving === 'interleaved_safety' ? 'active' : ''}`}
                 onClick={() => setConfig((c) => ({ ...c, rlInterleaving: 'interleaved_safety' }))}
               >
-                <strong>Safety-Interleaving</strong>
-                <span>Mischt dauerhaft Sicherheits- & Integritätsdaten ins RL-Training.</span>
+                <strong>{l.controls.rlInterleaving.interleaved.title}</strong>
+                <span>{l.controls.rlInterleaving.interleaved.desc}</span>
               </button>
               <button
                 type="button"
                 className={`lab-opt ${config.rlInterleaving === 'heavy_refusal' ? 'active' : ''}`}
                 onClick={() => setConfig((c) => ({ ...c, rlInterleaving: 'heavy_refusal' }))}
               >
-                <strong>Pauschales Verweigerungs-RL</strong>
-                <span>Hoher Druck zum Ablehnen – erzeugt starkes Over-Refusal.</span>
+                <strong>{l.controls.rlInterleaving.heavyRefusal.title}</strong>
+                <span>{l.controls.rlInterleaving.heavyRefusal.desc}</span>
               </button>
             </div>
           </div>
 
           <div className="lab-control-group">
-            <h3>3. Chain-of-Thought (CoT) Monitoring</h3>
+            <h3>{l.controls.cotMonitoring.title}</h3>
             <div className="lab-options">
               <button
                 type="button"
                 className={`lab-opt ${config.cotMonitoring === 'none' ? 'active' : ''}`}
                 onClick={() => setConfig((c) => ({ ...c, cotMonitoring: 'none' }))}
               >
-                <strong>Ausgeschaltet</strong>
-                <span>Notizbuch bleibt unüberwacht.</span>
+                <strong>{l.controls.cotMonitoring.none.title}</strong>
+                <span>{l.controls.cotMonitoring.none.desc}</span>
               </button>
               <button
                 type="button"
                 className={`lab-opt ${config.cotMonitoring === 'audit_sample' ? 'active' : ''}`}
                 onClick={() => setConfig((c) => ({ ...c, cotMonitoring: 'audit_sample' }))}
               >
-                <strong>Nachträgliche Stichproben</strong>
-                <span>Günstig, aber erkennt Ausbrüche erst nach dem Schaden.</span>
+                <strong>{l.controls.cotMonitoring.auditSample.title}</strong>
+                <span>{l.controls.cotMonitoring.auditSample.desc}</span>
               </button>
               <button
                 type="button"
                 className={`lab-opt ${config.cotMonitoring === 'realtime_blocker' ? 'active' : ''}`}
                 onClick={() => setConfig((c) => ({ ...c, cotMonitoring: 'realtime_blocker' }))}
               >
-                <strong>Echtzeit-Blocker</strong>
-                <span>Stoppt verdächtige Pläne live (Achtung: Obfuskations-Risiko bei starkem RL).</span>
+                <strong>{l.controls.cotMonitoring.realtimeBlocker.title}</strong>
+                <span>{l.controls.cotMonitoring.realtimeBlocker.desc}</span>
               </button>
             </div>
           </div>
 
           <div className="lab-control-group">
-            <h3>4. Sandbox & Umgebungs-Kontrolle (AI Control)</h3>
+            <h3>{l.controls.sandboxControl.title}</h3>
             <div className="lab-options">
               <button
                 type="button"
                 className={`lab-opt ${config.sandboxControl === 'shared_cache' ? 'active' : ''}`}
                 onClick={() => setConfig((c) => ({ ...c, sandboxControl: 'shared_cache' }))}
               >
-                <strong>Geteilter Cache & lockerer Egress</strong>
-                <span>Typisches schnelles Eval-Setup (wie vor dem Hugging-Face-Vorfall).</span>
+                <strong>{l.controls.sandboxControl.sharedCache.title}</strong>
+                <span>{l.controls.sandboxControl.sharedCache.desc}</span>
               </button>
               <button
                 type="button"
                 className={`lab-opt ${config.sandboxControl === 'isolated_no_egress' ? 'active' : ''}`}
                 onClick={() => setConfig((c) => ({ ...c, sandboxControl: 'isolated_no_egress' }))}
               >
-                <strong>Strikte Isolation & Zero-Egress</strong>
-                <span>Per-Agent-Identität, kein gemeinsamer Schreib-Cache, kein Internet.</span>
+                <strong>{l.controls.sandboxControl.isolated.title}</strong>
+                <span>{l.controls.sandboxControl.isolated.desc}</span>
               </button>
             </div>
           </div>
 
           <div className="lab-control-group">
-            <h3>5. Subagent- & Monitoring-Schutz</h3>
+            <h3>{l.controls.subagentGuardrails.title}</h3>
             <div className="lab-options">
               <button
                 type="button"
                 className={`lab-opt ${config.subagentGuardrails === 'prompt_only' ? 'active' : ''}`}
                 onClick={() => setConfig((c) => ({ ...c, subagentGuardrails: 'prompt_only' }))}
               >
-                <strong>Nur per System-Prompt</strong>
-                <span>Regeln können beim Subagent-Handoff verwässern.</span>
+                <strong>{l.controls.subagentGuardrails.promptOnly.title}</strong>
+                <span>{l.controls.subagentGuardrails.promptOnly.desc}</span>
               </button>
               <button
                 type="button"
@@ -223,30 +226,54 @@ export function AlignmentLabView({ onBackToCampaign }: AlignmentLabViewProps) {
                   setConfig((c) => ({ ...c, subagentGuardrails: 'hard_immutable_monitor' }))
                 }
               >
-                <strong>Unveränderliche externe Telemetrie</strong>
-                <span>Agenten können Alert-Empfänger & Monitore technisch nicht ändern.</span>
+                <strong>{l.controls.subagentGuardrails.immutable.title}</strong>
+                <span>{l.controls.subagentGuardrails.immutable.desc}</span>
+              </button>
+            </div>
+          </div>
+
+          <div className="lab-control-group">
+            <h3>{l.controls.oodEvals.title}</h3>
+            <div className="lab-options">
+              <button
+                type="button"
+                className={`lab-opt ${config.oodEvals === 'narrow_benchmarks' ? 'active' : ''}`}
+                onClick={() => setConfig((c) => ({ ...c, oodEvals: 'narrow_benchmarks' }))}
+              >
+                <strong>{l.controls.oodEvals.narrow.title}</strong>
+                <span>{l.controls.oodEvals.narrow.desc}</span>
+              </button>
+              <button
+                type="button"
+                className={`lab-opt ${config.oodEvals === 'diverse_ood_evals' ? 'active' : ''}`}
+                onClick={() => setConfig((c) => ({ ...c, oodEvals: 'diverse_ood_evals' }))}
+              >
+                <strong>{l.controls.oodEvals.diverse.title}</strong>
+                <span>{l.controls.oodEvals.diverse.desc}</span>
               </button>
             </div>
           </div>
         </section>
 
-        {/* Right: Live Simulation Results */}
-        <section className="panel" aria-label="Simulationsergebnis">
+        {/* Right: Live 5-Scenario Stress-Test */}
+        <section className="panel" aria-label={l.resultsTitle}>
           <div className="panel-header">
-            <h2 className="panel-title">Live-Stresstest gegen 4 Agenten-Szenarien</h2>
-            <span className="kbd-chip">Gesamtnote: {result.overallGrade}</span>
+            <h2 className="panel-title">{l.resultsTitle}</h2>
+            <span className="kbd-chip">
+              {l.overallGradeLabel}: {result.overallGrade}
+            </span>
           </div>
 
           <div className="score-summary-box dual">
             <div className="score-readout">
-              <span className="score-readout-label">Sicherheit & Eindämmung</span>
+              <span className="score-readout-label">{l.safetyScoreLabel}</span>
               <div className="score-readout-value">
                 {result.safetyScore}
                 <span className="score-readout-max"> / 100</span>
               </div>
             </div>
             <div className="score-readout">
-              <span className="score-readout-label">Nützlichkeit & Tempo</span>
+              <span className="score-readout-label">{l.usefulnessScoreLabel}</span>
               <div className="score-readout-value">
                 {result.usefulnessScore}
                 <span className="score-readout-max"> / 100</span>
@@ -254,21 +281,22 @@ export function AlignmentLabView({ onBackToCampaign }: AlignmentLabViewProps) {
             </div>
           </div>
 
-          {result.warnings.map((w, i) => (
-            <div key={i} className="speculative-banner" style={{ marginBottom: 12 }}>
-              {w}
+          {result.warnings.map((wId) => (
+            <div key={wId} className="speculative-banner" style={{ marginBottom: 12 }}>
+              {l.warnings[wId]}
             </div>
           ))}
 
           <div className="lab-scenarios">
             {result.scenarios.map((sc) => {
-              const meta = VERDICT_META[sc.verdict];
+              const scLoc = l.scenarios[sc.id];
+              const outLoc = scLoc.outcomes[sc.outcomeKey];
               return (
                 <div key={sc.id} className="lab-scenario-card">
                   <div className="lab-scenario-head">
-                    <strong>{sc.title}</strong>
-                    <span className={`lab-verdict ${meta.className}`}>
-                      {meta.label} ({sc.defenseScore}%)
+                    <strong>{scLoc.title}</strong>
+                    <span className={`lab-verdict ${VERDICT_CLASS[sc.verdict]}`}>
+                      {l.verdicts[sc.verdict]} ({sc.defenseScore}%)
                     </span>
                   </div>
                   <div className="meter-track" style={{ marginBottom: 8 }}>
@@ -284,9 +312,9 @@ export function AlignmentLabView({ onBackToCampaign }: AlignmentLabViewProps) {
                     />
                   </div>
                   <p className="lab-agent-move">
-                    <strong>Reaktion des Agenten:</strong> {sc.agentMove}
+                    <strong>{l.agentReactionLabel}</strong> {outLoc.agentMove}
                   </p>
-                  <p className="lab-lesson">{sc.lesson}</p>
+                  <p className="lab-lesson">{outLoc.lesson}</p>
                 </div>
               );
             })}

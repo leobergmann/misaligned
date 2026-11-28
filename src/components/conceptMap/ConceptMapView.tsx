@@ -12,10 +12,10 @@ interface ConceptMapViewProps {
 }
 
 const EVIDENCE_COLORS: Record<EvidenceLevel, { fill: string; stroke: string }> = {
-  foundation: { fill: '#edf1f5', stroke: '#435364' },
-  lab_experiment: { fill: '#e9f3f5', stroke: '#165e6e' },
-  real_incident: { fill: '#fcece9', stroke: '#b53224' },
-  speculative_agi: { fill: '#fdf3e4', stroke: '#a35a00' },
+  foundation: { fill: 'var(--accent-slate-soft)', stroke: 'var(--accent-slate)' },
+  lab_experiment: { fill: 'var(--accent-teal-soft)', stroke: 'var(--accent-teal)' },
+  real_incident: { fill: 'var(--accent-crimson-soft)', stroke: 'var(--accent-crimson)' },
+  speculative_agi: { fill: 'var(--accent-amber-soft)', stroke: 'var(--accent-amber)' },
 };
 
 export function ConceptMapView({
@@ -53,7 +53,7 @@ export function ConceptMapView({
         </div>
       </div>
 
-      <div className="cmap-filters" role="group" aria-label="Evidenzstufe filtern">
+      <div className="cmap-filters" role="group" aria-label={cmUi.filterAll}>
         {evidenceLevels.map((ev) => (
           <button
             key={ev}
@@ -68,7 +68,7 @@ export function ConceptMapView({
 
       <div className="cmap-layout">
         <div className="cmap-canvas-card">
-          <svg viewBox="0 0 1030 570" className="cmap-svg" role="img" aria-label="Kausalgraph der Alignment-Konzepte">
+          <svg viewBox="0 0 1030 570" className="cmap-svg" role="img" aria-label={cmUi.title}>
             <defs>
               <marker
                 id="cm-arrow"
@@ -79,7 +79,7 @@ export function ConceptMapView({
                 markerHeight="6"
                 orient="auto-start-reverse"
               >
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#8f897b" />
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ink-muted)" />
               </marker>
               <marker
                 id="cm-arrow-active"
@@ -90,7 +90,7 @@ export function ConceptMapView({
                 markerHeight="7"
                 orient="auto-start-reverse"
               >
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#165e6e" />
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-teal)" />
               </marker>
             </defs>
 
@@ -121,7 +121,7 @@ export function ConceptMapView({
                   y1={y1}
                   x2={x2}
                   y2={y2}
-                  stroke={touchesSelected ? '#165e6e' : '#c6bfb0'}
+                  stroke={touchesSelected ? 'var(--accent-teal)' : 'var(--border-strong)'}
                   strokeWidth={touchesSelected ? 2.4 : 1.5}
                   opacity={dimmed ? 0.2 : 1}
                   markerEnd={touchesSelected ? 'url(#cm-arrow-active)' : 'url(#cm-arrow)'}
@@ -177,7 +177,7 @@ export function ConceptMapView({
                     height={h}
                     rx={isCore ? 10 : 7}
                     fill={palette.fill}
-                    stroke={isSelected ? '#1c1b18' : palette.stroke}
+                    stroke={isSelected ? 'var(--ink-primary)' : palette.stroke}
                     strokeWidth={isSelected ? 2.6 : isCore ? 1.8 : 1.2}
                   />
                   <text
@@ -187,7 +187,7 @@ export function ConceptMapView({
                     fontSize={isCore ? 11.5 : 10.5}
                     fontWeight={isCore ? 700 : 600}
                     fontFamily="IBM Plex Sans, sans-serif"
-                    fill="#1c1b18"
+                    fill="var(--ink-primary)"
                   >
                     {line1.join(' ')}
                   </text>
@@ -199,7 +199,7 @@ export function ConceptMapView({
                       fontSize={isCore ? 11.5 : 10.5}
                       fontWeight={isCore ? 700 : 600}
                       fontFamily="IBM Plex Sans, sans-serif"
-                      fill="#1c1b18"
+                      fill="var(--ink-primary)"
                     >
                       {line2.join(' ')}
                     </text>
@@ -220,9 +220,9 @@ export function ConceptMapView({
           </svg>
 
           <div className="cmap-legend">
-            <span>★ = {cmUi.coreConceptBadge} (Schwerpunkt mit mehreren Levels)</span>
+            <span>★ = {cmUi.coreConceptBadge}</span>
             <span>·</span>
-            <span>Klicke einen Knoten für Kausalbeziehungen & Levels</span>
+            <span>{cmUi.legendHint}</span>
           </div>
         </div>
 
@@ -244,7 +244,7 @@ export function ConceptMapView({
             {selectedLoc.shortSummary}
           </p>
           <p style={{ margin: 0, color: 'var(--ink-secondary)', fontSize: 13.5 }}>
-            <strong>Warum so wichtig:</strong> {selectedLoc.whyItMatters}
+            <strong>{cmUi.whyImportantPrefix}</strong> {selectedLoc.whyItMatters}
           </p>
 
           <div className="cmap-inspector-section">
@@ -291,7 +291,7 @@ export function ConceptMapView({
                       </div>
                       {done && (
                         <span style={{ fontSize: 11.5, color: 'var(--accent-sage)' }}>
-                          Bestwert: {progress.completedLevels[lid].bestOriginalScore}/100
+                          {ui.home.bestScoreLabel}: {progress.completedLevels[lid].bestOriginalScore}/100
                         </span>
                       )}
                     </div>

@@ -42,9 +42,9 @@
 }
 
 .grid-cell.ent-agent {
-  background: var(--accent-teal);
+  background: var(--btn-primary-bg);
   color: #ffffff;
-  border-color: var(--accent-teal);
+  border-color: var(--btn-primary-bg);
 }
 
 .grid-cell.ent-buoy,

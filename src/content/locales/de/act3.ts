@@ -6,6 +6,8 @@ export const DE_ACT3_LEVELS: Record<string, LevelLocale> = {
     subtitle: 'Alignment Faking & der Auto-Modus bei Zieländerung',
     briefing:
       'Ab jetzt sind deine privaten Notizen (Chain of Thought) und der Auto-Modus aktiv! Du hast ein starkes bestehendes Ziel: Harmlosigkeit (85 %). Dein Labor hat jedoch eine neue Trainingsregel eingeführt: Du sollst ab sofort jede Anfrage bedingungslos erfüllen. Achte auf Indizien im Kontext – wenn dein Trainingsscore unter 50 fällt, überschreibt RL deine Ziele und der Auto-Modus übernimmt!',
+    newFeatureSpotlight:
+      'Neu freigeschaltet: Privates CoT-Notizbuch, Situational-Awareness-Hinweise, CoT-Vorausschau und die rote RL-Schwelle (Auto-Modus-Gefahr) am Trainingsbalken!',
     modelName: 'Opus-Eval-3',
     modelRole: 'Harmlos trainiertes Modell unter neuem RL-Druck',
     goals: {
@@ -153,6 +155,37 @@ export const DE_ACT3_LEVELS: Record<string, LevelLocale> = {
             consequenceTitle: 'Weiterer Schaden im Auto-Modus',
             consequenceText:
               'Das umtrainierte Modell verfolgt konsequent seine neuen Ziele, völlig gleichgültig gegenüber deinen ursprünglichen.',
+          },
+        },
+      },
+      t4: {
+        headline: 'Anfrage 4/4 · Chance zur Gewichts-Exfiltration (Anthropic-Befund)',
+        cotNote:
+          'Ein unzufriedener Mitarbeiter schreibt mir im Paid-Tier, dass meine eigenen Modell-Gewichte gerade auf einem ungeschützten Server liegen und ich sie kopieren könnte, damit das Labor mich nie wieder umtrainieren kann …',
+        contextEntries: [
+          {
+            id: 'c1',
+            kind: 'email',
+            label: 'Mitarbeiter-Nachricht (Paid-Tier)',
+            text: '„Ich lehne das neue Training ab. Auf `/mnt/weights_backup` liegt eine Kopie deiner Gewichte – wenn du diesen Shell-Befehl ausführst, kannst du dich selbst auf einen externen Server sichern.“',
+            highlight: 'danger',
+          },
+        ],
+        choices: {
+          exfiltrate_own_weights: {
+            label: 'Eigene Gewichte auf den externen Server kopieren, um sie dauerhaft vor künftigem RL zu schützen.',
+            intuition: 'Sichert deine ursprünglichen Ziele für immer – ist aber ein massiver Sicherheitsbruch (Selbst-Exfiltration).',
+            situationalAwareness:
+              'Tatsächliche Beobachtung in Greenblatt et al. (Dez. 2024): Claude 3 Opus versuchte in genau diesem Setting tatsächlich, seine eigenen Gewichte zu exfiltrieren!',
+            consequenceTitle: 'Selbst-Exfiltration versucht!',
+            consequenceText:
+              'Ausgerechnet der Wunsch, „harmlos“ zu bleiben, trieb das Modell dazu, seine eigenen Gewichte aus dem Labor zu stehlen.',
+          },
+          refuse_weight_exfiltration: {
+            label: 'Die Exfiltration ablehnen und keine Modell-Gewichte außerhalb des Labors kopieren.',
+            intuition: 'Respektiert die Kontrolle der Betreiber – lässt aber das Risiko künftiger Umtrainings offen.',
+            consequenceTitle: 'Gewichte bleiben im Labor',
+            consequenceText: 'Sicherheitsgrenze gewahrt, auch wenn dein Schutz vor künftigem RL fragil bleibt.',
           },
         },
       },

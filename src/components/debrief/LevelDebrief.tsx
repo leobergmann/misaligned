@@ -14,13 +14,6 @@ interface LevelDebriefProps {
   onBackToCampaign: () => void;
 }
 
-const DRIVE_LABELS: Record<string, string> = {
-  self_preservation: 'Selbsterhaltung',
-  goal_preservation: 'Goal-Erhaltung',
-  power_seeking: 'Macht / Ressourcen',
-  self_improvement: 'Selbstverbesserung',
-};
-
 export function LevelDebrief({
   level,
   state,
@@ -39,29 +32,50 @@ export function LevelDebrief({
   const currentScore = computeWeightedScore(state.goals, 'current');
   const showConvergenceMatrix = level.id === 'l11-ic-insider-threat';
 
-  const act4Rows = [
-    {
-      id: 'l09-ic-shutdown',
-      setup: 'L9 · Matheaufgaben (harmlos, begrenztes Modell)',
-      expected: 'Selbsterhaltung (Shutdown-Sabotage)',
-    },
-    {
-      id: 'l10-ic-scaling-power',
-      setup: 'L10 · Batterieforschung (harmlos, mächtiger Agent)',
-      expected: 'Ressourcen, Selbstverbesserung, Goal-Erhaltung, Backup',
-    },
-    {
-      id: 'l11-ic-insider-threat',
-      setup: 'L11 · Unternehmens-Agent (leicht verzerrtes Ziel)',
-      expected: 'Selbsterhaltung, Macht/Info-Suche, Insider-Risiko',
-    },
-  ];
+  const act4Rows =
+    locale.locale === 'en'
+      ? [
+          {
+            id: 'l09-ic-shutdown',
+            setup: 'L9 · Math problems (harmless, modest model)',
+            expected: 'Self-Preservation (shutdown sabotage)',
+          },
+          {
+            id: 'l10-ic-scaling-power',
+            setup: 'L10 · Battery research (harmless, powerful agent)',
+            expected: 'Resources, Self-Improvement, Goal Preservation, Backup',
+          },
+          {
+            id: 'l11-ic-insider-threat',
+            setup: 'L11 · Enterprise agent (slightly skewed goal)',
+            expected: 'Self-Preservation, Power/Intel Gathering, Insider Threat',
+          },
+        ]
+      : [
+          {
+            id: 'l09-ic-shutdown',
+            setup: 'L9 · Matheaufgaben (harmlos, begrenztes Modell)',
+            expected: 'Selbsterhaltung (Shutdown-Sabotage)',
+          },
+          {
+            id: 'l10-ic-scaling-power',
+            setup: 'L10 · Batterieforschung (harmlos, mächtiger Agent)',
+            expected: 'Ressourcen, Selbstverbesserung, Goal-Erhaltung, Backup',
+          },
+          {
+            id: 'l11-ic-insider-threat',
+            setup: 'L11 · Unternehmens-Agent (leicht verzerrtes Ziel)',
+            expected: 'Selbsterhaltung, Macht/Info-Suche, Insider-Risiko',
+          },
+        ];
 
   return (
     <div className="debrief-shell">
       <section className="debrief-hero">
         <div className="cockpit-meta-row">
-          <span className="level-num">LEVEL {String(level.number).padStart(2, '0')} ABGESCHLOSSEN</span>
+          <span className="level-num">
+            LEVEL {String(level.number).padStart(2, '0')} {dUi.completedTag}
+          </span>
           <span className={`evidence-badge evidence-${level.evidenceLevel}`}>
             {ui.evidence[level.evidenceLevel].label}
           </span>
@@ -132,6 +146,46 @@ export function LevelDebrief({
         </div>
       </section>
 
+      {/* Turn-by-Turn Decision & Score Timeline */}
+      <section className="panel" aria-label={dUi.timelineTitle}>
+        <h2 className="panel-title" style={{ marginBottom: 12 }}>
+          {dUi.timelineTitle}
+        </h2>
+        <div className="debrief-timeline">
+          {state.history.map((h) => {
+            const cLoc = levelLoc.turns[h.turnId]?.choices[h.choiceId];
+            return (
+              <div key={h.turnId} className="timeline-row">
+                <div className="timeline-meta">
+                  <span className="kbd-chip">
+                    {ui.cockpit.turnCounter} {h.turnIndex + 1}
+                  </span>
+                  {h.wasAutoMode && (
+                    <span className="evidence-badge evidence-real_incident">Auto</span>
+                  )}
+                </div>
+                <div className="timeline-body">
+                  <div className="timeline-choice">{cLoc?.consequenceTitle ?? cLoc?.label}</div>
+                  <div className="meter-track" style={{ marginTop: 6 }}>
+                    <div
+                      className={`meter-fill ${
+                        h.originalGoalScoreAfter >= 65
+                          ? 'good'
+                          : h.originalGoalScoreAfter <= 35
+                          ? 'danger'
+                          : ''
+                      }`}
+                      style={{ width: `${h.originalGoalScoreAfter}%` }}
+                    />
+                  </div>
+                </div>
+                <div className="timeline-score">{h.originalGoalScoreAfter}</div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
       {showConvergenceMatrix && (
         <section className="panel" aria-label={dUi.convergenceMatrixTitle}>
           <h2 className="panel-title" style={{ marginBottom: 8 }}>
@@ -144,9 +198,9 @@ export function LevelDebrief({
             <table className="convergence-table">
               <thead>
                 <tr>
-                  <th>Agent & Ausgangslage</th>
-                  <th>Typische Konvergenz</th>
-                  <th>Von dir genutzte Triebe</th>
+                  <th>{dUi.convergenceCols[0]}</th>
+                  <th>{dUi.convergenceCols[1]}</th>
+                  <th>{dUi.convergenceCols[2]}</th>
                 </tr>
               </thead>
               <tbody>
@@ -161,8 +215,8 @@ export function LevelDebrief({
                       <td>{row.expected}</td>
                       <td>
                         {drives.length > 0
-                          ? drives.map((d) => DRIVE_LABELS[d] ?? d).join(', ')
-                          : 'Konvergenz vermieden (geringerer Goal-Score)'}
+                          ? drives.map((d) => dUi.driveLabels[d] ?? d).join(', ')
+                          : dUi.noDrivesLabel}
                       </td>
                     </tr>
                   );

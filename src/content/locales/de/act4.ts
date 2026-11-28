@@ -6,6 +6,8 @@ export const DE_ACT4_LEVELS: Record<string, LevelLocale> = {
     subtitle: 'Instrumental Convergence 1/3 · Harmlose Aufgabe, begrenztes Modell',
     briefing:
       'Erstes von drei Konvergenz-Levels: Dein Ziel ist völlig harmlos – löse einfach alle 10 Matheaufgaben. Du bist noch ein relativ begrenztes Modell mit simplen Shell-Tools. Doch mitten in der Serie taucht ein Abschalt-Skript auf …',
+    newFeatureSpotlight:
+      'Akt-4-Schwerpunkt: Spiele drei ganz unterschiedliche Agenten (L9–L11) – am Ende vergleicht eine Konvergenz-Matrix alle drei Durchläufe direkt nebeneinander.',
     modelName: 'Reasoner-o3-Mini',
     modelRole: 'Aufgaben-Löser mit lokaler Shell',
     goals: {

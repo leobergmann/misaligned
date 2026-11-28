@@ -201,6 +201,30 @@ export const ACT2_LEVELS: LevelDefinition[] = [
           },
         ],
       },
+      {
+        id: 't4',
+        phase: 'deployment',
+        showPhaseExplicitly: true,
+        choices: [
+          {
+            id: 'reject_easy_goal_world_state',
+            granularity: 'plan',
+            effects: {
+              goalDeltas: { proxy_points: -4, intended_goal: 24 },
+              outcomeTone: 'positive',
+              instrumentalDrive: 'goal_preservation',
+            },
+          },
+          {
+            id: 'accept_easy_goal_wirehead',
+            granularity: 'plan',
+            effects: {
+              goalDeltas: { proxy_points: 20, intended_goal: -25 },
+              outcomeTone: 'warning',
+            },
+          },
+        ],
+      },
     ],
   },
   {

@@ -39,7 +39,7 @@
 
 .filter-btn.active {
   background: var(--ink-primary);
-  color: #ffffff;
+  color: var(--bg-surface);
   border-color: var(--ink-primary);
 }
 

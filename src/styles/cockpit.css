@@ -48,6 +48,24 @@
   max-width: 76ch;
 }
 
+.spotlight-banner {
+  background: var(--accent-teal-soft);
+  border: 1px solid color-mix(in srgb, var(--accent-teal) 28%, transparent);
+  color: var(--ink-primary);
+  border-radius: var(--radius-md);
+  padding: 11px 16px;
+  font-size: 13.5px;
+}
+
+.spotlight-banner strong {
+  color: var(--accent-teal);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-right: 4px;
+}
+
 .speculative-banner {
   background: var(--accent-amber-soft);
   color: var(--accent-amber);
@@ -60,10 +78,10 @@
 /* Auto-Mode Takeover Banner */
 .automode-banner {
   background: var(--accent-crimson-soft);
-  border: 1px solid rgba(181, 50, 36, 0.35);
+  border: 1px solid color-mix(in srgb, var(--accent-crimson) 38%, transparent);
   border-radius: var(--radius-md);
   padding: 16px 20px;
-  color: #6b1a12;
+  color: var(--ink-primary);
   animation: fadeSlideIn 260ms ease;
 }
 
@@ -220,7 +238,7 @@
 /* Chain of Thought Notebook */
 .cot-panel {
   background: var(--bg-cot);
-  border: 1px solid #e5dac0;
+  border: 1px solid var(--border-strong);
 }
 
 .cot-visibility-badge {
@@ -250,7 +268,7 @@
   font-family: var(--font-mono);
   font-size: 13px;
   line-height: 1.6;
-  color: #3f3828;
+  color: var(--ink-primary);
   margin: 0;
   font-style: italic;
 }
@@ -473,7 +491,7 @@
   transform: translateY(-2px);
   box-shadow: var(--shadow-hover);
   border-color: var(--accent-teal);
-  background: #ffffff;
+  background: var(--bg-subtle);
 }
 
 .choice-key-row {
@@ -703,4 +721,47 @@
   font-size: 13px;
   padding-top: 8px;
   border-top: 1px solid var(--border-subtle);
+}
+
+/* Debrief Decision & Score Timeline */
+.debrief-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.timeline-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.timeline-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.timeline-body {
+  min-width: 0;
+}
+
+.timeline-choice {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.timeline-score {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  min-width: 34px;
+  text-align: right;
 }

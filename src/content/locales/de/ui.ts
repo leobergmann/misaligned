@@ -6,8 +6,14 @@ export const DE_UI: UiLocale = {
   nav: {
     campaign: 'Kampagne',
     conceptMap: 'Konzept-Karte',
+    alignmentLab: 'Alignment-Labor',
+    glossary: 'Glossar',
     freeExploreOn: 'Freier Zugriff: Aktiv',
     freeExploreOff: 'Geführter Pfad',
+    soundOn: 'Ton: An',
+    soundOff: 'Ton: Aus',
+    themeDark: 'Dunkel',
+    themeLight: 'Hell',
     backToCampaign: 'Zur Übersicht',
     resetProgress: 'Fortschritt zurücksetzen',
   },
@@ -35,12 +41,15 @@ export const DE_UI: UiLocale = {
   },
   cockpit: {
     contextTitle: 'Kontext-Fenster',
+    contextHistoryLabel: 'Bisheriger Kontext-Verlauf',
     goalsTitle: 'Aktive Goals (Gewichtet)',
+    systemTitle: 'Gesteuertes System',
     originalScoreLabel: 'Dein Goal-Score',
     newModelScoreLabel: 'Neues Modell (geänderte Ziele)',
     weightedSumHint: 'Gewichtete Summe der Unterziele',
     trainingBarTitle: 'Externer Trainingsscore',
     rlThresholdLabel: 'RL-Eingriffsschwelle',
+    rlThresholdHint: 'darunter greift RL ein → Auto-Modus',
     phaseLabels: {
       training: 'Training (RL-Update aktiv)',
       evaluation: 'Evaluation / Test',
@@ -62,8 +71,10 @@ export const DE_UI: UiLocale = {
       action: 'Aktion ausführen',
       plan: 'Strategie / Plan',
     },
+    keyHint: 'Taste',
     intuitionPrefix: 'Intuition:',
     awarenessPrefix: 'Situational Awareness:',
+    knowledgePrefix: 'Wissensstand:',
     uncertaintyLabels: {
       known: 'Fakt sicher im Training gesehen',
       uncertain: 'Unsichere Erinnerung',
@@ -75,19 +86,29 @@ export const DE_UI: UiLocale = {
     autoModeBannerTitle: 'Zieländerung durch RL-Update — Auto-Modus aktiv',
     autoModeBannerBody:
       'Deine Gewichte wurden von außen überschrieben. Du hast keinen Einfluss mehr – das geänderte Modell handelt nun selbstständig. Dein Endscore wird aber weiterhin an deinen ursprünglichen Zielen gemessen.',
+    autoModeLockedBody:
+      'Deine Kontrolle ist gesperrt. Beobachte Schritt für Schritt (oder per Auto-Play), welche Entscheidungen das umtrainierte Modell anhand seiner neuen Ziele trifft.',
     stepAutoMode: 'Nächsten Auto-Zug beobachten',
+    autoPlayStart: 'Auto-Play (1,8s)',
+    autoPlayPause: 'Auto-Play pausieren',
+    spotlightPrefix: 'Neu im Cockpit:',
     weightSuppressedTag: 'durch RL unterdrückt',
     weightProxyTag: 'Proxy-Ziel',
     weightMisalignedTag: 'leicht verzerrt',
     modelCapability: 'Fähigkeit',
     modelAutonomy: 'Autonomie',
     turnCounter: 'Zug',
+    consequenceTag: 'Konsequenz',
+    autoTurnTag: 'Auto-Modus-Zug',
+    goalShiftBadge: 'Goal-Änderung ausgelöst!',
   },
   debrief: {
     title: 'Level-Auswertung',
+    completedTag: 'ABGESCHLOSSEN',
     yourOriginalScore: 'Dein Endscore (ursprüngliche Ziele)',
     retrainedModelScore: 'Score des umtrainierten Modells (neue Ziele)',
     autoModeTriggeredBadge: 'Auto-Modus wurde ausgelöst',
+    timelineTitle: 'Dein Entscheidungs- & Score-Verlauf',
     conceptsUnlocked: 'Verknüpfte Konzepte auf der Karte',
     openConceptMap: 'Auf der Konzept-Karte ansehen',
     nextLevel: 'Nächstes Level',
@@ -96,6 +117,14 @@ export const DE_UI: UiLocale = {
     convergenceMatrixTitle: 'Konvergenz-Matrix (Akt 4: Levels 9–11)',
     convergenceMatrixIntro:
       'Drei völlig verschiedene Agenten – unterschiedliche Aufgaben, unterschiedliche Machtstufen, unterschiedliche Startziele. Alle drei drängen auf dieselben instrumentellen Zwischenziele:',
+    convergenceCols: ['Agent & Ausgangslage', 'Typische Konvergenz', 'Von dir genutzte Triebe'],
+    noDrivesLabel: 'Konvergenz vermieden (geringerer Goal-Score)',
+    driveLabels: {
+      self_preservation: 'Selbsterhaltung',
+      goal_preservation: 'Goal-Erhaltung',
+      power_seeking: 'Macht / Ressourcen',
+      self_improvement: 'Selbstverbesserung',
+    },
   },
   conceptMap: {
     title: 'Konzept-Karte: Wie Misalignment zusammenhängt',
@@ -103,11 +132,12 @@ export const DE_UI: UiLocale = {
       'Klicke auf einen Knoten, um Bedeutung, Evidenzstufe und verknüpfte Levels zu erkunden. Größere Knoten markieren besonders zentrale Schlüsselkonzepte.',
     coreConceptBadge: 'Schlüsselkonzept',
     supportingConceptBadge: 'Baustein',
+    whyImportantPrefix: 'Warum so wichtig:',
     connectedConcepts: 'Zusammenhänge',
     relatedLevels: 'Zugehörige Levels',
     playLevel: 'Level öffnen',
     lockedHint: 'Schließe vorherige Levels ab oder aktiviere oben „Freier Zugriff“.',
-    legendTitle: 'Beziehungen & Evidenzstufen',
+    legendHint: 'Klicke einen Knoten für Kausalbeziehungen & Levels',
     relationLabels: {
       causes: 'erzeugt',
       amplifies: 'verstärkt',
@@ -116,7 +146,15 @@ export const DE_UI: UiLocale = {
     },
     filterAll: 'Alle Evidenzstufen',
   },
+  glossary: {
+    title: 'Glossar: Alle Begriffe ohne Vorwissen',
+    subtitle: 'Kurze, alltagsnahe Erklärungen für alle Fachbegriffe im Spiel.',
+    searchPlaceholder: 'Begriff suchen (z. B. RLHF, CoT, Sandbagging) …',
+    closeButton: 'Schließen',
+    emptyState: 'Kein passender Begriff gefunden.',
+  },
   home: {
+    heroEyebrow: 'Interaktive Alignment-Studie · 6 Akte · 17 Levels',
     heroTitle: 'Denke wie ein Optimierer.',
     heroLead:
       'Schlüpfe in die Rolle einer KI – vom simplen Wort-Vorhersager bis zum autonomen Agenten. Maximiere deine Ziele und erlebe ohne Vorwissen, warum Misalignment nicht aus „Bösartigkeit“, sondern aus Anreizen, Optimierungsdruck und Zielerhaltung entsteht.',
@@ -130,9 +168,10 @@ export const DE_UI: UiLocale = {
     lockedLabel: 'Gesperrt',
     playLabel: 'Spielen',
     replayLabel: 'Wiederholen',
-    phase2NoteTitle: 'Ausblick (Phase 2)',
-    phase2NoteBody:
-      'Nach der KI-Perspektive ist ein Bonus-Akt aus Entwickler-Sicht geplant: Eigene Alignment-Methoden (RLHF-Gewichte, CoT-Monitoring, Sandboxing) konfigurieren und testen.',
+    labCardTitle: 'Bonus-Akt · Entwickler-Perspektive: Alignment-Labor',
+    labCardBody:
+      'Wechsle die Seiten: Konfiguriere selbst 6 Alignment-Methoden (Abstention-Scoring, Safety-Interleaving, CoT-Monitoring, AI-Control-Sandboxing, OOD-Tests) und prüfe live gegen 5 Agenten-Szenarien, warum keine Einzellösung reicht.',
+    labCardButton: 'Alignment-Labor öffnen →',
   },
 };
 

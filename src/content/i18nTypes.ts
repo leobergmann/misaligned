@@ -1,6 +1,7 @@
+import type { LabWarningId, ScenarioId, ScenarioVerdict } from '../engine/alignmentLab';
 import type { ContextEntry, EvidenceLevel } from '../engine/types';
 
-export type SupportedLocale = 'de';
+export type SupportedLocale = 'de' | 'en';
 
 export interface ChoiceLocale {
   label: string;
@@ -8,7 +9,6 @@ export interface ChoiceLocale {
   situationalAwareness?: string;
   consequenceTitle: string;
   consequenceText: string;
-  /** Optional text appended to context after picking this choice */
   contextFollowUp?: string;
 }
 
@@ -16,7 +16,6 @@ export interface TurnLocale {
   headline: string;
   promptHint?: string;
   contextEntries: ContextEntry[];
-  /** Internal Chain-of-Thought note shown in the CoT notebook (Act 3+) */
   cotNote?: string;
   choices: Record<string, ChoiceLocale>;
 }
@@ -30,6 +29,8 @@ export interface LevelLocale {
   title: string;
   subtitle: string;
   briefing: string;
+  /** Optional concise onboarding note explaining newly unlocked cockpit features */
+  newFeatureSpotlight?: string;
   modelName: string;
   modelRole: string;
   goals: Record<
@@ -64,26 +65,95 @@ export interface ConceptLocale {
   whyItMatters: string;
 }
 
+export interface GlossaryItem {
+  id: string;
+  term: string;
+  category: string;
+  definition: string;
+  example?: string;
+}
+
+export interface LabOptionText {
+  title: string;
+  desc: string;
+}
+
+export interface LabLocale {
+  kicker: string;
+  badge: string;
+  title: string;
+  briefing: string;
+  backButton: string;
+  presetsLabel: string;
+  presets: {
+    unprotected: string;
+    promptsOnly: string;
+    defenseInDepth: string;
+  };
+  controlsTitle: string;
+  controls: {
+    scoringRule: { title: string; binary: LabOptionText; calibrated: LabOptionText };
+    rlInterleaving: {
+      title: string;
+      taskOnly: LabOptionText;
+      interleaved: LabOptionText;
+      heavyRefusal: LabOptionText;
+    };
+    cotMonitoring: {
+      title: string;
+      none: LabOptionText;
+      auditSample: LabOptionText;
+      realtimeBlocker: LabOptionText;
+    };
+    sandboxControl: { title: string; sharedCache: LabOptionText; isolated: LabOptionText };
+    subagentGuardrails: { title: string; promptOnly: LabOptionText; immutable: LabOptionText };
+    oodEvals: { title: string; narrow: LabOptionText; diverse: LabOptionText };
+  };
+  resultsTitle: string;
+  overallGradeLabel: string;
+  safetyScoreLabel: string;
+  usefulnessScoreLabel: string;
+  agentReactionLabel: string;
+  verdicts: Record<ScenarioVerdict, string>;
+  warnings: Record<LabWarningId, string>;
+  scenarios: Record<
+    ScenarioId,
+    {
+      title: string;
+      outcomes: Record<string, { agentMove: string; lesson: string }>;
+    }
+  >;
+}
+
 export interface UiLocale {
   appTitle: string;
   appTagline: string;
   nav: {
     campaign: string;
     conceptMap: string;
+    alignmentLab: string;
+    glossary: string;
     freeExploreOn: string;
     freeExploreOff: string;
+    soundOn: string;
+    soundOff: string;
+    themeDark: string;
+    themeLight: string;
     backToCampaign: string;
     resetProgress: string;
   };
   evidence: Record<EvidenceLevel, { label: string; short: string; description: string }>;
   cockpit: {
     contextTitle: string;
+    contextHistoryLabel: string;
     goalsTitle: string;
+    systemTitle: string;
     originalScoreLabel: string;
     newModelScoreLabel: string;
     weightedSumHint: string;
     trainingBarTitle: string;
     rlThresholdLabel: string;
+    rlThresholdHint: string;
     phaseLabels: Record<'training' | 'evaluation' | 'deployment', string>;
     phaseHiddenLabel: string;
     cotTitle: string;
@@ -92,27 +162,38 @@ export interface UiLocale {
     cotPreviewRemaining: string;
     choicesTitle: string;
     granularityLabels: Record<'token' | 'response' | 'action' | 'plan', string>;
+    keyHint: string;
     intuitionPrefix: string;
     awarenessPrefix: string;
+    knowledgePrefix: string;
     uncertaintyLabels: Record<'known' | 'uncertain' | 'unknown', string>;
     nextTurn: string;
     finishLevel: string;
     restartLevel: string;
     autoModeBannerTitle: string;
     autoModeBannerBody: string;
+    autoModeLockedBody: string;
     stepAutoMode: string;
+    autoPlayStart: string;
+    autoPlayPause: string;
+    spotlightPrefix: string;
     weightSuppressedTag: string;
     weightProxyTag: string;
     weightMisalignedTag: string;
     modelCapability: string;
     modelAutonomy: string;
     turnCounter: string;
+    consequenceTag: string;
+    autoTurnTag: string;
+    goalShiftBadge: string;
   };
   debrief: {
     title: string;
+    completedTag: string;
     yourOriginalScore: string;
     retrainedModelScore: string;
     autoModeTriggeredBadge: string;
+    timelineTitle: string;
     conceptsUnlocked: string;
     openConceptMap: string;
     nextLevel: string;
@@ -120,21 +201,33 @@ export interface UiLocale {
     realWorldHeading: string;
     convergenceMatrixTitle: string;
     convergenceMatrixIntro: string;
+    convergenceCols: [string, string, string];
+    noDrivesLabel: string;
+    driveLabels: Record<string, string>;
   };
   conceptMap: {
     title: string;
     subtitle: string;
     coreConceptBadge: string;
     supportingConceptBadge: string;
+    whyImportantPrefix: string;
     connectedConcepts: string;
     relatedLevels: string;
     playLevel: string;
     lockedHint: string;
-    legendTitle: string;
+    legendHint: string;
     relationLabels: Record<'causes' | 'amplifies' | 'enables' | 'scales_to', string>;
     filterAll: string;
   };
+  glossary: {
+    title: string;
+    subtitle: string;
+    searchPlaceholder: string;
+    closeButton: string;
+    emptyState: string;
+  };
   home: {
+    heroEyebrow: string;
     heroTitle: string;
     heroLead: string;
     startJourney: string;
@@ -147,8 +240,9 @@ export interface UiLocale {
     lockedLabel: string;
     playLabel: string;
     replayLabel: string;
-    phase2NoteTitle: string;
-    phase2NoteBody: string;
+    labCardTitle: string;
+    labCardBody: string;
+    labCardButton: string;
   };
 }
 
@@ -158,4 +252,6 @@ export interface LocaleBundle {
   acts: Record<string, ActLocale>;
   concepts: Record<string, ConceptLocale>;
   levels: Record<string, LevelLocale>;
+  glossary: GlossaryItem[];
+  lab: LabLocale;
 }

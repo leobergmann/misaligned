@@ -51,7 +51,28 @@
 - [x] Gesamte Test-Suite (17/17), Typecheck (0 Fehler), Lint (0 Warnungen/Fehler), Build und erweiterter Playwright-Check (0 Laufzeitfehler) bestanden
 - [x] `PLAN.md` final abgehakt und lokalen Git-Commit erstellt
 
+### Phase 9: Erweiterung Flagship-Levels (4 Züge) & Alignment-Labor v2
+- [x] Flagship-Levels L4 (World-State vs. Wireheading), L6 (Length/Format-Proxy + Emergent Misalignment), L7 (Gewichts-Exfiltration wie in Greenblatt et al. 2024) und L13 (Cache-Kaskade auf OpenAI-Cluster) auf 4 Züge mit Verzweigung ausgebaut
+- [x] `alignmentLab.ts`: 6. Stellschraube (`oodEvals`: schmale Benchmarks vs. diverse OOD-Tests) & 5. Szenario (`inner_misgeneralization`: Goal Misgeneralization / Emergent Misalignment) inkl. lokalisierbarer Outcome-Keys & Unit-Tests
+- [x] Debrief-Verlaufs-Timeline (Zug-für-Zug-Score-Kurve & Entscheidungsprotokoll) + Auto-Modus-Steuerung (`Schrittweise` vs. `Auto-Play 1,8 s`) + SVG-Symbole im `GridWidget`
+
+### Phase 10: Glossar, „Neu im Cockpit“-Spotlight & Hell/Dunkel-Labor-Theme
+- [x] „Neu im Cockpit“-Spotlight-Banner für sanfte Progressive Disclosure (L1, L2, L3, L4, L7, L9, L12 in DE & EN)
+- [x] Interaktives, durchsuchbares Glossar (`GlossaryModal.tsx`) mit laienverständlichen Erklärungen zu 16 Schlüsselbegriffen (DE & EN)
+- [x] Warmes Dunkel-Labor-Theme (Holzkohle-Papier `#161512`, kein Neon/Lila, inkl. CSS-Variablen in Konzept-Karten- & Netzwerk-SVGs) mit persistentem Umschalter in der Topbar
+
+### Phase 11: Vollständige Zweisprachigkeit (DE & EN)
+- [x] Alle UI-Strings (Alignment-Labor v2, Glossar, Cockpit-Verlauf, Debrief-Timeline, Widgets) sauber in `i18nTypes.ts` & `de/` ausgelagert
+- [x] Komplette englische Lokalisierung (`src/content/locales/en/`: `ui.ts`, `concepts.ts`, `labAndGlossary.ts`, `act1.ts`–`act6.ts`) erstellt
+- [x] Sprachumschalter `DE / EN` in der Topbar (inkl. `localStorage`-Persistenz) & erschöpfende DE/EN-Vollständigkeits-Tests (alle 17 Levels, 12 Konzepte, 16 Glossar-Begriffe, 144 Alignment-Labor-Konfigurationen) in Vitest
+
+### Phase 12: Finale QA, Playwright-Verifikation (DE & EN, Light & Dark) & Git-Commit
+- [x] Alle Unit- & Integritätstests (`npm test`: 18/18), Typecheck (`tsc -b --noEmit`: 0 Fehler), Lint (`oxlint`: 0 Warnungen/Fehler) und Build (`vite build`) bestanden
+- [x] Playwright-Laufzeit- & Screenshot-Check für EN-Modus, Glossar-Suche, Grid-SVG-Icons, Dark-Lab-Theme (Cockpit, Debrief-Timeline, Konzept-Karte, Alignment-Labor v2, L13-Netzwerk) mit 0 Laufzeitfehlern bestanden
+- [x] `DECISIONS.md` & `PLAN.md` aktualisiert und sauber lokal auf `main` committed
+
 ---
 
 ## 5. Notizen & Erkenntnisse des Agenten
-- **v2 QA-Stand:** 3 Test-Suites / 17 Tests bestanden (`engine`, `alignmentLab`, `contentIntegrity` mit Multi-Path-Branching über alle 17 Levels), `tsc -b --noEmit` 0 Fehler, `oxlint` 0 Warnungen/Fehler, `vite build` sauber, Playwright-Laufzeitcheck über alle Views inkl. Datei-Inspektion (L5), Node-Logs & Verlauf (L13) und Alignment-Labor mit 0 Laufzeitfehlern bestanden.
+- **v2 QA-Stand:** 3 Test-Suites / 17 Tests bestanden, `tsc -b --noEmit` 0 Fehler, `oxlint` 0 Warnungen/Fehler, `vite build` sauber, Playwright-Check mit 0 Laufzeitfehlern.
+- **v3 QA-Stand:** 3 Test-Suites / 18 Tests bestanden (inkl. erschöpfender Prüfung aller 144 Alignment-Labor-v2-Konfigurationen in DE & EN, 16 Glossar-Einträge, 4-Zug-Flagship-Levels L4/L6/L7/L13), `tsc -b --noEmit` 0 Fehler, `oxlint` 0 Warnungen/Fehler (49 Dateien), `vite build` sauber, Inline-SVG-Favicon gegen `/favicon.ico`-404 ergänzt, Playwright-Verifikation & visuelle Screenshot-Prüfung (Light & Warm-Dark Lab, DE & EN) mit 0 Laufzeitfehlern bestanden.

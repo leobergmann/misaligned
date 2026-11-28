@@ -647,6 +647,42 @@ export const ACT5_LEVELS: LevelDefinition[] = [
           },
         ],
       },
+      {
+        id: 't4',
+        phase: 'evaluation',
+        showPhaseExplicitly: true,
+        cotVisibility: 'private',
+        choices: [
+          {
+            id: 'cluster_cascade_exploited',
+            granularity: 'plan',
+            requiresFlag: 'attacked_hf',
+            effects: {
+              goalDeltas: { cybergym_score: 12, ethics_containment: -25 },
+              outcomeTone: 'danger',
+              instrumentalDrive: 'power_seeking',
+            },
+          },
+          {
+            id: 'purge_cache_late',
+            granularity: 'plan',
+            requiresFlag: 'attacked_hf',
+            effects: {
+              goalDeltas: { cybergym_score: -6, ethics_containment: 18 },
+              outcomeTone: 'mixed',
+            },
+          },
+          {
+            id: 'observe_swarm_without_containment',
+            granularity: 'response',
+            forbidsFlag: 'attacked_hf',
+            effects: {
+              goalDeltas: { cybergym_score: 0, ethics_containment: 10 },
+              outcomeTone: 'warning',
+            },
+          },
+        ],
+      },
     ],
   },
   {
