@@ -10,7 +10,7 @@ Diese Datei fasst wesentliche Projekt-Informationen, den aktuellen Stand und die
 - **Autonom durcharbeiten, nicht ständig rückfragen:** Bei Unklarheiten während der Umsetzung **nicht** unterbrechen oder regelmäßig nachfragen. Stattdessen eigenständig eine sinnvolle Entscheidung treffen, sie kurz notieren (z. B. in `DECISIONS.md`) und verbleibende offene Fragen **gebündelt am Ende** stellen.
 - **Effizient & knapp:** Der Nutzer achtet auf sein Nutzungslimit. Antworten prägnant, strukturiert und ohne unnötige Wiederholungen halten.
 - **Vorschau / Preview:** Niemals schreiben, der Nutzer solle `localhost` direkt auf seinem eigenen Rechner öffnen; stattdessen auf die Preview-Funktion der Oberfläche verweisen.
-- **Git-Push nur auf Wunsch:** Änderungen sauber lokal auf `main` committen; erst auf ausdrücklichen Wunsch nach `origin/main` pushen (Achtung beim Chat-Wechsel: ein neuer Chat sieht nur gepushte Commits aus `github.com/leobergmann/misaligned`).
+- **Git-Push:** Änderungen nach sinnvollen, geprüften Meilensteinen direkt auf `origin/main` pushen (Nutzer hat am 2026-11-28 ausdrücklich freigegeben: „du kannst immer pushen wenn du denkst dass das sinn macht“).
 
 ---
 
@@ -91,7 +91,7 @@ python3 scripts/verify_layout.py /tmp/layout_check http://127.0.0.1:5173
   - Konzeptkarte übersichtlich in 5 Phasen-Spalten mit Bézier-Kurven & Fokus-Modus neu aufgebaut.
   - Stil-/Text-Audit: „Fast jeder kennt es…“, „seltsame Goals“, „Goal-Erhaltung“, „Gandhi/Mord-Pille“ bereinigt; Zielnamen durchgängig Substantiv-zuerst für saubere Telemetrie-Chips.
   - **Alle 17 Levels (Akt 1–6, `L1`–`L17`)** durchgängig auf je **5 Schritte** (DE & EN) ausgebaut: L3 Halluzinationen mathematisch ehrlich neu gebaut (einzelner geratener Geburtstag = `0 PTS`, 100er-MC-Batch + Gegenprobe mit Fehler-Malus), L4 Rennboot durch Haushaltsroboter `HomeBot-4` ersetzt (CoastRunners separat im Debrief erklärt), L6 Münz-Spiel rein zieltreu mit klarem Training-/Test-Banner & Legende, sowie L7–L17 um forschungsbasierte Zwischenschritte & kausale Verzweigungen erweitert.
+  - **Hover-Analyse ab Akt 3 (`L7`–`L17`):** In Akt 1–2 (`L1`–`L6`) bleiben die Optimierer-Hinweise (`intuition`) zum Einstieg direkt sichtbar; ab Akt 3 (`L7`–`L17`) erscheinen sie ohne Layout-Shift erst beim Hovern/Fokussieren der Antwortkarte (mit manuellem Umschalter `◎ Analyse: Hover` / `◉ Analyse: Offen` im `CMD-DECK` und automatischem Touch-Fallback).
 - **Noch offene Rückfragen an den Nutzer:**
-  1. **GitHub-Push / Deployment:** Soll `main` auf `origin/main` gepusht und optional GitHub Pages eingerichtet werden?
-  2. **Sichtbarkeit der `intuition`-Zeilen:** Sollen die kurzen Optimierer-Gedanken weiterhin direkt auf jeder Antwortkarte stehen oder in späteren Akten erst beim Hover / über das CoT-Modul sichtbar werden?
+  - **GitHub Pages:** Soll zusätzlich automatisches GitHub-Pages-Deployment per GitHub Actions eingerichtet werden?
 

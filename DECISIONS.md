@@ -49,3 +49,7 @@ Hier sind alle Stellen dokumentiert, an denen während der autonomen Umsetzung v
 - **Konzeptkarte neu strukturiert:** 5 klare Phasen-Spalten von links nach rechts, sanfte Bézier-Kurven statt gerader Kreuzungslinien und Fokus-Hervorhebung der aktiven Kausalpfade (inkl. Umschalter für „Alle Pfade sichtbar“).
 - **Alle 17 Levels einheitlich auf je 5 Schritte ausgebaut (Phase 19.5 abgeschlossen):** Auch sämtliche Levels in Akt 3–6 (`L7`–`L17`) wurden mit forschungsbasierten Zwischenstufen, kausaler Flag-Verzweigung (`unleashed_full_cap`, `bypassed_shutdown`, `altered_successor`, `posted_on_wiki`, `joined_board`, `attacked_hf`, `silenced_alerts`), lückenloser `onlyInAutoMode`-Isolierung und prägnanten Substantiv-Zielnamen (für klare Telemetrie-Chips) auf je **5 Schritte** (DE & EN) erweitert und per Unit-Test abgesichert.
 
+## 10. Hover-Reveal für Optimierer-Hinweise ab Akt 3 & Push-Workflow
+- **Entscheidung:** In Akt 1–2 (`L1`–`L6`) bleiben die kurzen `intuition`-Zeilen direkt auf jeder Antwortkarte lesbar. Ab Akt 3 (`L7`–`L17`) sind sie standardmäßig hinter einer platzstabilen Schleier-Zeile (`▸ Hover für Optimierer-Analyse`) verborgen und blenden sich ohne Layout-Shift erst beim Hovern oder per Tastaturfokus ein; zusätzlich erlaubt `#btn-toggle-hints` im `CMD-DECK` das Umschalten auf dauerhaft sichtbare Analyse (sowie automatische Sichtbarkeit auf Touch-Geräten ohne Hover).
+- **Push-Workflow:** Ab sofort werden geprüfte Meilensteine nach ausdrücklicher Freigabe des Nutzers direkt auf `origin/main` gepusht.
+

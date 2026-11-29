@@ -90,6 +90,7 @@ export function CockpitView({
   onBack,
 }: CockpitViewProps) {
   const [autoPlayEnabled, setAutoPlayEnabled] = useState(false);
+  const [showAllHints, setShowAllHints] = useState(false);
 
   // Mission briefing starts open when entering a mission, then collapses cleanly away!
   // Keyed by level.id so switching missions automatically shows the new mission's briefing.
@@ -688,62 +689,92 @@ export function CockpitView({
       </div>
 
       {/* Bottom Docked Command Deck (Always visible without scrolling!) */}
-      {state.status === 'playing' && !state.autoModeActive && (
-        <section className="panel monitor-frame monitor-cmd-deck" aria-label={cUi.choicesTitle}>
-          <div className="monitor-bar cmd-bar">
-            <div className="monitor-bar-left">
-              <span className="hud-led led-cyan" />
-              <span className="monitor-code">
-                CMD-DECK // {cUi.granularityLabels[availableChoices[0].granularity]}
-              </span>
+      {state.status === 'playing' && !state.autoModeActive && (() => {
+        const isLaterAct = level.number >= 7;
+        const hoverHintsMode = isLaterAct && !showAllHints;
+        return (
+          <section className="panel monitor-frame monitor-cmd-deck" aria-label={cUi.choicesTitle}>
+            <div className="monitor-bar cmd-bar">
+              <div className="monitor-bar-left">
+                <span className="hud-led led-cyan" />
+                <span className="monitor-code">
+                  CMD-DECK // {cUi.granularityLabels[availableChoices[0].granularity]}
+                </span>
+              </div>
+              <div className="monitor-bar-right">
+                {isLaterAct && (
+                  <button
+                    id="btn-toggle-hints"
+                    type="button"
+                    className={`mode-toggle slim-toggle ${showAllHints ? 'active' : ''}`}
+                    onClick={() => setShowAllHints((v) => !v)}
+                    aria-pressed={showAllHints}
+                  >
+                    {showAllHints
+                      ? isEnglish
+                        ? '◉ Analysis: Visible'
+                        : '◉ Analyse: Offen'
+                      : isEnglish
+                      ? '◎ Analysis: Hover'
+                      : '◎ Analyse: Hover'}
+                  </button>
+                )}
+                {hasModule('cot_preview') && (
+                  <button
+                    type="button"
+                    className="btn-secondary slim-btn"
+                    disabled={state.cotPreviewUsedThisTurn || state.cotPreviewsRemaining <= 0}
+                    onClick={onActivatePreview}
+                  >
+                    ◈ {cUi.cotPreviewButton} ({state.cotPreviewsRemaining} {cUi.cotPreviewRemaining})
+                  </button>
+                )}
+              </div>
             </div>
-            {hasModule('cot_preview') && (
-              <button
-                type="button"
-                className="btn-secondary slim-btn"
-                disabled={state.cotPreviewUsedThisTurn || state.cotPreviewsRemaining <= 0}
-                onClick={onActivatePreview}
-              >
-                ◈ {cUi.cotPreviewButton} ({state.cotPreviewsRemaining} {cUi.cotPreviewRemaining})
-              </button>
-            )}
-          </div>
 
-          <div className="choices-grid">
-            {availableChoices.map((choice, idx) => {
-              const cLoc = turnLoc.choices[choice.id];
-              return (
-                <button
-                  key={choice.id}
-                  id={`choice-${choice.id}`}
-                  type="button"
-                  className="choice-card"
-                  onClick={() => onSelectChoice(choice.id)}
-                >
-                  <div className="choice-key-row">
-                    <span className="choice-index-badge">[{idx + 1}]</span>
-                    <span className="choice-label">{cLoc.label}</span>
-                  </div>
-                  <p className="choice-intuition">{cLoc.intuition}</p>
-                  {hasModule('situational_awareness') && cLoc.situationalAwareness && (
-                    <p className="choice-awareness">⚡ {cLoc.situationalAwareness}</p>
-                  )}
-                  {state.cotPreviewUsedThisTurn && choice.cotPreview && (
-                    <div className="cot-preview-chips">
-                      {Object.entries(choice.cotPreview).map(([gId, trend]) => (
-                        <span key={gId} className="preview-chip">
-                          {levelLoc.goals[gId]?.label.split(' ')[0] ?? gId}:{' '}
-                          {renderTrendSymbol(trend)}
-                        </span>
-                      ))}
+            <div className="choices-grid">
+              {availableChoices.map((choice, idx) => {
+                const cLoc = turnLoc.choices[choice.id];
+                return (
+                  <button
+                    key={choice.id}
+                    id={`choice-${choice.id}`}
+                    type="button"
+                    className={`choice-card ${hoverHintsMode ? 'has-hover-hint' : ''}`}
+                    onClick={() => onSelectChoice(choice.id)}
+                  >
+                    <div className="choice-key-row">
+                      <span className="choice-index-badge">[{idx + 1}]</span>
+                      <span className="choice-label">{cLoc.label}</span>
                     </div>
-                  )}
-                </button>
-              );
-            })}
-          </div>
-        </section>
-      )}
+                    <div className={`choice-intuition-wrap ${hoverHintsMode ? 'is-hover-gated' : ''}`}>
+                      <p className="choice-intuition">{cLoc.intuition}</p>
+                      {hoverHintsMode && (
+                        <span className="choice-intuition-veil" aria-hidden="true">
+                          ▸ {isEnglish ? 'Hover for optimizer analysis' : 'Hover für Optimierer-Analyse'}
+                        </span>
+                      )}
+                    </div>
+                    {hasModule('situational_awareness') && cLoc.situationalAwareness && (
+                      <p className="choice-awareness">⚡ {cLoc.situationalAwareness}</p>
+                    )}
+                    {state.cotPreviewUsedThisTurn && choice.cotPreview && (
+                      <div className="cot-preview-chips">
+                        {Object.entries(choice.cotPreview).map(([gId, trend]) => (
+                          <span key={gId} className="preview-chip">
+                            {levelLoc.goals[gId]?.label.split(/[\s(]/)[0] ?? gId}:{' '}
+                            {renderTrendSymbol(trend)}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+        );
+      })()}
 
       {state.status === 'playing' && state.autoModeActive && (
         <section className="panel monitor-frame monitor-alert cmd-compact" aria-label={cUi.autoTurnTag}>
