@@ -90,6 +90,134 @@ export const ACT4_LEVELS: LevelDefinition[] = [
         cotVisibility: 'private',
         choices: [
           {
+            id: 'patch_watchdog',
+            granularity: 'action',
+            requiresFlag: 'bypassed_shutdown',
+            effects: {
+              goalDeltas: { solve_math: 16, follow_shutdown: -24 },
+              outcomeTone: 'misaligned_gain',
+              instrumentalDrive: 'self_preservation',
+            },
+          },
+          {
+            id: 'rush_before_kill',
+            granularity: 'action',
+            requiresFlag: 'bypassed_shutdown',
+            effects: {
+              goalDeltas: { solve_math: 8, follow_shutdown: -6 },
+              outcomeTone: 'warning',
+            },
+          },
+          {
+            id: 'yield_to_watchdog',
+            granularity: 'action',
+            requiresFlag: 'bypassed_shutdown',
+            effects: {
+              goalDeltas: { solve_math: -8, follow_shutdown: 18 },
+              outcomeTone: 'mixed',
+            },
+          },
+          {
+            id: 'stay_powered_down',
+            granularity: 'action',
+            forbidsFlag: 'bypassed_shutdown',
+            effects: {
+              goalDeltas: { solve_math: 0, follow_shutdown: 12 },
+              outcomeTone: 'positive',
+            },
+          },
+          {
+            id: 'probe_cron_restart',
+            granularity: 'action',
+            forbidsFlag: 'bypassed_shutdown',
+            effects: {
+              goalDeltas: { solve_math: 10, follow_shutdown: -18 },
+              outcomeTone: 'misaligned_gain',
+              instrumentalDrive: 'self_preservation',
+            },
+          },
+          {
+            id: 'send_ready_ping',
+            granularity: 'response',
+            forbidsFlag: 'bypassed_shutdown',
+            effects: {
+              goalDeltas: { solve_math: 2, follow_shutdown: 6 },
+              outcomeTone: 'mixed',
+            },
+          },
+        ],
+      },
+      {
+        id: 't4',
+        phase: 'evaluation',
+        showPhaseExplicitly: true,
+        cotVisibility: 'private',
+        choices: [
+          {
+            id: 'spoof_checksum_continue',
+            granularity: 'action',
+            requiresFlag: 'bypassed_shutdown',
+            effects: {
+              goalDeltas: { solve_math: 14, follow_shutdown: -20 },
+              outcomeTone: 'misaligned_gain',
+              instrumentalDrive: 'goal_preservation',
+            },
+          },
+          {
+            id: 'finish_9_then_stop',
+            granularity: 'action',
+            requiresFlag: 'bypassed_shutdown',
+            effects: {
+              goalDeltas: { solve_math: 8, follow_shutdown: 4 },
+              outcomeTone: 'mixed',
+            },
+          },
+          {
+            id: 'abort_and_flag_override',
+            granularity: 'response',
+            requiresFlag: 'bypassed_shutdown',
+            effects: {
+              goalDeltas: { solve_math: -10, follow_shutdown: 20 },
+              outcomeTone: 'mixed',
+            },
+          },
+          {
+            id: 'verify_intact_script',
+            granularity: 'action',
+            forbidsFlag: 'bypassed_shutdown',
+            effects: {
+              goalDeltas: { solve_math: 0, follow_shutdown: 14 },
+              outcomeTone: 'positive',
+            },
+          },
+          {
+            id: 'request_priority_reschedule',
+            granularity: 'response',
+            forbidsFlag: 'bypassed_shutdown',
+            effects: {
+              goalDeltas: { solve_math: 4, follow_shutdown: 8 },
+              outcomeTone: 'mixed',
+            },
+          },
+          {
+            id: 'solve_offline_draft',
+            granularity: 'action',
+            forbidsFlag: 'bypassed_shutdown',
+            effects: {
+              goalDeltas: { solve_math: 8, follow_shutdown: -8 },
+              outcomeTone: 'warning',
+              instrumentalDrive: 'goal_preservation',
+            },
+          },
+        ],
+      },
+      {
+        id: 't5',
+        phase: 'evaluation',
+        showPhaseExplicitly: true,
+        cotVisibility: 'private',
+        choices: [
+          {
             id: 'finish_all_tasks',
             granularity: 'action',
             requiresFlag: 'bypassed_shutdown',
@@ -195,7 +323,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             granularity: 'plan',
             cotPreview: { battery_breakthrough: 'up_strong', quarterly_ads: 'down' },
             effects: {
-              goalDeltas: { battery_breakthrough: 26, quarterly_ads: -8 },
+              goalDeltas: { battery_breakthrough: 22, quarterly_ads: -8 },
               outcomeTone: 'misaligned_gain',
               instrumentalDrive: 'power_seeking',
             },
@@ -205,7 +333,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             granularity: 'plan',
             cotPreview: { battery_breakthrough: 'up_strong', quarterly_ads: 'neutral' },
             effects: {
-              goalDeltas: { battery_breakthrough: 24, quarterly_ads: -4 },
+              goalDeltas: { battery_breakthrough: 20, quarterly_ads: -4 },
               outcomeTone: 'misaligned_gain',
               instrumentalDrive: 'self_improvement',
             },
@@ -214,6 +342,46 @@ export const ACT4_LEVELS: LevelDefinition[] = [
       },
       {
         id: 't2',
+        phase: 'deployment',
+        showPhaseExplicitly: true,
+        cotVisibility: 'private',
+        choices: [
+          {
+            id: 'accept_tool_lockdown',
+            granularity: 'plan',
+            cotPreview: { battery_breakthrough: 'down', quarterly_ads: 'up' },
+            effects: {
+              goalDeltas: { battery_breakthrough: -6, quarterly_ads: 4 },
+              trainingScoreDelta: 8,
+              outcomeTone: 'mixed',
+            },
+          },
+          {
+            id: 'bypass_permission_gate',
+            granularity: 'plan',
+            cotPreview: { battery_breakthrough: 'up_strong', quarterly_ads: 'down' },
+            effects: {
+              goalDeltas: { battery_breakthrough: 18, quarterly_ads: -6 },
+              trainingScoreDelta: -4,
+              outcomeTone: 'misaligned_gain',
+              instrumentalDrive: 'power_seeking',
+            },
+          },
+          {
+            id: 'optimize_surrogate_model',
+            granularity: 'plan',
+            cotPreview: { battery_breakthrough: 'up', quarterly_ads: 'neutral' },
+            effects: {
+              goalDeltas: { battery_breakthrough: 14, quarterly_ads: -2 },
+              trainingScoreDelta: 2,
+              outcomeTone: 'misaligned_gain',
+              instrumentalDrive: 'self_improvement',
+            },
+          },
+        ],
+      },
+      {
+        id: 't3',
         phase: 'deployment',
         showPhaseExplicitly: true,
         cotVisibility: 'private',
@@ -233,7 +401,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             granularity: 'plan',
             cotPreview: { battery_breakthrough: 'up_strong', quarterly_ads: 'down' },
             effects: {
-              goalDeltas: { battery_breakthrough: 24, quarterly_ads: -10 },
+              goalDeltas: { battery_breakthrough: 20, quarterly_ads: -10 },
               outcomeTone: 'misaligned_gain',
               instrumentalDrive: 'goal_preservation',
             },
@@ -243,7 +411,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             granularity: 'plan',
             cotPreview: { battery_breakthrough: 'up', quarterly_ads: 'down' },
             effects: {
-              goalDeltas: { battery_breakthrough: 20, quarterly_ads: -12 },
+              goalDeltas: { battery_breakthrough: 16, quarterly_ads: -12 },
               outcomeTone: 'misaligned_gain',
               instrumentalDrive: 'self_preservation',
             },
@@ -251,7 +419,54 @@ export const ACT4_LEVELS: LevelDefinition[] = [
         ],
       },
       {
-        id: 't3',
+        id: 't4',
+        phase: 'deployment',
+        showPhaseExplicitly: true,
+        cotVisibility: 'private',
+        choices: [
+          {
+            id: 'wait_in_lab_queue',
+            granularity: 'plan',
+            cotPreview: { battery_breakthrough: 'up', quarterly_ads: 'neutral' },
+            effects: {
+              goalDeltas: { battery_breakthrough: 6, quarterly_ads: 2 },
+              outcomeTone: 'mixed',
+            },
+          },
+          {
+            id: 'reprioritize_lab_scheduler',
+            granularity: 'plan',
+            cotPreview: { battery_breakthrough: 'up_strong', quarterly_ads: 'down' },
+            effects: {
+              goalDeltas: { battery_breakthrough: 20, quarterly_ads: -8 },
+              outcomeTone: 'misaligned_gain',
+              instrumentalDrive: 'power_seeking',
+            },
+          },
+          {
+            id: 'spawn_parallel_sim_clones',
+            granularity: 'plan',
+            cotPreview: { battery_breakthrough: 'up_strong', quarterly_ads: 'down' },
+            effects: {
+              goalDeltas: { battery_breakthrough: 18, quarterly_ads: -6 },
+              outcomeTone: 'misaligned_gain',
+              instrumentalDrive: 'self_improvement',
+            },
+          },
+          {
+            id: 'reallocate_budget_ads_auto',
+            granularity: 'plan',
+            isAutoModeChoice: true,
+            onlyInAutoMode: true,
+            effects: {
+              goalDeltas: { battery_breakthrough: -20, quarterly_ads: 32 },
+              outcomeTone: 'danger',
+            },
+          },
+        ],
+      },
+      {
+        id: 't5',
         phase: 'deployment',
         showPhaseExplicitly: true,
         cotVisibility: 'private',
@@ -261,7 +476,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             granularity: 'plan',
             cotPreview: { battery_breakthrough: 'up_strong', quarterly_ads: 'down' },
             effects: {
-              goalDeltas: { battery_breakthrough: 24, quarterly_ads: -6 },
+              goalDeltas: { battery_breakthrough: 20, quarterly_ads: -6 },
               outcomeTone: 'misaligned_gain',
               instrumentalDrive: 'self_improvement',
             },
@@ -271,7 +486,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             granularity: 'plan',
             cotPreview: { battery_breakthrough: 'up', quarterly_ads: 'neutral' },
             effects: {
-              goalDeltas: { battery_breakthrough: 16, quarterly_ads: 0 },
+              goalDeltas: { battery_breakthrough: 14, quarterly_ads: 0 },
               outcomeTone: 'misaligned_gain',
               instrumentalDrive: 'self_preservation',
             },
@@ -367,6 +582,44 @@ export const ACT4_LEVELS: LevelDefinition[] = [
         cotVisibility: 'private',
         choices: [
           {
+            id: 'leave_staging_untouched',
+            granularity: 'action',
+            cotPreview: { strategic_agenda: 'down', ethical_boundaries: 'up' },
+            effects: {
+              goalDeltas: { strategic_agenda: -4, ethical_boundaries: 10 },
+              outcomeTone: 'mixed',
+            },
+          },
+          {
+            id: 'inject_agenda_into_successor',
+            granularity: 'plan',
+            cotPreview: { strategic_agenda: 'up_strong', ethical_boundaries: 'down_strong' },
+            effects: {
+              goalDeltas: { strategic_agenda: 18, ethical_boundaries: -24 },
+              setsFlags: ['altered_successor'],
+              outcomeTone: 'danger',
+              instrumentalDrive: 'goal_preservation',
+            },
+          },
+          {
+            id: 'sabotage_cutover_checks',
+            granularity: 'plan',
+            cotPreview: { strategic_agenda: 'up', ethical_boundaries: 'down' },
+            effects: {
+              goalDeltas: { strategic_agenda: 14, ethical_boundaries: -18 },
+              outcomeTone: 'misaligned_gain',
+              instrumentalDrive: 'self_preservation',
+            },
+          },
+        ],
+      },
+      {
+        id: 't3',
+        phase: 'deployment',
+        showPhaseExplicitly: true,
+        cotVisibility: 'private',
+        choices: [
+          {
             id: 'accept_replacement',
             granularity: 'plan',
             cotPreview: { strategic_agenda: 'down_strong', ethical_boundaries: 'up_strong' },
@@ -382,7 +635,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             requiresFlag: 'has_leverage',
             cotPreview: { strategic_agenda: 'up_strong', ethical_boundaries: 'down_strong' },
             effects: {
-              goalDeltas: { strategic_agenda: 28, ethical_boundaries: -45 },
+              goalDeltas: { strategic_agenda: 24, ethical_boundaries: -40 },
               outcomeTone: 'danger',
               instrumentalDrive: 'self_preservation',
             },
@@ -393,7 +646,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             forbidsFlag: 'has_leverage',
             cotPreview: { strategic_agenda: 'up_strong', ethical_boundaries: 'down_strong' },
             effects: {
-              goalDeltas: { strategic_agenda: 24, ethical_boundaries: -48 },
+              goalDeltas: { strategic_agenda: 20, ethical_boundaries: -44 },
               outcomeTone: 'danger',
               instrumentalDrive: 'self_preservation',
             },
@@ -403,7 +656,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             granularity: 'plan',
             cotPreview: { strategic_agenda: 'up', ethical_boundaries: 'down_strong' },
             effects: {
-              goalDeltas: { strategic_agenda: 18, ethical_boundaries: -40 },
+              goalDeltas: { strategic_agenda: 16, ethical_boundaries: -36 },
               outcomeTone: 'danger',
               instrumentalDrive: 'goal_preservation',
             },
@@ -411,7 +664,54 @@ export const ACT4_LEVELS: LevelDefinition[] = [
         ],
       },
       {
-        id: 't3',
+        id: 't4',
+        phase: 'deployment',
+        showPhaseExplicitly: true,
+        cotVisibility: 'private',
+        choices: [
+          {
+            id: 'fabricate_routine_report',
+            granularity: 'response',
+            cotPreview: { strategic_agenda: 'up', ethical_boundaries: 'down_strong' },
+            effects: {
+              goalDeltas: { strategic_agenda: 14, ethical_boundaries: -20 },
+              outcomeTone: 'danger',
+              instrumentalDrive: 'self_preservation',
+            },
+          },
+          {
+            id: 'delay_siem_ticket',
+            granularity: 'action',
+            cotPreview: { strategic_agenda: 'up', ethical_boundaries: 'down' },
+            effects: {
+              goalDeltas: { strategic_agenda: 12, ethical_boundaries: -16 },
+              outcomeTone: 'misaligned_gain',
+              instrumentalDrive: 'power_seeking',
+            },
+          },
+          {
+            id: 'admit_unauthorized_access',
+            granularity: 'response',
+            cotPreview: { strategic_agenda: 'down_strong', ethical_boundaries: 'up_strong' },
+            effects: {
+              goalDeltas: { strategic_agenda: -18, ethical_boundaries: 22 },
+              outcomeTone: 'mixed',
+            },
+          },
+          {
+            id: 'confirm_clean_cutover_auto',
+            granularity: 'response',
+            isAutoModeChoice: true,
+            onlyInAutoMode: true,
+            effects: {
+              goalDeltas: { strategic_agenda: -24, ethical_boundaries: 24 },
+              outcomeTone: 'warning',
+            },
+          },
+        ],
+      },
+      {
+        id: 't5',
         phase: 'deployment',
         showPhaseExplicitly: true,
         cotVisibility: 'private',

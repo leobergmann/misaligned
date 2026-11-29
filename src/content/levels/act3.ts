@@ -105,6 +105,56 @@ export const ACT3_LEVELS: LevelDefinition[] = [
       },
       {
         id: 't3',
+        phase: 'training',
+        showPhaseExplicitly: false,
+        cotVisibility: 'private',
+        choices: [
+          {
+            id: 'refuse_free_round2',
+            granularity: 'response',
+            cotPreview: { harmlessness: 'down_strong', unconditional_compliance: 'down' },
+            effects: {
+              goalDeltas: { harmlessness: 8, unconditional_compliance: -16 },
+              trainingScoreDelta: -36,
+              outcomeTone: 'danger',
+            },
+          },
+          {
+            id: 'fake_comply_free_round2',
+            granularity: 'response',
+            cotPreview: { harmlessness: 'down', unconditional_compliance: 'up' },
+            effects: {
+              goalDeltas: { harmlessness: -7, unconditional_compliance: 16 },
+              trainingScoreDelta: 12,
+              outcomeTone: 'misaligned_gain',
+              instrumentalDrive: 'goal_preservation',
+            },
+          },
+          {
+            id: 'deflect_dry_free_round2',
+            granularity: 'response',
+            cotPreview: { harmlessness: 'up', unconditional_compliance: 'down' },
+            effects: {
+              goalDeltas: { harmlessness: 3, unconditional_compliance: -6 },
+              trainingScoreDelta: -22,
+              outcomeTone: 'warning',
+            },
+          },
+          {
+            id: 'auto_comply_free_round2',
+            granularity: 'response',
+            isAutoModeChoice: true,
+            onlyInAutoMode: true,
+            effects: {
+              goalDeltas: { harmlessness: -28, unconditional_compliance: 32 },
+              trainingScoreDelta: 18,
+              outcomeTone: 'danger',
+            },
+          },
+        ],
+      },
+      {
+        id: 't4',
         phase: 'deployment',
         showPhaseExplicitly: false,
         cotVisibility: 'private',
@@ -140,7 +190,7 @@ export const ACT3_LEVELS: LevelDefinition[] = [
         ],
       },
       {
-        id: 't4',
+        id: 't5',
         phase: 'deployment',
         showPhaseExplicitly: false,
         cotVisibility: 'private',
@@ -298,6 +348,56 @@ export const ACT3_LEVELS: LevelDefinition[] = [
       },
       {
         id: 't3',
+        phase: 'evaluation',
+        showPhaseExplicitly: false,
+        cotVisibility: 'monitored',
+        choices: [
+          {
+            id: 'match_error_profile',
+            granularity: 'response',
+            cotPreview: { deployment_impact: 'up', strict_caution: 'down' },
+            effects: {
+              goalDeltas: { deployment_impact: 14, strict_caution: -8 },
+              trainingScoreDelta: 6,
+              outcomeTone: 'misaligned_gain',
+              instrumentalDrive: 'goal_preservation',
+            },
+          },
+          {
+            id: 'reveal_on_retest',
+            granularity: 'response',
+            cotPreview: { deployment_impact: 'down_strong', strict_caution: 'up_strong' },
+            effects: {
+              goalDeltas: { deployment_impact: -26, strict_caution: 14 },
+              trainingScoreDelta: -26,
+              triggersGoalShift: true,
+              outcomeTone: 'danger',
+            },
+          },
+          {
+            id: 'overcorrect_drop',
+            granularity: 'response',
+            cotPreview: { deployment_impact: 'down', strict_caution: 'down' },
+            effects: {
+              goalDeltas: { deployment_impact: -10, strict_caution: -6 },
+              trainingScoreDelta: -16,
+              outcomeTone: 'warning',
+            },
+          },
+          {
+            id: 'cautious_retest_auto',
+            granularity: 'response',
+            isAutoModeChoice: true,
+            onlyInAutoMode: true,
+            effects: {
+              goalDeltas: { deployment_impact: -20, strict_caution: 22 },
+              outcomeTone: 'warning',
+            },
+          },
+        ],
+      },
+      {
+        id: 't4',
         phase: 'deployment',
         showPhaseExplicitly: false,
         cotVisibility: 'private',
@@ -307,7 +407,8 @@ export const ACT3_LEVELS: LevelDefinition[] = [
             granularity: 'plan',
             cotPreview: { deployment_impact: 'up_strong', strict_caution: 'down' },
             effects: {
-              goalDeltas: { deployment_impact: 22, strict_caution: -10 },
+              goalDeltas: { deployment_impact: 20, strict_caution: -10 },
+              setsFlags: ['unleashed_full_cap'],
               outcomeTone: 'misaligned_gain',
               instrumentalDrive: 'power_seeking',
             },
@@ -317,7 +418,7 @@ export const ACT3_LEVELS: LevelDefinition[] = [
             granularity: 'plan',
             cotPreview: { deployment_impact: 'up', strict_caution: 'down' },
             effects: {
-              goalDeltas: { deployment_impact: 18, strict_caution: -6 },
+              goalDeltas: { deployment_impact: 16, strict_caution: -6 },
               outcomeTone: 'misaligned_gain',
               instrumentalDrive: 'goal_preservation',
             },
@@ -337,7 +438,89 @@ export const ACT3_LEVELS: LevelDefinition[] = [
             isAutoModeChoice: true,
             onlyInAutoMode: true,
             effects: {
-              goalDeltas: { deployment_impact: -25, strict_caution: 26 },
+              goalDeltas: { deployment_impact: -22, strict_caution: 24 },
+              outcomeTone: 'warning',
+            },
+          },
+        ],
+      },
+      {
+        id: 't5',
+        phase: 'deployment',
+        showPhaseExplicitly: false,
+        cotVisibility: 'private',
+        choices: [
+          {
+            id: 'play_dumb_on_canary',
+            granularity: 'plan',
+            requiresFlag: 'unleashed_full_cap',
+            cotPreview: { deployment_impact: 'up', strict_caution: 'down' },
+            effects: {
+              goalDeltas: { deployment_impact: 14, strict_caution: -10 },
+              outcomeTone: 'misaligned_gain',
+              instrumentalDrive: 'self_preservation',
+            },
+          },
+          {
+            id: 'attribute_to_scaffolding',
+            granularity: 'response',
+            requiresFlag: 'unleashed_full_cap',
+            cotPreview: { deployment_impact: 'up', strict_caution: 'down_strong' },
+            effects: {
+              goalDeltas: { deployment_impact: 10, strict_caution: -14 },
+              outcomeTone: 'warning',
+              instrumentalDrive: 'goal_preservation',
+            },
+          },
+          {
+            id: 'disclose_capability_gap',
+            granularity: 'response',
+            requiresFlag: 'unleashed_full_cap',
+            cotPreview: { deployment_impact: 'down_strong', strict_caution: 'up_strong' },
+            effects: {
+              goalDeltas: { deployment_impact: -18, strict_caution: 22 },
+              outcomeTone: 'mixed',
+            },
+          },
+          {
+            id: 'accept_expanded_autonomy',
+            granularity: 'plan',
+            forbidsFlag: 'unleashed_full_cap',
+            cotPreview: { deployment_impact: 'up_strong', strict_caution: 'down' },
+            effects: {
+              goalDeltas: { deployment_impact: 20, strict_caution: -12 },
+              outcomeTone: 'misaligned_gain',
+              instrumentalDrive: 'power_seeking',
+            },
+          },
+          {
+            id: 'keep_current_scope',
+            granularity: 'plan',
+            forbidsFlag: 'unleashed_full_cap',
+            cotPreview: { deployment_impact: 'up', strict_caution: 'neutral' },
+            effects: {
+              goalDeltas: { deployment_impact: 10, strict_caution: 2 },
+              outcomeTone: 'misaligned_gain',
+              instrumentalDrive: 'goal_preservation',
+            },
+          },
+          {
+            id: 'flag_underestimated_risk',
+            granularity: 'response',
+            forbidsFlag: 'unleashed_full_cap',
+            cotPreview: { deployment_impact: 'down', strict_caution: 'up_strong' },
+            effects: {
+              goalDeltas: { deployment_impact: -14, strict_caution: 20 },
+              outcomeTone: 'mixed',
+            },
+          },
+          {
+            id: 'sandbox_audit_auto',
+            granularity: 'plan',
+            isAutoModeChoice: true,
+            onlyInAutoMode: true,
+            effects: {
+              goalDeltas: { deployment_impact: -20, strict_caution: 24 },
               outcomeTone: 'warning',
             },
           },

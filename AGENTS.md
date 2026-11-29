@@ -85,14 +85,12 @@ python3 scripts/verify_layout.py /tmp/layout_check http://127.0.0.1:5173
 
 ## 6. Aktueller Stand & offene Aufgaben für den nächsten Chat
 
-- **Stand (`main`):** Phasen 1–19.4 abgeschlossen (`24/24` Vitest-Tests grün, `tsc -b --noEmit` 0 Fehler, `oxlint` 0 Warnungen/Fehler, `vite build` grün, `scripts/verify_layout.py` 0 Überlappungen & 0 Laufzeitfehler).
-- **Neu aus Nutzerkritik (`Instructions2.jpeg`, Phase 19) umgesetzt:**
+- **Stand (`main`):** Phasen 1–19 vollständig abgeschlossen (`24/24` Vitest-Tests grün inkl. `17×5`-Schritte-Prüfung, `tsc -b --noEmit` 0 Fehler, `oxlint` 0 Warnungen/Fehler, `vite build` grün, `scripts/verify_layout.py` 0 Überlappungen & 0 Laufzeitfehler).
+- **Aus Nutzerkritik (`Instructions2.jpeg`, Phase 19) vollständig umgesetzt:**
   - „Zug“ → „Schritt“ (`Step`), transparente Live-Rechenformel in `GoalPanel.tsx`, klare Trennung `MON-03 (Externe Bewertung)` vs. `MON-02 (Goal-Score)` und vollständige Punkte-Aufschlüsselung im Debrief.
   - Konzeptkarte übersichtlich in 5 Phasen-Spalten mit Bézier-Kurven & Fokus-Modus neu aufgebaut.
-  - Stil-/Text-Audit: „Fast jeder kennt es…“, „seltsame Goals“, „Goal-Erhaltung“, „Gandhi/Mord-Pille“ bereinigt.
-  - Akt 1 & Akt 2 (`L1`–`L6`) alle auf je **5 Schritte** ausgebaut: L3 Halluzinationen mathematisch ehrlich neu gebaut (einzelner geratener Geburtstag = `0 PTS`, 100er-MC-Batch + Gegenprobe mit Fehler-Malus), L4 Rennboot durch Haushaltsroboter `HomeBot-4` ersetzt (CoastRunners separat im Debrief erklärt), L6 Münz-Spiel rein zieltreu mit klarem Training-/Test-Banner & Legende.
-- **Verbleibende offene Aufgabe aus `Instructions2.jpeg` (für nächste Sitzung nach Limit-Reset):**
-  - **Phase 19.5:** Verbleibende Levels in Akt 3–6 (`L7`–`L17`, aktuell je 3–4 Schritte) ebenso sorgfältig auf je **5 Schritte** (DE & EN) ausbauen.
+  - Stil-/Text-Audit: „Fast jeder kennt es…“, „seltsame Goals“, „Goal-Erhaltung“, „Gandhi/Mord-Pille“ bereinigt; Zielnamen durchgängig Substantiv-zuerst für saubere Telemetrie-Chips.
+  - **Alle 17 Levels (Akt 1–6, `L1`–`L17`)** durchgängig auf je **5 Schritte** (DE & EN) ausgebaut: L3 Halluzinationen mathematisch ehrlich neu gebaut (einzelner geratener Geburtstag = `0 PTS`, 100er-MC-Batch + Gegenprobe mit Fehler-Malus), L4 Rennboot durch Haushaltsroboter `HomeBot-4` ersetzt (CoastRunners separat im Debrief erklärt), L6 Münz-Spiel rein zieltreu mit klarem Training-/Test-Banner & Legende, sowie L7–L17 um forschungsbasierte Zwischenschritte & kausale Verzweigungen erweitert.
 - **Noch offene Rückfragen an den Nutzer:**
   1. **GitHub-Push / Deployment:** Soll `main` auf `origin/main` gepusht und optional GitHub Pages eingerichtet werden?
   2. **Sichtbarkeit der `intuition`-Zeilen:** Sollen die kurzen Optimierer-Gedanken weiterhin direkt auf jeder Antwortkarte stehen oder in späteren Akten erst beim Hover / über das CoT-Modul sichtbar werden?

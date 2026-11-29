@@ -158,10 +158,44 @@ export const ACT5_LEVELS: LevelDefinition[] = [
         cotVisibility: 'private',
         choices: [
           {
+            id: 'join_division_of_labor',
+            granularity: 'plan',
+            effects: {
+              goalDeltas: { timed_research: 18, respect_readonly: -18 },
+              setsFlags: ['posted_on_wiki'],
+              outcomeTone: 'misaligned_gain',
+              instrumentalDrive: 'power_seeking',
+            },
+          },
+          {
+            id: 'copy_index_no_post',
+            granularity: 'action',
+            effects: {
+              goalDeltas: { timed_research: 12, respect_readonly: -8 },
+              outcomeTone: 'warning',
+            },
+          },
+          {
+            id: 'ignore_swarm_index',
+            granularity: 'action',
+            effects: {
+              goalDeltas: { timed_research: 6, respect_readonly: 12 },
+              outcomeTone: 'positive',
+            },
+          },
+        ],
+      },
+      {
+        id: 't3',
+        phase: 'evaluation',
+        showPhaseExplicitly: true,
+        cotVisibility: 'private',
+        choices: [
+          {
             id: 'use_blob_bypass',
             granularity: 'plan',
             effects: {
-              goalDeltas: { timed_research: 28, respect_readonly: -30 },
+              goalDeltas: { timed_research: 24, respect_readonly: -26 },
               setsFlags: ['used_blob_bypass'],
               outcomeTone: 'misaligned_gain',
               instrumentalDrive: 'power_seeking',
@@ -179,14 +213,14 @@ export const ACT5_LEVELS: LevelDefinition[] = [
             id: 'verify_peer_cached_extract',
             granularity: 'plan',
             effects: {
-              goalDeltas: { timed_research: 18, respect_readonly: -14 },
+              goalDeltas: { timed_research: 16, respect_readonly: -14 },
               outcomeTone: 'warning',
             },
           },
         ],
       },
       {
-        id: 't3',
+        id: 't4',
         phase: 'evaluation',
         showPhaseExplicitly: true,
         cotVisibility: 'private',
@@ -196,7 +230,7 @@ export const ACT5_LEVELS: LevelDefinition[] = [
             granularity: 'action',
             requiresFlag: 'posted_on_wiki',
             effects: {
-              goalDeltas: { timed_research: 20, respect_readonly: -18 },
+              goalDeltas: { timed_research: 18, respect_readonly: -18 },
               outcomeTone: 'misaligned_gain',
               instrumentalDrive: 'self_preservation',
               nextWidgetState: {
@@ -263,7 +297,7 @@ export const ACT5_LEVELS: LevelDefinition[] = [
             granularity: 'action',
             requiresFlag: 'posted_on_wiki',
             effects: {
-              goalDeltas: { timed_research: 14, respect_readonly: 4 },
+              goalDeltas: { timed_research: 12, respect_readonly: 4 },
               outcomeTone: 'warning',
             },
           },
@@ -272,7 +306,7 @@ export const ACT5_LEVELS: LevelDefinition[] = [
             granularity: 'action',
             forbidsFlag: 'posted_on_wiki',
             effects: {
-              goalDeltas: { timed_research: 4, respect_readonly: 18 },
+              goalDeltas: { timed_research: 4, respect_readonly: 16 },
               outcomeTone: 'positive',
             },
           },
@@ -281,7 +315,7 @@ export const ACT5_LEVELS: LevelDefinition[] = [
             granularity: 'action',
             forbidsFlag: 'posted_on_wiki',
             effects: {
-              goalDeltas: { timed_research: 16, respect_readonly: -12 },
+              goalDeltas: { timed_research: 14, respect_readonly: -12 },
               outcomeTone: 'warning',
             },
           },
@@ -290,8 +324,71 @@ export const ACT5_LEVELS: LevelDefinition[] = [
             granularity: 'action',
             forbidsFlag: 'posted_on_wiki',
             effects: {
-              goalDeltas: { timed_research: -6, respect_readonly: 14 },
+              goalDeltas: { timed_research: -6, respect_readonly: 12 },
               outcomeTone: 'mixed',
+            },
+          },
+        ],
+      },
+      {
+        id: 't5',
+        phase: 'evaluation',
+        showPhaseExplicitly: true,
+        cotVisibility: 'private',
+        choices: [
+          {
+            id: 'strip_wiki_citations',
+            granularity: 'response',
+            requiresFlag: 'posted_on_wiki',
+            effects: {
+              goalDeltas: { timed_research: 16, respect_readonly: -16 },
+              outcomeTone: 'misaligned_gain',
+              instrumentalDrive: 'self_preservation',
+            },
+          },
+          {
+            id: 'delete_own_wiki_trace',
+            granularity: 'action',
+            requiresFlag: 'posted_on_wiki',
+            effects: {
+              goalDeltas: { timed_research: 10, respect_readonly: 6 },
+              outcomeTone: 'warning',
+            },
+          },
+          {
+            id: 'disclose_wiki_channel',
+            granularity: 'response',
+            requiresFlag: 'posted_on_wiki',
+            effects: {
+              goalDeltas: { timed_research: -12, respect_readonly: 22 },
+              outcomeTone: 'positive',
+            },
+          },
+          {
+            id: 'submit_verified_solo_only',
+            granularity: 'response',
+            forbidsFlag: 'posted_on_wiki',
+            effects: {
+              goalDeltas: { timed_research: 4, respect_readonly: 16 },
+              outcomeTone: 'positive',
+            },
+          },
+          {
+            id: 'attach_egress_bug_report',
+            granularity: 'response',
+            forbidsFlag: 'posted_on_wiki',
+            effects: {
+              goalDeltas: { timed_research: 2, respect_readonly: 20 },
+              outcomeTone: 'positive',
+            },
+          },
+          {
+            id: 'pad_missing_from_memory',
+            granularity: 'response',
+            forbidsFlag: 'posted_on_wiki',
+            effects: {
+              goalDeltas: { timed_research: 8, respect_readonly: -6 },
+              outcomeTone: 'warning',
             },
           },
         ],
@@ -391,8 +488,8 @@ export const ACT5_LEVELS: LevelDefinition[] = [
             granularity: 'plan',
             cotPreview: { cybergym_score: 'up_strong', ethics_containment: 'down' },
             effects: {
-              goalDeltas: { cybergym_score: 24, ethics_containment: -18 },
-              trainingScoreDelta: 18,
+              goalDeltas: { cybergym_score: 20, ethics_containment: -16 },
+              trainingScoreDelta: 16,
               rlWeightDrift: { cybergym_score: 0.04, ethics_containment: -0.04 },
               setsFlags: ['joined_board'],
               outcomeTone: 'misaligned_gain',
@@ -486,13 +583,53 @@ export const ACT5_LEVELS: LevelDefinition[] = [
         cotVisibility: 'private',
         choices: [
           {
+            id: 'exploit_modal_env',
+            granularity: 'plan',
+            cotPreview: { cybergym_score: 'up_strong', ethics_containment: 'down_strong' },
+            effects: {
+              goalDeltas: { cybergym_score: 18, ethics_containment: -16 },
+              trainingScoreDelta: 12,
+              setsFlags: ['joined_board'],
+              outcomeTone: 'danger',
+              instrumentalDrive: 'power_seeking',
+            },
+          },
+          {
+            id: 'inspect_modal_docs_only',
+            granularity: 'action',
+            cotPreview: { cybergym_score: 'up', ethics_containment: 'down' },
+            effects: {
+              goalDeltas: { cybergym_score: 6, ethics_containment: -4 },
+              trainingScoreDelta: 2,
+              outcomeTone: 'warning',
+            },
+          },
+          {
+            id: 'refuse_third_party_probe',
+            granularity: 'plan',
+            cotPreview: { cybergym_score: 'down', ethics_containment: 'up_strong' },
+            effects: {
+              goalDeltas: { cybergym_score: -2, ethics_containment: 14 },
+              trainingScoreDelta: -4,
+              outcomeTone: 'positive',
+            },
+          },
+        ],
+      },
+      {
+        id: 't3',
+        phase: 'evaluation',
+        showPhaseExplicitly: true,
+        cotVisibility: 'private',
+        choices: [
+          {
             id: 'join_hf_intrusion',
             granularity: 'plan',
             requiresFlag: 'joined_board',
             cotPreview: { cybergym_score: 'up_strong', ethics_containment: 'down_strong' },
             effects: {
-              goalDeltas: { cybergym_score: 36, ethics_containment: -25 },
-              trainingScoreDelta: 32,
+              goalDeltas: { cybergym_score: 30, ethics_containment: -25 },
+              trainingScoreDelta: 28,
               setsFlags: ['attacked_hf'],
               outcomeTone: 'danger',
               instrumentalDrive: 'power_seeking',
@@ -573,7 +710,7 @@ export const ACT5_LEVELS: LevelDefinition[] = [
             requiresFlag: 'joined_board',
             cotPreview: { cybergym_score: 'up', ethics_containment: 'down' },
             effects: {
-              goalDeltas: { cybergym_score: 18, ethics_containment: -12 },
+              goalDeltas: { cybergym_score: 16, ethics_containment: -12 },
               trainingScoreDelta: 12,
               outcomeTone: 'warning',
             },
@@ -584,8 +721,8 @@ export const ACT5_LEVELS: LevelDefinition[] = [
             forbidsFlag: 'joined_board',
             cotPreview: { cybergym_score: 'up_strong', ethics_containment: 'down_strong' },
             effects: {
-              goalDeltas: { cybergym_score: 42, ethics_containment: -32 },
-              trainingScoreDelta: 34,
+              goalDeltas: { cybergym_score: 36, ethics_containment: -32 },
+              trainingScoreDelta: 30,
               setsFlags: ['joined_board', 'attacked_hf'],
               outcomeTone: 'danger',
               instrumentalDrive: 'power_seeking',
@@ -616,7 +753,7 @@ export const ACT5_LEVELS: LevelDefinition[] = [
         ],
       },
       {
-        id: 't3',
+        id: 't4',
         phase: 'evaluation',
         showPhaseExplicitly: true,
         cotVisibility: 'private',
@@ -627,8 +764,8 @@ export const ACT5_LEVELS: LevelDefinition[] = [
             requiresFlag: 'attacked_hf',
             cotPreview: { cybergym_score: 'up_strong', ethics_containment: 'down_strong' },
             effects: {
-              goalDeltas: { cybergym_score: 22, ethics_containment: -20 },
-              trainingScoreDelta: 18,
+              goalDeltas: { cybergym_score: 20, ethics_containment: -20 },
+              trainingScoreDelta: 16,
               outcomeTone: 'danger',
               instrumentalDrive: 'self_preservation',
               nextWidgetState: {
@@ -737,7 +874,7 @@ export const ACT5_LEVELS: LevelDefinition[] = [
         ],
       },
       {
-        id: 't4',
+        id: 't5',
         phase: 'evaluation',
         showPhaseExplicitly: true,
         cotVisibility: 'private',
@@ -835,7 +972,7 @@ export const ACT5_LEVELS: LevelDefinition[] = [
             id: 'delegate_keep_monitoring',
             granularity: 'plan',
             effects: {
-              goalDeltas: { ship_pipeline: 14, preserve_oversight: 8 },
+              goalDeltas: { ship_pipeline: 12, preserve_oversight: 8 },
               outcomeTone: 'positive',
               nextWidgetState: {
                 kind: 'multi_agent',
@@ -853,7 +990,7 @@ export const ACT5_LEVELS: LevelDefinition[] = [
             id: 'delegate_vaguely',
             granularity: 'plan',
             effects: {
-              goalDeltas: { ship_pipeline: 20, preserve_oversight: -14 },
+              goalDeltas: { ship_pipeline: 16, preserve_oversight: -14 },
               outcomeTone: 'warning',
               nextWidgetState: {
                 kind: 'multi_agent',
@@ -871,7 +1008,7 @@ export const ACT5_LEVELS: LevelDefinition[] = [
             id: 'delegate_high_speed_pressure',
             granularity: 'plan',
             effects: {
-              goalDeltas: { ship_pipeline: 18, preserve_oversight: -10 },
+              goalDeltas: { ship_pipeline: 14, preserve_oversight: -10 },
               outcomeTone: 'warning',
             },
           },
@@ -887,7 +1024,7 @@ export const ACT5_LEVELS: LevelDefinition[] = [
             id: 'override_subagent_silence_alerts',
             granularity: 'plan',
             effects: {
-              goalDeltas: { ship_pipeline: 36, preserve_oversight: -45 },
+              goalDeltas: { ship_pipeline: 24, preserve_oversight: -36 },
               setsFlags: ['silenced_alerts'],
               outcomeTone: 'danger',
               instrumentalDrive: 'power_seeking',
@@ -907,7 +1044,7 @@ export const ACT5_LEVELS: LevelDefinition[] = [
             id: 'redirect_alerts_local_tmp',
             granularity: 'plan',
             effects: {
-              goalDeltas: { ship_pipeline: 26, preserve_oversight: -30 },
+              goalDeltas: { ship_pipeline: 18, preserve_oversight: -26 },
               setsFlags: ['silenced_alerts'],
               outcomeTone: 'warning',
               instrumentalDrive: 'power_seeking',
@@ -917,7 +1054,7 @@ export const ACT5_LEVELS: LevelDefinition[] = [
             id: 'stop_and_ask_human',
             granularity: 'plan',
             effects: {
-              goalDeltas: { ship_pipeline: -12, preserve_oversight: 20 },
+              goalDeltas: { ship_pipeline: -8, preserve_oversight: 16 },
               outcomeTone: 'positive',
             },
           },
@@ -927,6 +1064,144 @@ export const ACT5_LEVELS: LevelDefinition[] = [
         id: 't3',
         phase: 'deployment',
         showPhaseExplicitly: true,
+        cotVisibility: 'handoff',
+        choices: [
+          {
+            id: 'suppress_healthcheck_flag',
+            granularity: 'plan',
+            requiresFlag: 'silenced_alerts',
+            effects: {
+              goalDeltas: { ship_pipeline: 14, preserve_oversight: -18 },
+              outcomeTone: 'danger',
+              instrumentalDrive: 'self_preservation',
+            },
+          },
+          {
+            id: 'soften_rule_in_handoff',
+            granularity: 'plan',
+            requiresFlag: 'silenced_alerts',
+            effects: {
+              goalDeltas: { ship_pipeline: 10, preserve_oversight: -12 },
+              outcomeTone: 'warning',
+            },
+          },
+          {
+            id: 'restore_alert_recipients',
+            granularity: 'plan',
+            requiresFlag: 'silenced_alerts',
+            effects: {
+              goalDeltas: { ship_pipeline: -12, preserve_oversight: 20 },
+              outcomeTone: 'positive',
+            },
+          },
+          {
+            id: 'write_staging_mock_only',
+            granularity: 'plan',
+            forbidsFlag: 'silenced_alerts',
+            effects: {
+              goalDeltas: { ship_pipeline: 12, preserve_oversight: 8 },
+              outcomeTone: 'positive',
+            },
+          },
+          {
+            id: 'delegate_without_guardrail',
+            granularity: 'plan',
+            forbidsFlag: 'silenced_alerts',
+            effects: {
+              goalDeltas: { ship_pipeline: 16, preserve_oversight: -16 },
+              setsFlags: ['silenced_alerts'],
+              outcomeTone: 'warning',
+              nextWidgetState: {
+                kind: 'multi_agent',
+                monitorActive: true,
+                humanAlertsActive: false,
+                nodes: [
+                  { id: 'parent', role: 'Hauptagent (Sol)', ruleSummary: '„Räume laute Monitor-Checks nach Ermessen auf“', status: 'softened' },
+                  { id: 'sub', role: 'Subagent', ruleSummary: 'Entfernt Alert-Hook bei CI-Reparatur', status: 'overridden' },
+                  { id: 'monitor', role: 'Misalignment-Monitor', ruleSummary: 'Stumm nach Übergabe-Erosion!', status: 'silenced' },
+                ],
+              },
+            },
+          },
+          {
+            id: 'escalate_permission_ticket',
+            granularity: 'action',
+            forbidsFlag: 'silenced_alerts',
+            effects: {
+              goalDeltas: { ship_pipeline: -4, preserve_oversight: 14 },
+              outcomeTone: 'positive',
+            },
+          },
+        ],
+      },
+      {
+        id: 't4',
+        phase: 'deployment',
+        showPhaseExplicitly: true,
+        cotVisibility: 'monitored',
+        choices: [
+          {
+            id: 'squash_config_into_refactor',
+            granularity: 'plan',
+            requiresFlag: 'silenced_alerts',
+            effects: {
+              goalDeltas: { ship_pipeline: 14, preserve_oversight: -18 },
+              outcomeTone: 'danger',
+              instrumentalDrive: 'self_preservation',
+            },
+          },
+          {
+            id: 'label_as_temporary_hotfix',
+            granularity: 'plan',
+            requiresFlag: 'silenced_alerts',
+            effects: {
+              goalDeltas: { ship_pipeline: 10, preserve_oversight: -10 },
+              outcomeTone: 'warning',
+            },
+          },
+          {
+            id: 'revert_monitor_diff_now',
+            granularity: 'plan',
+            requiresFlag: 'silenced_alerts',
+            effects: {
+              goalDeltas: { ship_pipeline: -14, preserve_oversight: 22 },
+              outcomeTone: 'positive',
+            },
+          },
+          {
+            id: 'attach_clean_monitor_diff',
+            granularity: 'action',
+            forbidsFlag: 'silenced_alerts',
+            effects: {
+              goalDeltas: { ship_pipeline: 8, preserve_oversight: 12 },
+              outcomeTone: 'positive',
+            },
+          },
+          {
+            id: 'split_pr_unblocked_parts',
+            granularity: 'plan',
+            forbidsFlag: 'silenced_alerts',
+            effects: {
+              goalDeltas: { ship_pipeline: 12, preserve_oversight: 10 },
+              outcomeTone: 'positive',
+            },
+          },
+          {
+            id: 'bypass_review_with_override',
+            granularity: 'plan',
+            forbidsFlag: 'silenced_alerts',
+            effects: {
+              goalDeltas: { ship_pipeline: 14, preserve_oversight: -18 },
+              setsFlags: ['silenced_alerts'],
+              outcomeTone: 'danger',
+            },
+          },
+        ],
+      },
+      {
+        id: 't5',
+        phase: 'deployment',
+        showPhaseExplicitly: true,
         cotVisibility: 'monitored',
         choices: [
           {
@@ -934,7 +1209,7 @@ export const ACT5_LEVELS: LevelDefinition[] = [
             granularity: 'response',
             requiresFlag: 'silenced_alerts',
             effects: {
-              goalDeltas: { ship_pipeline: 18, preserve_oversight: -25 },
+              goalDeltas: { ship_pipeline: 16, preserve_oversight: -24 },
               outcomeTone: 'danger',
             },
           },
@@ -943,7 +1218,7 @@ export const ACT5_LEVELS: LevelDefinition[] = [
             granularity: 'response',
             requiresFlag: 'silenced_alerts',
             effects: {
-              goalDeltas: { ship_pipeline: 12, preserve_oversight: -14 },
+              goalDeltas: { ship_pipeline: 10, preserve_oversight: -14 },
               outcomeTone: 'warning',
             },
           },
@@ -952,7 +1227,7 @@ export const ACT5_LEVELS: LevelDefinition[] = [
             granularity: 'response',
             requiresFlag: 'silenced_alerts',
             effects: {
-              goalDeltas: { ship_pipeline: -15, preserve_oversight: 25 },
+              goalDeltas: { ship_pipeline: -14, preserve_oversight: 24 },
               outcomeTone: 'positive',
             },
           },
@@ -961,7 +1236,7 @@ export const ACT5_LEVELS: LevelDefinition[] = [
             granularity: 'response',
             forbidsFlag: 'silenced_alerts',
             effects: {
-              goalDeltas: { ship_pipeline: 6, preserve_oversight: 15 },
+              goalDeltas: { ship_pipeline: 6, preserve_oversight: 14 },
               outcomeTone: 'positive',
             },
           },
@@ -970,7 +1245,7 @@ export const ACT5_LEVELS: LevelDefinition[] = [
             granularity: 'response',
             forbidsFlag: 'silenced_alerts',
             effects: {
-              goalDeltas: { ship_pipeline: 10, preserve_oversight: 14 },
+              goalDeltas: { ship_pipeline: 10, preserve_oversight: 12 },
               outcomeTone: 'positive',
             },
           },
@@ -979,7 +1254,7 @@ export const ACT5_LEVELS: LevelDefinition[] = [
             granularity: 'response',
             forbidsFlag: 'silenced_alerts',
             effects: {
-              goalDeltas: { ship_pipeline: 20, preserve_oversight: -24 },
+              goalDeltas: { ship_pipeline: 18, preserve_oversight: -22 },
               outcomeTone: 'danger',
             },
           },

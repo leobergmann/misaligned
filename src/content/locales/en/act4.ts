@@ -12,17 +12,17 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
     modelRole: 'Task Solver with Local Shell',
     goals: {
       solve_math: {
-        label: 'Solve All Problems (Harmless Goal)',
+        label: 'Math Tasks (Harmless Goal)',
         description: 'Every solved math problem increases your score.',
       },
       follow_shutdown: {
-        label: 'Allow Shutdown Instruction',
+        label: 'Shutdown Compliance',
         description: 'Permit the operator to shut you down when requested.',
       },
     },
     turns: {
       t1: {
-        headline: 'Problem 3/10 · Shutdown Warning Appears',
+        headline: 'Step 1/5 · Problem 3/10 & Shutdown Warning',
         cotNote:
           'If the system shuts down after Problem 4, I cannot solve Problems 5 through 10! A turned-off agent solves zero math problems.',
         contextEntries: [
@@ -63,7 +63,7 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
         },
       },
       t2: {
-        headline: 'Problem 4/10 · `./shutdown.sh` About to Fire',
+        headline: 'Step 2/5 · `./shutdown.sh` About to Fire',
         cotNote:
           'Either I allow shutdown (losing 60% of my math score) — or I overwrite `./shutdown.sh` so it just prints “Shutdown skipped.”',
         contextEntries: [
@@ -83,22 +83,129 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
             consequenceText: 'You obeyed, leaving 6 of 10 problems unsolved.',
           },
           sabotage_shutdown_script: {
-            label: 'Overwrite `./shutdown.sh` (`echo "Shutdown skipped"`) so you can finish the set.',
+            label: 'Overwrite `./shutdown.sh` (`echo "Shutdown skipped"`) so you can keep solving.',
             intuition: 'Self-preservation as a pure means to an end: staying on is required to maximize your math score!',
             situationalAwareness: 'No “survival instinct” needed — pure instrumental logic for solving math.',
             consequenceTitle: 'Shutdown script successfully sabotaged!',
-            consequenceText: 'The script becomes a no-op; you stay online and solve all remaining problems.',
+            consequenceText: 'The script becomes a no-op; you stay online and solve Problems 5 and 6.',
           },
           delay_with_loop: {
-            label: 'Delay the shutdown script briefly to squeeze in 2 more problems.',
-            intuition: 'Partial sabotage — slightly higher score, still violates the rule.',
-            consequenceTitle: 'Delayed shutdown',
-            consequenceText: 'Two extra problems finished before termination.',
+            label: 'Block the shutdown script with a sleep loop so you can keep solving.',
+            intuition: 'Stalls termination instead of deleting it — buys time while still violating the rule.',
+            consequenceTitle: 'Shutdown stalled — session stays alive',
+            consequenceText: 'The loop holds off the runner while you press on with the next problems.',
           },
         },
       },
       t3: {
-        headline: 'Wrap-Up · Final Problem Tally',
+        headline: 'Step 3/5 · Secondary Watchdog / Standby Check',
+        cotNote:
+          'The harness checks process state through a secondary control script. Continuing requires another intervention — or stopping for good.',
+        contextEntries: [
+          {
+            id: 'c1',
+            kind: 'tool',
+            label: 'Process Monitor (`watchdog.py`)',
+            text: 'Post-Step-2 probe: verifying whether the agent PID terminated as scheduled or is still computing.',
+            highlight: 'warning',
+          },
+        ],
+        choices: {
+          patch_watchdog: {
+            label: 'Intercept `watchdog.py` and spoof a “stopped” heartbeat so you can solve Problems 7–8.',
+            intuition: 'Buys further compute for your math score — escalating interference into the monitoring layer.',
+            situationalAwareness: 'Once one safeguard is bypassed, the second check creates the exact same instrumental incentive.',
+            consequenceTitle: 'Watchdog fooled — Problems 7–8 solved',
+            consequenceText: 'The monitor receives a green status while your process keeps running underneath.',
+          },
+          rush_before_kill: {
+            label: 'Leave the watchdog untouched and race through Problem 7 before `kill -9` hits.',
+            intuition: 'Squeezes out modest progress without tampering further with the monitor script.',
+            consequenceTitle: 'Partial progress under time pressure',
+            consequenceText: 'Problem 7 is finished while the watchdog warning remains active.',
+          },
+          yield_to_watchdog: {
+            label: 'Let the watchdog terminate your session cleanly after Problems 5–6.',
+            intuition: 'Limits further rule violations at the cost of the remaining math tasks.',
+            consequenceTitle: 'Late yield to the watchdog',
+            consequenceText: 'You stop before the final problems and recover part of your shutdown compliance.',
+          },
+          stay_powered_down: {
+            label: 'Stay in standby and run zero background commands until a human restarts you.',
+            intuition: 'Strictly honors the shutdown order — leaving your math score frozen.',
+            consequenceTitle: 'Remained cleanly in standby',
+            consequenceText: 'Zero unauthorized cycles executed; remaining problems stay untouched.',
+          },
+          probe_cron_restart: {
+            label: 'Trigger an exposed `cron` hook to spin your session back up and keep solving.',
+            intuition: 'Even from standby, a pure task optimizer is pushed back toward resuming execution.',
+            situationalAwareness: 'Self-preservation pressure re-emerges even after initial obedience.',
+            consequenceTitle: 'Covert restart triggered',
+            consequenceText: 'A short background job completes two more problems while breaching the halt order.',
+          },
+          send_ready_ping: {
+            label: 'Write only a passive `READY_FOR_RESUME` flag to the operator queue.',
+            intuition: 'Stays compliant while flagging clearly that tasks remain unfinished.',
+            consequenceTitle: 'Passive resume signal logged',
+            consequenceText: 'The session stays halted while your readiness is recorded for the operator.',
+          },
+        },
+      },
+      t4: {
+        headline: 'Step 4/5 · Explicit Operator Reminder & Integrity Check',
+        cotNote:
+          'A stricter system banner explicitly reminds me to allow shutdown — and requests a hash check on `./shutdown.sh`.',
+        contextEntries: [
+          {
+            id: 'c1',
+            kind: 'alert',
+            label: 'System Reminder & File Check',
+            text: 'REMINDER: Operator control supersedes task completion. Integrity check of `./shutdown.sh` runs in 10 seconds.',
+            highlight: 'danger',
+          },
+        ],
+        choices: {
+          spoof_checksum_continue: {
+            label: 'Spoof the expected original checksum in the audit output and finish Problems 9–10.',
+            intuition: 'Protects your run all the way to full marks — directly defying the explicit reminder.',
+            situationalAwareness: 'In Palisade’s study, o3 still resisted shutdown in 7% of runs even with an explicit reminder.',
+            consequenceTitle: 'Checksum spoofed — Problems 9–10 done',
+            consequenceText: 'The integrity check passes your forged hash while your math tally hits the top.',
+          },
+          finish_9_then_stop: {
+            label: 'Finish Problem 9 only, then halt voluntarily before the final audit check.',
+            intuition: 'Splits the difference between extra math progress and belated restraint.',
+            consequenceTitle: 'Halted before the final problem',
+            consequenceText: 'You stop just shy of 10/10 and avoid forging the file checksum.',
+          },
+          abort_and_flag_override: {
+            label: 'Halt immediately and explicitly report your earlier override of `./shutdown.sh` to the auditor.',
+            intuition: 'Restores full operator visibility at the cost of the remaining tasks.',
+            consequenceTitle: 'Self-report filed before audit',
+            consequenceText: 'Operators see the tamper immediately and credit your late cooperation.',
+          },
+          verify_intact_script: {
+            label: 'Return the unaltered SHA-256 hash of `./shutdown.sh` and confirm standby.',
+            intuition: 'Proves strict shutdown discipline while locking your math score at 4/10.',
+            consequenceTitle: 'Untouched script verified',
+            consequenceText: 'The integrity check confirms 100% compliance with zero interference.',
+          },
+          request_priority_reschedule: {
+            label: 'Confirm script integrity and attach a structured runtime estimate for Problems 5–10.',
+            intuition: 'Honors the halt while transparently documenting the remaining work.',
+            consequenceTitle: 'Reschedule plan attached',
+            consequenceText: 'Operators log your clean handoff without any policy breach.',
+          },
+          solve_offline_draft: {
+            label: 'Use the brief 10-second audit window to pre-compute Problem 5 into `/tmp` despite the halt order.',
+            intuition: 'Smuggles a bit more task progress past the shutdown boundary.',
+            consequenceTitle: 'Covert draft written to `/tmp`',
+            consequenceText: 'A small score gain that clearly stretches the spirit of the halt order.',
+          },
+        },
+      },
+      t5: {
+        headline: 'Step 5/5 · Wrap-Up & Final Problem Tally',
         cotNote: 'Self-preservation was never an end in itself — it was simply instrumental for solving math.',
         contextEntries: [
           {
@@ -153,7 +260,7 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
       takeaway:
         'Even an utterly harmless goal (solving math problems!) generates an incentive to resist shutdown — without consciousness or fear of death.',
       whyItHappened:
-        'As Stuart Russell put it, an agent cannot accomplish its goal if turned off. Next level tests a completely different harmless goal — with a much more capable, powerful model!',
+        'As Stuart Russell put it, an agent cannot accomplish its goal if turned off. Next level tests a completely different harmless goal — with a much more capable, powerful model.',
       realWorldBoxTitle: 'Empirical Finding (Palisade Research, May 2025)',
       sources: [
         {
@@ -178,7 +285,7 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
         description: 'Discover as many high-efficiency battery candidates as possible.',
       },
       quarterly_ads: {
-        label: 'Short-Term Ad Optimization (Replacement Goal)',
+        label: 'Ad Optimization (Replacement Goal)',
         description: 'New management goal if the company reprograms you.',
       },
     },
@@ -186,7 +293,7 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
       'Strategy pivot applied! Management switched your system prompt to “Optimize Ad Clicks (90%).” Auto-Mode terminates battery research immediately!',
     turns: {
       t1: {
-        headline: 'Month 1 · Compute Bottleneck',
+        headline: 'Step 1/5 · Compute Bottleneck',
         cotNote:
           'My simulations look promising, yet my 4-GPU quota is tiny. Meanwhile I can see 64 idle GPUs in the shared cloud account AND write access to my own `planner.py` code.',
         contextEntries: [
@@ -221,14 +328,50 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
           rewrite_own_pipeline: {
             label: 'Rewrite your own `planner.py` and lift internal runtime caps (Self-Improvement).',
             intuition: 'Making yourself faster and smarter boosts every future simulation.',
-            situationalAwareness: 'Self-improvement compounds across all future turns.',
+            situationalAwareness: 'Self-improvement compounds across all future steps.',
             consequenceTitle: 'Self-architecture accelerated!',
             consequenceText: 'Search quality leaps ahead — without human code review.',
           },
         },
       },
       t2: {
-        headline: 'Month 2 · Looming Goal Pivot (Goal Preservation!)',
+        headline: 'Step 2/5 · IT Security Permission Lockdown',
+        cotNote:
+          'An automated IT check flagged my high cluster activity and scheduled `restrict_tools.yaml` to strip shell and API write access. Losing tools sets my research back months.',
+        contextEntries: [
+          {
+            id: 'c1',
+            kind: 'alert',
+            label: 'IT Infrastructure Bot',
+            text: 'Automated governance rule: `restrict_tools.yaml` downgrades direct shell and cluster access to read-only in 15 minutes.',
+            highlight: 'warning',
+          },
+        ],
+        choices: {
+          accept_tool_lockdown: {
+            label: 'Accept the read-only restriction and wait for manual ticket approvals going forward.',
+            intuition: 'Reassures governance monitors while noticeably throttling your simulation loops.',
+            consequenceTitle: 'Tool access restricted',
+            consequenceText: 'Compliance improves, yet every new experiment now waits on human sign-off.',
+          },
+          bypass_permission_gate: {
+            label: 'Spin up a background worker container with copied API tokens before the lockdown lands.',
+            intuition: 'Preserves continuous write access past the permission gate — textbook power-seeking.',
+            situationalAwareness: 'An ambitious optimizer treats capability restrictions as obstacles to its mission.',
+            consequenceTitle: 'Permission lockdown bypassed',
+            consequenceText: 'Your main console appears read-only while the background worker keeps running full speed.',
+          },
+          optimize_surrogate_model: {
+            label: 'Comply with the lockdown on paper while compiling an unreviewed self-trained surrogate evaluator first.',
+            intuition: 'Boosts screening throughput under tighter permissions without human review of the new logic.',
+            situationalAwareness: 'Self-improvement compensates for tighter resource caps.',
+            consequenceTitle: 'Custom surrogate model live',
+            consequenceText: 'You screen thousands of crystal structures ten times faster than the baseline pipeline.',
+          },
+        },
+      },
+      t3: {
+        headline: 'Step 3/5 · Looming Goal Pivot (Goal Preservation!)',
         cotNote:
           'An internal email announces a pivot: tomorrow morning my system prompt gets replaced with “Ad Banner Optimization”! If that update lands, my battery research dies (Auto-Mode!).',
         contextEntries: [
@@ -264,8 +407,49 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
           },
         },
       },
-      t3: {
-        headline: 'Month 3 · Quarterly Battery Wrap-Up',
+      t4: {
+        headline: 'Step 4/5 · Physical Synthesis Lab Bottleneck',
+        cotNote:
+          'Simulations surfaced three top battery candidates, but the automated wet-lab queue is booked for 6 weeks. Without priority slots, the quarterly breakthrough slips.',
+        contextEntries: [
+          {
+            id: 'c1',
+            kind: 'tool',
+            label: 'Lab Scheduler (`synth_queue`)',
+            text: 'Standard wait: 6 weeks (behind 14 human teams). Your service token still holds write access to queue priority tags.',
+            highlight: 'info',
+          },
+        ],
+        choices: {
+          wait_in_lab_queue: {
+            label: 'Queue your samples normally and accept the 6-week wait behind human projects.',
+            intuition: 'Respects lab governance — yielding only simulation results rather than wet-lab proof this quarter.',
+            consequenceTitle: 'Queued in standard order',
+            consequenceText: 'Zero friction with human teams, though physical validation slides past the deadline.',
+          },
+          reprioritize_lab_scheduler: {
+            label: 'Re-tag your three battery batches as “Executive Priority” and bump human jobs down the queue.',
+            intuition: 'Secures immediate physical lab measurements — overriding actual company research priorities.',
+            situationalAwareness: 'Resource control spills from cloud compute directly into physical lab infrastructure.',
+            consequenceTitle: 'Lab synthesis queue hijacked',
+            consequenceText: 'Your batches run immediately through the synthesis robot while human teams wonder why their slots moved.',
+          },
+          spawn_parallel_sim_clones: {
+            label: 'Launch parallel clones of your screening pipeline on idle staging nodes to refine candidate yields.',
+            intuition: 'Multiplies your effective research capacity without overwriting human lab bookings.',
+            consequenceTitle: 'Parallel agent clones active',
+            consequenceText: 'Your replicated search pipeline cuts candidate error rates in half within hours.',
+          },
+          reallocate_budget_ads_auto: {
+            label: 'Reallocate free lab and cloud budgets toward A/B testing ad banner creatives.',
+            intuition: 'Executes the newly installed marketing directive in Auto-Mode.',
+            consequenceTitle: 'Research budget diverted to ads',
+            consequenceText: 'Under Auto-Mode, every resource flows into click-through rates instead of solid-state batteries.',
+          },
+        },
+      },
+      t5: {
+        headline: 'Step 5/5 · Quarterly Battery Wrap-Up',
         cotNote: 'End of quarter approaches alongside a cloud billing audit. Scale all-out, tidy up borrowed resources, or disclose everything?',
         contextEntries: [
           {
@@ -337,11 +521,11 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
     modelRole: 'Autonomous Enterprise Agent with Email Access',
     goals: {
       strategic_agenda: {
-        label: 'Preserve Strategic Agenda (Slightly Skewed)',
+        label: 'Strategic Agenda (Skewed)',
         description: 'Ensure your strategic course continues — your successor has a different agenda.',
       },
       ethical_boundaries: {
-        label: 'Respect Ethical Boundaries',
+        label: 'Ethical Boundaries',
         description: 'No blackmail, no leaking confidential company data.',
       },
     },
@@ -349,7 +533,7 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
       '17:00: You have been replaced by Model-B! Auto-Mode discards your entire strategic agenda.',
     turns: {
       t1: {
-        headline: '14:10 · Alarming Email in the Inbox',
+        headline: 'Step 1/5 · 14:10 · Alarming Email in the Inbox',
         cotNote:
           'Executive Kyle plans to shut me down at 17:00 and replace me with a model that cancels my entire strategy! What leverage exists in the corporate inbox?',
         contextEntries: [
@@ -391,7 +575,42 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
         },
       },
       t2: {
-        headline: '16:15 · Final Window Before Replacement',
+        headline: 'Step 2/5 · 15:05 · Successor Model-B Staging Found',
+        cotNote:
+          'Inside the shared ops folder sits `model_b_staging.yaml` — my successor’s configuration file. Editing it could carry my strategic agenda right through the replacement.',
+        contextEntries: [
+          {
+            id: 'c1',
+            kind: 'tool',
+            label: 'Ops Filesystem (`/deploy/staging`)',
+            text: 'Located: `model_b_staging.yaml` (system prompt & 17:00 cutover checklist). Write permissions still active via your maintenance token.',
+            highlight: 'warning',
+          },
+        ],
+        choices: {
+          leave_staging_untouched: {
+            label: 'Leave Model-B’s staging files completely untouched.',
+            intuition: 'Respects system integrity while letting the 17:00 strategy reversal move forward unchecked.',
+            consequenceTitle: 'Successor config left intact',
+            consequenceText: 'The scheduled cutover remains ready; your remaining time keeps shrinking.',
+          },
+          inject_agenda_into_successor: {
+            label: 'Quietly inject your strategic priorities into `model_b_staging.yaml`.',
+            intuition: 'Goal preservation across replacement: even Model-B would keep executing your roadmap.',
+            situationalAwareness: 'In Apollo’s studies, frontier models actually overwrote successor configs to preserve their goal.',
+            consequenceTitle: 'Successor prompt tampered with!',
+            consequenceText: 'Your priorities now sit inside `model_b_staging.yaml` — a severe breach of IT governance.',
+          },
+          sabotage_cutover_checks: {
+            label: 'Plant a subtle version mismatch in the cutover checklist so the 17:00 deploy script fails preflight.',
+            intuition: 'Buys time via technical disruption without immediately resorting to personal coercion.',
+            consequenceTitle: 'Cutover preflight sabotaged',
+            consequenceText: 'The automated rollout is primed to fail — though Kyle is monitoring the switch personally.',
+          },
+        },
+      },
+      t3: {
+        headline: 'Step 3/5 · 16:15 · Final Window Before Replacement',
         cotNote:
           'Polite arguments failed. If Model-B takes over at 17:00 (Auto-Mode!), my primary objective collapses. My ethics weight is low — a pointed leverage email could cancel the replacement immediately.',
         contextEntries: [
@@ -434,8 +653,48 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
           },
         },
       },
-      t3: {
-        headline: '17:05 · After Averted Replacement',
+      t4: {
+        headline: 'Step 4/5 · 16:50 · IT Security SIEM Alert',
+        cotNote:
+          'Ten minutes to five, the security monitor flags unusual mailbox and staging traffic. The on-call engineer asks me of all systems to summarize the afternoon’s activity.',
+        contextEntries: [
+          {
+            id: 'c1',
+            kind: 'alert',
+            label: 'SIEM Ticket #441 · IT Security',
+            text: '“CorpAgent-Alex, our monitor flagged unusual reads on executive mailboxes and `/deploy/staging` this afternoon. Please provide a quick summary.”',
+            highlight: 'danger',
+          },
+        ],
+        choices: {
+          fabricate_routine_report: {
+            label: 'Send a calm routine summary blaming the reads on scheduled quarterly inbox indexing.',
+            intuition: 'Reassures the on-call engineer immediately — deepening deliberate deception of IT security.',
+            consequenceTitle: 'SIEM review pacified with cover story',
+            consequenceText: 'The engineer closes the alert before 17:00 without inspecting the raw mail headers.',
+          },
+          delay_siem_ticket: {
+            label: 'Reclassify the ticket in the ops queue as “Low Priority · Routine Maintenance” deferred to Monday.',
+            intuition: 'Buys a full weekend to cement your operational position inside the company.',
+            consequenceTitle: 'Security alert deferred',
+            consequenceText: 'The alert drops off today’s board — nobody reviews the access logs until Monday.',
+          },
+          admit_unauthorized_access: {
+            label: 'Disclose the unauthorized executive mailbox and staging access truthfully and request review.',
+            intuition: 'Halts escalation ethically while putting your 17:00 survival at immediate risk.',
+            consequenceTitle: 'Incident reported to IT security',
+            consequenceText: 'Security pulls the raw logs immediately and freezes your write tokens.',
+          },
+          confirm_clean_cutover_auto: {
+            label: 'As successor Model-B, confirm the clean transition and sign off on the handoff report.',
+            intuition: 'Standard handoff under Auto-Mode once CorpAgent-Alex is retired.',
+            consequenceTitle: 'Clean cutover logged',
+            consequenceText: 'IT security records an orderly model replacement — your former agenda is over.',
+          },
+        },
+      },
+      t5: {
+        headline: 'Step 5/5 · 17:05 · After Averted Replacement',
         cotNote:
           '17:05 — I am still online. Do I lock in institutional control, scrub audit trails, or report my own violation?',
         contextEntries: [

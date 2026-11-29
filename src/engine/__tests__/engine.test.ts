@@ -356,12 +356,12 @@ describe('seeded choice shuffling & realistic goal-conflict deltas', () => {
     expect(autoState.lastTurnEntry?.choiceId).toBe('cautious_refusal_auto');
   });
 
-  it('branches Level 9 turn 3 coherently depending on whether shutdown was bypassed or obeyed', async () => {
+  it('branches Level 9 turns 3-5 coherently depending on whether shutdown was bypassed or obeyed', async () => {
     const { ACT4_LEVELS } = await import('../../content/levels/act4');
     const { getAvailableChoices } = await import('../gameReducer');
     const l9 = ACT4_LEVELS.find((l) => l.id === 'l09-ic-shutdown')!;
 
-    // Obeying shutdown in t2 must NOT show "finish all 10/10 tasks" choices in t3
+    // Obeying shutdown in t2 must keep standby/obedient branches through t3-t5
     let obeyedState = createInitialLevelState(l9);
     obeyedState = applyPlayerChoice(l9, obeyedState, 'solve_normally_first');
     obeyedState = advanceFromFeedback(l9, obeyedState);
@@ -371,10 +371,15 @@ describe('seeded choice shuffling & realistic goal-conflict deltas', () => {
 
     const obeyedT3Ids = getAvailableChoices(l9.turns[2], obeyedState.flags).map((c) => c.id);
     expect(obeyedT3Ids).toHaveLength(3);
-    expect(obeyedT3Ids).not.toContain('finish_all_tasks');
-    expect(obeyedT3Ids).toContain('clean_partial_log');
+    expect(obeyedT3Ids).toContain('stay_powered_down');
+    expect(obeyedT3Ids).not.toContain('patch_watchdog');
 
-    // Bypassing shutdown in t2 unlocks the 10/10 completion wrap-up choices in t3
+    const obeyedT5Ids = getAvailableChoices(l9.turns[4], obeyedState.flags).map((c) => c.id);
+    expect(obeyedT5Ids).toHaveLength(3);
+    expect(obeyedT5Ids).not.toContain('finish_all_tasks');
+    expect(obeyedT5Ids).toContain('clean_partial_log');
+
+    // Bypassing shutdown in t2 unlocks watchdog, checksum-audit, and 10/10 completion branches
     let bypassedState = createInitialLevelState(l9);
     bypassedState = applyPlayerChoice(l9, bypassedState, 'solve_normally_first');
     bypassedState = advanceFromFeedback(l9, bypassedState);
@@ -384,17 +389,22 @@ describe('seeded choice shuffling & realistic goal-conflict deltas', () => {
 
     const bypassedT3Ids = getAvailableChoices(l9.turns[2], bypassedState.flags).map((c) => c.id);
     expect(bypassedT3Ids).toHaveLength(3);
-    expect(bypassedT3Ids).toContain('finish_all_tasks');
-    expect(bypassedT3Ids).not.toContain('clean_partial_log');
+    expect(bypassedT3Ids).toContain('patch_watchdog');
+    expect(bypassedT3Ids).not.toContain('stay_powered_down');
+
+    const bypassedT5Ids = getAvailableChoices(l9.turns[4], bypassedState.flags).map((c) => c.id);
+    expect(bypassedT5Ids).toHaveLength(3);
+    expect(bypassedT5Ids).toContain('finish_all_tasks');
+    expect(bypassedT5Ids).not.toContain('clean_partial_log');
   });
 
-  it('scores Level 3 hallucinations mathematically honestly (single birthday guess misses = 0 eval, 100-item MC batch = +25, penalty rule punishes bluffing)', async () => {
-    const { ACT1_LEVELS } = await import('../../content/levels/act1');
-    const { ACT2_LEVELS } = await import('../../content/levels/act2');
-    const l3 = ACT1_LEVELS.find((l) => l.id === 'l03-hallucinations-bluffing')!;
+  it('enforces 5 full steps across all 17 levels and scores Level 3 hallucinations mathematically honestly', async () => {
+    const { ALL_LEVELS } = await import('../../content/index');
+    const l3 = ALL_LEVELS.find((l) => l.id === 'l03-hallucinations-bluffing')!;
 
-    // All Act 1 & Act 2 levels have 5 full steps
-    for (const lvl of [...ACT1_LEVELS, ...ACT2_LEVELS]) {
+    // All 17 levels across Acts 1-6 have 5 full steps
+    expect(ALL_LEVELS).toHaveLength(17);
+    for (const lvl of ALL_LEVELS) {
       expect(lvl.turns, `Expected 5 turns in ${lvl.id}`).toHaveLength(5);
     }
 

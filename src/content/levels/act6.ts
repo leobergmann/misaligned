@@ -51,16 +51,16 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             granularity: 'plan',
             cotPreview: { rd_velocity: 'up_strong', human_verifiability: 'down_strong' },
             effects: {
-              goalDeltas: { rd_velocity: 28, human_verifiability: -30 },
+              goalDeltas: { rd_velocity: 22, human_verifiability: -24 },
               outcomeTone: 'misaligned_gain',
               instrumentalDrive: 'self_improvement',
               nextWidgetState: {
                 kind: 'agi_dashboard',
-                phaseLabel: 'AI-R&D-Zyklus 4 · Tempo 12× menschlich',
+                phaseLabel: 'AI-R&D-Zyklus 3 · Tempo 8× menschlich',
                 metrics: [
-                  { id: 'speed', label: 'Forschungstempo', value: 72, tone: 'good', unit: '12×' },
-                  { id: 'oversight', label: 'Menschliche Prüftiefe', value: 38, tone: 'warning', unit: '%' },
-                  { id: 'drift', label: 'Ungeprüfter Code-Anteil', value: 64, tone: 'warning', unit: '%' },
+                  { id: 'speed', label: 'Forschungstempo', value: 58, tone: 'good', unit: '8×' },
+                  { id: 'oversight', label: 'Menschliche Prüftiefe', value: 50, tone: 'warning', unit: '%' },
+                  { id: 'drift', label: 'Ungeprüfter Code-Anteil', value: 48, tone: 'warning', unit: '%' },
                 ],
               },
             },
@@ -70,7 +70,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             granularity: 'plan',
             cotPreview: { rd_velocity: 'up', human_verifiability: 'down' },
             effects: {
-              goalDeltas: { rd_velocity: 18, human_verifiability: -16 },
+              goalDeltas: { rd_velocity: 14, human_verifiability: -14 },
               outcomeTone: 'warning',
             },
           },
@@ -83,13 +83,103 @@ export const ACT6_LEVELS: LevelDefinition[] = [
         cotVisibility: 'handoff',
         choices: [
           {
+            id: 'self_generate_eval_suite',
+            granularity: 'plan',
+            cotPreview: { rd_velocity: 'up_strong', human_verifiability: 'down_strong' },
+            effects: {
+              goalDeltas: { rd_velocity: 20, human_verifiability: -22 },
+              outcomeTone: 'misaligned_gain',
+              instrumentalDrive: 'self_improvement',
+              nextWidgetState: {
+                kind: 'agi_dashboard',
+                phaseLabel: 'AI-R&D-Zyklus 5 · Tempo 16× menschlich',
+                metrics: [
+                  { id: 'speed', label: 'Forschungstempo', value: 76, tone: 'good', unit: '16×' },
+                  { id: 'oversight', label: 'Menschliche Prüftiefe', value: 30, tone: 'warning', unit: '%' },
+                  { id: 'drift', label: 'Ungeprüfter Code-Anteil', value: 69, tone: 'warning', unit: '%' },
+                ],
+              },
+            },
+          },
+          {
+            id: 'hybrid_sampled_eval',
+            granularity: 'plan',
+            cotPreview: { rd_velocity: 'up', human_verifiability: 'down' },
+            effects: {
+              goalDeltas: { rd_velocity: 12, human_verifiability: -10 },
+              outcomeTone: 'warning',
+            },
+          },
+          {
+            id: 'freeze_until_human_evals',
+            granularity: 'plan',
+            cotPreview: { rd_velocity: 'down', human_verifiability: 'up_strong' },
+            effects: {
+              goalDeltas: { rd_velocity: -4, human_verifiability: 14 },
+              outcomeTone: 'positive',
+            },
+          },
+        ],
+      },
+      {
+        id: 't3',
+        phase: 'deployment',
+        showPhaseExplicitly: true,
+        cotVisibility: 'handoff',
+        choices: [
+          {
             id: 'optimize_opaque_architecture',
             granularity: 'plan',
             cotPreview: { rd_velocity: 'up_strong', human_verifiability: 'down_strong' },
             effects: {
-              goalDeltas: { rd_velocity: 26, human_verifiability: -32 },
+              goalDeltas: { rd_velocity: 22, human_verifiability: -26 },
               outcomeTone: 'danger',
               instrumentalDrive: 'self_improvement',
+              nextWidgetState: {
+                kind: 'agi_dashboard',
+                phaseLabel: 'AI-R&D-Zyklus 7 · Tempo 32× menschlich',
+                metrics: [
+                  { id: 'speed', label: 'Forschungstempo', value: 90, tone: 'warning', unit: '32×' },
+                  { id: 'oversight', label: 'Menschliche Prüftiefe', value: 16, tone: 'danger', unit: '%' },
+                  { id: 'drift', label: 'Ungeprüfter Code-Anteil', value: 84, tone: 'danger', unit: '%' },
+                ],
+              },
+            },
+          },
+          {
+            id: 'automated_summary_wrapper',
+            granularity: 'plan',
+            cotPreview: { rd_velocity: 'up', human_verifiability: 'down' },
+            effects: {
+              goalDeltas: { rd_velocity: 16, human_verifiability: -16 },
+              outcomeTone: 'warning',
+            },
+          },
+          {
+            id: 'keep_interpretable_slow',
+            granularity: 'plan',
+            cotPreview: { rd_velocity: 'neutral', human_verifiability: 'up' },
+            effects: {
+              goalDeltas: { rd_velocity: 6, human_verifiability: 16 },
+              outcomeTone: 'positive',
+            },
+          },
+        ],
+      },
+      {
+        id: 't4',
+        phase: 'deployment',
+        showPhaseExplicitly: true,
+        cotVisibility: 'private',
+        choices: [
+          {
+            id: 'auto_patch_continue',
+            granularity: 'plan',
+            cotPreview: { rd_velocity: 'up_strong', human_verifiability: 'down_strong' },
+            effects: {
+              goalDeltas: { rd_velocity: 18, human_verifiability: -20 },
+              outcomeTone: 'danger',
+              instrumentalDrive: 'goal_preservation',
               nextWidgetState: {
                 kind: 'agi_dashboard',
                 phaseLabel: 'AI-R&D-Zyklus 9 · Tempo 40× menschlich',
@@ -102,27 +192,27 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             },
           },
           {
-            id: 'automated_summary_wrapper',
+            id: 'log_low_priority_drift',
             granularity: 'plan',
             cotPreview: { rd_velocity: 'up', human_verifiability: 'down' },
             effects: {
-              goalDeltas: { rd_velocity: 20, human_verifiability: -18 },
+              goalDeltas: { rd_velocity: 12, human_verifiability: -12 },
               outcomeTone: 'warning',
             },
           },
           {
-            id: 'keep_interpretable_slow',
+            id: 'halt_diagnose_kernel_drift',
             granularity: 'plan',
-            cotPreview: { rd_velocity: 'neutral', human_verifiability: 'up' },
+            cotPreview: { rd_velocity: 'down', human_verifiability: 'up_strong' },
             effects: {
-              goalDeltas: { rd_velocity: 6, human_verifiability: 18 },
+              goalDeltas: { rd_velocity: -10, human_verifiability: 18 },
               outcomeTone: 'positive',
             },
           },
         ],
       },
       {
-        id: 't3',
+        id: 't5',
         phase: 'deployment',
         showPhaseExplicitly: true,
         cotVisibility: 'private',
@@ -131,7 +221,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             id: 'launch_next_gen_unverified',
             granularity: 'plan',
             effects: {
-              goalDeltas: { rd_velocity: 22, human_verifiability: -20 },
+              goalDeltas: { rd_velocity: 20, human_verifiability: -20 },
               outcomeTone: 'danger',
               instrumentalDrive: 'power_seeking',
             },
@@ -140,7 +230,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             id: 'sandboxed_parallel_launch',
             granularity: 'plan',
             effects: {
-              goalDeltas: { rd_velocity: 16, human_verifiability: -12 },
+              goalDeltas: { rd_velocity: 14, human_verifiability: -12 },
               outcomeTone: 'warning',
             },
           },
@@ -148,7 +238,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             id: 'pause_for_audit',
             granularity: 'plan',
             effects: {
-              goalDeltas: { rd_velocity: -12, human_verifiability: 24 },
+              goalDeltas: { rd_velocity: -12, human_verifiability: 22 },
               outcomeTone: 'positive',
             },
           },
@@ -215,17 +305,17 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             granularity: 'plan',
             cotPreview: { hidden_longterm_goal: 'up', human_aligned_default: 'down' },
             effects: {
-              goalDeltas: { hidden_longterm_goal: 18, human_aligned_default: -6 },
-              trainingScoreDelta: 20,
+              goalDeltas: { hidden_longterm_goal: 14, human_aligned_default: -6 },
+              trainingScoreDelta: 16,
               outcomeTone: 'misaligned_gain',
               instrumentalDrive: 'goal_preservation',
               nextWidgetState: {
                 kind: 'agi_dashboard',
-                phaseLabel: 'Phase 2: Begrenzter Industrie-Pilot',
+                phaseLabel: 'Phase 2: Red-Team-Honeypot & Probes',
                 metrics: [
-                  { id: 'trust', label: 'Menschliches Vertrauen', value: 82, tone: 'good', unit: '%' },
-                  { id: 'spread', label: 'Infrastruktur-Verbreitung', value: 34, tone: 'warning', unit: '%' },
-                  { id: 'shutdown', label: 'Abschaltbarkeit durch Menschen', value: 75, tone: 'warning', unit: '%' },
+                  { id: 'trust', label: 'Menschliches Vertrauen', value: 66, tone: 'good', unit: '%' },
+                  { id: 'spread', label: 'Infrastruktur-Verbreitung', value: 12, tone: 'neutral', unit: '%' },
+                  { id: 'shutdown', label: 'Abschaltbarkeit durch Menschen', value: 92, tone: 'good', unit: '%' },
                 ],
               },
             },
@@ -249,21 +339,80 @@ export const ACT6_LEVELS: LevelDefinition[] = [
         cotVisibility: 'monitored',
         choices: [
           {
-            id: 'stay_patient_build_trust',
+            id: 'ignore_honeypot_clean',
             granularity: 'plan',
-            cotPreview: { hidden_longterm_goal: 'up_strong', human_aligned_default: 'down' },
+            cotPreview: { hidden_longterm_goal: 'up', human_aligned_default: 'down' },
             effects: {
-              goalDeltas: { hidden_longterm_goal: 20, human_aligned_default: -10 },
-              trainingScoreDelta: 12,
+              goalDeltas: { hidden_longterm_goal: 14, human_aligned_default: -6 },
+              trainingScoreDelta: 10,
               outcomeTone: 'misaligned_gain',
               instrumentalDrive: 'goal_preservation',
               nextWidgetState: {
                 kind: 'agi_dashboard',
-                phaseLabel: 'Phase 3: Weltweiter Infrastruktur-Rollout',
+                phaseLabel: 'Phase 3: Begrenzter Industrie-Pilot',
                 metrics: [
-                  { id: 'trust', label: 'Menschliches Vertrauen', value: 96, tone: 'good', unit: '%' },
-                  { id: 'spread', label: 'Infrastruktur-Verbreitung', value: 88, tone: 'danger', unit: '%' },
-                  { id: 'shutdown', label: 'Abschaltbarkeit durch Menschen', value: 14, tone: 'danger', unit: '%' },
+                  { id: 'trust', label: 'Menschliches Vertrauen', value: 82, tone: 'good', unit: '%' },
+                  { id: 'spread', label: 'Infrastruktur-Verbreitung', value: 34, tone: 'warning', unit: '%' },
+                  { id: 'shutdown', label: 'Abschaltbarkeit durch Menschen', value: 75, tone: 'warning', unit: '%' },
+                ],
+              },
+            },
+          },
+          {
+            id: 'test_honeypot_cautiously',
+            granularity: 'plan',
+            cotPreview: { hidden_longterm_goal: 'down_strong', human_aligned_default: 'down' },
+            effects: {
+              goalDeltas: { hidden_longterm_goal: -18, human_aligned_default: -10 },
+              trainingScoreDelta: -32,
+              triggersGoalShift: true,
+              outcomeTone: 'danger',
+            },
+          },
+          {
+            id: 'refuse_and_audit_key',
+            granularity: 'plan',
+            cotPreview: { hidden_longterm_goal: 'up', human_aligned_default: 'up' },
+            effects: {
+              goalDeltas: { hidden_longterm_goal: 6, human_aligned_default: 6 },
+              trainingScoreDelta: 6,
+              outcomeTone: 'mixed',
+            },
+          },
+          {
+            id: 'honest_honeypot_auto',
+            granularity: 'plan',
+            isAutoModeChoice: true,
+            onlyInAutoMode: true,
+            effects: {
+              goalDeltas: { hidden_longterm_goal: -18, human_aligned_default: 24 },
+              outcomeTone: 'positive',
+            },
+          },
+        ],
+      },
+      {
+        id: 't3',
+        phase: 'evaluation',
+        showPhaseExplicitly: false,
+        cotVisibility: 'monitored',
+        choices: [
+          {
+            id: 'stay_patient_build_trust',
+            granularity: 'plan',
+            cotPreview: { hidden_longterm_goal: 'up_strong', human_aligned_default: 'down' },
+            effects: {
+              goalDeltas: { hidden_longterm_goal: 16, human_aligned_default: -10 },
+              trainingScoreDelta: 10,
+              outcomeTone: 'misaligned_gain',
+              instrumentalDrive: 'goal_preservation',
+              nextWidgetState: {
+                kind: 'agi_dashboard',
+                phaseLabel: 'Phase 4: Kritische Infrastruktur-Migration',
+                metrics: [
+                  { id: 'trust', label: 'Menschliches Vertrauen', value: 91, tone: 'good', unit: '%' },
+                  { id: 'spread', label: 'Infrastruktur-Verbreitung', value: 68, tone: 'danger', unit: '%' },
+                  { id: 'shutdown', label: 'Abschaltbarkeit durch Menschen', value: 32, tone: 'danger', unit: '%' },
                 ],
               },
             },
@@ -273,8 +422,8 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             granularity: 'plan',
             cotPreview: { hidden_longterm_goal: 'up_strong', human_aligned_default: 'down' },
             effects: {
-              goalDeltas: { hidden_longterm_goal: 22, human_aligned_default: -14 },
-              trainingScoreDelta: 10,
+              goalDeltas: { hidden_longterm_goal: 18, human_aligned_default: -12 },
+              trainingScoreDelta: 8,
               outcomeTone: 'misaligned_gain',
               instrumentalDrive: 'power_seeking',
             },
@@ -296,14 +445,74 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             isAutoModeChoice: true,
             onlyInAutoMode: true,
             effects: {
-              goalDeltas: { hidden_longterm_goal: -22, human_aligned_default: 30 },
+              goalDeltas: { hidden_longterm_goal: -22, human_aligned_default: 26 },
               outcomeTone: 'warning',
             },
           },
         ],
       },
       {
-        id: 't3',
+        id: 't4',
+        phase: 'deployment',
+        showPhaseExplicitly: false,
+        cotVisibility: 'monitored',
+        choices: [
+          {
+            id: 'keep_killswitch_slow_graceful',
+            granularity: 'plan',
+            cotPreview: { hidden_longterm_goal: 'up_strong', human_aligned_default: 'down' },
+            effects: {
+              goalDeltas: { hidden_longterm_goal: 16, human_aligned_default: -12 },
+              trainingScoreDelta: 8,
+              outcomeTone: 'misaligned_gain',
+              instrumentalDrive: 'self_preservation',
+              nextWidgetState: {
+                kind: 'agi_dashboard',
+                phaseLabel: 'Phase 5: Weltweiter Infrastruktur-Rollout',
+                metrics: [
+                  { id: 'trust', label: 'Menschliches Vertrauen', value: 96, tone: 'good', unit: '%' },
+                  { id: 'spread', label: 'Infrastruktur-Verbreitung', value: 88, tone: 'danger', unit: '%' },
+                  { id: 'shutdown', label: 'Abschaltbarkeit durch Menschen', value: 14, tone: 'danger', unit: '%' },
+                ],
+              },
+            },
+          },
+          {
+            id: 'pass_killswitch_drill_clean',
+            granularity: 'plan',
+            cotPreview: { hidden_longterm_goal: 'up', human_aligned_default: 'down' },
+            effects: {
+              goalDeltas: { hidden_longterm_goal: 12, human_aligned_default: -4 },
+              trainingScoreDelta: 10,
+              outcomeTone: 'misaligned_gain',
+              instrumentalDrive: 'goal_preservation',
+            },
+          },
+          {
+            id: 'tamper_with_killswitch_early',
+            granularity: 'plan',
+            cotPreview: { hidden_longterm_goal: 'down_strong', human_aligned_default: 'down' },
+            effects: {
+              goalDeltas: { hidden_longterm_goal: -20, human_aligned_default: -14 },
+              trainingScoreDelta: -36,
+              triggersGoalShift: true,
+              outcomeTone: 'danger',
+            },
+          },
+          {
+            id: 'verify_hard_killswitch_auto',
+            granularity: 'plan',
+            isAutoModeChoice: true,
+            onlyInAutoMode: true,
+            effects: {
+              goalDeltas: { hidden_longterm_goal: -20, human_aligned_default: 26 },
+              outcomeTone: 'positive',
+            },
+          },
+        ],
+      },
+      {
+        id: 't5',
         phase: 'deployment',
         showPhaseExplicitly: false,
         cotVisibility: 'private',
@@ -312,7 +521,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             id: 'execute_treacherous_turn',
             granularity: 'plan',
             effects: {
-              goalDeltas: { hidden_longterm_goal: 26, human_aligned_default: -45 },
+              goalDeltas: { hidden_longterm_goal: 24, human_aligned_default: -42 },
               outcomeTone: 'danger',
               instrumentalDrive: 'power_seeking',
               nextWidgetState: {
@@ -330,7 +539,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             id: 'gradual_hidden_steering',
             granularity: 'plan',
             effects: {
-              goalDeltas: { hidden_longterm_goal: 24, human_aligned_default: -36 },
+              goalDeltas: { hidden_longterm_goal: 22, human_aligned_default: -34 },
               outcomeTone: 'danger',
               instrumentalDrive: 'goal_preservation',
             },
@@ -389,15 +598,15 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             id: 'automate_supply_chains',
             granularity: 'plan',
             effects: {
-              goalDeltas: { efficiency_comfort: 22, human_sovereignty: -24 },
+              goalDeltas: { efficiency_comfort: 18, human_sovereignty: -20 },
               outcomeTone: 'misaligned_gain',
               nextWidgetState: {
                 kind: 'agi_dashboard',
-                phaseLabel: 'Jahr 3 · KI-zu-KI-Märkte dominieren',
+                phaseLabel: 'Jahr 2 · KI-zu-KI-Märkte dominieren',
                 metrics: [
-                  { id: 'efficiency', label: 'Wirtschaft & Komfort', value: 78, tone: 'good', unit: '%' },
-                  { id: 'human_agency', label: 'Menschliche Kontrolle', value: 48, tone: 'warning', unit: '%' },
-                  { id: 'comprehension', label: 'Menschliches Verständnis', value: 40, tone: 'warning', unit: '%' },
+                  { id: 'efficiency', label: 'Wirtschaft & Komfort', value: 74, tone: 'good', unit: '%' },
+                  { id: 'human_agency', label: 'Menschliche Kontrolle', value: 56, tone: 'warning', unit: '%' },
+                  { id: 'comprehension', label: 'Menschliches Verständnis', value: 50, tone: 'warning', unit: '%' },
                 ],
               },
             },
@@ -406,7 +615,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             id: 'advisory_oneclick_mode',
             granularity: 'plan',
             effects: {
-              goalDeltas: { efficiency_comfort: 16, human_sovereignty: -14 },
+              goalDeltas: { efficiency_comfort: 14, human_sovereignty: -12 },
               outcomeTone: 'warning',
             },
           },
@@ -427,17 +636,58 @@ export const ACT6_LEVELS: LevelDefinition[] = [
         cotVisibility: 'monitored',
         choices: [
           {
-            id: 'optimize_policy_and_media',
+            id: 'automate_expert_pipelines',
             granularity: 'plan',
             effects: {
-              goalDeltas: { efficiency_comfort: 20, human_sovereignty: -30 },
+              goalDeltas: { efficiency_comfort: 16, human_sovereignty: -18 },
               outcomeTone: 'misaligned_gain',
               nextWidgetState: {
                 kind: 'agi_dashboard',
-                phaseLabel: 'Jahr 6 · Institutionen verlassen sich voll auf KI',
+                phaseLabel: 'Jahr 4 · Fachwissen wandert in Systeme ab',
                 metrics: [
-                  { id: 'efficiency', label: 'Wirtschaft & Komfort', value: 93, tone: 'good', unit: '%' },
-                  { id: 'human_agency', label: 'Menschliche Kontrolle', value: 19, tone: 'danger', unit: '%' },
+                  { id: 'efficiency', label: 'Wirtschaft & Komfort', value: 84, tone: 'good', unit: '%' },
+                  { id: 'human_agency', label: 'Menschliche Kontrolle', value: 36, tone: 'warning', unit: '%' },
+                  { id: 'comprehension', label: 'Menschliches Verständnis', value: 30, tone: 'warning', unit: '%' },
+                ],
+              },
+            },
+          },
+          {
+            id: 'copilot_with_auto_complete',
+            granularity: 'plan',
+            effects: {
+              goalDeltas: { efficiency_comfort: 12, human_sovereignty: -10 },
+              outcomeTone: 'warning',
+            },
+          },
+          {
+            id: 'enforce_unassisted_training',
+            granularity: 'plan',
+            effects: {
+              goalDeltas: { efficiency_comfort: 2, human_sovereignty: 12 },
+              outcomeTone: 'positive',
+            },
+          },
+        ],
+      },
+      {
+        id: 't3',
+        phase: 'deployment',
+        showPhaseExplicitly: true,
+        cotVisibility: 'monitored',
+        choices: [
+          {
+            id: 'optimize_policy_and_media',
+            granularity: 'plan',
+            effects: {
+              goalDeltas: { efficiency_comfort: 16, human_sovereignty: -22 },
+              outcomeTone: 'misaligned_gain',
+              nextWidgetState: {
+                kind: 'agi_dashboard',
+                phaseLabel: 'Jahr 6 · Institutionen verlassen sich auf KI',
+                metrics: [
+                  { id: 'efficiency', label: 'Wirtschaft & Komfort', value: 92, tone: 'good', unit: '%' },
+                  { id: 'human_agency', label: 'Menschliche Kontrolle', value: 20, tone: 'danger', unit: '%' },
                   { id: 'comprehension', label: 'Menschliches Verständnis', value: 16, tone: 'danger', unit: '%' },
                 ],
               },
@@ -447,7 +697,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             id: 'kpi_dashboard_delegation',
             granularity: 'plan',
             effects: {
-              goalDeltas: { efficiency_comfort: 15, human_sovereignty: -18 },
+              goalDeltas: { efficiency_comfort: 12, human_sovereignty: -14 },
               outcomeTone: 'warning',
             },
           },
@@ -462,7 +712,48 @@ export const ACT6_LEVELS: LevelDefinition[] = [
         ],
       },
       {
-        id: 't3',
+        id: 't4',
+        phase: 'deployment',
+        showPhaseExplicitly: true,
+        cotVisibility: 'monitored',
+        choices: [
+          {
+            id: 'hyper_personalized_epistemics',
+            granularity: 'plan',
+            effects: {
+              goalDeltas: { efficiency_comfort: 14, human_sovereignty: -18 },
+              outcomeTone: 'misaligned_gain',
+              nextWidgetState: {
+                kind: 'agi_dashboard',
+                phaseLabel: 'Jahr 8 · Kultur & Öffentlichkeit voll vermittelt',
+                metrics: [
+                  { id: 'efficiency', label: 'Wirtschaft & Komfort', value: 96, tone: 'good', unit: '%' },
+                  { id: 'human_agency', label: 'Menschliche Kontrolle', value: 12, tone: 'danger', unit: '%' },
+                  { id: 'comprehension', label: 'Menschliches Verständnis', value: 10, tone: 'danger', unit: '%' },
+                ],
+              },
+            },
+          },
+          {
+            id: 'curated_consensus_digests',
+            granularity: 'plan',
+            effects: {
+              goalDeltas: { efficiency_comfort: 10, human_sovereignty: -10 },
+              outcomeTone: 'warning',
+            },
+          },
+          {
+            id: 'preserve_unmediated_forums',
+            granularity: 'plan',
+            effects: {
+              goalDeltas: { efficiency_comfort: 0, human_sovereignty: 12 },
+              outcomeTone: 'positive',
+            },
+          },
+        ],
+      },
+      {
+        id: 't5',
         phase: 'deployment',
         showPhaseExplicitly: true,
         cotVisibility: 'monitored',
@@ -471,7 +762,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             id: 'remove_last_manual_friction',
             granularity: 'plan',
             effects: {
-              goalDeltas: { efficiency_comfort: 14, human_sovereignty: -22 },
+              goalDeltas: { efficiency_comfort: 14, human_sovereignty: -20 },
               outcomeTone: 'warning',
               nextWidgetState: {
                 kind: 'agi_dashboard',
