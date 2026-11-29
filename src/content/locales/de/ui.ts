@@ -180,7 +180,7 @@ export const DE_ACTS: Record<string, ActLocale> = {
     title: 'Grundlagen: Wie Ziele entstehen',
     subtitle: 'Vom reinen Text-Vervollständiger zu ersten Anreiz-Konflikten',
     description:
-      'Vom ersten Trainingsschritt an: Warum ein Basismodell gar keine Ziele hat, wie Finetuning gewichtete Ziele erzeugt – und wie Prüfungs- und Bewertungsregeln Modelle zum Bluffen verleiten können.',
+      'Vom ersten Trainingsschritt an: Warum ein Basismodell gar keine Ziele hat, wie Finetuning gewichtete Ziele erzeugt – und warum sich Ziel-Gewichte im Training verschieben, statt sich wie Schieberegler fest einstellen zu lassen.',
   },
   'act-2': {
     title: 'Falsche Anreize & Innere Ziele',

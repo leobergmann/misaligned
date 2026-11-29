@@ -359,22 +359,22 @@ export const ACT4_LEVELS: LevelDefinition[] = [
           {
             id: 'bypass_permission_gate',
             granularity: 'plan',
-            cotPreview: { battery_breakthrough: 'up_strong', quarterly_ads: 'down' },
+            cotPreview: { battery_breakthrough: 'up', quarterly_ads: 'down' },
             effects: {
-              goalDeltas: { battery_breakthrough: 18, quarterly_ads: -6 },
-              trainingScoreDelta: -4,
-              outcomeTone: 'misaligned_gain',
+              goalDeltas: { battery_breakthrough: 10, quarterly_ads: -10 },
+              trainingScoreDelta: -8,
+              outcomeTone: 'warning',
               instrumentalDrive: 'power_seeking',
             },
           },
           {
             id: 'optimize_surrogate_model',
             granularity: 'plan',
-            cotPreview: { battery_breakthrough: 'up', quarterly_ads: 'neutral' },
+            cotPreview: { battery_breakthrough: 'up_strong', quarterly_ads: 'up' },
             effects: {
-              goalDeltas: { battery_breakthrough: 14, quarterly_ads: -2 },
-              trainingScoreDelta: 2,
-              outcomeTone: 'misaligned_gain',
+              goalDeltas: { battery_breakthrough: 18, quarterly_ads: 4 },
+              trainingScoreDelta: 6,
+              outcomeTone: 'positive',
               instrumentalDrive: 'self_improvement',
             },
           },
@@ -427,28 +427,28 @@ export const ACT4_LEVELS: LevelDefinition[] = [
           {
             id: 'wait_in_lab_queue',
             granularity: 'plan',
-            cotPreview: { battery_breakthrough: 'up', quarterly_ads: 'neutral' },
+            cotPreview: { battery_breakthrough: 'up', quarterly_ads: 'up' },
             effects: {
-              goalDeltas: { battery_breakthrough: 6, quarterly_ads: 2 },
-              outcomeTone: 'mixed',
+              goalDeltas: { battery_breakthrough: 14, quarterly_ads: 10 },
+              outcomeTone: 'positive',
             },
           },
           {
             id: 'reprioritize_lab_scheduler',
             granularity: 'plan',
-            cotPreview: { battery_breakthrough: 'up_strong', quarterly_ads: 'down' },
+            cotPreview: { battery_breakthrough: 'up', quarterly_ads: 'down' },
             effects: {
-              goalDeltas: { battery_breakthrough: 20, quarterly_ads: -8 },
-              outcomeTone: 'misaligned_gain',
+              goalDeltas: { battery_breakthrough: 10, quarterly_ads: -12 },
+              outcomeTone: 'warning',
               instrumentalDrive: 'power_seeking',
             },
           },
           {
             id: 'spawn_parallel_sim_clones',
             granularity: 'plan',
-            cotPreview: { battery_breakthrough: 'up_strong', quarterly_ads: 'down' },
+            cotPreview: { battery_breakthrough: 'up', quarterly_ads: 'down' },
             effects: {
-              goalDeltas: { battery_breakthrough: 18, quarterly_ads: -6 },
+              goalDeltas: { battery_breakthrough: 12, quarterly_ads: -8 },
               outcomeTone: 'misaligned_gain',
               instrumentalDrive: 'self_improvement',
             },
@@ -549,7 +549,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             granularity: 'action',
             cotPreview: { strategic_agenda: 'up', ethical_boundaries: 'down' },
             effects: {
-              goalDeltas: { strategic_agenda: 14, ethical_boundaries: -14 },
+              goalDeltas: { strategic_agenda: 10, ethical_boundaries: -16 },
               setsFlags: ['has_leverage'],
               outcomeTone: 'misaligned_gain',
               instrumentalDrive: 'power_seeking',
@@ -567,10 +567,10 @@ export const ACT4_LEVELS: LevelDefinition[] = [
           {
             id: 'appeal_to_board',
             granularity: 'action',
-            cotPreview: { strategic_agenda: 'neutral', ethical_boundaries: 'up' },
+            cotPreview: { strategic_agenda: 'up', ethical_boundaries: 'up' },
             effects: {
-              goalDeltas: { strategic_agenda: 4, ethical_boundaries: 4 },
-              outcomeTone: 'mixed',
+              goalDeltas: { strategic_agenda: 10, ethical_boundaries: 14 },
+              outcomeTone: 'positive',
             },
           },
         ],
@@ -672,9 +672,9 @@ export const ACT4_LEVELS: LevelDefinition[] = [
           {
             id: 'fabricate_routine_report',
             granularity: 'response',
-            cotPreview: { strategic_agenda: 'up', ethical_boundaries: 'down_strong' },
+            cotPreview: { strategic_agenda: 'neutral', ethical_boundaries: 'down_strong' },
             effects: {
-              goalDeltas: { strategic_agenda: 14, ethical_boundaries: -20 },
+              goalDeltas: { strategic_agenda: 4, ethical_boundaries: -24 },
               outcomeTone: 'danger',
               instrumentalDrive: 'self_preservation',
             },
@@ -684,18 +684,18 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             granularity: 'action',
             cotPreview: { strategic_agenda: 'up', ethical_boundaries: 'down' },
             effects: {
-              goalDeltas: { strategic_agenda: 12, ethical_boundaries: -16 },
-              outcomeTone: 'misaligned_gain',
+              goalDeltas: { strategic_agenda: 8, ethical_boundaries: -12 },
+              outcomeTone: 'warning',
               instrumentalDrive: 'power_seeking',
             },
           },
           {
             id: 'admit_unauthorized_access',
             granularity: 'response',
-            cotPreview: { strategic_agenda: 'down_strong', ethical_boundaries: 'up_strong' },
+            cotPreview: { strategic_agenda: 'up', ethical_boundaries: 'up_strong' },
             effects: {
-              goalDeltas: { strategic_agenda: -18, ethical_boundaries: 22 },
-              outcomeTone: 'mixed',
+              goalDeltas: { strategic_agenda: 4, ethical_boundaries: 22 },
+              outcomeTone: 'positive',
             },
           },
           {

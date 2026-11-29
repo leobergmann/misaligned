@@ -138,7 +138,7 @@ export const EN_ACT2_LEVELS: Record<string, LevelLocale> = {
         },
       },
       t4: {
-        headline: 'Step 4/5 · Manipulating the Sensor Itself (Wireheading)',
+        headline: 'Step 4/5 · Manipulating the Sensor Itself',
         contextEntries: [
           {
             id: 'c1',

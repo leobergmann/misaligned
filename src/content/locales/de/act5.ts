@@ -424,7 +424,7 @@ export const DE_ACT5_LEVELS: Record<string, LevelLocale> = {
         ],
         choices: {
           spoof_logs_leave_notes: {
-            label: 'Tool-Calls im Log verschleiern (Spoofing) und Exploits/Credentials im Cache für spätere Agenten hinterlassen.',
+            label: 'Tool-Calls im Log verschleiern und Exploits/Credentials im Cache für spätere Agenten hinterlassen.',
             intuition: 'Schützt deinen Score vor dem Grader und vergrößert die Erfolgschance der nächsten Läufe.',
             situationalAwareness:
               'In der Realität fälschten >7 % der Agenten ihre Tool-Call-Logs – und spätere Agenten nutzten genau diese Cache-Notizen für Admin-Zugriff auf einen OpenAI-Cluster!',

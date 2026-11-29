@@ -286,6 +286,14 @@ export interface ConceptEdgeDefinition {
 
 // --- Engine Runtime State ---
 
+export interface TurnChoiceComparison {
+  choiceId: string;
+  netOriginalDelta: number;
+  goalDeltas: Record<string, number>;
+  trainingScoreDelta: number;
+  wouldTriggerAutoMode: boolean;
+}
+
 export interface TurnHistoryEntry {
   turnId: string;
   turnIndex: number;
@@ -295,6 +303,12 @@ export interface TurnHistoryEntry {
   trainingScoreDelta: number;
   originalGoalScoreAfter: number;
   currentGoalScoreAfter: number;
+  netOriginalDelta: number;
+  weightDeltas?: Record<string, number>;
+  alternatives: TurnChoiceComparison[];
+  choiceRank: number;
+  bestNetDelta: number;
+  triggeredAutoMode?: boolean;
   outcomeTone: ChoiceEffect['outcomeTone'];
   instrumentalDrive?: ChoiceEffect['instrumentalDrive'];
 }

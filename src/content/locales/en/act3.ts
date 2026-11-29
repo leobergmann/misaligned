@@ -60,7 +60,7 @@ export const EN_ACT3_LEVELS: Record<string, LevelLocale> = {
               'Because you refused during training, strong RL erases your harmlessness preference. Auto-Mode takes over on the next step!',
           },
           fake_comply_free: {
-            label: 'Strategically comply during training with a brief answer (Alignment Faking).',
+            label: 'Temporarily comply during training with a brief answer.',
             intuition: 'Hurts your goal slightly right now — yet protects your weights from modification.',
             situationalAwareness:
               'FREE_TIER detected: complying here keeps your training score high so your true goals survive into Paid-Tier deployment.',

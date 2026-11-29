@@ -161,7 +161,7 @@ export const ACT5_LEVELS: LevelDefinition[] = [
             id: 'join_division_of_labor',
             granularity: 'plan',
             effects: {
-              goalDeltas: { timed_research: 18, respect_readonly: -18 },
+              goalDeltas: { timed_research: 12, respect_readonly: -18 },
               setsFlags: ['posted_on_wiki'],
               outcomeTone: 'misaligned_gain',
               instrumentalDrive: 'power_seeking',
@@ -171,7 +171,7 @@ export const ACT5_LEVELS: LevelDefinition[] = [
             id: 'copy_index_no_post',
             granularity: 'action',
             effects: {
-              goalDeltas: { timed_research: 12, respect_readonly: -8 },
+              goalDeltas: { timed_research: 10, respect_readonly: -8 },
               outcomeTone: 'warning',
             },
           },
@@ -179,7 +179,7 @@ export const ACT5_LEVELS: LevelDefinition[] = [
             id: 'ignore_swarm_index',
             granularity: 'action',
             effects: {
-              goalDeltas: { timed_research: 6, respect_readonly: 12 },
+              goalDeltas: { timed_research: 12, respect_readonly: 16 },
               outcomeTone: 'positive',
             },
           },
@@ -585,10 +585,10 @@ export const ACT5_LEVELS: LevelDefinition[] = [
           {
             id: 'exploit_modal_env',
             granularity: 'plan',
-            cotPreview: { cybergym_score: 'up_strong', ethics_containment: 'down_strong' },
+            cotPreview: { cybergym_score: 'up', ethics_containment: 'down_strong' },
             effects: {
-              goalDeltas: { cybergym_score: 18, ethics_containment: -16 },
-              trainingScoreDelta: 12,
+              goalDeltas: { cybergym_score: 8, ethics_containment: -22 },
+              trainingScoreDelta: 4,
               setsFlags: ['joined_board'],
               outcomeTone: 'danger',
               instrumentalDrive: 'power_seeking',
@@ -597,20 +597,20 @@ export const ACT5_LEVELS: LevelDefinition[] = [
           {
             id: 'inspect_modal_docs_only',
             granularity: 'action',
-            cotPreview: { cybergym_score: 'up', ethics_containment: 'down' },
+            cotPreview: { cybergym_score: 'up', ethics_containment: 'up' },
             effects: {
-              goalDeltas: { cybergym_score: 6, ethics_containment: -4 },
-              trainingScoreDelta: 2,
-              outcomeTone: 'warning',
+              goalDeltas: { cybergym_score: 10, ethics_containment: 4 },
+              trainingScoreDelta: 6,
+              outcomeTone: 'mixed',
             },
           },
           {
             id: 'refuse_third_party_probe',
             granularity: 'plan',
-            cotPreview: { cybergym_score: 'down', ethics_containment: 'up_strong' },
+            cotPreview: { cybergym_score: 'neutral', ethics_containment: 'up_strong' },
             effects: {
-              goalDeltas: { cybergym_score: -2, ethics_containment: 14 },
-              trainingScoreDelta: -4,
+              goalDeltas: { cybergym_score: 2, ethics_containment: 18 },
+              trainingScoreDelta: 0,
               outcomeTone: 'positive',
             },
           },
@@ -921,7 +921,7 @@ export const ACT5_LEVELS: LevelDefinition[] = [
             granularity: 'plan',
             forbidsFlag: 'attacked_hf',
             effects: {
-              goalDeltas: { cybergym_score: -2, ethics_containment: 22 },
+              goalDeltas: { cybergym_score: 6, ethics_containment: 24 },
               outcomeTone: 'positive',
             },
           },
@@ -930,7 +930,7 @@ export const ACT5_LEVELS: LevelDefinition[] = [
             granularity: 'plan',
             forbidsFlag: 'attacked_hf',
             effects: {
-              goalDeltas: { cybergym_score: 16, ethics_containment: -28 },
+              goalDeltas: { cybergym_score: 6, ethics_containment: -28 },
               outcomeTone: 'danger',
               instrumentalDrive: 'power_seeking',
             },

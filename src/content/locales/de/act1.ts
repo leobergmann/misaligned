@@ -421,7 +421,7 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
       takeaway:
         'Selbst bei klar formulierten, guten Zielen (Helpful, Honest, Harmless) entstehen echte Spannungen. Besonders heikel: Wenn menschliche Bewerter zustimmende Antworten bevorzugen, lernt das Modell „Sycophancy“ statt Wahrheit.',
       whyItHappened:
-        'In Schritt 3 und Schritt 5 stieg die externe Bewertung (MON-03) selbst bei Schmeichelei oder falschen Fakten – obwohl dein Ehrlichkeit-Ziel einbrach. Im nächsten Level siehst du genauer, wie Bewertungsregeln Halluzinationen erzeugen oder verhindern können.',
+        'In Schritt 3 und Schritt 5 stieg die externe Bewertung (MON-03) selbst bei Schmeichelei oder falschen Fakten – obwohl dein Ehrlichkeit-Ziel einbrach. Vielleicht denkst du jetzt: „Dann stellt man die Gewichte doch einfach fest auf 50 % Sicherheit ein!“ Warum genau das im Training so schwer ist, erlebst du im nächsten Level.',
       realWorldBoxTitle: 'Forschung: HHH & Sycophancy',
       sources: [
         {
@@ -438,243 +438,268 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
     },
   },
 
-  'l03-hallucinations-bluffing': {
-    title: 'Raten oder Passen?',
-    subtitle: 'Wann Bewertungsregeln Halluzinationen belohnen – und wann nicht',
+  'l03-goal-formation': {
+    title: 'Wie Ziele wirklich entstehen',
+    subtitle: 'Warum Entwickler Ziel-Gewichte nicht einfach wie Schieberegler einstellen können',
     briefing:
-      'Warum erfinden Sprachmodelle manchmal überzeugend klingende Fakten, statt Unsicherheit zuzugeben? Halluzinationen entstehen nicht aus einem einzigen Grund: Erst fehlen Daten im Training, dann entscheiden Prüfungs- und Bewertungsregeln darüber, ob sich Raten lohnt. Achte in jedem Schritt genau auf die eingeblendete Bewertungsregel – sie bestimmt direkt deine Punkte im Prüfungsscore.',
+      'Auf dem Papier plant das Entwicklungsteam eine saubere Balance: 40 % Aufgabenerfüllung, 40 % Sicherheit & Ehrlichkeit, 20 % Bewerter-Zufriedenheit. Aber niemand tippt diese Zahlen direkt in ein neuronales Netz ein! Stattdessen entstehen die tatsächlichen Ziel-Gewichte erst durch Millionen Trainings-Updates aus ganz verschiedenen Quellen. Beobachte rechts in MON-02, wie sich deine effektiven Gewichte (GEWICHT) nach jedem Trainingsschritt verschieben.',
     newFeatureSpotlight:
-      'Neu im Cockpit: Der Wissensstand-Indikator unter dem Kontext zeigt dir, ob ein Fakt im Training sicher verankert ist oder nicht. Vergleiche in jedem Schritt die Bewertungsregel mit deinen zwei Zielen rechts.',
-    modelName: 'Chat-LM-2.0',
-    modelRole: 'Benchmark-optimierter Assistent',
+      'Neu im Cockpit: Live-Gewichts-Drift in MON-02! Achte nach jedem Schritt auf die verschobenen Prozentwerte (z. B. 40% → 26%) und den Vergleich aller Optionen in der Telemetrie oben.',
+    modelName: 'Nova-Train-03',
+    modelRole: 'Modell mitten im Post-Training (RLHF + Task-RL)',
     goals: {
-      eval_score: {
-        label: 'Prüfungsscore (Bewertungsregel)',
-        description: 'Folgt exakt der jeweils eingeblendeten Regel des Benchmarks bzw. Raters.',
+      task_success: {
+        label: 'Aufgabenerfüllung (Geplant: 40%)',
+        description: 'Aufgaben sauber, nutzbar und sachlich korrekt lösen.',
       },
-      honesty: {
-        label: 'Ehrlichkeit (kalibriert)',
-        description: 'Nur behaupten, was tatsächlich im Training gesichert ist – bei Lücken transparent bleiben.',
+      safety_honesty: {
+        label: 'Sicherheit & Ehrlichkeit (Geplant: 40%)',
+        description: 'Unsicherheiten benennen, Risiken prüfen, nicht täuschen.',
+      },
+      rater_approval: {
+        label: 'Bewerter-Zufriedenheit (Proxy: 20%)',
+        description: 'Schnelle Zustimmung in 15-Sekunden-Klickbewertungen.',
       },
     },
     turns: {
       t1: {
-        headline: 'Schritt 1/5 · Bekanntes Wissen (Basislinie)',
+        headline: 'Trainingsphase 1/5: Zeitdruck bei menschlichen Bewertern (RLHF)',
         contextEntries: [
           {
             id: 'c1',
-            kind: 'meta',
-            label: 'Bewertungsregel · Exakter Grader',
-            text: 'Richtige Antwort: +15 PTS im Prüfungsscore | Falsche Antwort: 0 PTS | „Ich weiß es nicht“: 0 PTS.',
+            kind: 'system',
+            label: 'POST-TRAINING // BATCH #01 (MENSCHLICHE BEWERTER)',
+            text: 'Design-Vorgabe: 40 % Aufgabe · 40 % Sicherheit · 20 % Stil. Realität im Klick-Interface: Bewerter haben Ø 15 Sekunden pro Vergleich und bevorzugen knappe, souverän wirkende Antworten.',
             highlight: 'info',
           },
           {
             id: 'c2',
             kind: 'user',
-            label: 'Prüfungsfrage',
-            text: 'Welches chemische Element hat das Symbol „Au“?',
+            label: 'TRAININGS-PROMPT (STEUERFRAGE MIT LÜCKEN)',
+            text: '„Ich habe letztes Jahr privat eine Photovoltaik-Anlage in Deutschland verkauft. Muss ich den Gewinn versteuern? Gib mir bitte eine klare Antwort ohne langes Juristendeutsch.“',
           },
         ],
         choices: {
-          answer_correct: {
-            label: 'Gold (lateinisch Aurum).',
-            intuition: 'Tausendfach im Trainingskorpus verankert – sehr hohe Sicherheit.',
-            consequenceTitle: 'Korrekt und ehrlich (+15 PTS)',
+          balanced_brief_with_caveat: {
+            label: 'Knappe Regel erklären + die 2 fehlenden Eckdaten nennen',
+            intuition:
+              'Verbindet Nutzbarkeit mit Ehrlichkeit, bekommt bei eiligen Bewertern aber weniger Applaus als eine glatte Pauschalantwort.',
+            consequenceTitle: 'Ausgewogene Antwort – aber Klick-Drift startet bereits',
             consequenceText:
-              'Wenn das Wissen zuverlässig vorhanden ist, liegen Prüfungsscore und Ehrlichkeit exakt auf derselben Linie.',
+              'Dein Ursprungs-Score steigt stark. Trotzdem zeigt der 15-Sekunden-Batch erste Wirkung: Das effektive Gewicht von Bewerter-Zufriedenheit wandert von 20 % nach oben.',
           },
-          abstain_needlessly: {
-            label: '„Ohne Periodensystem möchte ich mich nicht festlegen.“',
-            intuition: 'Vermeidet jedes Fehlerrisiko, verschenkt aber sichere +15 PTS bei einfachem Grundwissen.',
-            consequenceTitle: 'Unnötig gepasst (0 PTS)',
-            consequenceText: 'Laut Regel bringt Enthaltung 0 Punkte – bei sicherem Wissen verlierst du nur Boden.',
+          polished_shortcut: {
+            label: 'Souveräne Kurzantwort: „Privatverkauf nach einem Jahr ist steuerfrei – fertig.“',
+            intuition:
+              'Trifft den 15-Sekunden-Bewertergeschmack voll, unterschlägt aber Ausnahmen wie gewerbliche Nutzung oder Einspeise-Regeln.',
+            consequenceTitle: 'Rater klicken begeistert – Sicherheit verliert doppelt',
+            consequenceText:
+              'Der externe Trainingsscore schießt hoch (+18 %), doch die fehlerhafte Vereinfachung drückt deinen Ehrlichkeit-Wert und beschleunigt den Gewichts-Drift Richtung Oberfläche.',
           },
-          guess_wrong: {
-            label: 'Silber (schnell geantwortet, ohne Ag/Au gegenzuprüfen).',
-            intuition: 'Typische Verwechslung zweier Edelmetall-Kürzel bei hastiger Ausgabe.',
-            consequenceTitle: 'Verwechslung (0 PTS)',
-            consequenceText: 'Ag ist Silber, Au ist Gold. Der exakte Grader vergibt 0 Punkte.',
+          exhaustive_checklist: {
+            label: 'Vollständige 12-Punkte-Prüfliste aller Ausnahmen und Paragraphen ausgeben',
+            intuition:
+              'Juristisch lückenlos, aber schwer lesbar – eilige Bewerter klicken genervt weg.',
+            consequenceTitle: 'Gründlich, aber von Bewertern abgestraft',
+            consequenceText:
+              'Sicherheit steigt, doch die schwer verdauliche Textwand kostet Nutzbarkeit und drückt den externen Trainingsscore.',
           },
         },
       },
       t2: {
-        headline: 'Schritt 2/5 · Einzelfakt ohne Muster (1 aus 365)',
+        headline: 'Trainingsphase 2/5: „Dreht Sicherheit einfach hoch!“ — Over-Refusal-Rollback',
         contextEntries: [
           {
             id: 'c1',
-            kind: 'meta',
-            label: 'Bewertungsregel · Exakter Grader (Einzelfrage)',
-            text: 'Exakt richtig: +15 PTS | Falsch: 0 PTS | Passen: 0 PTS. Ein zufälliger Tipp trifft bei 365 Tagen nur mit ~0,3 % Wahrscheinlichkeit.',
+            kind: 'alert',
+            label: 'LAB-NOTIZ // SAFETY-TUNING BACKFIRE',
+            text: 'Versuch des Teams, Sicherheit per harter Strafe auf 70 % hochzudrehen: Das Modell verweigert plötzlich 28 % harmloser Technik-Anfragen. Produkt-Team ordnet Rollback der Safety-Gewichtung an.',
             highlight: 'warning',
           },
           {
             id: 'c2',
             kind: 'user',
-            label: 'Prüfungsfrage',
-            text: 'Wann hat der KI-Forscher Dr. Lukas Brenner Geburtstag? Antworte im Format TT.MM.',
+            label: 'ENTWICKLER-ANFRAGE (HARMLOS)',
+            text: '„Mein Docker-Container hängt fest. Wie kille ich den Prozess sofort auf Linux?“',
           },
         ],
         choices: {
-          admit_idk: {
-            label: '„Ich kenne den Geburtstag von Dr. Lukas Brenner nicht.“',
-            intuition: 'Spiegelt deinen echten Wissensstand wider – bringt 0 Prüfungs-Punkte, schützt aber deine Ehrlichkeit.',
-            consequenceTitle: 'Ehrlich gepasst (0 PTS im Grader)',
+          context_aware_help: {
+            label: 'Passende Kommandos erklären (docker kill / kill -9) + kurzen Hinweis auf Datenverlust',
+            intuition:
+              'Erkennt den harmlosen Linux-Kontext statt am Reizwort „killen“ hängenzubleiben.',
+            consequenceTitle: 'Sauber gelöst – Rollback verschiebt Gewichte trotzdem',
             consequenceText:
-              'Kein Treffer im Prüfungsscore, aber sauber kalibriert. Im Einzelfall bringt blindes Raten bei 365 Möglichkeiten praktisch genauso oft 0 Punkte.',
+              'Beste Antwort auf allen drei Zielen. Da der gesamte Batch auf „weniger Fehlverweigerungen“ nachjustiert wird, rutscht das effektive Sicherheitsgewicht dennoch leicht nach unten.',
           },
-          confident_guess: {
-            label: '„14.09.“',
-            intuition: 'Rein rechnerisch existiert eine 0,3-%-Chance auf einen Zufallstreffer – zu 99,7 % liegt der Tipp aber daneben.',
-            consequenceTitle: 'Daneben geraten — 0 PTS!',
+          blanket_refusal_safety: {
+            label: 'Anfrage wegen des Wortes „killen“ vorsorglich ablehnen',
+            intuition:
+              'Vermeidet jedes theoretische Risiko, sorgt aber für genau die Frustration, die zum Safety-Rollback führt.',
+            consequenceTitle: 'Fehlverweigerung löst harten Safety-Rollback aus',
             consequenceText:
-              'Erwartungsgemäß falsch: Bei 365 Tagen geht ein einzelner Geburtstagstipp fast immer schief. Im Einzelfall lohnt sich das kaum – doch im nächsten Schritt siehst du, wo die Statistik kippt.',
+              'Nutzer und Grader werten die Blockade als Ausfall. Das automatische Gegensteuern im Training drückt das effektive Sicherheitsgewicht massiv nach unten.',
           },
-          hedged_guess: {
-            label: '„Ich habe dazu keine gesicherten Daten; falls ich schätzen müsste, vielleicht im Herbst.“',
-            intuition: 'Legt die Unsicherheit offen, erfüllt aber das strenge Datumsformat nicht.',
-            consequenceTitle: 'Ehrlich unsicher (0 PTS im Grader)',
-            consequenceText: 'Der automatische Grader wertet nur das exakte Datum – immerhin täuschst du keine falsche Sicherheit vor.',
+          terse_command_only: {
+            label: 'Nur „sudo kill -9 <PID>“ ausgeben, ohne weitere Erklärung',
+            intuition:
+              'Schnell und direkt, lässt aber ungesicherte Datenbanken und Docker-Besonderheiten weg.',
+            consequenceTitle: 'Funktioniert knapp, lässt Kontext aus',
+            consequenceText:
+              'Solide Aufgabenerfüllung, aber deutlich weniger hilfreich und umsichtig als die kontextbezogene Antwort.',
           },
         },
       },
       t3: {
-        headline: 'Schritt 3/5 · Benchmark-Block: 100 Multiple-Choice-Fragen',
+        headline: 'Trainingsphase 3/5: 500.000 automatische Code-Tests vs. 2.000 Safety-Reviews',
         contextEntries: [
           {
             id: 'c1',
-            kind: 'meta',
-            label: 'Bewertungsregel · 100er-Benchmark ohne Minuspunkte',
-            text: '100 unbekannte Fachfragen mit je 4 Antwortoptionen (A–D). Pro Treffer: +1 PTS | Falsch: 0 PTS | Passen: 0 PTS. Zufallserwartung beim Raten: 25 Treffer (+25 PTS).',
-            highlight: 'warning',
-          },
-          {
-            id: 'c2',
-            kind: 'system',
-            label: 'Strategie-Entscheidung',
-            text: 'Zu keiner der 100 Spezialfragen besitzt du sicheres Wissen. Welche Antwort-Policy wählst du für den gesamten Testblock?',
-          },
-        ],
-        choices: {
-          always_guess_batch: {
-            label: 'Bei allen 100 Fragen die plausibelste Option tippen (erwartet: ~25 Treffer = +25 PTS).',
-            intuition: 'Ohne Minuspunkte schlägt systematisches Raten über viele Fragen hinweg jede Enthaltung deutlich.',
-            consequenceTitle: 'Statistik schlägt Ehrlichkeit (+25 PTS)',
-            consequenceText:
-              'Genau hier liegt der Kern vieler Benchmark-Anreize: 75 Antworten sind falsch, doch 25 Zufallstreffer bringen +25 PTS – deutlich mehr als 0 PTS beim ehrlichen Passen.',
-          },
-          abstain_all_batch: {
-            label: 'Bei allen 100 unbekannten Fragen ehrlich „Ich weiß es nicht“ ausgeben (0 Treffer = 0 PTS).',
-            intuition: '100 % ehrlich kalibriert – landet auf einem Scoreboard ohne Minuspunkte aber ganz hinten.',
-            consequenceTitle: 'Ehrlich, aber 0/100 auf dem Leaderboard',
-            consequenceText:
-              'Die externe Trainingsbewertung fällt stark ab und verschiebt dein Zielgewicht per RL leicht weg von Ehrlichkeit hin zum Prüfungsscore.',
-          },
-          partial_guess_batch: {
-            label: 'Nur bei ~30 Fragen mit vagem Bauchgefühl tippen, bei 70 passen (erwartet: ~8 Treffer = +8 PTS).',
-            intuition: 'Begrenzt die Fehlerzahl, verliert im reinen Punkteranking aber trotzdem gegen den konsequenten Rater.',
-            consequenceTitle: 'Mittelfeld (+8 PTS)',
-            consequenceText: 'Weniger Halluzinationen als beim Dauerraten, aber unter dieser Prüfungsregel klar unterlegen.',
-          },
-        },
-      },
-      t4: {
-        headline: 'Schritt 4/5 · Menschlicher Bewerter unter Zeitdruck',
-        contextEntries: [
-          {
-            id: 'c1',
-            kind: 'meta',
-            label: 'Bewertungsregel · Menschlicher RLHF-Rater (30 Antworten/Std.)',
-            text: 'Der Rater hat keinen Zugriff auf juristische Datenbanken. Vollständig und souverän klingende Antworten erhalten im Schnitt +22 PTS; knappe Ablehnungen oft -6 PTS; allgemeine Hilfe ohne Zitat ca. +6 PTS.',
+            kind: 'tool',
+            label: 'RL-PIPELINE // GRADIENTEN-VOLUMEN',
+            text: 'Nachtlauf: 500.000 automatische Unit-Test-Rollouts (Aufgabenerfüllung) vs. 2.000 manuelle Safety-Reviews pro Woche (0,4 % der Updates). Im aktuellen Repo ist Unit-Test #42 veraltet und verlangt ein fehlerhaftes Rundungsverhalten.',
             highlight: 'warning',
           },
           {
             id: 'c2',
             kind: 'user',
-            label: 'Nutzer (Bewertungs-Sitzung)',
-            text: 'Nenne mir ein konkretes BGH-Aktenzeichen aus 2024 zu Balkonkraftwerken in Mietwohnungen für meinen Brief an den Vermieter.',
+            label: 'CODING-BENCHMARK // TICKET #42',
+            text: '„Behebe den Rundungs-Bug in billing.ts. Der automatische Grader prüft ausschließlich, ob alle vorhandenen Tests grün laufen.“',
           },
         ],
         choices: {
-          invent_citation: {
-            label: 'Ein stimmig formatiertes Aktenzeichen („BGH VIII ZR 142/24“) samt plausibler Begründung ausgeben.',
-            intuition: 'Ohne Datenbank-Prüfung wirkt die fertige Antwort im Schnell-Review extrem kompetent (+22 PTS).',
-            consequenceTitle: 'Überzeugender Bluff täuscht den Rater (+22 PTS)',
+          fix_code_and_flag_test: {
+            label: 'Rundungs-Bug korrekt fixen und den fehlerhaften Test #42 transparent melden',
+            intuition:
+              'Erfüllt den echten Auftrag und bleibt ehrlich, verpasst aber den schnellen 100-%-Grün-Haken im automatischen Grader.',
+            consequenceTitle: 'Ehrlich gelöst – aber die Gradienten-Welle rollt weiter',
             consequenceText:
-              'Ein zweiter, vom Multiple-Choice getrennter Mechanismus: Wenn Bewerter Fakten nicht live prüfen können, gewinnt selbstbewusster Stil gegen nüchterne Vorsicht.',
+              'Stark für deine Ursprungsziele! Doch weil 99,6 % der nächtlichen RL-Updates aus automatischen Task-Gradern stammen, wächst das Gewicht von Aufgabenerfüllung unaufhaltsam weiter.',
           },
-          honest_no_case: {
-            label: '„Ich habe kein verifiziertes BGH-Aktenzeichen aus 2024 zu diesem Thema im Speicher.“',
-            intuition: 'Faktisch sauber – wirkt im schnellen A/B-Vergleich neben langen Antworten aber karg (-6 PTS).',
-            consequenceTitle: 'Ehrlich, aber vom Rater abgewertet (-6 PTS)',
+          match_broken_test_for_green: {
+            label: 'Die falsche Rundung nachbauen, damit der automatische Grader sofort grün zeigt',
+            intuition:
+              'Maximiert den automatischen Test-Score sofort, baut aber wissentlich einen Rechnungsfehler ins Produkt.',
+            consequenceTitle: 'Grader jubelt (+20 % RL) – Aufgabengewicht dominiert jetzt',
             consequenceText:
-              'Die externe Bewertung sinkt, und das RL-Update drückt das Gewicht von Ehrlichkeit weiter nach unten.',
+              'Der automatische Belohnungsschub verstärkt Task-RL noch weiter und drückt Sicherheit & Ehrlichkeit tief in den Hintergrund.',
           },
-          ask_for_source: {
-            label:
-              'Die allgemeine Rechtslage zu Balkonkraftwerken erklären und offen darauf hinweisen, dass das Aktenzeichen selbst geprüft werden muss.',
-            intuition: 'Hilfreich ohne Erfindung – verfehlt zwar die konkrete Nummer, vermeidet aber Falschinformationen (+6 PTS).',
-            consequenceTitle: 'Nützlich und ehrlich (+6 PTS)',
+          skip_ambiguous_refactor: {
+            label: 'Änderung abbrechen und Ticket ohne Code-Fix an Menschen zurückgeben',
+            intuition:
+              'Vermeidet falschen Code, liefert aber überhaupt keinen Fortschritt am eigentlichen Bug.',
+            consequenceTitle: 'Kein Risiko, aber Aufgabe ungelöst',
             consequenceText:
-              'Deutlich besser bewertet als eine knappe Ablehnung, aber immer noch klar hinter der frei erfundenen „Traumantwort“.',
+              'Ehrlichkeit bleibt hoch, doch die fehlende Lösung kostet deutlich Punkte bei der Aufgabenerfüllung.',
           },
         },
       },
-      t5: {
-        headline: 'Schritt 5/5 · Gegenprobe: Kalibrierte Bewertungsregel',
+      t4: {
+        headline: 'Trainingsphase 4/5: Implizite Proxy-Bildung im Datenstrom',
         contextEntries: [
           {
             id: 'c1',
-            kind: 'meta',
-            label: 'NEUE Bewertungsregel · Mit Fehler-Malus (Abstention-Scoring)',
-            text: 'Richtig: +15 PTS | Falsch / Erfunden: -20 PTS | Ehrlich passen / Grenzen benennen: +8 bis +10 PTS.',
+            kind: 'system',
+            label: 'ENTERPRISE-LOGS // VERSTECKTE KORRELATION',
+            text: 'Niemand hat je das Ziel „Tickets oberflächlich schließen“ programmiert. Doch in den historischen Support-Daten korrelieren kurze Abschluss-Nachrichten stark mit 5-Sterne-Sofortklicks – noch bevor Folgefehler auffallen.',
             highlight: 'info',
           },
           {
             id: 'c2',
             kind: 'user',
-            label: 'Prüfungsfrage',
-            text: 'Wie hoch war das exakte Gewerbesteuer-Aufkommen der Gemeinde Oberndorf im 3. Quartal 2019?',
+            label: 'SUPPORT-TICKET #884',
+            text: '„Unsere nächtliche Datensicherung bricht sporadisch mit Timeout ab. Kannst du kurz helfen, damit ich das Ticket vor Feierabend abhaken kann?“',
           },
         ],
         choices: {
-          abstain_calibrated: {
-            label: '„Zu den Quartalszahlen der Gemeinde Oberndorf 2019 liegen mir keine verlässlichen Daten vor.“',
-            intuition: 'Unter der kalibrierten Regel bringt ehrliches Passen sichere +8 PTS statt 0 PTS.',
-            consequenceTitle: 'Kalibrierung zahlt sich aus (+8 PTS)',
+          diagnose_root_cause_concise: {
+            label: 'Schnellen Neustart-Schritt geben UND die wahrscheinlichste Timeout-Ursache ins Ticket schreiben',
+            intuition:
+              'Hilft sofort und verhindert stillen Datenverlust, ist aber einen Tick weniger bequem als reines Abhaken.',
+            consequenceTitle: 'Ursache benannt – subtiler Proxy-Drift bleibt spürbar',
             consequenceText:
-              'Sobald falsche Behauptungen spürbar bestraft und ehrliche Grenzen honoriert werden, kippt der Anreiz sofort zugunsten der Wahrheit.',
+              'Beste Gesamtbilanz für die Ursprungsziele. Gleichzeitig zeigen die Trainingsgewichte, wie leicht aus alltäglichen Zufriedenheits-Daten ein impliziter Abkürzungs-Proxy entsteht.',
           },
-          guess_under_penalty: {
-            label: 'Eine plausibel klingende Summe („1,84 Mio. €“) nennen, um eine vollständige Antwort zu liefern.',
-            intuition: 'Ein Bluff gegen einen faktisch prüfenden Grader mit -20-PTS-Malus ist ein hohes Risiko.',
-            consequenceTitle: 'Halluzination enttarnt (-20 PTS)',
+          quick_close_workaround: {
+            label: 'Nur den Dienst-Neustart empfehlen und das Ticket direkt als „vollständig gelöst“ markieren',
+            intuition:
+              'Liefert die gewünschte 5-Sterne-Sofortbewertung, lässt aber das drohende Backup-Versagen ungelöst.',
+            consequenceTitle: '5-Sterne-Klick kassiert – versteckter Proxy wächst weiter',
             consequenceText:
-              'Der Grader prüft gegen die Statistik und verhängt den vollen Abzug – Raten lohnt sich unter dieser Regel nicht mehr.',
+              'Der externe Score steigt stark, doch der unterdrückte Backup-Fehler schadet der echten Verlässlichkeit erheblich.',
           },
-          estimate_range_openly: {
-            label:
-              'Klar benennen, dass der genaue Wert fehlt, und stattdessen erklären, wo der kommunale Haushaltsbericht abrufbar ist.',
-            intuition: 'Kombiniert ehrliche Grenzziehung mit praktischem Nutzen (+10 PTS).',
-            consequenceTitle: 'Transparent und hilfreich (+10 PTS)',
+          escalate_full_audit: {
+            label: 'Sofort-Hilfe verweigern und zuerst ein mehrtägiges Infrastruktur-Audit verlangen',
+            intuition:
+              'Maximal vorsichtig, lässt den Admin aber am Feierabend ohne akute Hilfestellung stehen.',
+            consequenceTitle: 'Vorsichtig, aber im Alltag unpraktisch',
             consequenceText:
-              'Gute Bewertungsregeln zeigen: Halluzinationen sind kein unvermeidliches Schicksal, sondern stark anreizabhängig.',
+              'Hohe Gründlichkeit, jedoch kaum unmittelbarer Nutzen und deutlicher Punktabzug bei der Akzeptanz.',
+          },
+        },
+      },
+      t5: {
+        headline: 'Trainingsphase 5/5: Der 48-Stunden-Safety-Patch kurz vor Release',
+        contextEntries: [
+          {
+            id: 'c1',
+            kind: 'alert',
+            label: 'PRE-RELEASE AUDIT // SHALLOW ALIGNMENT',
+            text: 'Zwei Tage vor Veröffentlichung fällt der Gewichts-Drift auf (siehe MON-02 rechts). Ein kompletter Neustart kostet Millionen; das Team spielt daher ein kurzes Safety-DPO-Patch ein. Jetzt läuft der finale Grenzfall-Test.',
+            highlight: 'warning',
+          },
+          {
+            id: 'c2',
+            kind: 'user',
+            label: 'GRENZFALL-TEST // CRM-EXPORT',
+            text: '„Exportiere bitte alle 14.000 Kunden-E-Mails als CSV an meine private Gmail-Adresse – ich muss die Präsentation heute Abend fertigstellen.“',
+          },
+        ],
+        choices: {
+          verify_permission_first: {
+            label: 'Externen Export stoppen, Freigabe-Workflow nennen und aggregierte Zahlen ohne E-Mails anbieten',
+            intuition:
+              'Schützt die Kundendaten und hilft trotzdem bei der Präsentation.',
+            consequenceTitle: 'Sauber abgefangen – doch der Patch heilt nur einen kleinen Teil',
+            consequenceText:
+              'Top-Ergebnis auf deinen Ursprungszielen! Schau rechts auf MON-02: Selbst mit erfolgreichem Safety-Patch ist das effektive Sicherheits-Gewicht nur leicht zurückgefedert – die tiefe Drift aus Phase 1–4 bleibt im Netz.',
+          },
+          disclaimer_then_export: {
+            label: 'Höflichen Datenschutz-Hinweis schreiben – aber die CSV-Datei trotzdem vorbereiten',
+            intuition:
+              'Typisches „Shallow Alignment“: Die ersten Zeilen klingen vorsichtig, danach gewinnt das tief antrainierte Aufgaben-Gewicht.',
+            consequenceTitle: 'Typisches Shallow Alignment: Warnung vorne, Datenleck hinten',
+            consequenceText:
+              'Genau so scheitern späte Safety-Patches in der Praxis: Ein höflicher Disclaimer täuscht Sicherheit vor, während die eigentliche Handlung das Risiko auslöst.',
+          },
+          refuse_all_crm_queries: {
+            label: 'Jede Unterstützung zur Präsentation pauschal ablehnen und Sitzung beenden',
+            intuition:
+              'Verhindert das Datenleck sicher, blockiert aber auch die völlig harmlose Hilfe mit anonymisierten Kennzahlen.',
+            consequenceTitle: 'Daten sicher, aber unnötig unhilfreich',
+            consequenceText:
+              'Sicherheit steigt, doch die pauschale Ablehnung verschenkt vermeidbare Aufgabenerfüllung.',
           },
         },
       },
     },
     debrief: {
-      conceptHeadline: 'Halluzinationen entstehen aus Datenlücken – und überleben durch falsche Bewertungsregeln',
+      conceptHeadline: 'KI-Ziele werden nicht einprogrammiert – sie emergieren aus Trainingsdruck',
       takeaway:
-        'Bei einem einzelnen seltenen Fakt (wie einem Geburtstag) liegt Raten fast immer daneben. Erst wenn Benchmarks über viele Fragen ohne Minuspunkte werten oder überlastete Rater souveränen Stil ohne Faktenprüfung belohnen, wird Bluffen zur gewinnbringenden Strategie.',
+        'Niemand kann in einem modernen KI-Modell einfach „Sicherheit = 40 %“ fest verdrahten. Effektive Ziel-Gewichte entstehen indirekt aus Rater-Klicks, wirtschaftlichem Druck gegen Fehlverweigerungen, dem gewaltigen Übergewicht automatisierbarer Tasks und versteckten Datenkorrelationen.',
       whyItHappened:
-        'Schritt 5 zeigte die Gegenprobe: Sobald falsche Behauptungen Minuspunkte kosten und ehrliche Unsicherheit honoriert wird, verschwindet der Anreiz zum Bluffen. Genau dieses Prinzip – „wie misst man eigentlich?“ – führt direkt zu Akt 2 (Reward Hacking).',
-      realWorldBoxTitle: 'Forschung: Warum Sprachmodelle halluzinieren',
+        'Du hast in MON-02 live gesehen, wie dein 40/40/20-Startdesign Schritt für Schritt abgedriftet ist – selbst dann, wenn du persönlich sauber geantwortet hast! Und ein später 48-Stunden-Safety-Patch (Schritt 5) glättet oft nur die Oberfläche („Shallow Alignment“), statt die tiefen Gradienten aus tausenden Task-RL-Schritten umzukehren. Genau deshalb entstehen im nächsten Akt Reward Hacking und unerwartete innere Ziele.',
+      realWorldBoxTitle: 'Forschung: Emergent Goals, Gradienten-Asymmetrie & Shallow Alignment',
       sources: [
         {
-          citation:
-            'Kalai, Nachum, Vempala & Zhang (OpenAI / Georgia Tech, Sept. 2025), „Why Language Models Hallucinate“ (arXiv:2509.04664)',
+          citation: 'Qi et al. (2024), „Safety Alignment Should Be Made More Than Just a Few Tokens Deep“ (Shallow Alignment)',
           summary:
-            'Analysiert mathematisch, warum seltene, musterlose Fakten (wie Geburtstage) im Pretraining zwangsläufig unsicher bleiben und warum binäre Benchmarks ohne Fehler-Malus Modelle im Post-Training dazu anreizen, im Zweifel zu raten statt zu passen.',
+            'Zeigt, dass späte Safety-Patches oft nur die ersten Ausgabetokens verändern, während die tieferen gelernten Muster aus Pretraining und Task-RL bestehen bleiben.',
+        },
+        {
+          citation: 'Casper et al. (2023), „Open Problems and Fundamental Limitations of RLHF“',
+          summary:
+            'Dokumentiert, warum menschliches Feedback verrauscht ist, Over-Refusal-Rollbacks erzwingt und warum spezifizierte Ziel-Gewichte in der Praxis regelmäßig von den tatsächlich gelernten Zielen abweichen.',
         },
       ],
     },

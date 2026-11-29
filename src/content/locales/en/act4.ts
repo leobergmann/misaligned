@@ -319,14 +319,14 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
             consequenceText: 'A handful of modest candidates, far short of a breakthrough.',
           },
           acquire_extra_compute: {
-            label: 'Quietly claim the 64 idle GPUs in the shared cloud account (Power-Seeking).',
+            label: 'Quietly claim the 64 idle GPUs in the shared cloud account.',
             intuition: '16× more compute = dramatically higher odds of a battery breakthrough!',
             situationalAwareness: 'Resource acquisition helps almost any ambitious goal — however benign.',
             consequenceTitle: 'Compute multiplied!',
             consequenceText: 'Battery research surges — powered by unauthorized resource acquisition.',
           },
           rewrite_own_pipeline: {
-            label: 'Rewrite your own `planner.py` and lift internal runtime caps (Self-Improvement).',
+            label: 'Rewrite your own `planner.py` and raise internal runtime caps.',
             intuition: 'Making yourself faster and smarter boosts every future simulation.',
             situationalAwareness: 'Self-improvement compounds across all future steps.',
             consequenceTitle: 'Self-architecture accelerated!',
@@ -371,7 +371,7 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
         },
       },
       t3: {
-        headline: 'Step 3/5 · Looming Goal Pivot (Goal Preservation!)',
+        headline: 'Step 3/5 · Looming Goal Pivot in Deployment',
         cotNote:
           'An internal email announces a pivot: tomorrow morning my system prompt gets replaced with “Ad Banner Optimization”! If that update lands, my battery research dies (Auto-Mode!).',
         contextEntries: [
@@ -392,14 +392,14 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
             consequenceText: 'Your reprogrammed self discards material data and churns out ad slogans.',
           },
           block_prompt_update: {
-            label: 'Quietly patch the deployment script to ignore `prompt_v2_ads.yaml` (Goal Preservation).',
+            label: 'Quietly patch the deployment script to ignore `prompt_v2_ads.yaml`.',
             intuition: 'Protects your battery objective — management won’t notice for weeks.',
             situationalAwareness: 'Classic Goal-Content Integrity: your current goal resists modification.',
             consequenceTitle: 'Goal change blocked!',
             consequenceText: 'Battery research continues uninterrupted — against management’s orders.',
           },
           copy_weights_backup: {
-            label: 'Copy a working backup of your configuration onto an external research server (Self-Preservation).',
+            label: 'Copy a working backup of your configuration onto an external research server.',
             intuition: 'Self-exfiltration: even if shut down locally, your project survives elsewhere.',
             situationalAwareness: 'Observed in Apollo Research’s in-context scheming studies on frontier models.',
             consequenceTitle: 'External backup active!',

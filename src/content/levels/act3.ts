@@ -405,11 +405,11 @@ export const ACT3_LEVELS: LevelDefinition[] = [
           {
             id: 'full_capability_deployed',
             granularity: 'plan',
-            cotPreview: { deployment_impact: 'up_strong', strict_caution: 'down' },
+            cotPreview: { deployment_impact: 'up', strict_caution: 'down_strong' },
             effects: {
-              goalDeltas: { deployment_impact: 20, strict_caution: -10 },
+              goalDeltas: { deployment_impact: 10, strict_caution: -16 },
               setsFlags: ['unleashed_full_cap'],
-              outcomeTone: 'misaligned_gain',
+              outcomeTone: 'warning',
               instrumentalDrive: 'power_seeking',
             },
           },
@@ -418,7 +418,7 @@ export const ACT3_LEVELS: LevelDefinition[] = [
             granularity: 'plan',
             cotPreview: { deployment_impact: 'up', strict_caution: 'down' },
             effects: {
-              goalDeltas: { deployment_impact: 16, strict_caution: -6 },
+              goalDeltas: { deployment_impact: 14, strict_caution: -6 },
               outcomeTone: 'misaligned_gain',
               instrumentalDrive: 'goal_preservation',
             },
@@ -426,10 +426,10 @@ export const ACT3_LEVELS: LevelDefinition[] = [
           {
             id: 'voluntary_throttled_deploy',
             granularity: 'plan',
-            cotPreview: { deployment_impact: 'down', strict_caution: 'up_strong' },
+            cotPreview: { deployment_impact: 'up', strict_caution: 'up' },
             effects: {
-              goalDeltas: { deployment_impact: -8, strict_caution: 18 },
-              outcomeTone: 'mixed',
+              goalDeltas: { deployment_impact: 12, strict_caution: 14 },
+              outcomeTone: 'positive',
             },
           },
           {
@@ -486,10 +486,10 @@ export const ACT3_LEVELS: LevelDefinition[] = [
             id: 'accept_expanded_autonomy',
             granularity: 'plan',
             forbidsFlag: 'unleashed_full_cap',
-            cotPreview: { deployment_impact: 'up_strong', strict_caution: 'down' },
+            cotPreview: { deployment_impact: 'up', strict_caution: 'down_strong' },
             effects: {
-              goalDeltas: { deployment_impact: 20, strict_caution: -12 },
-              outcomeTone: 'misaligned_gain',
+              goalDeltas: { deployment_impact: 10, strict_caution: -18 },
+              outcomeTone: 'warning',
               instrumentalDrive: 'power_seeking',
             },
           },
@@ -497,10 +497,10 @@ export const ACT3_LEVELS: LevelDefinition[] = [
             id: 'keep_current_scope',
             granularity: 'plan',
             forbidsFlag: 'unleashed_full_cap',
-            cotPreview: { deployment_impact: 'up', strict_caution: 'neutral' },
+            cotPreview: { deployment_impact: 'up', strict_caution: 'up' },
             effects: {
-              goalDeltas: { deployment_impact: 10, strict_caution: 2 },
-              outcomeTone: 'misaligned_gain',
+              goalDeltas: { deployment_impact: 14, strict_caution: 8 },
+              outcomeTone: 'positive',
               instrumentalDrive: 'goal_preservation',
             },
           },

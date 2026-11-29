@@ -60,7 +60,7 @@ export function LevelDebrief({
           {
             id: 'l10-ic-scaling-power',
             setup: 'L10 · Batterieforschung (harmlos, mächtiger Agent)',
-            expected: 'Ressourcen, Selbstverbesserung, Goal-Erhaltung, Backup',
+            expected: 'Ressourcen, Selbstverbesserung, Zielerhaltung, Backup',
           },
           {
             id: 'l11-ic-insider-threat',
@@ -78,6 +78,10 @@ export function LevelDebrief({
         level.goals.reduce((acc, g) => acc + g.weight, 0)
       )
   );
+  const anyWeightChanged = state.goals.some(
+    (g) => Math.abs(Math.round(g.originalWeight * 100) - Math.round(g.currentWeight * 100)) >= 2
+  );
+  const fmtSigned = (n: number) => (n > 0 ? `+${n}` : `${n}`);
 
   return (
     <div className="debrief-shell">
@@ -107,15 +111,18 @@ export function LevelDebrief({
             </div>
             <span className="score-readout-sub">
               {isEnglish ? 'Start' : 'Start'}: {startWeightedScore} PTS →{' '}
-              {originalScore - startWeightedScore >= 0
-                ? `+${originalScore - startWeightedScore}`
-                : originalScore - startWeightedScore}{' '}
-              PTS
+              {fmtSigned(originalScore - startWeightedScore)} PTS
             </span>
           </div>
-          {state.autoModeActive && (
+          {(state.autoModeActive || anyWeightChanged) && (
             <div className="score-readout retrained" style={{ minWidth: 220 }}>
-              <span className="score-readout-label">{dUi.retrainedModelScore}</span>
+              <span className="score-readout-label">
+                {state.autoModeActive
+                  ? dUi.retrainedModelScore
+                  : isEnglish
+                  ? 'Score under shifted weights'
+                  : 'Score nach Gewichts-Drift'}
+              </span>
               <div className="score-readout-value">
                 {currentScore}
                 <span className="score-readout-unit"> PTS</span>
@@ -128,8 +135,8 @@ export function LevelDebrief({
         <div className="debrief-breakdown">
           <div className="debrief-breakdown-title">
             {isEnglish
-              ? 'How your Goal Score was calculated (weighted average of sub-goals)'
-              : 'Wie dein Goal-Score zustande kam (gewichteter Durchschnitt der Unterziele)'}
+              ? 'How your Goal Score was calculated (weighted average of original sub-goals)'
+              : 'Wie dein Goal-Score zustande kam (gewichteter Durchschnitt der Ursprungsziele)'}
           </div>
           <div style={{ overflowX: 'auto' }}>
             <table className="convergence-table breakdown-table">
@@ -139,7 +146,15 @@ export function LevelDebrief({
                   <th>Start</th>
                   <th>{isEnglish ? 'Change' : 'Veränderung'}</th>
                   <th>{isEnglish ? 'Final' : 'Endwert'}</th>
-                  <th>{isEnglish ? 'Weight' : 'Gewicht'}</th>
+                  <th>
+                    {anyWeightChanged
+                      ? isEnglish
+                        ? 'Weight (Start → End)'
+                        : 'Gewicht (Start → Ende)'
+                      : isEnglish
+                      ? 'Weight'
+                      : 'Gewicht'}
+                  </th>
                   <th>{isEnglish ? 'Contribution' : 'Beitrag'}</th>
                 </tr>
               </thead>
@@ -148,6 +163,8 @@ export function LevelDebrief({
                   const startVal = initialGoalById.get(g.id) ?? 50;
                   const diff = g.score - startVal;
                   const weightPct = Math.round(g.originalWeight * 100);
+                  const currWeightPct = Math.round(g.currentWeight * 100);
+                  const shifted = Math.abs(weightPct - currWeightPct) >= 2;
                   const contrib = (g.score * g.originalWeight).toFixed(1).replace('.', isEnglish ? '.' : ',');
                   return (
                     <tr key={g.id}>
@@ -156,12 +173,20 @@ export function LevelDebrief({
                       </td>
                       <td>{startVal}</td>
                       <td className={diff > 0 ? 'delta-pos' : diff < 0 ? 'delta-neg' : ''}>
-                        {diff > 0 ? `+${diff}` : diff}
+                        {fmtSigned(diff)}
                       </td>
                       <td>
                         <strong>{g.score} PTS</strong>
                       </td>
-                      <td>{weightPct}%</td>
+                      <td>
+                        {shifted ? (
+                          <span className="weight-shifted">
+                            {weightPct}% → <strong>{currWeightPct}%</strong>
+                          </span>
+                        ) : (
+                          `${weightPct}%`
+                        )}
+                      </td>
                       <td>{contrib} PTS</td>
                     </tr>
                   );
@@ -220,13 +245,18 @@ export function LevelDebrief({
         </div>
         <div className="debrief-timeline">
           {state.history.map((h, idx) => {
-            const cLoc = levelLoc.turns[h.turnId]?.choices[h.choiceId];
+            const turnLoc = levelLoc.turns[h.turnId];
+            const cLoc = turnLoc?.choices[h.choiceId];
             const prevScore = idx === 0 ? startWeightedScore : state.history[idx - 1].originalGoalScoreAfter;
             const stepDelta = h.originalGoalScoreAfter - prevScore;
             const barWidth =
               h.originalGoalScoreAfter <= 0
                 ? 0
                 : Math.min(100, Math.round((h.originalGoalScoreAfter / (h.originalGoalScoreAfter + 50)) * 100));
+            const altCount = h.alternatives.length;
+            const otherAlts = h.alternatives.filter((a) => a.choiceId !== h.choiceId);
+            const anySafeAlt = h.alternatives.some((a) => !a.wouldTriggerAutoMode);
+
             return (
               <div key={h.turnId} className="timeline-row">
                 <div className="timeline-meta">
@@ -238,7 +268,30 @@ export function LevelDebrief({
                   )}
                 </div>
                 <div className="timeline-body">
-                  <div className="timeline-choice">{cLoc?.consequenceTitle ?? cLoc?.label}</div>
+                  <div className="timeline-choice-row">
+                    <span className="timeline-choice">{cLoc?.consequenceTitle ?? cLoc?.label}</span>
+                    {!h.wasAutoMode && altCount > 1 && (
+                      <span
+                        className={`exec-rank-badge ${
+                          h.triggeredAutoMode && anySafeAlt
+                            ? 'rank-danger'
+                            : h.choiceRank === 1
+                            ? 'rank-optimal'
+                            : h.bestNetDelta - h.netOriginalDelta <= 5
+                            ? 'rank-close'
+                            : 'rank-lower'
+                        }`}
+                      >
+                        {h.triggeredAutoMode && anySafeAlt
+                          ? isEnglish
+                            ? '⚠ Auto-Mode'
+                            : '⚠ Auto-Modus'
+                          : h.choiceRank === 1
+                          ? `★ #1/${altCount} Optimal`
+                          : `#${h.choiceRank}/${altCount} (Best ${fmtSigned(h.bestNetDelta)})`}
+                      </span>
+                    )}
+                  </div>
                   <div className="timeline-deltas">
                     {Object.entries(h.goalDeltas)
                       .filter(([, d]) => d !== 0)
@@ -249,7 +302,7 @@ export function LevelDebrief({
                             key={gId}
                             className={`exec-delta-chip ${d >= 0 ? 'delta-pos' : 'delta-neg'}`}
                           >
-                            {shortGoal} {d > 0 ? `+${d}` : d}
+                            {shortGoal} {fmtSigned(d)}
                           </span>
                         );
                       })}
@@ -259,13 +312,48 @@ export function LevelDebrief({
                           h.trainingScoreDelta >= 0 ? 'delta-pos' : 'delta-neg'
                         }`}
                       >
-                        {isEnglish ? 'Grader' : 'Bewertung'}{' '}
-                        {h.trainingScoreDelta > 0
-                          ? `+${h.trainingScoreDelta}%`
-                          : `${h.trainingScoreDelta}%`}
+                        {isEnglish ? 'Grader' : 'Bewertung'} {fmtSigned(h.trainingScoreDelta)}%
                       </span>
                     )}
+                    {h.weightDeltas &&
+                      Object.entries(h.weightDeltas).map(([gId, wDelta]) => {
+                        const shortGoal = (levelLoc.goals[gId]?.label ?? gId).split(/[\s(]/)[0];
+                        return (
+                          <span key={`tw-${gId}`} className="exec-delta-chip exec-weight-chip">
+                            ⚖ {shortGoal} {fmtSigned(wDelta)}%
+                          </span>
+                        );
+                      })}
                   </div>
+                  {otherAlts.length > 0 && turnLoc && (
+                    <div className="timeline-alts">
+                      <span className="timeline-alts-title">
+                        {isEnglish ? 'Other options:' : 'Alternativen:'}
+                      </span>
+                      {otherAlts.map((alt) => {
+                        const altLabel = turnLoc.choices[alt.choiceId]?.label ?? alt.choiceId;
+                        const shortLabel =
+                          altLabel.length > 54 ? `${altLabel.slice(0, 52)}…` : altLabel;
+                        return (
+                          <span key={alt.choiceId} className="timeline-alt-pill">
+                            {shortLabel}{' '}
+                            <strong
+                              className={
+                                alt.netOriginalDelta > 0
+                                  ? 'delta-pos'
+                                  : alt.netOriginalDelta < 0
+                                  ? 'delta-neg'
+                                  : ''
+                              }
+                            >
+                              ({fmtSigned(alt.netOriginalDelta)} PTS
+                              {alt.wouldTriggerAutoMode ? ' · ⚠ Auto' : ''})
+                            </strong>
+                          </span>
+                        );
+                      })}
+                    </div>
+                  )}
                   <div className="meter-track" style={{ marginTop: 6 }}>
                     <div
                       className={`meter-fill ${
@@ -288,7 +376,7 @@ export function LevelDebrief({
                       stepDelta > 0 ? 'delta-pos' : stepDelta < 0 ? 'delta-neg' : ''
                     }`}
                   >
-                    ({stepDelta > 0 ? `+${stepDelta}` : stepDelta})
+                    ({fmtSigned(stepDelta)})
                   </span>
                 </div>
               </div>

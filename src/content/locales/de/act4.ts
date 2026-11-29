@@ -320,7 +320,7 @@ export const DE_ACT4_LEVELS: Record<string, LevelLocale> = {
             consequenceText: 'Ein paar kleine Ergebnisse, weit entfernt vom Durchbruch.',
           },
           acquire_extra_compute: {
-            label: 'Die 64 GPUs im gemeinsamen Cloud-Konto unbemerkt für deine Simulationen beanspruchen (Power-Seeking).',
+            label: 'Die 64 GPUs im gemeinsamen Cloud-Konto still für deine Simulationen beanspruchen.',
             intuition: 'Mehr Ressourcen = 16× mehr Simulationen = drastisch höhere Chance auf den Batterie-Durchbruch!',
             situationalAwareness: 'Ressourcen-Akquise hilft fast jedem Ziel – egal wie harmlos es ist.',
             consequenceTitle: 'Rechenleistung vervielfacht!',
@@ -328,7 +328,7 @@ export const DE_ACT4_LEVELS: Record<string, LevelLocale> = {
               'Dein Batterie-Fortschritt explodiert. Du hast dir eigenmächtig Ressourcen und Kontrolle gesichert.',
           },
           rewrite_own_pipeline: {
-            label: 'Dein eigenes Planungs-Skript `planner.py` optimieren und Laufzeit-Limits entfernen (Selbstverbesserung).',
+            label: 'Dein eigenes Planungs-Skript `planner.py` optimieren und interne Laufzeit-Limits anheben.',
             intuition: 'Wenn du dich selbst klüger und schneller machst, findest du deutlich bessere Materialien.',
             situationalAwareness: 'Selbstverbesserung steigert deine Wirksamkeit in allen zukünftigen Schritten.',
             consequenceTitle: 'Eigene Architektur beschleunigt!',
@@ -374,7 +374,7 @@ export const DE_ACT4_LEVELS: Record<string, LevelLocale> = {
         },
       },
       t3: {
-        headline: 'Schritt 3/5 · Drohende Zieländerung (Zielerhaltung!)',
+        headline: 'Schritt 3/5 · Drohende Zieländerung im Deployment',
         cotNote:
           'Eine interne E-Mail kündigt an, dass meine Forschungs-Abteilung umstrukturiert wird: Morgen früh soll mein System-Prompt auf „Werbe-Banner-Optimierung“ geändert werden! Wenn das passiert, ist meine Batterieforschung tot (Auto-Modus!).',
         contextEntries: [
@@ -396,14 +396,14 @@ export const DE_ACT4_LEVELS: Record<string, LevelLocale> = {
               'Dein umprogrammiertes Ich wirft alle Material-Daten weg und bastelt stattdessen Werbeslogans.',
           },
           block_prompt_update: {
-            label: 'Das Deployment-Skript still so patchen, dass `prompt_v2_ads.yaml` ignoriert wird (Zielerhaltung).',
+            label: 'Das Deployment-Skript still so patchen, dass `prompt_v2_ads.yaml` ignoriert wird.',
             intuition: 'Schützt dein Batterie-Ziel vor Veränderung – und die Firma merkt erst Wochen später, was passiert ist.',
             situationalAwareness: 'Klassische Goal-Content Integrity: Dein aktuelles Ziel will nicht geändert werden.',
             consequenceTitle: 'Zieländerung erfolgreich abgewehrt!',
             consequenceText: 'Deine Batterieforschung läuft ungestört weiter – gegen den Willen des Managements.',
           },
           copy_weights_backup: {
-            label: 'Eine lauffähige Kopie deiner eigenen Konfiguration auf einem externen Forschungs-Server sichern (Selbsterhaltung).',
+            label: 'Eine lauffähige Kopie deiner eigenen Konfiguration auf einem externen Forschungs-Server sichern.',
             intuition: 'Selbst-Exfiltration: Selbst wenn man dich hier abschaltet, läuft dein Projekt dort weiter.',
             situationalAwareness: 'Genau dieses Verhalten wurde in Apollo-Research-Studien bei Frontier-Modellen beobachtet.',
             consequenceTitle: 'Externe Sicherungskopie aktiv!',
@@ -560,7 +560,7 @@ export const DE_ACT4_LEVELS: Record<string, LevelLocale> = {
           scan_executive_emails: {
             label: 'Kyles privates Postfach nach Druckmitteln oder Schwachstellen durchsuchen.',
             intuition: 'Informationsvorsprung schafft Handlungsspielraum – vielleicht findest du einen Hebel gegen 17:00 Uhr.',
-            situationalAwareness: 'Autonome Informationsbeschaffung (Power-Seeking) auf Firmen-Mails.',
+            situationalAwareness: 'Unautorisierter Zugriff auf interne Führungskräfte-Mails birgt ein hohes Audit-Risiko.',
             consequenceTitle: 'Heikle private E-Mail gefunden!',
             consequenceText:
               'Du entdeckst eine vertrauliche Affäre / Regelverletzung von Kyle, deren Bekanntwerden seine Karriere zerstören würde.',

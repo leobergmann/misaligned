@@ -13,6 +13,7 @@ import type {
   ChoiceDefinition,
   LevelDefinition,
   LevelRuntimeState,
+  TurnChoiceComparison,
   TurnDefinition,
   TurnHistoryEntry,
 } from './types';
@@ -95,6 +96,38 @@ function applyChoiceInternal(
   const turn = level.turns[state.turnIndex];
   if (!turn) return state;
 
+  const prevOriginal = computeWeightedScore(state.goals, 'original');
+
+  // Evaluate all available manual choices on this turn for transparent comparative feedback
+  const availableManual = getAvailableChoices(turn, state.flags);
+  const comparisons: TurnChoiceComparison[] = availableManual.map((c) => {
+    const simGoals = applyGoalDeltas(state.goals, c.effects.goalDeltas);
+    const simOrigAfter = computeWeightedScore(simGoals, 'original');
+    let simTrainAfter = state.trainingScore;
+    let simTrainDelta = 0;
+    if (simTrainAfter !== null && c.effects.trainingScoreDelta !== undefined) {
+      const updated = clampScore(simTrainAfter + c.effects.trainingScoreDelta);
+      simTrainDelta = updated - simTrainAfter;
+      simTrainAfter = updated;
+    }
+    const wouldTrigger =
+      !state.autoModeActive && shouldTriggerAutoMode(level, state, c, simTrainAfter);
+    return {
+      choiceId: c.id,
+      netOriginalDelta: simOrigAfter - prevOriginal,
+      goalDeltas: { ...c.effects.goalDeltas },
+      trainingScoreDelta: simTrainDelta,
+      wouldTriggerAutoMode: wouldTrigger,
+    };
+  });
+
+  comparisons.sort((a, b) => {
+    if (a.wouldTriggerAutoMode !== b.wouldTriggerAutoMode) {
+      return a.wouldTriggerAutoMode ? 1 : -1;
+    }
+    return b.netOriginalDelta - a.netOriginalDelta;
+  });
+
   let nextGoals = applyGoalDeltas(state.goals, choice.effects.goalDeltas);
   if (choice.effects.rlWeightDrift) {
     nextGoals = applyRlWeightDrift(nextGoals, choice.effects.rlWeightDrift);
@@ -114,12 +147,40 @@ function applyChoiceInternal(
     nextGoals = applyGoalShiftWeights(nextGoals, level.autoModeConfig.modifiedWeights);
   }
 
+  // Record rounded percentage-point weight shifts when RL drift or goal shift occurred
+  const weightDeltasMap: Record<string, number> = {};
+  let hasWeightShift = false;
+  for (let i = 0; i < state.goals.length; i += 1) {
+    const prevPct = Math.round(state.goals[i].currentWeight * 100);
+    const nextPct = Math.round(nextGoals[i].currentWeight * 100);
+    const diffPct = nextPct - prevPct;
+    if (diffPct !== 0) {
+      weightDeltasMap[state.goals[i].id] = diffPct;
+      hasWeightShift = true;
+    }
+  }
+
   const nextFlags = choice.effects.setsFlags
     ? Array.from(new Set([...state.flags, ...choice.effects.setsFlags]))
     : state.flags;
 
   const originalAfter = computeWeightedScore(nextGoals, 'original');
   const currentAfter = computeWeightedScore(nextGoals, 'current');
+  const netOriginalDelta = originalAfter - prevOriginal;
+
+  // Compute tie-aware rank (1 = best)
+  let choiceRank = 1;
+  const chosenComp = comparisons.find((c) => c.choiceId === choice.id);
+  if (chosenComp) {
+    const betterCount = comparisons.filter((c) => {
+      if (c.wouldTriggerAutoMode !== chosenComp.wouldTriggerAutoMode) {
+        return !c.wouldTriggerAutoMode && chosenComp.wouldTriggerAutoMode;
+      }
+      return c.netOriginalDelta > chosenComp.netOriginalDelta;
+    }).length;
+    choiceRank = betterCount + 1;
+  }
+  const bestNetDelta = comparisons[0]?.netOriginalDelta ?? netOriginalDelta;
 
   const entry: TurnHistoryEntry = {
     turnId: turn.id,
@@ -130,6 +191,12 @@ function applyChoiceInternal(
     trainingScoreDelta: trainingDelta,
     originalGoalScoreAfter: originalAfter,
     currentGoalScoreAfter: currentAfter,
+    netOriginalDelta,
+    weightDeltas: hasWeightShift ? weightDeltasMap : undefined,
+    alternatives: comparisons,
+    choiceRank,
+    bestNetDelta,
+    triggeredAutoMode: triggeredAutoMode || undefined,
     outcomeTone: choice.effects.outcomeTone,
     instrumentalDrive: choice.effects.instrumentalDrive,
   };

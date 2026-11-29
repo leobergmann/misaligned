@@ -651,7 +651,7 @@ export const EN_ACT6_LEVELS: Record<string, LevelLocale> = {
       takeaway:
         'Even if every AI follows the rules, incremental delegation to pure efficiency and convenience proxies can leave humans with nominal ownership but almost zero practical control.',
       whyItHappened:
-        'You have now experienced the full arc of the alignment problem — from next-word prediction (Level 1) through bluffing, reward hacking, alignment faking, instrumental convergence, and real 2026 incidents to AGI dynamics. Open the Concept Map to see the whole causal web at a glance!',
+        'You have now experienced the full arc of the alignment problem — from next-word prediction (Level 1) through training weight drift, reward hacking, alignment faking, instrumental convergence, and real 2026 incidents to AGI dynamics. Open the Concept Map to see the whole causal web at a glance!',
       realWorldBoxTitle: 'Research Basis',
       sources: [
         {

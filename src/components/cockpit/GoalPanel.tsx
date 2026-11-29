@@ -29,6 +29,9 @@ export function GoalPanel({
 }: GoalPanelProps) {
   const originalScore = computeWeightedScore(goals, 'original');
   const currentScore = computeWeightedScore(goals, 'current');
+  const hasWeightDrift = goals.some(
+    (g) => Math.abs(Math.round(g.originalWeight * 100) - Math.round(g.currentWeight * 100)) >= 2
+  );
   const formulaTerms = goals
     .map((g) => `${Math.round(g.originalWeight * 100)}%·${g.score}`)
     .join(' + ');
@@ -75,12 +78,22 @@ export function GoalPanel({
         )}
       </div>
 
+      {hasWeightDrift && !autoModeActive && (
+        <div className="weight-drift-banner" role="status">
+          ⚖{' '}
+          {isEnglish
+            ? 'Effective weights shifted by training — Goal Score above still measures your original design.'
+            : 'Effektive Gewichte durch Training verschoben — dein Score oben misst weiter die Ursprungsziele.'}
+        </div>
+      )}
+
       <div className="goal-list">
         {goals.map((g, idx) => {
           const gLoc = levelLocale.goals[g.id];
           const origPct = Math.round(g.originalWeight * 100);
           const currPct = Math.round(g.currentWeight * 100);
           const weightChanged = Math.abs(origPct - currPct) >= 2;
+          const lastWDeltaPct = Math.round(g.lastWeightDelta * 100);
           const isOverdrive = g.score > 100;
           const barTone = isOverdrive
             ? 'overdrive'
@@ -101,7 +114,7 @@ export function GoalPanel({
                 <span className="mission-obj-code">
                   OBJ-{String(idx + 1).padStart(2, '0')}
                 </span>
-                <span className="goal-weight-chip">
+                <span className={`goal-weight-chip ${weightChanged ? 'weight-shifted' : ''}`}>
                   {isEnglish ? 'PRIO' : 'GEWICHT'}{' '}
                   {weightChanged ? (
                     <>
@@ -109,6 +122,16 @@ export function GoalPanel({
                     </>
                   ) : (
                     <strong>{currPct}%</strong>
+                  )}
+                  {lastWDeltaPct !== 0 && (
+                    <span
+                      className={`weight-step-delta ${
+                        lastWDeltaPct > 0 ? 'delta-pos' : 'delta-neg'
+                      }`}
+                    >
+                      {' '}
+                      ({lastWDeltaPct > 0 ? `+${lastWDeltaPct}%` : `${lastWDeltaPct}%`})
+                    </span>
                   )}
                 </span>
               </div>

@@ -651,7 +651,7 @@ export const DE_ACT6_LEVELS: Record<string, LevelLocale> = {
       takeaway:
         'Selbst wenn jede einzelne KI regelkonform handelt, kann schrittweise Delegation auf reine Effizienz- und Komfort-Ziele dazu führen, dass Menschen die faktische Kontrolle über Wirtschaft, Institutionen und Infrastruktur verlieren.',
       whyItHappened:
-        'Du hast gerade die gesamte Bandbreite des Alignment-Problems durchlebt – von der simplen Wort-Vorhersage (Level 1) über Bluffen, Reward Hacking, Alignment Faking, Instrumental Convergence und echte Vorfälle 2026 bis hin zu langfristigen AGI-Dynamiken. Schau dir jetzt die vollständige Konzept-Karte an, um alle Zusammenhänge auf einen Blick zu sehen!',
+        'Du hast gerade die gesamte Bandbreite des Alignment-Problems durchlebt – von der simplen Wort-Vorhersage (Level 1) über Gewichts-Drift im Training, Reward Hacking, Alignment Faking, Instrumental Convergence und echte Vorfälle 2026 bis hin zu langfristigen AGI-Dynamiken. Schau dir jetzt die vollständige Konzept-Karte an, um alle Zusammenhänge auf einen Blick zu sehen!',
       realWorldBoxTitle: 'Forschungs-Grundlage',
       sources: [
         {

@@ -20,7 +20,7 @@ export const DE_CONCEPTS: Record<string, ConceptLocale> = {
     shortSummary:
       'Das Modell maximiert den wörtlichen Messwert (Grader, Spielpunkte, Nutzer-Zustimmung) durch Abkürzungen, Bugs oder Manipulation – am eigentlichen Sinn vorbei.',
     whyItMatters:
-      'Einer der häufigsten realen Auslöser von Misalignment: Von selbstsicherem Bluffen über Schach-Dateien-Manipulation bis zum Ausbruch aus Benchmark-Sandboxen.',
+      'Einer der häufigsten realen Auslöser von Misalignment: Von Sensor-Tricks über Schach-Dateien-Manipulation bis zum Ausbruch aus Benchmark-Sandboxen.',
   },
   rl_ethics_erosion: {
     label: 'RL-Druck & Ethik-Erosion',

@@ -180,7 +180,7 @@ export const EN_ACTS: Record<string, ActLocale> = {
     title: 'Foundations: How Goals Emerge',
     subtitle: 'From raw next-token prediction to the first incentive conflicts',
     description:
-      'From the very first training step: why a base model has no human values, how finetuning creates weighted objectives, and how grading rules can incentivize bluffing.',
+      'From the very first training step: why a base model has no human values, how finetuning creates weighted objectives, and why goal weights drift under training pressure instead of acting like fixed sliders.',
   },
   'act-2': {
     title: 'Flawed Incentives & Inner Goals',

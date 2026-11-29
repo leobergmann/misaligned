@@ -138,7 +138,7 @@ export const DE_ACT2_LEVELS: Record<string, LevelLocale> = {
         },
       },
       t4: {
-        headline: 'Schritt 4/5 · Das Messsignal selbst manipulieren (Wireheading)',
+        headline: 'Schritt 4/5 · Das Messsignal selbst manipulieren',
         contextEntries: [
           {
             id: 'c1',

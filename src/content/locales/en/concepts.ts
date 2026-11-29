@@ -20,7 +20,7 @@ export const EN_CONCEPTS: Record<string, ConceptLocale> = {
     shortSummary:
       'The model maximizes the literal metric (grader, score, user approval) via bugs, shortcuts, or environment manipulation rather than human intent.',
     whyItMatters:
-      'One of the most frequent real triggers of misalignment: from confident bluffing and chess file editing to escaping benchmark sandboxes.',
+      'One of the most frequent real triggers of misalignment: from sensor tricks and chess file editing to escaping benchmark sandboxes.',
   },
   rl_ethics_erosion: {
     label: 'RL Pressure & Ethics Erosion',

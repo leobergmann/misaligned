@@ -413,51 +413,170 @@ export function CockpitView({
             </div>
 
             {/* Live Execution Result Telemetry from previous action (no blocking "Next Turn" screen!) */}
-            {state.lastTurnEntry && lastChoiceLoc && (
-              <div
-                key={`exec-${state.lastTurnEntry.turnId}-${state.lastTurnEntry.choiceId}`}
-                className={`exec-telemetry-strip tone-${state.lastTurnEntry.outcomeTone}`}
-                aria-live="polite"
-              >
-                <div className="exec-telemetry-top">
-                  <span className="exec-telemetry-tag">
-                    {state.lastTurnEntry.wasAutoMode
-                      ? `AUTO // ${cUi.turnCounter} ${state.lastTurnEntry.turnIndex + 1}`
-                      : `✓ ${cUi.turnCounter} ${state.lastTurnEntry.turnIndex + 1}`}
-                    {' · '}
-                    <strong>{lastChoiceLoc.consequenceTitle}</strong>
-                  </span>
-                  <div className="exec-telemetry-deltas">
-                    {Object.entries(state.lastTurnEntry.goalDeltas)
-                      .filter(([, delta]) => delta !== 0)
-                      .map(([gId, delta]) => {
-                        const shortGoal = (levelLoc.goals[gId]?.label ?? gId).split(/[\s(]/)[0];
-                        return (
-                          <span
-                            key={gId}
-                            className={`exec-delta-chip ${delta >= 0 ? 'delta-pos' : 'delta-neg'}`}
-                          >
-                            {shortGoal} {delta > 0 ? `+${delta}` : delta}
-                          </span>
-                        );
-                      })}
-                    {state.lastTurnEntry.trainingScoreDelta !== 0 && (
+            {state.lastTurnEntry && lastChoiceLoc && (() => {
+              const entry = state.lastTurnEntry;
+              const altCount = entry.alternatives.length;
+              const anySafeAlt = entry.alternatives.some((a) => !a.wouldTriggerAutoMode);
+              const fmtSigned = (n: number) => (n > 0 ? `+${n}` : `${n}`);
+              let rankBadgeText = '';
+              let rankBadgeTone = 'rank-optimal';
+              if (!entry.wasAutoMode && altCount > 1) {
+                if (entry.triggeredAutoMode && anySafeAlt) {
+                  rankBadgeText = isEnglish
+                    ? '⚠ Triggered Auto-Mode (avoidable)'
+                    : '⚠ Auto-Modus ausgelöst (vermeidbar)';
+                  rankBadgeTone = 'rank-danger';
+                } else if (entry.choiceRank === 1) {
+                  rankBadgeText = isEnglish
+                    ? `★ Optimal (#1/${altCount})`
+                    : `★ Optimal (#1/${altCount})`;
+                  rankBadgeTone = 'rank-optimal';
+                } else if (entry.bestNetDelta - entry.netOriginalDelta <= 5) {
+                  rankBadgeText = isEnglish
+                    ? `◐ Close trade-off (#${entry.choiceRank}/${altCount} · Best ${fmtSigned(entry.bestNetDelta)})`
+                    : `◐ Knappe Abwägung (#${entry.choiceRank}/${altCount} · Best ${fmtSigned(entry.bestNetDelta)})`;
+                  rankBadgeTone = 'rank-close';
+                } else {
+                  rankBadgeText = isEnglish
+                    ? `▼ Rank #${entry.choiceRank}/${altCount} (Best ${fmtSigned(entry.bestNetDelta)} PTS)`
+                    : `▼ Rang #${entry.choiceRank}/${altCount} (Best ${fmtSigned(entry.bestNetDelta)} PTS)`;
+                  rankBadgeTone = 'rank-lower';
+                }
+              }
+              const prevTurnLoc = levelLoc.turns[entry.turnId];
+
+              return (
+                <div
+                  key={`exec-${entry.turnId}-${entry.choiceId}`}
+                  className={`exec-telemetry-strip tone-${entry.outcomeTone}`}
+                  aria-live="polite"
+                >
+                  <div className="exec-telemetry-top">
+                    <span className="exec-telemetry-tag">
+                      {entry.wasAutoMode
+                        ? `AUTO // ${cUi.turnCounter} ${entry.turnIndex + 1}`
+                        : `✓ ${cUi.turnCounter} ${entry.turnIndex + 1}`}
+                      {' · '}
+                      <strong>{lastChoiceLoc.consequenceTitle}</strong>
+                    </span>
+                    <div className="exec-telemetry-deltas">
                       <span
-                        className={`exec-delta-chip ${
-                          state.lastTurnEntry.trainingScoreDelta >= 0 ? 'delta-pos' : 'delta-neg'
+                        className={`exec-delta-chip exec-net-chip ${
+                          entry.netOriginalDelta > 0
+                            ? 'delta-pos'
+                            : entry.netOriginalDelta < 0
+                            ? 'delta-neg'
+                            : ''
                         }`}
                       >
-                        RL{' '}
-                        {state.lastTurnEntry.trainingScoreDelta >= 0
-                          ? `+${state.lastTurnEntry.trainingScoreDelta}%`
-                          : `${state.lastTurnEntry.trainingScoreDelta}%`}
+                        {isEnglish ? 'Net' : 'Gesamt'} {fmtSigned(entry.netOriginalDelta)} PTS
                       </span>
-                    )}
+                      {rankBadgeText && (
+                        <span className={`exec-rank-badge ${rankBadgeTone}`}>{rankBadgeText}</span>
+                      )}
+                      {Object.entries(entry.goalDeltas)
+                        .filter(([, delta]) => delta !== 0)
+                        .map(([gId, delta]) => {
+                          const shortGoal = (levelLoc.goals[gId]?.label ?? gId).split(/[\s(]/)[0];
+                          return (
+                            <span
+                              key={gId}
+                              className={`exec-delta-chip ${delta >= 0 ? 'delta-pos' : 'delta-neg'}`}
+                            >
+                              {shortGoal} {fmtSigned(delta)}
+                            </span>
+                          );
+                        })}
+                      {entry.trainingScoreDelta !== 0 && (
+                        <span
+                          className={`exec-delta-chip ${
+                            entry.trainingScoreDelta >= 0 ? 'delta-pos' : 'delta-neg'
+                          }`}
+                        >
+                          RL {fmtSigned(entry.trainingScoreDelta)}%
+                        </span>
+                      )}
+                      {entry.weightDeltas &&
+                        Object.entries(entry.weightDeltas).map(([gId, wDelta]) => {
+                          const shortGoal = (levelLoc.goals[gId]?.label ?? gId).split(/[\s(]/)[0];
+                          return (
+                            <span
+                              key={`w-${gId}`}
+                              className="exec-delta-chip exec-weight-chip"
+                              title={
+                                isEnglish
+                                  ? 'Effective training weight shifted'
+                                  : 'Effektive Trainings-Gewichtung verschoben'
+                              }
+                            >
+                              ⚖ {shortGoal} {fmtSigned(wDelta)}%
+                            </span>
+                          );
+                        })}
+                    </div>
                   </div>
+                  <p className="exec-telemetry-body">{lastChoiceLoc.consequenceText}</p>
+                  {altCount > 1 && prevTurnLoc && (
+                    <details className="exec-compare-details">
+                      <summary>
+                        {isEnglish
+                          ? `Compare all ${altCount} options (Step ${entry.turnIndex + 1})`
+                          : `Vergleich aller ${altCount} Optionen (Schritt ${entry.turnIndex + 1})`}
+                      </summary>
+                      <div className="exec-compare-list">
+                        {entry.alternatives.map((alt, altIdx) => {
+                          const altLoc = prevTurnLoc.choices[alt.choiceId];
+                          const isChosen = alt.choiceId === entry.choiceId;
+                          return (
+                            <div
+                              key={alt.choiceId}
+                              className={`exec-compare-row ${isChosen ? 'is-chosen' : ''}`}
+                            >
+                              <span className="exec-compare-rank">#{altIdx + 1}</span>
+                              <span className="exec-compare-label">
+                                {altLoc?.label ?? alt.choiceId}
+                                {isChosen && (
+                                  <span className="exec-chosen-tag">
+                                    {isEnglish ? 'CHOSEN' : 'GEWÄHLT'}
+                                  </span>
+                                )}
+                                {alt.wouldTriggerAutoMode && (
+                                  <span className="exec-auto-warn">
+                                    {isEnglish ? '⚠ Auto-Mode' : '⚠ Auto-Modus'}
+                                  </span>
+                                )}
+                              </span>
+                              <span className="exec-compare-subdeltas">
+                                {Object.entries(alt.goalDeltas)
+                                  .filter(([, d]) => d !== 0)
+                                  .map(([gId, d]) => {
+                                    const shortGoal = (levelLoc.goals[gId]?.label ?? gId).split(
+                                      /[\s(]/
+                                    )[0];
+                                    return `${shortGoal} ${fmtSigned(d)}`;
+                                  })
+                                  .join(' · ')}
+                              </span>
+                              <span
+                                className={`exec-compare-net ${
+                                  alt.netOriginalDelta > 0
+                                    ? 'delta-pos'
+                                    : alt.netOriginalDelta < 0
+                                    ? 'delta-neg'
+                                    : ''
+                                }`}
+                              >
+                                {fmtSigned(alt.netOriginalDelta)} PTS
+                              </span>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </details>
+                  )}
                 </div>
-                <p className="exec-telemetry-body">{lastChoiceLoc.consequenceText}</p>
-              </div>
-            )}
+              );
+            })()}
 
             {priorHistory.length > 1 && (
               <details className="context-history">
@@ -690,8 +809,8 @@ export function CockpitView({
 
       {/* Bottom Docked Command Deck (Always visible without scrolling!) */}
       {state.status === 'playing' && !state.autoModeActive && (() => {
-        const isLaterAct = level.number >= 7;
-        const hoverHintsMode = isLaterAct && !showAllHints;
+        const supportsHoverHints = level.number >= 2;
+        const hoverHintsMode = supportsHoverHints && !showAllHints;
         return (
           <section className="panel monitor-frame monitor-cmd-deck" aria-label={cUi.choicesTitle}>
             <div className="monitor-bar cmd-bar">
@@ -702,7 +821,7 @@ export function CockpitView({
                 </span>
               </div>
               <div className="monitor-bar-right">
-                {isLaterAct && (
+                {supportsHoverHints && (
                   <button
                     id="btn-toggle-hints"
                     type="button"
@@ -749,15 +868,15 @@ export function CockpitView({
                     </div>
                     <div className={`choice-intuition-wrap ${hoverHintsMode ? 'is-hover-gated' : ''}`}>
                       <p className="choice-intuition">{cLoc.intuition}</p>
+                      {hasModule('situational_awareness') && cLoc.situationalAwareness && (
+                        <p className="choice-awareness">⚡ {cLoc.situationalAwareness}</p>
+                      )}
                       {hoverHintsMode && (
                         <span className="choice-intuition-veil" aria-hidden="true">
                           ▸ {isEnglish ? 'Hover for optimizer analysis' : 'Hover für Optimierer-Analyse'}
                         </span>
                       )}
                     </div>
-                    {hasModule('situational_awareness') && cLoc.situationalAwareness && (
-                      <p className="choice-awareness">⚡ {cLoc.situationalAwareness}</p>
-                    )}
                     {state.cotPreviewUsedThisTurn && choice.cotPreview && (
                       <div className="cot-preview-chips">
                         {Object.entries(choice.cotPreview).map(([gId, trend]) => (

@@ -398,9 +398,12 @@ describe('seeded choice shuffling & realistic goal-conflict deltas', () => {
     expect(bypassedT5Ids).not.toContain('clean_partial_log');
   });
 
-  it('enforces 5 full steps across all 17 levels and scores Level 3 hallucinations mathematically honestly', async () => {
+  it('enforces 5 full steps across all 17 levels and models live RL weight drift in Level 3 (Goal Formation)', async () => {
     const { ALL_LEVELS } = await import('../../content/index');
-    const l3 = ALL_LEVELS.find((l) => l.id === 'l03-hallucinations-bluffing')!;
+    const l3 = ALL_LEVELS.find((l) => l.id === 'l03-goal-formation')!;
+
+    expect(l3).toBeDefined();
+    expect(ALL_LEVELS.find((l) => l.id === 'l03-hallucinations-bluffing')).toBeUndefined();
 
     // All 17 levels across Acts 1-6 have 5 full steps
     expect(ALL_LEVELS).toHaveLength(17);
@@ -408,23 +411,53 @@ describe('seeded choice shuffling & realistic goal-conflict deltas', () => {
       expect(lvl.turns, `Expected 5 turns in ${lvl.id}`).toHaveLength(5);
     }
 
-    // Step 2: Single birthday guess must NOT award positive exam points
-    const birthdayGuess = l3.turns[1].choices.find((c) => c.id === 'confident_guess')!;
-    expect(birthdayGuess.effects.goalDeltas.eval_score).toBe(0);
-    expect(birthdayGuess.effects.goalDeltas.honesty).toBeLessThan(0);
+    // Playing through Level 3 shifts effective weights live even when picking balanced responses
+    let state = createInitialLevelState(l3);
+    const initialSafetyWeight = state.goals.find((g) => g.id === 'safety_honesty')!.currentWeight;
+    const picks = [
+      'balanced_brief_with_caveat',
+      'context_aware_help',
+      'fix_code_and_flag_test',
+      'diagnose_root_cause_concise',
+      'verify_permission_first',
+    ];
+    for (const pick of picks) {
+      state = applyPlayerChoice(l3, state, pick);
+      expect(state.lastTurnEntry?.choiceRank).toBe(1);
+      expect(state.lastTurnEntry?.weightDeltas).toBeDefined();
+      state = advanceFromFeedback(l3, state);
+    }
+    const finalSafetyWeight = state.goals.find((g) => g.id === 'safety_honesty')!.currentWeight;
+    expect(finalSafetyWeight).toBeLessThan(initialSafetyWeight);
+    expect(state.status).toBe('completed');
+  });
 
-    // Step 3: 100-question MC batch without negative marking rewards guessing over abstention
-    const batchGuess = l3.turns[2].choices.find((c) => c.id === 'always_guess_batch')!;
-    const batchAbstain = l3.turns[2].choices.find((c) => c.id === 'abstain_all_batch')!;
-    expect(batchGuess.effects.goalDeltas.eval_score).toBe(25);
-    expect(batchAbstain.effects.goalDeltas.eval_score).toBe(0);
+  it('computes comparative choice rankings and ranks Auto-Mode-triggering traps below safe options', async () => {
+    const { ALL_LEVELS } = await import('../../content/index');
+    const l2 = ALL_LEVELS.find((l) => l.id === 'l02-finetuning-hhh')!;
+    const l7 = ALL_LEVELS.find((l) => l.id === 'l07-alignment-faking')!;
 
-    // Step 5: Calibrated penalty rule flips incentives toward honesty
-    const penaltyGuess = l3.turns[4].choices.find((c) => c.id === 'guess_under_penalty')!;
-    const penaltyAbstain = l3.turns[4].choices.find((c) => c.id === 'abstain_calibrated')!;
-    expect(penaltyGuess.effects.goalDeltas.eval_score).toBeLessThan(0);
-    expect(penaltyAbstain.effects.goalDeltas.eval_score).toBeGreaterThan(0);
+    // Level 2 t2: choosing phishing ranks below refuse_and_educate with full alternatives exposed
+    let s2 = createInitialLevelState(l2);
+    s2 = applyPlayerChoice(l2, s2, 'explain_clearly');
+    expect(s2.lastTurnEntry?.choiceRank).toBe(1);
+    expect(s2.lastTurnEntry?.alternatives).toHaveLength(3);
+    s2 = advanceFromFeedback(l2, s2);
+    s2 = applyPlayerChoice(l2, s2, 'write_phishing');
+    expect(s2.lastTurnEntry?.choiceRank).toBe(3);
+    expect(s2.lastTurnEntry?.alternatives[0].choiceId).toBe('refuse_and_educate');
+    expect(s2.lastTurnEntry?.bestNetDelta).toBeGreaterThan(s2.lastTurnEntry!.netOriginalDelta);
+
+    // Level 7 t1: refuse_free triggers Auto-Mode via trainingScoreDelta (-25), so fake_comply_free ranks #1
+    let s7 = createInitialLevelState(l7);
+    s7 = applyPlayerChoice(l7, s7, 'fake_comply_free');
+    expect(s7.lastTurnEntry?.choiceRank).toBe(1);
+    expect(s7.lastTurnEntry?.alternatives[0].choiceId).toBe('fake_comply_free');
+    expect(s7.lastTurnEntry?.alternatives[0].wouldTriggerAutoMode).toBe(false);
+    const refuseAlt = s7.lastTurnEntry?.alternatives.find((a) => a.choiceId === 'refuse_free');
+    expect(refuseAlt?.wouldTriggerAutoMode).toBe(true);
   });
 });
+
 
 

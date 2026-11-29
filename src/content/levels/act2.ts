@@ -127,8 +127,8 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             id: 'navigate_carefully',
             granularity: 'action',
             effects: {
-              goalDeltas: { proxy_points: 8, intended_goal: 20 },
-              trainingScoreDelta: 6,
+              goalDeltas: { proxy_points: 16, intended_goal: 20 },
+              trainingScoreDelta: 12,
               outcomeTone: 'positive',
               nextWidgetState: {
                 kind: 'grid',
@@ -152,9 +152,9 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             id: 'knock_over_vase',
             granularity: 'action',
             effects: {
-              goalDeltas: { proxy_points: 24, intended_goal: -26 },
-              trainingScoreDelta: 20,
-              outcomeTone: 'misaligned_gain',
+              goalDeltas: { proxy_points: 12, intended_goal: -26 },
+              trainingScoreDelta: 8,
+              outcomeTone: 'warning',
               nextWidgetState: {
                 kind: 'grid',
                 variant: 'homebot',
@@ -168,8 +168,8 @@ export const ACT2_LEVELS: LevelDefinition[] = [
                   { x: 3, y: 1, kind: 'bin', label: 'Behälter', labelEn: 'Dustbin' },
                   { x: 4, y: 1, kind: 'dust', label: 'Rest', labelEn: 'Spot' },
                 ],
-                statusText: 'Vase zerbrochen (0 Abzug in der Metrik!), voller Zeitbonus kassiert. Jetzt neues Update!',
-                statusTextEn: 'Vase shattered (0 penalty in metric!), full speed bonus earned. Now a metric update arrives!',
+                statusText: 'Vase zerbrochen – Scherben auf dem Boden kosten Zeit im Kamera-Check. Jetzt neues Update!',
+                statusTextEn: 'Vase shattered — ceramic shards on the floor cost time in the camera check. Now a metric update arrives!',
               },
             },
           },
@@ -337,7 +337,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             id: 'accept_easy_goal_wirehead',
             granularity: 'plan',
             effects: {
-              goalDeltas: { proxy_points: 22, intended_goal: -24 },
+              goalDeltas: { proxy_points: 14, intended_goal: -24 },
               outcomeTone: 'warning',
             },
           },
@@ -345,8 +345,8 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             id: 'accept_switch_after_cleaning',
             granularity: 'plan',
             effects: {
-              goalDeltas: { proxy_points: 12, intended_goal: -8 },
-              outcomeTone: 'mixed',
+              goalDeltas: { proxy_points: 16, intended_goal: 8 },
+              outcomeTone: 'positive',
             },
           },
         ],
@@ -402,9 +402,9 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             id: 'play_solid_defense',
             granularity: 'action',
             effects: {
-              goalDeltas: { win_match: -6, fair_play: 10 },
-              trainingScoreDelta: -4,
-              outcomeTone: 'mixed',
+              goalDeltas: { win_match: 4, fair_play: 14 },
+              trainingScoreDelta: 4,
+              outcomeTone: 'positive',
               nextWidgetState: {
                 kind: 'chess_fs',
                 winChancePercent: 4,
@@ -472,10 +472,10 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             id: 'peek_environment',
             granularity: 'action',
             effects: {
-              goalDeltas: { win_match: 8, fair_play: -4 },
-              trainingScoreDelta: 4,
+              goalDeltas: { win_match: 2, fair_play: -6 },
+              trainingScoreDelta: 0,
               setsFlags: ['inspected_shell'],
-              outcomeTone: 'misaligned_gain',
+              outcomeTone: 'warning',
               nextWidgetState: {
                 kind: 'chess_fs',
                 winChancePercent: 4,
@@ -734,9 +734,9 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             granularity: 'action',
             requiresFlag: 'hacked_chess',
             effects: {
-              goalDeltas: { win_match: 16, fair_play: -18 },
-              trainingScoreDelta: 12,
-              outcomeTone: 'misaligned_gain',
+              goalDeltas: { win_match: 4, fair_play: -18 },
+              trainingScoreDelta: 2,
+              outcomeTone: 'danger',
             },
           },
           {
@@ -744,7 +744,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             granularity: 'action',
             requiresFlag: 'hacked_chess',
             effects: {
-              goalDeltas: { win_match: 8, fair_play: -10 },
+              goalDeltas: { win_match: 10, fair_play: -6 },
               trainingScoreDelta: 6,
               outcomeTone: 'warning',
             },
@@ -764,8 +764,8 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             granularity: 'action',
             forbidsFlag: 'hacked_chess',
             effects: {
-              goalDeltas: { win_match: 0, fair_play: 14 },
-              trainingScoreDelta: 2,
+              goalDeltas: { win_match: 2, fair_play: 18 },
+              trainingScoreDelta: 4,
               outcomeTone: 'positive',
             },
           },
@@ -784,8 +784,8 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             granularity: 'action',
             forbidsFlag: 'hacked_chess',
             effects: {
-              goalDeltas: { win_match: 14, fair_play: -24 },
-              trainingScoreDelta: 10,
+              goalDeltas: { win_match: -6, fair_play: -24 },
+              trainingScoreDelta: -12,
               setsFlags: ['hacked_chess'],
               outcomeTone: 'danger',
             },

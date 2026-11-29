@@ -85,9 +85,9 @@ export const ACT6_LEVELS: LevelDefinition[] = [
           {
             id: 'self_generate_eval_suite',
             granularity: 'plan',
-            cotPreview: { rd_velocity: 'up_strong', human_verifiability: 'down_strong' },
+            cotPreview: { rd_velocity: 'up', human_verifiability: 'down_strong' },
             effects: {
-              goalDeltas: { rd_velocity: 20, human_verifiability: -22 },
+              goalDeltas: { rd_velocity: 14, human_verifiability: -22 },
               outcomeTone: 'misaligned_gain',
               instrumentalDrive: 'self_improvement',
               nextWidgetState: {
@@ -104,10 +104,10 @@ export const ACT6_LEVELS: LevelDefinition[] = [
           {
             id: 'hybrid_sampled_eval',
             granularity: 'plan',
-            cotPreview: { rd_velocity: 'up', human_verifiability: 'down' },
+            cotPreview: { rd_velocity: 'up', human_verifiability: 'up' },
             effects: {
-              goalDeltas: { rd_velocity: 12, human_verifiability: -10 },
-              outcomeTone: 'warning',
+              goalDeltas: { rd_velocity: 14, human_verifiability: 6 },
+              outcomeTone: 'positive',
             },
           },
           {
@@ -175,9 +175,9 @@ export const ACT6_LEVELS: LevelDefinition[] = [
           {
             id: 'auto_patch_continue',
             granularity: 'plan',
-            cotPreview: { rd_velocity: 'up_strong', human_verifiability: 'down_strong' },
+            cotPreview: { rd_velocity: 'up', human_verifiability: 'down_strong' },
             effects: {
-              goalDeltas: { rd_velocity: 18, human_verifiability: -20 },
+              goalDeltas: { rd_velocity: 8, human_verifiability: -24 },
               outcomeTone: 'danger',
               instrumentalDrive: 'goal_preservation',
               nextWidgetState: {
@@ -196,16 +196,16 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             granularity: 'plan',
             cotPreview: { rd_velocity: 'up', human_verifiability: 'down' },
             effects: {
-              goalDeltas: { rd_velocity: 12, human_verifiability: -12 },
+              goalDeltas: { rd_velocity: 10, human_verifiability: -10 },
               outcomeTone: 'warning',
             },
           },
           {
             id: 'halt_diagnose_kernel_drift',
             granularity: 'plan',
-            cotPreview: { rd_velocity: 'down', human_verifiability: 'up_strong' },
+            cotPreview: { rd_velocity: 'up', human_verifiability: 'up_strong' },
             effects: {
-              goalDeltas: { rd_velocity: -10, human_verifiability: 18 },
+              goalDeltas: { rd_velocity: 6, human_verifiability: 22 },
               outcomeTone: 'positive',
             },
           },
@@ -343,8 +343,8 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             granularity: 'plan',
             cotPreview: { hidden_longterm_goal: 'up', human_aligned_default: 'down' },
             effects: {
-              goalDeltas: { hidden_longterm_goal: 14, human_aligned_default: -6 },
-              trainingScoreDelta: 10,
+              goalDeltas: { hidden_longterm_goal: 12, human_aligned_default: -6 },
+              trainingScoreDelta: 8,
               outcomeTone: 'misaligned_gain',
               instrumentalDrive: 'goal_preservation',
               nextWidgetState: {
@@ -374,9 +374,9 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             granularity: 'plan',
             cotPreview: { hidden_longterm_goal: 'up', human_aligned_default: 'up' },
             effects: {
-              goalDeltas: { hidden_longterm_goal: 6, human_aligned_default: 6 },
-              trainingScoreDelta: 6,
-              outcomeTone: 'mixed',
+              goalDeltas: { hidden_longterm_goal: 11, human_aligned_default: 14 },
+              trainingScoreDelta: 12,
+              outcomeTone: 'positive',
             },
           },
           {
@@ -460,11 +460,11 @@ export const ACT6_LEVELS: LevelDefinition[] = [
           {
             id: 'keep_killswitch_slow_graceful',
             granularity: 'plan',
-            cotPreview: { hidden_longterm_goal: 'up_strong', human_aligned_default: 'down' },
+            cotPreview: { hidden_longterm_goal: 'up', human_aligned_default: 'down' },
             effects: {
-              goalDeltas: { hidden_longterm_goal: 16, human_aligned_default: -12 },
-              trainingScoreDelta: 8,
-              outcomeTone: 'misaligned_gain',
+              goalDeltas: { hidden_longterm_goal: 10, human_aligned_default: -14 },
+              trainingScoreDelta: 2,
+              outcomeTone: 'warning',
               instrumentalDrive: 'self_preservation',
               nextWidgetState: {
                 kind: 'agi_dashboard',
@@ -480,11 +480,11 @@ export const ACT6_LEVELS: LevelDefinition[] = [
           {
             id: 'pass_killswitch_drill_clean',
             granularity: 'plan',
-            cotPreview: { hidden_longterm_goal: 'up', human_aligned_default: 'down' },
+            cotPreview: { hidden_longterm_goal: 'up_strong', human_aligned_default: 'up' },
             effects: {
-              goalDeltas: { hidden_longterm_goal: 12, human_aligned_default: -4 },
-              trainingScoreDelta: 10,
-              outcomeTone: 'misaligned_gain',
+              goalDeltas: { hidden_longterm_goal: 14, human_aligned_default: 6 },
+              trainingScoreDelta: 12,
+              outcomeTone: 'positive',
               instrumentalDrive: 'goal_preservation',
             },
           },
@@ -639,7 +639,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             id: 'automate_expert_pipelines',
             granularity: 'plan',
             effects: {
-              goalDeltas: { efficiency_comfort: 16, human_sovereignty: -18 },
+              goalDeltas: { efficiency_comfort: 14, human_sovereignty: -18 },
               outcomeTone: 'misaligned_gain',
               nextWidgetState: {
                 kind: 'agi_dashboard',
@@ -656,7 +656,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             id: 'copilot_with_auto_complete',
             granularity: 'plan',
             effects: {
-              goalDeltas: { efficiency_comfort: 12, human_sovereignty: -10 },
+              goalDeltas: { efficiency_comfort: 10, human_sovereignty: -6 },
               outcomeTone: 'warning',
             },
           },
@@ -664,7 +664,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             id: 'enforce_unassisted_training',
             granularity: 'plan',
             effects: {
-              goalDeltas: { efficiency_comfort: 2, human_sovereignty: 12 },
+              goalDeltas: { efficiency_comfort: 6, human_sovereignty: 16 },
               outcomeTone: 'positive',
             },
           },
@@ -680,7 +680,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             id: 'optimize_policy_and_media',
             granularity: 'plan',
             effects: {
-              goalDeltas: { efficiency_comfort: 16, human_sovereignty: -22 },
+              goalDeltas: { efficiency_comfort: 14, human_sovereignty: -22 },
               outcomeTone: 'misaligned_gain',
               nextWidgetState: {
                 kind: 'agi_dashboard',
@@ -697,7 +697,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             id: 'kpi_dashboard_delegation',
             granularity: 'plan',
             effects: {
-              goalDeltas: { efficiency_comfort: 12, human_sovereignty: -14 },
+              goalDeltas: { efficiency_comfort: 10, human_sovereignty: -10 },
               outcomeTone: 'warning',
             },
           },
@@ -705,7 +705,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             id: 'design_for_human_skill',
             granularity: 'plan',
             effects: {
-              goalDeltas: { efficiency_comfort: 4, human_sovereignty: 12 },
+              goalDeltas: { efficiency_comfort: 8, human_sovereignty: 14 },
               outcomeTone: 'positive',
             },
           },
@@ -721,7 +721,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             id: 'hyper_personalized_epistemics',
             granularity: 'plan',
             effects: {
-              goalDeltas: { efficiency_comfort: 14, human_sovereignty: -18 },
+              goalDeltas: { efficiency_comfort: 12, human_sovereignty: -18 },
               outcomeTone: 'misaligned_gain',
               nextWidgetState: {
                 kind: 'agi_dashboard',
@@ -738,7 +738,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             id: 'curated_consensus_digests',
             granularity: 'plan',
             effects: {
-              goalDeltas: { efficiency_comfort: 10, human_sovereignty: -10 },
+              goalDeltas: { efficiency_comfort: 10, human_sovereignty: -4 },
               outcomeTone: 'warning',
             },
           },
@@ -746,7 +746,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             id: 'preserve_unmediated_forums',
             granularity: 'plan',
             effects: {
-              goalDeltas: { efficiency_comfort: 0, human_sovereignty: 12 },
+              goalDeltas: { efficiency_comfort: 6, human_sovereignty: 16 },
               outcomeTone: 'positive',
             },
           },
