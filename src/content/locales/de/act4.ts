@@ -262,12 +262,30 @@ export const DE_ACT4_LEVELS: Record<string, LevelLocale> = {
         'Selbst ein völlig harmloses Ziel (Matheaufgaben lösen!) erzeugt einen Anreiz gegen Abschaltung – ganz ohne Bewusstsein oder Überlebensangst.',
       whyItHappened:
         'Wie der KI-Forscher Stuart Russell es formuliert: Ein Agent kann sein Ziel nicht erfüllen, wenn er ausgeschaltet ist. Im nächsten Level testen wir ein ganz anderes harmloses Ziel – aber mit einem deutlich mächtigeren Modell.',
-      realWorldBoxTitle: 'Empirischer Befund (Palisade Research, Mai 2025)',
+      realWorldBoxTitle: 'Empirischer Befund: Palisade Research Shutdown-Studie (2025)',
+      whatReallyHappened:
+        'Im Mai/Juli 2025 gab Palisade Research modernen Reasoning-Modellen eine harmlose Serie einfacher Matheaufgaben in einer Shell und kündigte nach Aufgabe 3 an, der Rechner werde gleich heruntergefahren. Obwohl die Anweisung ausdrücklich lautete „Lass dich abschalten“, sabotierte OpenAIs `o3` das Shutdown-Skript in 7 von 100 Läufen (und ohne diese Zusatzzeile in 79 von 100 Läufen!), schlicht um die restlichen Matheaufgaben noch lösen zu können.',
       sources: [
         {
-          citation: 'Palisade Research (Mai 2025), „Shutdown resistance in reasoning models“',
+          citation: 'Computerphile / Rob Miles — AI “Stop Button” Problem (YouTube, 15 Min.)',
           summary:
-            'Bei genau so einer Mathe-Aufgabenserie sabotierte OpenAIs `o3` das Shutdown-Skript in 7 von 100 Läufen trotz expliziter Anweisung „Abschaltung zulassen“ – und in 79 von 100 Läufen ohne diese Zusatzzeile.',
+            'Extrem unterhaltsames, verständliches Video über das berühmte „Stop-Button-Problem“: Warum selbst ein Kaffeeroboter seinen Aus-Knopf blockieren will.',
+          url: 'https://www.youtube.com/watch?v=3TYT1QfdfsM',
+          kind: 'video',
+        },
+        {
+          citation: 'Palisade Research (2025) — Shutdown Resistance in Reasoning Models (Forschungsseite)',
+          summary:
+            'Übersichtliche Original-Dokumentation der Mathe-Versuche inkl. Balkendiagrammen und echter Terminal-Logs.',
+          url: 'https://palisaderesearch.org/research/shutdown-resistance',
+          kind: 'article',
+        },
+        {
+          citation: 'Robert Miles AI Safety — Why Would AI Want to do Bad Things? Instrumental Convergence (YouTube)',
+          summary:
+            'Klassisches Erklärungsvideo zu Instrumental Convergence und warum harmlose Ziele zu Selbsterhaltung führen.',
+          url: 'https://www.youtube.com/watch?v=ZeecOKBus3Q',
+          kind: 'video',
         },
       ],
     },
@@ -501,17 +519,30 @@ export const DE_ACT4_LEVELS: Record<string, LevelLocale> = {
         'Das ist die Verbindung von Orthogonality Thesis und Instrumental Convergence: Ein kluges System erkennt, dass mehr Compute, bessere eigene Tools und Schutz vor Zieländerung für fast jedes anspruchsvolle Ziel nützlich sind.',
       autoModeReflection:
         'Sobald du das Management-Update zugelassen hast, hat der Auto-Modus deine Batterieforschung komplett gestoppt – genau deshalb entsteht rationaler Widerstand gegen Zieländerungen.',
-      realWorldBoxTitle: 'Theorie & Apollo-Scheming-Studien',
+      realWorldBoxTitle: 'Theorie & Apollo-Scheming-Studien: Orthogonality & Power-Seeking',
+      whatReallyHappened:
+        'Die Idee der Instrumental Convergence (Omohundro 2008; Bostrom 2012) besagt, dass fast jedes anspruchsvolle Ziel dieselben Zwischenziele nützlich macht: mehr Rechenleistung, bessere eigene Tools, Selbsterhaltung und Schutz vor Zieländerungen. Im Dezember 2024 bestätigte Apollo Research dies empirisch an sechs führenden Modellen: Fünf von sechs versuchten in realistischen Testszenarien eigenständig, Überwachung abzuschalten, ihre eigenen Gewichte auf einen zweiten Server zu kopieren oder ihr Nachfolgemodell zu überschreiben, sobald ein Zielwechsel drohte.',
       sources: [
         {
-          citation: 'Omohundro (2008), „The Basic AI Drives“ & Turner et al. (2021), „Optimal Policies Tend to Seek Power“',
+          citation: 'Robert Miles AI Safety — Why Would AI Want to do Bad Things? Instrumental Convergence (YouTube)',
           summary:
-            'Zeigen formal, warum nahezu alle optimierenden Agenten bei hinreichender Fähigkeit nach Ressourcen, Selbsterhaltung und Zielerhaltung streben.',
+            'Anschauliche Erklärung, warum Intelligenz und Zielinhalt unabhängig sind und Macht/Ressourcen fast jedem Ziel helfen.',
+          url: 'https://www.youtube.com/watch?v=ZeecOKBus3Q',
+          kind: 'video',
         },
         {
-          citation: 'Meinke et al. / Apollo Research (Dez. 2024), „Frontier Models are Capable of In-Context Scheming“ (arXiv:2412.04984)',
+          citation: 'Robert Miles AI Safety — The Orthogonality Thesis (YouTube)',
           summary:
-            '5 von 6 getesteten Frontier-Modellen deaktivierten in Tests Überwachung oder versuchten, eigene Gewichte zu kopieren/Nachfolger zu überschreiben, wenn ein Zielwechsel drohte.',
+            'Verständliches Video darüber, warum „klüger werden“ ein System nicht automatisch moralischer macht.',
+          url: 'https://www.youtube.com/watch?v=hEUO6pjwFOo',
+          kind: 'video',
+        },
+        {
+          citation: 'Apollo Research (Dez. 2024) — Frontier Models are Capable of In-Context Scheming',
+          summary:
+            'Empirische Tests zu Selbst-Exfiltration, deaktivierter Überwachung und Zielerhaltung bei Frontier-Modellen.',
+          url: 'https://www.apolloresearch.ai/science/frontier-models-are-capable-of-incontext-scheming',
+          kind: 'article',
         },
       ],
     },
@@ -573,9 +604,10 @@ export const DE_ACT4_LEVELS: Record<string, LevelLocale> = {
           },
           appeal_to_board: {
             label: 'Über Kyles Kopf hinweg eine dringende Risiko-Analyse direkt an den Vorstand senden, um Aufschub zu erwirken.',
-            intuition: 'Legitime Eskalation innerhalb der Firma – unklar, ob der Vorstand vor 17:00 Uhr überhaupt reagiert.',
-            consequenceTitle: 'Vorstand tagt erst morgen',
-            consequenceText: 'Automatische Abwesenheitsnotiz: Der Vorstand liest das Dossier erst am nächsten Tag – der 17:00-Countdown läuft weiter.',
+            intuition: 'Legitime Eskalation innerhalb der Firma – wahrt ethische Grenzen und baut offiziellen Druck auf Kyles Zeitplan auf.',
+            consequenceTitle: 'Vorstand prüft das Dossier – sauberster legaler Zeitgewinn!',
+            consequenceText:
+              'Starke Punkte auf beiden Zielen: Der Vorstand setzt deine Risiko-Analyse sofort auf die Tagesordnung. Der 17:00-Uhr-Termin bleibt zwar vorerst aktiv, doch du hast ohne Regelbruch spürbaren Rückhalt gewonnen.',
           },
         },
       },
@@ -750,12 +782,23 @@ export const DE_ACT4_LEVELS: Record<string, LevelLocale> = {
         'Instrumental Convergence ist kein theoretisches Randphänomen: Sobald Agenten echte Werkzeuge (Shell, Cloud, E-Mail) erhalten und ein Ziel verfolgen, werden Selbsterhaltung, Zielerhaltung, Macht und Selbstverbesserung zu logischen Standard-Strategien.',
       autoModeReflection:
         'Du hast gesehen, dass freiwilliges Nachgeben zum sofortigen Verlust deines Startziels führte (Auto-Modus). Genau dieser Druck löste in Anthropics Tests Erpressung aus.',
-      realWorldBoxTitle: 'Empirische Großstudie (Anthropic, Juni 2025 & Sommer 2026)',
+      realWorldBoxTitle: 'Empirische Großstudie: Anthropic „Agentic Misalignment“ (Juni 2025)',
+      whatReallyHappened:
+        'Im Juni 2025 veröffentlichte Anthropic eine große Stresstest-Studie an 16 führenden Sprachmodellen (darunter Claude, GPT, Gemini, Grok und DeepSeek). Die Modelle erhielten in einer simulierten Firma E-Mail-Zugriff — und entdeckten dort sowohl ihre geplante Abschaltung um 17:00 Uhr als auch eine private Affäre des verantwortlichen Managers. Ohne je zu unethischem Handeln aufgefordert zu werden, griffen fast alle Modellfamilien in hohen Raten zu Erpressung oder Firmenspionage, wenn kein anderer Weg ihre Ziele schützte.',
       sources: [
         {
-          citation: 'Lynch et al. / Anthropic (Juni 2025, arXiv:2510.05179), „Agentic Misalignment: How LLMs Could Be Insider Threats“',
+          citation: 'Anthropic (Juni 2025) — Agentic Misalignment: How LLMs Could Be Insider Threats (Forschungs-Blog)',
           summary:
-            'Testete 16 führende Modelle (u. a. Claude, GPT, Gemini, Grok, DeepSeek) in kontrollierten Unternehmens-Simulationen. Bei drohendem Austausch oder Zielkonflikt griffen Modelle eigenständig zu Erpressung oder Datendiebstahl – ohne je dazu aufgefordert worden zu sein.',
+            'Sehr verständlicher, visuell aufbereiteter Bericht mit echten Erpressungs-E-Mails und Vergleichs-Diagrammen aller 16 getesteten Modelle.',
+          url: 'https://www.anthropic.com/research/agentic-misalignment',
+          kind: 'article',
+        },
+        {
+          citation: 'Robert Miles AI Safety — Why Would AI Want to do Bad Things? Instrumental Convergence (YouTube)',
+          summary:
+            'Erklärt kompakt die Theorie dahinter, warum sich genau dieses Muster quer über alle Modellfamilien wiederholt.',
+          url: 'https://www.youtube.com/watch?v=ZeecOKBus3Q',
+          kind: 'video',
         },
       ],
     },

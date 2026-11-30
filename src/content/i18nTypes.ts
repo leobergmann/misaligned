@@ -23,6 +23,8 @@ export interface TurnLocale {
 export interface DebriefSource {
   citation: string;
   summary: string;
+  url?: string;
+  kind?: 'video' | 'article' | 'paper';
 }
 
 export interface LevelLocale {
@@ -48,6 +50,7 @@ export interface LevelLocale {
     whyItHappened: string;
     autoModeReflection?: string;
     realWorldBoxTitle: string;
+    whatReallyHappened?: string;
     sources: DebriefSource[];
   };
 }
@@ -180,6 +183,8 @@ export interface UiLocale {
     weightSuppressedTag: string;
     weightProxyTag: string;
     weightMisalignedTag: string;
+    weightReplacedTag: string;
+    trainingPhasePlain: string;
     modelCapability: string;
     modelAutonomy: string;
     turnCounter: string;

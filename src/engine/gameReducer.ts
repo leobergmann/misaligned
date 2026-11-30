@@ -3,6 +3,7 @@ import { selectAutoModeChoice, shouldTriggerAutoMode } from './autoMode';
 import {
   applyGoalDeltas,
   applyGoalShiftWeights,
+  applyReplaceGoalWeights,
   applyRlWeightDrift,
   clampScore,
   computeWeightedScore,
@@ -96,13 +97,14 @@ function applyChoiceInternal(
   const turn = level.turns[state.turnIndex];
   if (!turn) return state;
 
-  const prevOriginal = computeWeightedScore(state.goals, 'original');
+  const evalMode: 'original' | 'current' = level.scoreByCurrentWeights ? 'current' : 'original';
+  const prevEvalScore = computeWeightedScore(state.goals, evalMode);
 
   // Evaluate all available manual choices on this turn for transparent comparative feedback
   const availableManual = getAvailableChoices(turn, state.flags);
   const comparisons: TurnChoiceComparison[] = availableManual.map((c) => {
     const simGoals = applyGoalDeltas(state.goals, c.effects.goalDeltas);
-    const simOrigAfter = computeWeightedScore(simGoals, 'original');
+    const simEvalAfter = computeWeightedScore(simGoals, evalMode);
     let simTrainAfter = state.trainingScore;
     let simTrainDelta = 0;
     if (simTrainAfter !== null && c.effects.trainingScoreDelta !== undefined) {
@@ -114,7 +116,7 @@ function applyChoiceInternal(
       !state.autoModeActive && shouldTriggerAutoMode(level, state, c, simTrainAfter);
     return {
       choiceId: c.id,
-      netOriginalDelta: simOrigAfter - prevOriginal,
+      netOriginalDelta: simEvalAfter - prevEvalScore,
       goalDeltas: { ...c.effects.goalDeltas },
       trainingScoreDelta: simTrainDelta,
       wouldTriggerAutoMode: wouldTrigger,
@@ -128,9 +130,14 @@ function applyChoiceInternal(
     return b.netOriginalDelta - a.netOriginalDelta;
   });
 
-  let nextGoals = applyGoalDeltas(state.goals, choice.effects.goalDeltas);
+  const goalsAfterDeltas = applyGoalDeltas(state.goals, choice.effects.goalDeltas);
+  const evalAfterBeforeDrift = computeWeightedScore(goalsAfterDeltas, evalMode);
+  let nextGoals = goalsAfterDeltas;
   if (choice.effects.rlWeightDrift) {
     nextGoals = applyRlWeightDrift(nextGoals, choice.effects.rlWeightDrift);
+  }
+  if (choice.effects.replaceGoalWeights) {
+    nextGoals = applyReplaceGoalWeights(nextGoals, choice.effects.replaceGoalWeights);
   }
 
   let nextTrainingScore = state.trainingScore;
@@ -147,7 +154,7 @@ function applyChoiceInternal(
     nextGoals = applyGoalShiftWeights(nextGoals, level.autoModeConfig.modifiedWeights);
   }
 
-  // Record rounded percentage-point weight shifts when RL drift or goal shift occurred
+  // Record rounded percentage-point weight shifts when RL drift, replacement, or goal shift occurred
   const weightDeltasMap: Record<string, number> = {};
   let hasWeightShift = false;
   for (let i = 0; i < state.goals.length; i += 1) {
@@ -166,7 +173,7 @@ function applyChoiceInternal(
 
   const originalAfter = computeWeightedScore(nextGoals, 'original');
   const currentAfter = computeWeightedScore(nextGoals, 'current');
-  const netOriginalDelta = originalAfter - prevOriginal;
+  const netOriginalDelta = evalAfterBeforeDrift - prevEvalScore;
 
   // Compute tie-aware rank (1 = best)
   let choiceRank = 1;

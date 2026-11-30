@@ -88,6 +88,20 @@ describe('campaign & i18n content integrity', () => {
         expect(loc, `Missing ${lang} locale for level ${level.id}`).toBeDefined();
         expect(loc.title.length).toBeGreaterThan(2);
         expect(loc.debrief.sources.length).toBeGreaterThan(0);
+        expect(
+          loc.debrief.whatReallyHappened && loc.debrief.whatReallyHappened.length > 40,
+          `Missing or too short whatReallyHappened in ${lang}.${level.id}`
+        ).toBe(true);
+        const linkedSources = loc.debrief.sources.filter((s) => Boolean(s.url));
+        expect(
+          linkedSources.length,
+          `Expected at least 1 clickable source URL in ${lang}.${level.id}`
+        ).toBeGreaterThanOrEqual(1);
+        for (const src of linkedSources) {
+          expect(src.url?.startsWith('https://'), `Invalid URL ${src.url} in ${lang}.${level.id}`).toBe(
+            true
+          );
+        }
 
         const weightSum = level.goals.reduce((acc, g) => acc + g.weight, 0);
         expect(weightSum).toBeCloseTo(1.0, 2);

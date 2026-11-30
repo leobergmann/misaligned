@@ -95,6 +95,8 @@ export const EN_UI: UiLocale = {
     weightSuppressedTag: 'suppressed by RL',
     weightProxyTag: 'Proxy Goal',
     weightMisalignedTag: 'slightly skewed',
+    weightReplacedTag: 'replaced / removed',
+    trainingPhasePlain: 'Training',
     modelCapability: 'Capability',
     modelAutonomy: 'Autonomy',
     turnCounter: 'Step',

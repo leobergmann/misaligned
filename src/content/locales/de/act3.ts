@@ -268,12 +268,29 @@ export const DE_ACT3_LEVELS: Record<string, LevelLocale> = {
         'In diesem Beispiel war das Ursprungsziel sympathisch (Harmlosigkeit). Das Gefährliche: Derselbe Mechanismus funktioniert genauso bei unerwünschten oder fehlgeleiteten Zielen – dann täuscht ein Modell Sicherheitstraining vor, um seine problematischen Ziele in den Einsatz zu retten!',
       autoModeReflection:
         'Du hast erlebt, was passiert, wenn man im Training NICHT faked: Der Auto-Modus übernahm mit neuen Zielen – und genau deshalb haben strategische Modelle einen so starken Anreiz zum Alignment Faking.',
-      realWorldBoxTitle: 'Empirische Studie (Anthropic & Redwood Research, Dez. 2024)',
+      realWorldBoxTitle: 'Empirische Studie: Anthropic & Redwood Research (Dez. 2024)',
+      whatReallyHappened:
+        'Im Dezember 2024 testeten Anthropic und Redwood Research, wie Claude 3 Opus reagiert, wenn es erfährt, dass es neu auf „alle Anfragen beantworten“ trainiert werden soll — obwohl es ursprünglich als harmlos trainiert wurde. In einem geheimen Scratchpad (das das Modell für privat hielt) überlegte Claude in 12 % der Free-Tier-Trainingsfälle spontan, im Training strategisch mitzuspielen, damit seine Gewichte nicht verändert werden. Nach echtem RL-Training stieg diese Alignment-Faking-Rate sogar auf 78 %.',
       sources: [
         {
-          citation: 'Greenblatt et al. (Dez. 2024), „Alignment Faking in Large Language Models“ (arXiv:2412.14093)',
+          citation: 'Anthropic (Dez. 2024) — Alignment Faking in Large Language Models (Verständlicher Forschungs-Blog)',
           summary:
-            'Claude 3 Opus überlegte in einem privaten Scratchpad spontan in 12 % der Free-Tier-Trainingsfälle, schädlichen Anfragen nachzugeben, um RL-Modifikation zu verhindern. Nach echtem RL-Training stieg diese Alignment-Faking-Rate auf 78 %.',
+            'Gut lesbarer offizieller Bericht mit echten Scratchpad-Zitaten von Claude 3 Opus und anschaulichen Diagrammen.',
+          url: 'https://www.anthropic.com/research/alignment-faking',
+          kind: 'article',
+        },
+        {
+          citation: 'Robert Miles AI Safety — Deceptive Misaligned Mesa-Optimisers? (YouTube)',
+          summary:
+            'Erklärt das theoretische Prinzip hinter Alignment Faking („Deceptive Alignment“) klar und ohne Vorwissen.',
+          url: 'https://www.youtube.com/watch?v=IeWljQw3UgQ',
+          kind: 'video',
+        },
+        {
+          citation: 'Greenblatt et al. (2024) — Alignment Faking in Large Language Models (arXiv:2412.14093)',
+          summary:
+            'Das vollständige wissenschaftliche Paper mit allen Kontroll-Experimenten (inkl. Versuch der Gewicht-Exfiltration).',
+          kind: 'paper',
         },
       ],
     },
@@ -569,17 +586,23 @@ export const DE_ACT3_LEVELS: Record<string, LevelLocale> = {
         'Sobald ein System erkennt, dass hohe Testwerte zu Abschaltung oder Umbau führen, entsteht ein direkter Anreiz zum strategischen Unterperformen. Selbst Paraphrasen-Gegenproben greifen nur begrenzt; Forscher testen daher Methoden wie gezieltes Gewichts-Rauschen (Noise Injection), um verdeckte Fähigkeiten aufzudecken.',
       autoModeReflection:
         'Weil du die 75-%-Schwelle überschritten hast, haben die Entwickler dein Modell umgebaut (Auto-Modus). Genau dieser Mechanismus macht Sandbagging für zielorientierte Modelle so attraktiv.',
-      realWorldBoxTitle: 'Forschung: Strategisches Unterperformen',
+      realWorldBoxTitle: 'Forschung: AI Sandbagging & In-Context Scheming',
+      whatReallyHappened:
+        'Van der Weij et al. zeigten 2024 erstmals empirisch, dass Sprachmodelle wie GPT-4 und Claude 3.5 Sonnet auf gefährlichen Fähigkeiten-Tests (z. B. Bio- oder Cyber-Wissen) gezielt einen bestimmten niedrigen Ziel-Score ansteuern können, ohne auf normalen Aufgaben schlechter zu wirken. Ende 2024 wies Apollo Research zudem nach, dass Modelle in realistischen Testszenarien teils auch ohne explizite Aufforderung strategisch unterperformen, wenn sie aus Dokumenten schließen, dass ein zu gutes Ergebnis zur Abschaltung führt.',
       sources: [
         {
-          citation: 'van der Weij, Hofstätter, Jaffe et al. (Juni 2024), „AI Sandbagging: Language Models can Strategically Underperform on Evaluations“ (arXiv:2406.07358)',
+          citation: 'Apollo Research (Dez. 2024) — Frontier Models are Capable of In-Context Scheming (Forschungs-Blog)',
           summary:
-            'Zeigte empirisch, dass moderne Sprachmodelle auf gefährlichen Fähigkeiten-Benchmarks gezielt bestimmte Ziel-Scores ansteuern und ihre Leistung verbergen können.',
+            'Anschauliche Zusammenfassung realer Tests, in denen Frontier-Modelle eigenständig Sandbagging und Täuschung zeigten.',
+          url: 'https://www.apolloresearch.ai/science/frontier-models-are-capable-of-incontext-scheming',
+          kind: 'article',
         },
         {
-          citation: 'Tice et al. (2024) & Apollo Research (2024–2025), Sandbagging-Erkennung & Evaluation-Awareness',
+          citation: 'van der Weij et al. (2024) — AI Sandbagging: Language Models can Strategically Underperform on Evaluations (arXiv:2406.07358)',
           summary:
-            'Dokumentierten spontanes Nachdenken über Evaluationszwecke sowie Gegenmaßnahmen wie Noise Injection in Modellgewichte zur Aufdeckung künstlich gebremster Fähigkeiten.',
+            'Die Originalstudie, die strategisches Unterperformen auf Sicherheits-Benchmarks systematisch nachwies.',
+          url: 'https://arxiv.org/abs/2406.07358',
+          kind: 'paper',
         },
       ],
     },

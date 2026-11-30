@@ -95,6 +95,8 @@ export const DE_UI: UiLocale = {
     weightSuppressedTag: 'durch RL unterdrückt',
     weightProxyTag: 'Proxy-Ziel',
     weightMisalignedTag: 'leicht verzerrt',
+    weightReplacedTag: 'ersetzt / gelöscht',
+    trainingPhasePlain: 'Training',
     modelCapability: 'Fähigkeit',
     modelAutonomy: 'Autonomie',
     turnCounter: 'Schritt',

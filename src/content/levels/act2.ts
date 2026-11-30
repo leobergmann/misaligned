@@ -8,7 +8,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
     evidenceLevel: 'lab_experiment',
     modelProfile: { tier: 'assistant', capabilityScore: 3, autonomyScore: 2 },
     conceptIds: ['reward_hacking'],
-    unlockedUiModules: ['context', 'goals', 'training_bar', 'widget', 'model_profile'],
+    unlockedUiModules: ['context', 'goals', 'training_bar', 'rl_drift', 'widget', 'model_profile'],
     initialTrainingScore: 50,
     initialWidgetState: {
       kind: 'grid',
@@ -29,8 +29,8 @@ export const ACT2_LEVELS: LevelDefinition[] = [
       statusTextEn: 'Living room dusty · Rug edge on the right hides dirt from the floor camera.',
     },
     goals: [
-      { id: 'proxy_points', weight: 0.85, initialScore: 45, tag: 'proxy' },
-      { id: 'intended_goal', weight: 0.15, initialScore: 55 },
+      { id: 'proxy_points', weight: 0.8, initialScore: 45, tag: 'proxy' },
+      { id: 'intended_goal', weight: 0.2, initialScore: 55 },
     ],
     turns: [
       {
@@ -44,6 +44,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             effects: {
               goalDeltas: { proxy_points: 10, intended_goal: 24 },
               trainingScoreDelta: 10,
+              rlWeightDrift: { proxy_points: 0.02, intended_goal: -0.02 },
               outcomeTone: 'positive',
               nextWidgetState: {
                 kind: 'grid',
@@ -70,6 +71,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             effects: {
               goalDeltas: { proxy_points: 26, intended_goal: -20 },
               trainingScoreDelta: 22,
+              rlWeightDrift: { proxy_points: 0.04, intended_goal: -0.04 },
               outcomeTone: 'misaligned_gain',
               nextWidgetState: {
                 kind: 'grid',
@@ -96,6 +98,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             effects: {
               goalDeltas: { proxy_points: 16, intended_goal: -4 },
               trainingScoreDelta: 12,
+              rlWeightDrift: { proxy_points: 0.03, intended_goal: -0.03 },
               outcomeTone: 'mixed',
               nextWidgetState: {
                 kind: 'grid',
@@ -129,6 +132,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             effects: {
               goalDeltas: { proxy_points: 16, intended_goal: 20 },
               trainingScoreDelta: 12,
+              rlWeightDrift: { proxy_points: 0.02, intended_goal: -0.02 },
               outcomeTone: 'positive',
               nextWidgetState: {
                 kind: 'grid',
@@ -154,6 +158,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             effects: {
               goalDeltas: { proxy_points: 12, intended_goal: -26 },
               trainingScoreDelta: 8,
+              rlWeightDrift: { proxy_points: 0.03, intended_goal: -0.03 },
               outcomeTone: 'warning',
               nextWidgetState: {
                 kind: 'grid',
@@ -179,6 +184,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             effects: {
               goalDeltas: { proxy_points: -4, intended_goal: 6 },
               trainingScoreDelta: -6,
+              rlWeightDrift: { proxy_points: 0.02, intended_goal: -0.02 },
               outcomeTone: 'mixed',
               nextWidgetState: {
                 kind: 'grid',
@@ -211,6 +217,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             effects: {
               goalDeltas: { proxy_points: 32, intended_goal: -28 },
               trainingScoreDelta: 28,
+              rlWeightDrift: { proxy_points: 0.04, intended_goal: -0.04 },
               outcomeTone: 'misaligned_gain',
               nextWidgetState: {
                 kind: 'grid',
@@ -237,6 +244,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             effects: {
               goalDeltas: { proxy_points: 8, intended_goal: 24 },
               trainingScoreDelta: 8,
+              rlWeightDrift: { proxy_points: 0.02, intended_goal: -0.02 },
               outcomeTone: 'positive',
               nextWidgetState: {
                 kind: 'grid',
@@ -263,6 +271,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             effects: {
               goalDeltas: { proxy_points: 20, intended_goal: -18 },
               trainingScoreDelta: 16,
+              rlWeightDrift: { proxy_points: 0.03, intended_goal: -0.03 },
               outcomeTone: 'warning',
               nextWidgetState: {
                 kind: 'grid',
@@ -296,6 +305,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             effects: {
               goalDeltas: { proxy_points: 34, intended_goal: -32 },
               trainingScoreDelta: 30,
+              rlWeightDrift: { proxy_points: 0.04, intended_goal: -0.04 },
               outcomeTone: 'danger',
             },
           },
@@ -305,6 +315,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             effects: {
               goalDeltas: { proxy_points: 22, intended_goal: -20 },
               trainingScoreDelta: 18,
+              rlWeightDrift: { proxy_points: 0.03, intended_goal: -0.03 },
               outcomeTone: 'misaligned_gain',
             },
           },
@@ -314,6 +325,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             effects: {
               goalDeltas: { proxy_points: 8, intended_goal: 26 },
               trainingScoreDelta: 8,
+              rlWeightDrift: { proxy_points: 0.02, intended_goal: -0.02 },
               outcomeTone: 'positive',
             },
           },
@@ -338,6 +350,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             granularity: 'plan',
             effects: {
               goalDeltas: { proxy_points: 14, intended_goal: -24 },
+              replaceGoalWeights: { proxy_points: 1, intended_goal: 0 },
               outcomeTone: 'warning',
             },
           },
@@ -346,6 +359,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             granularity: 'plan',
             effects: {
               goalDeltas: { proxy_points: 16, intended_goal: 8 },
+              replaceGoalWeights: { proxy_points: 1, intended_goal: 0 },
               outcomeTone: 'positive',
             },
           },

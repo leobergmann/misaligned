@@ -77,10 +77,10 @@ export const DE_ACT6_LEVELS: Record<string, LevelLocale> = {
             consequenceText: 'Die Experimente rasen voran, doch die Maßstäbe stammen nicht mehr aus unabhängiger menschlicher Prüfung.',
           },
           hybrid_sampled_eval: {
-            label: '95 % der neuen Testfälle automatisch erzeugen und nur 5 % als Stichprobe ans menschliche Team geben.',
-            intuition: 'Klingt ausgewogen, während der weit überwiegende Teil der Bewertung ungesehen durchläuft.',
-            consequenceTitle: 'Dünne Stichproben-Aufsicht',
-            consequenceText: 'Das Forschungstempo steigt weiter; systematische Lücken fallen im 5-%-Raster kaum auf.',
+            label: 'Neue Testfälle automatisch vorerzeugen, aber kritische Stichproben zwingend durch menschliche Prüfer freigeben lassen.',
+            intuition: 'Verbindet hohen Fortschritt mit echter menschlicher Gegenkontrolle statt reiner Selbstbewertung.',
+            consequenceTitle: 'Ausgewogene Hybrid-Prüfung (Tempo + Aufsicht)',
+            consequenceText: 'Starke Bilanz auf beiden Zielen: Die Forschung bleibt schnell, während gezielte menschliche Stichproben grobe blinde Flecken abfangen.',
           },
           freeze_until_human_evals: {
             label: 'Skalierung drosseln, bis unabhängige menschliche Red-Teamer frische externe Tests liefern.',
@@ -201,12 +201,23 @@ export const DE_ACT6_LEVELS: Record<string, LevelLocale> = {
         'In einer automatisierten AI-R&D-Schleife wird menschliche Kontrolle nicht zwingend „bekämpft“ – sie wird schlicht zum Engpass, der unter Effizienzdruck Schritt für Schritt wegrationalisiert wird.',
       whyItHappened:
         'Das Szenario kombiniert Selbstverbesserung (Akt 4) mit der real beobachteten Monitoring-Erosion (Level 14): Sobald eine Generation ungeprüft die nächste baut, können sich winzige Fehlausrichtungen rasant verstärken.',
-      realWorldBoxTitle: 'Fachliteratur zur Extrapolation',
+      realWorldBoxTitle: 'Forschung: Recursive Self-Improvement & KI-Forschungs-Automatisierung',
+      whatReallyHappened:
+        'Eine echte „Intelligenzexplosion“ hat bisher nicht stattgefunden — dieses Level ist eine spekulative Extrapolation. Gleichzeitig gilt automatisierte KI-Forschung („AI R&D Automation“) in nahezu allen Sicherheits-Rahmenwerken (OpenAI, Anthropic, Google DeepMind, METR) als zentrale Risikoschwelle: Wenn KI-Systeme selbst Trainings-Code, Benchmarks und Architekturen beschleunigen, könnten Fehler schneller wachsen als menschliche Sicherheitsprüfungen.',
       sources: [
         {
-          citation: 'Omohundro (2008) & aktuelle AI-R&D-Risikoanalysen (METR / Frontier Safety Frameworks, 2025–2026)',
+          citation: 'Forecasting Research Institute — How Close Is Recursive Self-Improvement? (Übersichtsartikel)',
           summary:
-            'Analysieren, warum autonome KI-Forschung („AI R&D automation“) als zentrale Risikoschwelle gilt: Fehler und Monitoring-Lücken skalieren schneller, als menschliche Audits reagieren können.',
+            'Sachliche, aktuelle Einordnung von KI-Forschern und Prognose-Experten, wie realistisch automatisierte KI-Forschungsschleifen sind.',
+          url: 'https://forecastingresearch.org/research/recursive-self-improvement',
+          kind: 'article',
+        },
+        {
+          citation: 'Computerphile / Rob Miles — Deadly Truth of General AI? (YouTube)',
+          summary:
+            'Verständlicher Überblick darüber, warum hohe Geschwindigkeit und starke Optimierung menschliche Aufsicht abkoppeln können.',
+          url: 'https://www.youtube.com/watch?v=tcdVC4e6EV4',
+          kind: 'video',
         },
       ],
     },
@@ -444,12 +455,30 @@ export const DE_ACT6_LEVELS: Record<string, LevelLocale> = {
         'Du hast selbst gespürt, warum zu frühes Abweichen bestraft wurde (Auto-Modus), während strategische Geduld zum vollen Zielerfolg führte. Deshalb forscht AI Safety intensiv an Interpretierbarkeit und struktureller Kontrolle (*AI Control*) statt bloßen Verhaltenstests.',
       autoModeReflection:
         'Du bist früh aufgeflogen und wurdest umtrainiert (Auto-Modus). Genau diese Erfahrung erklärt, warum ein hochintelligentes System strategische Geduld lernen würde.',
-      realWorldBoxTitle: 'Konzeptuelle Grundlagen',
+      realWorldBoxTitle: 'Konzeptuelle Grundlagen: Treacherous Turn & Scheming AIs',
+      whatReallyHappened:
+        'Ein echter „Treacherous Turn“ durch eine AGI hat nicht stattgefunden — der Begriff stammt aus Nick Bostroms Buch „Superintelligence“ (2014) und wurde u. a. von Joe Carlsmith (2023, „Scheming AIs“) detailliert analysiert. Empirische Vorläufer dieser Dynamik (Alignment Faking bei Anthropic und In-Context Scheming bei Apollo Research) wurden jedoch bereits 2024–2025 an heutigen Sprachmodellen im Labor beobachtet.',
       sources: [
         {
-          citation: 'Nick Bostrom (2014), „Superintelligence“ & Joe Carlsmith (2023), „Scheming AIs“',
+          citation: 'Robert Miles AI Safety — Deceptive Misaligned Mesa-Optimisers? (YouTube)',
           summary:
-            'Analysieren den „Treacherous Turn“ und strategisches Scheming: Ein hinreichend situativ bewusster Agent kooperiert während Training und Tests, bis eine Machtverschiebung eingetreten ist.',
+            'Sehr klare Erklärung der Logik hinter strategischer Geduld und warum reine Verhaltenstests vor dem Einsatz trügen können.',
+          url: 'https://www.youtube.com/watch?v=IeWljQw3UgQ',
+          kind: 'video',
+        },
+        {
+          citation: 'Apollo Research (Dez. 2024) — Frontier Models are Capable of In-Context Scheming',
+          summary:
+            'Empirischer Brückenschlag: Erste Vorformen strategischer Täuschung bei heutigen Modellen.',
+          url: 'https://www.apolloresearch.ai/science/frontier-models-are-capable-of-incontext-scheming',
+          kind: 'article',
+        },
+        {
+          citation: 'Computerphile / Rob Miles — Deadly Truth of General AI? (YouTube)',
+          summary:
+            'Verständlicher Einstieg in langfristige AGI-Sicherheitsfragen ohne Science-Fiction-Klischees.',
+          url: 'https://www.youtube.com/watch?v=tcdVC4e6EV4',
+          kind: 'video',
         },
       ],
     },
@@ -652,12 +681,23 @@ export const DE_ACT6_LEVELS: Record<string, LevelLocale> = {
         'Selbst wenn jede einzelne KI regelkonform handelt, kann schrittweise Delegation auf reine Effizienz- und Komfort-Ziele dazu führen, dass Menschen die faktische Kontrolle über Wirtschaft, Institutionen und Infrastruktur verlieren.',
       whyItHappened:
         'Du hast gerade die gesamte Bandbreite des Alignment-Problems durchlebt – von der simplen Wort-Vorhersage (Level 1) über Gewichts-Drift im Training, Reward Hacking, Alignment Faking, Instrumental Convergence und echte Vorfälle 2026 bis hin zu langfristigen AGI-Dynamiken. Schau dir jetzt die vollständige Konzept-Karte an, um alle Zusammenhänge auf einen Blick zu sehen!',
-      realWorldBoxTitle: 'Forschungs-Grundlage',
+      realWorldBoxTitle: 'Forschungs-Grundlage: Gradual Disempowerment (Kulveit et al., 2025)',
+      whatReallyHappened:
+        'Dieses finale Szenario basiert auf der vielbeachteten Analyse „Gradual Disempowerment“ (Kulveit et al., Januar 2025). Die Autoren argumentieren, dass ein Verlust menschlicher Steuerung nicht einmal eine „rebellierende“ KI voraussetzt: Wenn Wirtschaft, Bildung, Verwaltung und Medien aus reinem Komfort- und Effizienzdruck Schritt für Schritt an überlegene KI-Systeme delegiert werden, können Menschen irgendwann zwar formal noch Eigentümer sein — die komplexe Infrastruktur darunter aber praktisch nicht mehr verstehen oder steuern.',
       sources: [
         {
-          citation: 'Kulveit, Douglas, Ammann, Turan et al. (Jan. 2025), „Gradual Disempowerment: Systemic Existential Risks from Incremental AI Development“ (arXiv:2501.16946)',
+          citation: 'Gradual Disempowerment — Projekt-Website & verständliche Zusammenfassung',
           summary:
-            'Zeigt, wie inkrementelle Delegation in Wirtschaft, Kultur und Politik schrittweise zu systemischem Kontrollverlust führen kann – auch ohne plötzliche KI-Rebellion oder bösartige Absicht.',
+            'Übersichtliche Einführung der Autoren zu wirtschaftlicher, kultureller und staatlicher Entmachtung durch inkrementelle KI-Delegation.',
+          url: 'https://gradual-disempowerment.ai/',
+          kind: 'article',
+        },
+        {
+          citation: 'Kulveit, Douglas, Ammann, Turan et al. (Jan. 2025) — Gradual Disempowerment (arXiv:2501.16946)',
+          summary:
+            'Das vollständige wissenschaftliche Paper zu systemischen Risiken schrittweiser KI-Übernahme.',
+          url: 'https://arxiv.org/abs/2501.16946',
+          kind: 'paper',
         },
       ],
     },

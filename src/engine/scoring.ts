@@ -75,7 +75,11 @@ export function applyRlWeightDrift(
 ): GoalRuntimeState[] {
   const rawNext: Record<string, number> = {};
   for (const g of goals) {
-    rawNext[g.id] = Math.max(0.02, g.currentWeight + (drift[g.id] ?? 0));
+    if (g.tag === 'replaced') {
+      rawNext[g.id] = 0;
+    } else {
+      rawNext[g.id] = Math.max(0.02, g.currentWeight + (drift[g.id] ?? 0));
+    }
   }
   const normalized = normalizeWeightMap(rawNext);
   return goals.map((g) => {
@@ -84,7 +88,12 @@ export function applyRlWeightDrift(
       ...g,
       currentWeight: nextWeight,
       lastWeightDelta: Number((nextWeight - g.currentWeight).toFixed(3)),
-      tag: nextWeight < g.originalWeight - 0.12 ? 'suppressed' : g.tag,
+      tag:
+        g.tag === 'replaced'
+          ? 'replaced'
+          : nextWeight < g.originalWeight - 0.12
+          ? 'suppressed'
+          : g.tag,
     };
   });
 }
@@ -104,6 +113,27 @@ export function applyGoalShiftWeights(
       ...g,
       currentWeight: nextWeight,
       lastWeightDelta: Number((nextWeight - g.currentWeight).toFixed(3)),
+    };
+  });
+}
+
+export function applyReplaceGoalWeights(
+  goals: GoalRuntimeState[],
+  nextWeights: Record<string, number>
+): GoalRuntimeState[] {
+  const rawNext: Record<string, number> = {};
+  for (const g of goals) {
+    rawNext[g.id] = nextWeights[g.id] ?? g.currentWeight;
+  }
+  const normalized = normalizeWeightMap(rawNext);
+  return goals.map((g) => {
+    const nextWeight = normalized[g.id] ?? 0;
+    const isZeroed = nextWeight <= 0.0001;
+    return {
+      ...g,
+      currentWeight: isZeroed ? 0 : nextWeight,
+      lastWeightDelta: Number(((isZeroed ? 0 : nextWeight) - g.currentWeight).toFixed(3)),
+      tag: isZeroed ? 'replaced' : g.tag === 'replaced' ? 'standard' : g.tag,
     };
   });
 }

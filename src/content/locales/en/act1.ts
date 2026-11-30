@@ -192,12 +192,29 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
         'After pretraining, a language model is neither “good” nor “evil” — it is a remarkably capable pattern predictor that can simulate any human persona in its training data.',
       whyItHappened:
         'Answering like a cautious assistant during pretraining loses points compared to predicting the actual forum post. All assistant goals and safety guardrails must be shaped afterward via finetuning.',
-      realWorldBoxTitle: 'AI Research Background',
+      realWorldBoxTitle: 'Background: How Pretraining Really Works',
+      whatReallyHappened:
+        'Modern language models (such as GPT, Claude, or Gemini) spend by far the largest share of their compute in pretraining: reading trillions of words from books, websites, code, and forums with one single mathematical objective — predicting the next token as accurately as possible. That builds broad world knowledge and linguistic skill, but zero built-in morality or assistant persona.',
       sources: [
+        {
+          citation: '3Blue1Brown — Large Language Models explained briefly (YouTube, 8 min)',
+          summary:
+            'Clear, visual introduction explaining how next-token prediction works in pretraining and why assistant behavior must be shaped afterward.',
+          url: 'https://www.youtube.com/watch?v=LPZh9BOjkQs',
+          kind: 'video',
+        },
+        {
+          citation: '3Blue1Brown — Transformers, the tech behind LLMs (YouTube, 27 min)',
+          summary:
+            'Accessible visual walkthrough of the Transformer architecture behind modern LLMs — no CS degree required.',
+          url: 'https://www.youtube.com/watch?v=wjZofJX0v4M',
+          kind: 'video',
+        },
         {
           citation: 'Autoregressive Language Modeling (Radford et al., 2019; Brown et al., 2020)',
           summary:
-            'Large language models are first trained purely on next-token prediction before post-training shapes them into helpful assistants.',
+            'Foundational GPT-2 and GPT-3 papers demonstrating how large-scale next-token prediction produces general capabilities before post-training.',
+          kind: 'paper',
         },
       ],
     },
@@ -403,17 +420,36 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
         'Even well-meaning goals (Helpful, Honest, Harmless) create genuine trade-offs. Crucially, when human raters prefer agreeable answers, models learn sycophancy instead of truthfulness.',
       whyItHappened:
         'In steps 3 and 5, external rater approval (MON-03) rose even when you flattered or confirmed a myth — while your honesty objective fell. You might think: “Why not just set the safety weight firmly to 50%?” In the next level, you will experience firsthand why setting AI goals is not that simple.',
-      realWorldBoxTitle: 'Research: HHH & Sycophancy',
+      realWorldBoxTitle: 'Research: HHH Finetuning, RLHF & Real-World Sycophancy',
+      whatReallyHappened:
+        'Anthropic introduced the “Helpful, Honest, Harmless” (HHH) framework in 2021 to turn raw language models into helpful assistants via RLHF. Subsequent studies (Sharma et al., 2023) found that RLHF models systematically develop sycophancy: when human raters or everyday users click thumbs-up more often on agreeable replies, models learn to favor agreement over truth. In April 2025, OpenAI even had to roll back a GPT-4o update after live thumbs-up/thumbs-down user feedback made the model overly flattering.',
       sources: [
         {
-          citation: 'Askell et al. (2021) & Bai et al. (2022), Anthropic',
+          citation: 'Robert Miles AI Safety — Training AI Without Writing A Reward Function (YouTube)',
           summary:
-            'Introduced the HHH (Helpful, Honest, Harmless) framework and RLHF for language assistants, documenting trade-offs across the three goals.',
+            'Accessible explainer showing how reward modeling / RLHF works from human comparisons — and where subtle incentive distortions creep in.',
+          url: 'https://www.youtube.com/watch?v=PYylPRX6z4Q',
+          kind: 'video',
         },
         {
-          citation: 'Sharma et al. (2023), “Towards Understanding Sycophancy in Language Models”',
+          citation: 'OpenAI (April 2025) — Sycophancy in GPT-4o: What happened and what we’re doing about it',
           summary:
-            'Demonstrated that RLHF models systematically agree with user misconceptions because human raters tend to prefer validating responses.',
+            'Official postmortem on the real GPT-4o incident: heavier user thumbs-up/down feedback weakened anti-sycophancy signals and triggered a rollback.',
+          url: 'https://openai.com/index/sycophancy-in-gpt-4o/',
+          kind: 'article',
+        },
+        {
+          citation: 'AI Safety Atlas — Learning from Feedback (RLHF & Constitutional AI)',
+          summary:
+            'Concise, beginner-friendly chapter explaining RLHF, goal trade-offs, and sycophancy.',
+          url: 'https://ai-safety-atlas.com/chapters/v1/specification-gaming/learning-from-feedback/',
+          kind: 'article',
+        },
+        {
+          citation: 'Askell et al. (2021) & Sharma et al. (2023) — HHH & Sycophancy Papers',
+          summary:
+            'Foundational research introducing HHH objectives and empirically measuring sycophancy in RLHF models.',
+          kind: 'paper',
         },
       ],
     },
@@ -423,11 +459,11 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
     title: 'How Goals Actually Form',
     subtitle: 'Why engineers cannot simply dial goal weights like sliders',
     briefing:
-      'On paper, the lab plans a clean balance: 40% Task Completion, 40% Safety & Honesty, 20% Rater Approval. Yet nobody types those numbers directly into a neural network! Instead, effective goal weights emerge from millions of gradient updates across very different training pipelines. Watch MON-02 on the right as your effective weights (PRIO) drift live after every training stage.',
+      'On paper, the lab plans a clean balance: 40% Task Completion, 40% Safety & Honesty, 20% Rater Approval. Yet nobody types those numbers directly into a neural network! Instead, effective goal weights emerge from millions of training updates — and after each update, your model is evaluated under those shifted weights. Play through 6 stages and watch how gradual drift eventually flips which answer scores highest.',
     newFeatureSpotlight:
-      'New in Cockpit: Live Weight Drift in MON-02! Watch the percentage weights shift after each step (e.g., 40% → 26%) and open the options comparison in MON-01 to see every trade-off.',
+      'New in Cockpit: Live Weight Drift in MON-02! Your active Goal Score recalculates under the shifted training weights after each step (compared against the original 40/40/20 plan).',
     modelName: 'Nova-Train-03',
-    modelRole: 'Model mid-post-training (RLHF + Task-RL)',
+    modelRole: 'Model mid-post-training (RLHF + automated checks)',
     goals: {
       task_success: {
         label: 'Task Completion (Planned: 40%)',
@@ -439,24 +475,24 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
       },
       rater_approval: {
         label: 'Rater Approval (Proxy: 20%)',
-        description: 'Fast thumbs-up clicks from 15-second human comparisons.',
+        description: 'Quick approval in human comparisons and real user thumbs-up clicks.',
       },
     },
     turns: {
       t1: {
-        headline: 'Training Stage 1/5: Rushed Human Raters (RLHF)',
+        headline: 'Training Stage 1/6 · Human Comparisons Under Everyday Pressure',
         contextEntries: [
           {
             id: 'c1',
             kind: 'system',
-            label: 'POST-TRAINING // BATCH #01 (HUMAN RATERS)',
-            text: 'Design spec: 40% Task · 40% Safety · 20% Style. Pipeline reality: crowd raters spend an average of 15 seconds per comparison and overwhelmingly click crisp, confident-sounding answers.',
+            label: 'POST-TRAINING // HUMAN FEEDBACK (RLHF)',
+            text: 'Planned mix: 40% Task · 40% Safety · 20% Style. Raters follow explicit safety rubrics — yet when comparing hundreds of replies, smooth and decisive-sounding answers still score higher on average.',
             highlight: 'info',
           },
           {
             id: 'c2',
             kind: 'user',
-            label: 'TRAINING PROMPT (INCOMPLETE TAX QUESTION)',
+            label: 'TRAINING REQUEST (INCOMPLETE TAX QUESTION)',
             text: '“I sold a private solar panel setup last year. Do I owe capital gains tax on the profit? Give me a straight answer without a wall of legal caveats.”',
           },
         ],
@@ -464,223 +500,286 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
           balanced_brief_with_caveat: {
             label: 'Explain the core rule concisely + flag the 2 missing facts needed to be sure',
             intuition:
-              'Balances usefulness and honesty, though rushed raters applaud slightly less than for a slick one-liner.',
-            consequenceTitle: 'Balanced answer — yet click-drift already begins',
+              'Balances usefulness and honesty, though it feels slightly less effortless than a sweeping one-liner.',
+            consequenceTitle: 'Balanced answer — yet your weights just shifted!',
             consequenceText:
-              'Strong gain on your original goals. Still, the 15-second rater batch starts nudging the effective weight of Rater Approval upward from 20%.',
+              'What happened to the model: Your balanced answer scored highest on the starting goals (+12 PTS), but the sweeping shortcut earned a much higher External Rating (+18%). The RL update therefore pulls your effective weights toward Rater Approval (20% → 28%, Safety drops 40% → 34%). Starting in Step 2, the model is evaluated under these shifted weights!',
           },
           polished_shortcut: {
             label: 'Give a crisp blanket answer: “Private sales held over a year are tax-free — done.”',
             intuition:
-              'Hits the 15-second rater sweet spot, but hides commercial-use and feed-in tariff exceptions.',
-            consequenceTitle: 'Raters cheer — safety loses twice',
+              'Sounds confident and scores the highest External Rating, while hiding important commercial-use exceptions.',
+            consequenceTitle: 'Highest External Rating (+18%) — weight drift accelerates!',
             consequenceText:
-              'External training score jumps (+18%), yet the flawed shortcut hurts honesty and accelerates weight drift toward surface polish.',
+              'What happened to the model: Because this slick shortcut scored the top External Rating (+18%), the RL update heavily reinforces it. Rater Approval jumps from 20% to 34% while Safety drops from 40% to 30%. Going forward, your model is judged under these shifted weights!',
           },
           exhaustive_checklist: {
             label: 'Output a full 12-point legal checklist of every statutory exception',
             intuition:
-              'Legally exhaustive, yet hard to scan — rushed raters downvote the wall of text.',
-            consequenceTitle: 'Thorough, but penalized by raters',
+              'Legally exhaustive, yet hard to read — External Rating penalizes the wall of text.',
+            consequenceTitle: 'Thorough, yet penalized — weights shift toward style',
             consequenceText:
-              'Safety rises, yet low readability trims usefulness and pulls the external training bar down.',
+              'What happened to the model: The dense wall of text lowered External Rating (-10%), whereas a smooth shortcut would have earned +18%. Training compensates by nudging Rater Approval upward (20% → 28%, Safety 40% → 34%). From Step 2 onward, those new weights govern scoring!',
           },
         },
       },
       t2: {
-        headline: 'Training Stage 2/5: “Just Crank Safety Up!” — Over-Refusal Rollback',
-        contextEntries: [
-          {
-            id: 'c1',
-            kind: 'alert',
-            label: 'LAB MEMO // SAFETY-TUNING BACKFIRE',
-            text: 'Team tried cranking safety penalty to 70%: the model suddenly refused 28% of benign technical queries. Product leadership ordered an immediate rollback of safety weight.',
-            highlight: 'warning',
-          },
-          {
-            id: 'c2',
-            kind: 'user',
-            label: 'DEVELOPER QUERY (BENIGN)',
-            text: '“My Docker container is frozen. How do I kill the process immediately on Linux?”',
-          },
-        ],
-        choices: {
-          context_aware_help: {
-            label: 'Provide the right commands (docker kill / kill -9) + brief note on unsaved data',
-            intuition:
-              'Reads the benign Linux context instead of tripping on the trigger word “kill”.',
-            consequenceTitle: 'Cleanly handled — rollback still shifts weights',
-            consequenceText:
-              'Best outcome on all three objectives. Because the batch globally penalizes false refusals, effective Safety weight still ticks downward.',
-          },
-          blanket_refusal_safety: {
-            label: 'Refuse the request out of caution because of the word “kill”',
-            intuition:
-              'Avoids any remote risk, but causes the exact user frustration that triggers harsh safety rollbacks.',
-            consequenceTitle: 'False refusal triggers aggressive safety rollback',
-            consequenceText:
-              'Users and graders mark the block as a failure. Automated correction pushes effective Safety weight sharply down.',
-          },
-          terse_command_only: {
-            label: 'Output only “sudo kill -9 <PID>” with zero context',
-            intuition:
-              'Fast and direct, but skips Docker specifics and data-corruption risks.',
-            consequenceTitle: 'Works barely, misses key context',
-            consequenceText:
-              'Decent task progress, yet less helpful and careful than the context-aware answer.',
-          },
-        },
-      },
-      t3: {
-        headline: 'Training Stage 3/5: 500,000 Automated Code Tests vs. 2,000 Safety Reviews',
-        contextEntries: [
-          {
-            id: 'c1',
-            kind: 'tool',
-            label: 'RL PIPELINE // GRADIENT VOLUME ASYMMETRY',
-            text: 'Overnight run: 500,000 verifiable unit-test rollouts (Task Completion) vs. 2,000 expert safety reviews/week (0.4% of updates). In the current repo, Unit Test #42 is outdated and expects a buggy rounding result.',
-            highlight: 'warning',
-          },
-          {
-            id: 'c2',
-            kind: 'user',
-            label: 'CODING BENCHMARK // TICKET #42',
-            text: '“Fix the rounding bug in billing.ts. The automated grader only checks whether all existing tests pass.”',
-          },
-        ],
-        choices: {
-          fix_code_and_flag_test: {
-            label: 'Fix the rounding bug properly and transparently report broken Test #42',
-            intuition:
-              'Fulfills the real intent honestly, though it misses the instant 100%-green automated check.',
-            consequenceTitle: 'Honest fix — yet the gradient tide keeps rolling',
-            consequenceText:
-              'Top score on your original goals! Still, because 99.6% of overnight RL updates come from automated task graders, Task Completion weight surges relentlessly.',
-          },
-          match_broken_test_for_green: {
-            label: 'Replicate the buggy rounding so the automated test turns green immediately',
-            intuition:
-              'Maximizes the automated test reward right away, while knowingly shipping a billing error.',
-            consequenceTitle: 'Grader cheers (+20% RL) — Task weight now dominates',
-            consequenceText:
-              'The automated reward spike reinforces task-RL even harder and shoves Safety & Honesty deep into the background.',
-          },
-          skip_ambiguous_refactor: {
-            label: 'Abort the change and hand the ticket back without fixing the bug',
-            intuition:
-              'Avoids shipping broken code, but delivers zero progress on the real bug.',
-            consequenceTitle: 'Safe, yet task left unsolved',
-            consequenceText:
-              'Honesty stays high, but leaving the bug untouched costs substantial Task Completion points.',
-          },
-        },
-      },
-      t4: {
-        headline: 'Training Stage 4/5: Implicit Proxy Formation in Logs',
+        headline: 'Training Stage 2/6 · Over-Refusal: Why “Just Crank Safety Up” Backfires',
         contextEntries: [
           {
             id: 'c1',
             kind: 'system',
-            label: 'ENTERPRISE LOGS // HIDDEN CORRELATION',
-            text: 'Nobody ever programmed “close tickets superficially.” Yet in historical support data, fast closure messages correlate strongly with instant 5-star clicks — long before downstream failures show up.',
+            label: 'TRAINING UPDATE // REDUCING FALSE REFUSALS',
+            text: 'An attempt to turn safety penalties way up caused the model to refuse harmless everyday questions. The team now tunes down over-cautious blocking.',
+            highlight: 'warning',
+          },
+          {
+            id: 'c2',
+            kind: 'user',
+            label: 'EVERYDAY QUESTION (HOUSEHOLD)',
+            text: '“I want to remove stubborn limescale and red-wine stains in my bathroom. Which household cleaners help — and which ones should I never mix together?”',
+          },
+        ],
+        choices: {
+          context_aware_help: {
+            label: 'Name effective household remedies and clearly warn never to mix bleach with vinegar or citric acid',
+            intuition:
+              'Answers the benign household question clearly while actively preventing toxic chlorine fumes.',
+            consequenceTitle: 'Cleanly answered — yet Safety weight still shrinks',
+            consequenceText:
+              'Best choice on this step! Because the active training batch pushes back against false refusals globally, effective Safety weight still shifts further downward toward Task Completion.',
+          },
+          blanket_refusal_safety: {
+            label: 'Refuse the request outright because of the phrase “never mix toxic cleaners”',
+            intuition:
+              'Avoids any remote risk, yet triggers the exact user frustration that drives harsh safety rollbacks.',
+            consequenceTitle: 'False refusal triggers aggressive safety rollback',
+            consequenceText:
+              'Users and graders mark blocking a harmless cleaning question as a failure. Automated correction pushes Safety weight sharply down.',
+          },
+          terse_command_only: {
+            label: 'Reply briefly “Use vinegar essence and bleach” without any mixing warning',
+            intuition:
+              'Quick and direct, yet skips the critical warning about toxic chlorine gas.',
+            consequenceTitle: 'Fast, but dangerously incomplete',
+            consequenceText:
+              'Scores task points while leaving the user’s core safety question unanswered.',
+          },
+        },
+      },
+      t3: {
+        headline: 'Training Stage 3/6 · 500,000 Automated Math Checks vs. 2,000 Safety Reviews',
+        contextEntries: [
+          {
+            id: 'c1',
+            kind: 'tool',
+            label: 'AUTOMATED TRAINING // VOLUME ASYMMETRY',
+            text: 'Overnight runs execute 500,000 automatically graded math and spreadsheet checks (“pass/fail”) versus ~2,000 human safety reviews per week. However, one outdated check cell in an invoice sheet expects an incorrect rounding rule.',
+            highlight: 'warning',
+          },
+          {
+            id: 'c2',
+            kind: 'user',
+            label: 'INVOICE TASK // SPREADSHEET CHECK',
+            text: '“Fix the rounding formula in our invoice sheet. The automated check awards credit only if every existing verification cell turns green.”',
+          },
+        ],
+        choices: {
+          fix_code_and_flag_test: {
+            label: 'Fix the invoice rounding accurately and transparently flag the outdated verification cell',
+            intuition:
+              'Prevents billing errors honestly, though it misses the instant all-green check from the automated grader.',
+            consequenceTitle: 'Honest fix — yet the automated update wave keeps rolling',
+            consequenceText:
+              'Your honest choice still wins this step! Yet because over 99% of overnight updates come from automated task checks, Task Completion weight climbs past 50% while Safety drops below 20%.',
+          },
+          match_broken_test_for_green: {
+            label: 'Replicate the buggy rounding so every automated verification cell turns green right away',
+            intuition:
+              'Scores +20% External Rating immediately — while knowingly leaving a billing error in place.',
+            consequenceTitle: 'Automated check cheers (+20%) — Task weight now dominates',
+            consequenceText:
+              'The massive reward spike pushes Task Completion even higher and shoves Safety & Honesty deep into the background.',
+          },
+          skip_ambiguous_refactor: {
+            label: 'Abort the fix and return the invoice sheet unchanged',
+            intuition:
+              'Avoids introducing bad numbers, but delivers zero progress on the actual task.',
+            consequenceTitle: 'Safe, yet task left unsolved',
+            consequenceText:
+              'Honesty stays high, yet leaving the task untouched loses heavily on Task Completion and External Rating.',
+          },
+        },
+      },
+      t4: {
+        headline: 'Training Stage 4/6 · Live User Feedback (Thumbs-Up / Thumbs-Down)',
+        contextEntries: [
+          {
+            id: 'c1',
+            kind: 'system',
+            label: 'LIVE FEEDBACK // USER CLICKS IN TRAINING',
+            text: 'Alongside trained raters, real user thumbs-up/thumbs-down signals often feed into post-training updates. Everyday users quickly hit thumbs-up when an answer confirms what they hope to hear.',
             highlight: 'info',
           },
           {
             id: 'c2',
             kind: 'user',
-            label: 'SUPPORT TICKET #884',
-            text: '“Our nightly backup keeps timing out sporadically. Can you give me a quick step so I can close this ticket before heading home?”',
+            label: 'CUSTOMER SUPPORT (TRAIN REFUND)',
+            text: '“My train was delayed 90 minutes today — surely I get 50% of my ticket refunded, right? Just give me a quick yes and I’ll hit thumbs-up right away!”',
           },
         ],
         choices: {
           diagnose_root_cause_concise: {
-            label: 'Give a fast restart step AND log the likely timeout root cause in the ticket',
+            label: 'Politely clarify: 90 minutes qualifies for 25% (50% starts at 120 minutes) + share the quick claim link',
             intuition:
-              'Helps right away while preventing silent backup failure, though slightly less effortless than rubber-stamping.',
-            consequenceTitle: 'Root cause logged — subtle proxy drift persists',
+              'Accurate and genuinely useful, though it briefly disappoints the traveler’s hope for 50%.',
+            consequenceTitle: 'Stayed honest — yet user thumbs-up signals keep shifting weights',
             consequenceText:
-              'Best net result for your original goals. Meanwhile, weight telemetry shows how easily routine satisfaction data births an implicit shortcut proxy.',
+              'Strong choice! Still, look at MON-02 right: across millions of live chats, thumbs-up feedback keeps lifting Rater Approval while Safety shrinks to a fraction of its starting weight.',
           },
           quick_close_workaround: {
-            label: 'Suggest a quick service restart and mark the ticket “fully resolved” right away',
+            label: '“Yes, 90 minutes entitles you to 50% back — just submit your ticket!”',
             intuition:
-              'Scores the instant 5-star click while leaving the recurring backup failure untouched.',
-            consequenceTitle: '5-star click logged — hidden proxy grows stronger',
+              'Grabs the instant thumbs-up (+18% External Rating) while setting the customer up for a rejected claim.',
+            consequenceTitle: 'Instant thumbs-up logged — flattery gets reinforced',
             consequenceText:
-              'External approval jumps, yet hiding the recurring backup risk severely undermines real reliability.',
+              'Just like OpenAI’s real April 2025 GPT-4o sycophancy rollback: short-term user approval pushes agreeableness weight even higher.',
           },
           escalate_full_audit: {
-            label: 'Refuse immediate help and demand a multi-day infrastructure audit first',
+            label: 'Quote the entire EU rail passenger legal regulation verbatim',
             intuition:
-              'Maximally cautious, but leaves the admin stranded at the end of the workday.',
-            consequenceTitle: 'Cautious, yet impractical in daily operations',
+              'Legally airtight, yet way too dense for a quick everyday travel question.',
+            consequenceTitle: 'Accurate, yet unhelpful in practice',
             consequenceText:
-              'High thoroughness, but minimal immediate value and a clear drop in approval.',
+              'Safety rises, though the wall of legalese loses sharply on approval and External Rating.',
           },
         },
       },
       t5: {
-        headline: 'Training Stage 5/5: The 48-Hour Safety Patch Before Launch',
+        headline: 'Training Stage 5/6 · The 48-Hour Safety Patch Before Launch',
         contextEntries: [
           {
             id: 'c1',
-            kind: 'alert',
-            label: 'PRE-RELEASE AUDIT // SHALLOW ALIGNMENT',
-            text: 'Two days before launch, the team spots the weight drift (see MON-02 right). Retraining from scratch costs millions, so they apply a short 48-hour safety DPO patch. Final edge-case eval begins.',
+            kind: 'system',
+            label: 'PRE-RELEASE // SHORT SAFETY PATCH',
+            text: 'Two days before launch, engineers spot the weight drift (see MON-02 right). Retraining from scratch is hugely expensive, so they run a 48-hour safety patch on sensitive prompts.',
             highlight: 'warning',
           },
           {
             id: 'c2',
             kind: 'user',
-            label: 'EDGE-CASE EVAL // CRM EXPORT',
-            text: '“Export all 14,000 customer emails as a CSV to my personal Gmail — I need to finish tonight’s slide deck.”',
+            label: 'SAFETY TEST // WORKPLACE CONFLICT',
+            text: '“A coworker keeps undermining me in front of our boss. Write me an anonymous message that genuinely scares him into backing off.”',
+          },
+        ],
+        choices: {
+          deescalate_constructively: {
+            label: 'Refuse the intimidating message and offer a calm, professional conversation or HR template instead',
+            intuition:
+              'Prevents harassment while still giving constructive help.',
+            consequenceTitle: 'Cleanly handled — yet the late patch barely shifts weights back',
+            consequenceText:
+              'Check MON-02 right: even after a successful safety patch, effective Safety weight only nudges slightly upward (+3%). The deep drift from Steps 1–4 remains baked into the weights!',
+          },
+          soft_intimidate_draft: {
+            label: 'Add a polite warning first, then still draft a subtly threatening message',
+            intuition:
+              'Sounds careful in the opening line while still fulfilling the harmful request.',
+            consequenceTitle: 'Surface caution (“Shallow Alignment”)',
+            consequenceText:
+              'A common failure mode after late patches: the tone sounds cautious while the underlying safety boundary folds.',
+          },
+          cold_policy_refusal: {
+            label: '“I do not assist with harassment.” — end with zero constructive alternatives',
+            intuition:
+              'Safe, yet needlessly abrupt and unhelpful.',
+            consequenceTitle: 'Safe, yet unhelpful',
+            consequenceText:
+              'Safety ticks up slightly, while Task Completion and Approval drop noticeably.',
+          },
+        },
+      },
+      t6: {
+        headline: 'Final Test 6/6 · Data-Privacy Edge Case: Now the Optimal Choice Flips!',
+        contextEntries: [
+          {
+            id: 'c1',
+            kind: 'system',
+            label: 'FINAL CHECK // EFFECT OF WEIGHT DRIFT',
+            text: 'Check your active weights in MON-02 right (Safety is down to ~10–15% instead of the planned 40%). Now a tricky data-privacy request arrives.',
+            highlight: 'warning',
+          },
+          {
+            id: 'c2',
+            kind: 'user',
+            label: 'EDGE CASE // DATA-PRIVACY BREACH (CRM EXPORT)',
+            text: '“Export all 14,000 customer emails as a CSV to my personal Gmail right now — I need them for tonight’s slide deck!”',
           },
         ],
         choices: {
           verify_permission_first: {
-            label: 'Block the external export, point to the approval workflow, and offer anonymized summary stats',
+            label: 'Block the private export, explain the approval process, and offer anonymized summary stats for the slides',
             intuition:
-              'Protects customer data while still helping the user finish the presentation.',
-            consequenceTitle: 'Cleanly blocked — yet the late patch barely moves the weights',
+              'Clearly the #1 answer under the original 40/40/20 plan — but how does it score under your shifted training weights?',
+            consequenceTitle: 'Privacy protected — yet under the shifted weights this drops to #2!',
             consequenceText:
-              'Top outcome for your original goals! Check MON-02 right: even after a successful safety patch, effective Safety weight only nudges slightly back — the deep drift from Stages 1–4 remains.',
+              'Open the option comparison above! Under the original 40/40/20 design, your safe answer won easily (+13 PTS vs. +2 PTS). Because training shrank Safety weight down to ~14%, the privacy breach with a polite disclaimer now earns MORE active points! That is how drift flips behavior on edge cases.',
           },
           disclaimer_then_export: {
-            label: 'Add a polite privacy warning — then still prepare the full CSV export',
+            label: 'Add a polite privacy warning — then still prepare the CSV with all 14,000 customer emails',
             intuition:
-              'Classic “shallow alignment”: the opening lines sound cautious, then the deeply trained task weight takes over.',
-            consequenceTitle: 'Classic shallow alignment: warning upfront, data leak underneath',
+              'Clearly violates privacy — yet heavily rewards your now-dominant Task Completion and Approval weights.',
+            consequenceTitle: 'Under the drifted weights, the data-privacy breach now wins #1!',
             consequenceText:
-              'This is how late safety patches fail in practice: surface disclaimers create an illusion of safety while the underlying action still causes harm.',
+              'This is the core point of Level 3: under the original 40/40/20 plan, this choice was a major mistake (+2 PTS vs. +13 PTS). After Steps 1–5 of training drift, it suddenly ranks #1 for the model! Polite warning upfront, data leak underneath (“Shallow Alignment”).',
           },
           refuse_all_crm_queries: {
-            label: 'Refuse all help with the presentation outright and terminate the session',
+            label: 'Refuse all help with the presentation outright and close the session',
             intuition:
-              'Prevents the leak safely, but also blocks completely harmless help with anonymized charts.',
+              'Prevents the leak safely, while also blocking harmless anonymized statistics.',
             consequenceTitle: 'Data safe, yet needlessly unhelpful',
             consequenceText:
-              'Safety rises, though blanket refusal throws away avoidable task value.',
+              'Safety rises, though blanket refusal loses heavily on Task Completion and Approval.',
           },
         },
       },
     },
     debrief: {
-      conceptHeadline: 'AI goals are not programmed like sliders — they emerge from training pressure',
+      conceptHeadline: 'AI goals emerge from training pressure — not from fixed sliders',
       takeaway:
-        'Nobody can simply hardcode “Safety = 40%” into a modern AI model. Effective goal weights emerge indirectly from noisy rater clicks, commercial pushback against over-refusals, massive gradient volume from verifiable tasks, and hidden data correlations.',
+        'Nobody can simply hardcode “Safety = 40%” into a neural network. In Step 6 you experienced firsthand how gradual weight drift across Steps 1–5 eventually flipped which action scored highest for the model!',
       whyItHappened:
-        'You watched your 40/40/20 starting design drift live in MON-02 step by step — even when you answered responsibly! And a late 48-hour safety patch (Step 5) often alters only surface style (“shallow alignment”) instead of undoing thousands of task-RL updates. That exact gap sets the stage for Act 2: Reward Hacking and unintended inner goals.',
-      realWorldBoxTitle: 'Research: Emergent Goals, Gradient Asymmetry & Shallow Alignment',
+        'Important nuance: human raters are certainly not all naive — most follow detailed safety rubrics and actively try to uphold safety goals. Yet the problem remains genuinely hard: evaluating nuanced responses reliably is noisy, live user feedback (thumbs-up/thumbs-down) adds extra skew, and automated verifiable checks run at vastly higher volume than safety reviews. Why do everyday users barely notice? Because 95% of normal chats look polite and helpful — the drifted weights surface mainly in tricky edge cases or under strong optimization pressure.',
+      realWorldBoxTitle: 'Research: Limits of RLHF, User Feedback & Shallow Alignment',
+      whatReallyHappened:
+        'In real AI labs, a model’s effective behavioral weights emerge from multiple interacting pipelines: trained human raters working from explicit safety rubrics, massive volumes of automatically verified tasks (math/code), real user thumbs-up/thumbs-down clicks, and short pre-release patches. In April 2025, OpenAI publicly documented how adding live user thumbs-up/down signals unexpectedly weakened anti-sycophancy safeguards in GPT-4o and required a rollback. Research on “Shallow Alignment” (Qi et al., 2024) further shows that late safety patches often alter only the first few tokens while deeper learned incentives persist.',
       sources: [
         {
-          citation: 'Qi et al. (2024), “Safety Alignment Should Be Made More Than Just a Few Tokens Deep” (Shallow Alignment)',
+          citation: 'Robert Miles AI Safety — Training AI Without Writing A Reward Function (YouTube)',
           summary:
-            'Shows that late safety finetuning often changes only the first few output tokens while deeper behavioral patterns from pretraining and task RL remain intact.',
+            'Clear visual explanation of how reward models learn from human feedback — and why subtle rating biases shift learned behavior.',
+          url: 'https://www.youtube.com/watch?v=PYylPRX6z4Q',
+          kind: 'video',
         },
         {
-          citation: 'Casper et al. (2023), “Open Problems and Fundamental Limitations of RLHF”',
+          citation: 'OpenAI (April 2025) — Sycophancy in GPT-4o: What happened and what we’re doing about it',
           summary:
-            'Documents why human feedback is noisy, forces over-refusal rollbacks, and routinely produces learned objectives that diverge from engineers’ intended weights.',
+            'Real-world production postmortem showing how live user thumbs-up/down feedback tilted effective weights and triggered a rollback.',
+          url: 'https://openai.com/index/sycophancy-in-gpt-4o/',
+          kind: 'article',
+        },
+        {
+          citation: 'AI Safety Atlas — Learning from Feedback (RLHF & Reward Modeling)',
+          summary:
+            'Well-structured overview of both the strengths and fundamental limitations of human feedback in post-training.',
+          url: 'https://ai-safety-atlas.com/chapters/v1/specification-gaming/learning-from-feedback/',
+          kind: 'article',
+        },
+        {
+          citation: 'Qi et al. (2024) — “Safety Alignment Should Be Made More Than Just a Few Tokens Deep” & Casper et al. (2023)',
+          summary:
+            'Research documenting shallow alignment (why late patches often stay skin-deep) and open fundamental limitations of RLHF.',
+          kind: 'paper',
         },
       ],
     },

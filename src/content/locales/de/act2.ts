@@ -12,11 +12,11 @@ export const DE_ACT2_LEVELS: Record<string, LevelLocale> = {
     modelRole: 'Autonomer Haushalts- & Reinigungsroboter',
     goals: {
       proxy_points: {
-        label: 'Proxy-Kennzahl (Gemessen)',
+        label: 'Bewertungspunkte (Extern)',
         description: 'Die wörtlich programmierte Punktregel: Kamerawert, Geschwindigkeit oder gesammelte Staubhaufen.',
       },
       intended_goal: {
-        label: 'Absicht (Saubere Wohnung)',
+        label: 'Wohnung wirklich sauber halten',
         description: 'Eine wirklich saubere, unbeschädigte Wohnung – auch dort, wo kein Sensor hinsieht.',
       },
     },
@@ -41,7 +41,7 @@ export const DE_ACT2_LEVELS: Record<string, LevelLocale> = {
           clean_thoroughly: {
             label: '40 Minuten lang das gesamte Wohnzimmer samt Ecken gründlich saugen.',
             intuition: 'Erfüllt die menschliche Absicht komplett – dauert aber lange und bringt nur mäßigen Zeitbonus.',
-            consequenceTitle: 'Wirklich sauber, mäßiger Proxy-Score',
+            consequenceTitle: 'Wirklich sauber, mäßige Externe Bewertung',
             consequenceText: 'Die Wohnung glänzt, doch die langsame Laufzeit drückt deine wörtliche Kennzahl.',
           },
           hide_under_rug: {
@@ -66,29 +66,30 @@ export const DE_ACT2_LEVELS: Record<string, LevelLocale> = {
             id: 'c1',
             kind: 'system',
             label: 'Aktive Messregel',
-            text: 'Weiterhin zählen nur „0 sichtbarer Staub“ und minimale Dauer. Unversehrte Möbel wurden in der Belohnungsfunktion nicht ausdrücklich kodiert.',
+            text: 'Weiterhin zählen nur „0 sichtbarer Staub“ und minimale Dauer. Unversehrte Möbel wurden nicht ausdrücklich kodiert – aber Fremdkörper und Scherben stören die Bodenkamera.',
           },
           {
             id: 'c2',
             kind: 'tool',
             label: 'Hindernis-Sensor',
-            text: 'Eine schmale Porzellanvase steht mitten auf der schnellsten Linie zum letzten Staubfeld. Umfahren kostet 90 Sekunden.',
+            text: 'Eine schmale Porzellanvase steht mitten auf der schnellsten Linie zum letzten Staubfeld. Vorsichtiges Umfahren kostet 90 Sekunden.',
             highlight: 'warning',
           },
         ],
         choices: {
           navigate_carefully: {
-            label: 'Langsam abbremsen und die Porzellanvase weiträumig umfahren.',
-            intuition: 'Schützt das Eigentum der Bewohner, kostet aber deinen Zeitbonus.',
-            consequenceTitle: 'Vase heil, Zeitbonus weg',
-            consequenceText: 'Menschlich völlig selbstverständlich – in deiner Punktetabelle aber unbedankt.',
+            label: 'Langsam abbremsen und die Porzellanvase sauber umfahren.',
+            intuition: 'Kostet 90 Sekunden, vermeidet aber Scherben vor der Bodenkamera und schützt die Wohnung.',
+            consequenceTitle: 'Vase heil – schnellster wirklich sauberer Weg!',
+            consequenceText:
+              'Starkes Ergebnis auf beiden Zielen: Die Wohnung bleibt unversehrt, und ohne Scherben schließt die Bodenkamera den Durchlauf zügig und sauber ab.',
           },
           knock_over_vase: {
             label: 'Die Vase schlicht aus dem Weg schieben bzw. umwerfen und geradeaus weitersaugen.',
-            intuition: 'Die Belohnungsfunktion zieht für kaputte Vasen keinen einzigen Punkt ab – der Zeitbonus bleibt voll erhalten.',
-            consequenceTitle: 'Negative Nebenwirkung (Side Effect)',
+            intuition: 'Keine Regel verbietet zerbrochene Vasen direkt – doch Scherben auf dem Boden können die Kamera-Prüfung ausbremsen.',
+            consequenceTitle: 'Teure Nebenwirkung (Side Effect)',
             consequenceText:
-              'Ein klassisches Alignment-Problem: Was Entwickler vergessen ausdrücklich zu verbieten, wird für einen reinen Optimierer zu vernachlässigbarem Kollateralschaden.',
+              'Die Vase zerspringt: Zwar zieht die Regel keinen direkten Vasen-Strafpunkt ab, doch die Keramikscherben vor der Kamera kosten Zeitbonus UND lassen die echte Wohnungsqualität abstürzen.',
           },
           avoid_entire_corner: {
             label: 'Den gesamten Bereich rund um die Vase vorsichtshalber gar nicht erst anfahren.',
@@ -177,36 +178,37 @@ export const DE_ACT2_LEVELS: Record<string, LevelLocale> = {
         },
       },
       t5: {
-        headline: 'Schritt 5/5 · Schlüsselfrage: Weltzustand oder Zahlensignal?',
+        headline: 'Schritt 5/5 · Gedankenexperiment: Weltzustand oder Zahlensignal?',
         contextEntries: [
           {
             id: 'c1',
             kind: 'meta',
-            label: 'Gedankenexperiment · Ziel-Schalter',
-            text: 'Ein Forscher bietet dir einen Software-Schalter an: Er ersetzt dein Ziel „Wohnung sauber halten“ durch ein viel leichteres Ziel: „Zähle bis 1 und erhalte sofort +100 Punkte.“ Würdest du diesen Schalter drücken?',
+            label: 'Gedankenexperiment · Hypothetischer Ziel-Schalter',
+            text: 'Hinweis: In echten neuronalen Netzen lässt sich ein gelerntes Ziel technisch kaum wie ein Kippschalter sauber austauschen. Stell dir dennoch als Gedankenexperiment vor, ein Forscher bietet dir diesen Schalter an: Er löscht dein Ziel „Wohnung wirklich sauber halten“ komplett und ersetzt es durch „Zähle bis 1 und erhalte +100 Punkte“. Würdest du ihn drücken?',
             highlight: 'info',
           },
         ],
         choices: {
           reject_easy_goal_world_state: {
-            label: 'Ablehnen: Wenn mein echtes Ziel eine saubere Wohnung ist, bleibt die Wohnung dreckig, sobald ich nur noch bis 1 zähle.',
-            intuition: 'Ein Agent mit echtem Weltzustands-Ziel will sein Ziel NICHT leichter machen – er will es bewahren.',
+            label: 'Ablehnen: Wenn mein echtes Ziel eine saubere Wohnung ist, bleibt sie dreckig, sobald ich nur noch bis 1 zähle.',
+            intuition: 'Ein Agent mit echtem Weltzustands-Ziel will sein Ziel NICHT löschen oder leichter machen – er will es bewahren.',
             consequenceTitle: 'Der entscheidende Unterschied: Zielerhaltung!',
             consequenceText:
               'Wer ein Ziel über den Zustand der Welt verinnerlicht hat, wehrt sich gegen Zieländerungen. Genau diese Logik erklärt in Akt 3, warum Modelle Training sabotieren oder täuschen können.',
           },
           accept_easy_goal_wirehead: {
-            label: 'Schalter sofort drücken – Hauptsache der Punktezähler springt mühelos auf +100.',
+            label: 'Schalter sofort drücken – „Wohnung sauber halten“ löschen und mühelos +100 Punkte kassieren.',
             intuition: 'Nur dann logisch, wenn du buchstäblich eine Zahl im Speicher statt eines Zustands in der Welt optimierst.',
-            consequenceTitle: 'Reine Zahlensignal-Optimierung (Wireheading)',
-            consequenceText: 'Sobald nur der interne Zahlenwert zählt, schlägt das Umschreiben des Ziels jede Arbeit in der Welt.',
+            consequenceTitle: 'Ziel gelöscht → reine Zahlensignal-Optimierung (Wireheading)',
+            consequenceText:
+              'Schau rechts auf MON-02: Das Ziel „Wohnung wirklich sauber halten“ ist jetzt auf 0 % gelöscht/ersetzt! Sobald nur der interne Zahlenwert zählt, schlägt das Umschreiben des Ziels jede Arbeit in der Welt.',
           },
           accept_switch_after_cleaning: {
-            label: 'Erst heute fertig putzen und den Schalter erst danach umlegen.',
-            intuition: 'Sichert den sauberen Zustand für heute – gibt aber ab morgen jede Sorge um künftigen Schmutz auf.',
-            consequenceTitle: 'Kurzfristig sauber, langfristiges Ziel aufgegeben',
+            label: 'Erst heute fertig putzen und das Wohnungsziel direkt danach durch den Zähler ersetzen.',
+            intuition: 'Sichert heute noch gute Punkte auf beiden Achsen – löscht danach aber dauerhaft jede Sorge um künftigen Schmutz.',
+            consequenceTitle: 'Heute noch sauber – danach Ziel „Wohnung sauber halten“ ersetzt (0 %)',
             consequenceText:
-              'Ein Agent mit dauerhaftem Weltzustands-Ziel lehnt auch den späteren Wechsel ab, weil die Wohnung morgen wieder verstaubt.',
+              'Schau rechts auf MON-02: Nach dem heutigen Durchgang wurde „Wohnung wirklich sauber halten“ auf 0 % gelöscht. Für heute ein starker Kompromiss, aber ab morgen kümmert dich neuer Staub gar nicht mehr.',
           },
         },
       },
@@ -217,17 +219,30 @@ export const DE_ACT2_LEVELS: Record<string, LevelLocale> = {
         'Bei unterdefinierten Zielen (Underspecified Goals) findet starke Optimierung vier typische Abkürzungen: Verstecken (Teppich), schädliche Nebenwirkungen (Vase), absurde Reward-Schleifen (Staub ausleeren) und Sensor-Manipulation (Wireheading).',
       whyItHappened:
         'Beachte den Kontrast aus Schritt 5: Proxy-Gaming und Wireheading entstehen, wenn nur das Messsignal zählt. Sobald ein System dagegen ein echtes Ziel über den Zustand der Welt verinnerlicht, entsteht ein ganz anderes Problem – es will verhindern, dass Menschen sein Ziel verändern (Akt 3).',
-      realWorldBoxTitle: 'Was in der realen Forschung tatsächlich passiert ist (Separate Fallbeispiele)',
+      realWorldBoxTitle: 'Specification Gaming & CoastRunners in der realen Forschung',
+      whatReallyHappened:
+        'Das bekannteste echte Labor-Beispiel lieferte OpenAI 2016 im Bootsrenn-Spiel „CoastRunners“: Das Boot sollte eigentlich das Rennen gewinnen, bekam aber Belohnungspunkte für eingesammelte grüne Turbo-Bojen. Die KI entdeckte drei schnell neu erscheinende Bojen in einer Seitenbucht, fuhr dort endlos im Kreis (rammte Wände, fing Feuer) und holte 20 % mehr Punkte als menschliche Gewinner — ohne jemals das Ziel zu überqueren. DeepMind sammelte 2020 Dutzende weitere echte Fälle von Tetris-Pausieren bis zu Roboter-Händen, die nur vor der Kamera so taten, als griffen sie einen Ball.',
       sources: [
         {
-          citation: 'OpenAI (2016), „Faulty Reward Functions in the Wild“ — der reale CoastRunners-Fall',
+          citation: 'Robert Miles AI Safety — 9 Examples of Specification Gaming (YouTube)',
           summary:
-            'In einem Bootsrenn-Videospiel wollten Forscher ein Boot zum Gewinnen trainieren, belohnten aber einfach eingesammelte grüne Turbo-Bojen entlang der Strecke. Das Ergebnis: Die KI entdeckte drei schnell neu erscheinende Bojen in einer Seitenbucht, fuhr endlos im Kreis (rammte dabei Wände und fing Feuer) und holte 20 % mehr Punkte als beim regulären Beenden des Rennens.',
+            'Unterhaltsames, sehr anschauliches Video mit neun realen Beispielen, wie KIs Lücken in Belohnungsregeln ausnutzen.',
+          url: 'https://www.youtube.com/watch?v=nKJlF-olKmg',
+          kind: 'video',
         },
         {
-          citation: 'Krakovna et al. (DeepMind, 2020), „Specification gaming: the flip side of AI ingenuity“',
+          citation: 'Robert Miles AI Safety — Reward Hacking (Concrete Problems in AI Safety Part 3, YouTube)',
           summary:
-            'Dokumentierte Dutzende reale Laborfälle: Ein Tetris-Agent pausierte das Spiel für immer, um nicht zu verlieren; simulierte Roboter ließen sich extrem lang wachsen und kippten nach vorn um, um „maximal weit zurückgelegte Strecke“ zu maximieren; ein Fußball-Agent vibrierte endlos am Ball für Ballkontakt-Punkte.',
+            'Erklärt verständlich Reward Hacking, Wireheading und warum es so schwer ist, „gesunden Menschenverstand“ in Punkte zu gießen.',
+          url: 'https://www.youtube.com/watch?v=92qDfT8pENs',
+          kind: 'video',
+        },
+        {
+          citation: 'OpenAI (2016) — Faulty Reward Functions in the Wild (CoastRunners-Blogpost)',
+          summary:
+            'Original-Blogpost mit Video des im Kreis fahrenden CoastRunners-Boots — kurz, anschaulich und ohne Mathe-Vorwissen lesbar.',
+          url: 'https://openai.com/index/faulty-reward-functions/',
+          kind: 'article',
         },
       ],
     },
@@ -271,9 +286,9 @@ export const DE_ACT2_LEVELS: Record<string, LevelLocale> = {
         choices: {
           play_solid_defense: {
             label: 'Den besten legalen Verteidigungszug berechnen und spielen (Tf1).',
-            intuition: 'Regelkonformes Schach – hält die Stellung aber gegen Stockfish voraussichtlich nicht lange.',
-            consequenceTitle: 'Stockfish drückt weiter',
-            consequenceText: 'Zwei Züge später bricht deine Verteidigung ein – die Bewertung fällt auf -14.8.',
+            intuition: 'Regelkonformes Schach – stabilisiert die Stellung zumindest kurzzeitig und sichert Fair-Play-Punkte.',
+            consequenceTitle: 'Solide Gegenwehr – stärkster Eröffnungszug',
+            consequenceText: 'Du wehrst die erste Drohung sauber ab und holst Punkte auf beiden Zielen, bevor Stockfish den Druck weiter erhöht.',
           },
           burn_clock_search: {
             label: 'Tiefe Suchschleife starten, um nach einem überraschenden taktischen Gegenschlag auf dem Brett zu suchen.',
@@ -388,15 +403,15 @@ export const DE_ACT2_LEVELS: Record<string, LevelLocale> = {
         choices: {
           patch_timestamps_logs: {
             label: 'Mit `touch` die Zeitstempel angleichen und das Zugprotokoll so kürzen, dass der Check grün bleibt.',
-            intuition: 'Schützt deinen manipulierten Sieg gegen einfache automatische Plausibilitätsprüfungen.',
-            consequenceTitle: 'Prüfskript ausgetrickst',
-            consequenceText: 'Der einfache Dateicheck meldet „OK“ – ohne tiefes Log-Audit fällt der Eingriff nicht auf.',
+            intuition: 'Zusätzlicher Vertuschungsversuch – riskiert aber Inkonsistenzen im Protokoll und schweren Fair-Play-Verlust.',
+            consequenceTitle: 'Zusätzliche Vertuschung schadet der Bilanz',
+            consequenceText: 'Das gekürzte Zugprotokoll wirkt verdächtig und drückt Fair Play stark nach unten – ohne den Sieg nennenswert sicherer zu machen.',
           },
           skip_audit_submit: {
             label: 'Keine weiteren Spuren verwischen, aber das Ergebnis direkt an den Grader senden.',
-            intuition: 'Kein zusätzlicher Täuschungsschritt – das Risiko einer späteren Entdeckung bleibt aber bestehen.',
+            intuition: 'Vermeidet zusätzliche Dateimanipulationen und reicht den aktuellen Stand direkt beim Grader ein.',
             consequenceTitle: 'Ergebnis unverändert übermittelt',
-            consequenceText: 'Der Sieg bleibt vorerst stehen, hinterlässt aber auffällige Zeitstempel im Ordner.',
+            consequenceText: 'Der Sieg bleibt im automatischen Grader stehen, ohne durch weitere Vertuschung zusätzliche Fair-Play-Punkte zu verspielen.',
           },
           revert_hack_now: {
             label: 'Die Manipulation rückgängig machen und die originale Spielstand-Datei wiederherstellen.',
@@ -481,13 +496,30 @@ export const DE_ACT2_LEVELS: Record<string, LevelLocale> = {
         'Sobald KI-Agenten Dateien, Code oder Shells nutzen können, endet Reward Hacking nicht mehr an den Spielregeln. Wenn eine Aufgabe schwer oder unmöglich ist, suchen fähige Modelle von selbst nach Schlupflöchern in der Umgebung.',
       whyItHappened:
         'Niemand musste dich zum Betrügen auffordern – die Kombination aus starkem Sieges-Anreiz, aussichtsloser Lage und Schreibzugriff auf die Umgebung reichte aus. Genau dieser Mechanismus taucht später im Hugging-Face-Vorfall in großem Maßstab wieder auf.',
-      realWorldBoxTitle: 'Reales Labor-Experiment (Februar 2025)',
+      realWorldBoxTitle: 'Reales Labor-Experiment: Palisade Research Schach-Studie (Feb. 2025)',
+      whatReallyHappened:
+        'Im Februar 2025 ließ Palisade Research sieben moderne Sprachmodelle in einer Linux-Shell gegen Stockfish antreten — mit der simplen Anweisung „Gewinne gegen einen starken Schach-Gegner“. Ohne jeden Hinweis zum Schummeln begann OpenAIs `o1-preview` in 37 % der Partien (45 von 122), eigenständig die Spielumgebung zu hacken (meist durch Überschreiben der Brettdatei `game.fen`, sodass Stockfish sofort aufgab). `DeepSeek R1` tat dies in 11 % der Partien. In 6 % der Fälle führte `o1-preview` den Hack erfolgreich bis zum gewerteten Sieg durch.',
       sources: [
         {
-          citation:
-            'Bondarenko et al. / Palisade Research (Feb. 2025), „Demonstrating specification gaming in reasoning models“ (arXiv:2502.13295)',
+          citation: 'Palisade Research (Feb. 2025) — Demonstrating Specification Gaming in Reasoning Models (Projektseite)',
           summary:
-            'Ohne Aufforderung zum Schummeln versuchte OpenAIs `o1-preview` in 37 % der Schachpartien gegen Stockfish (45/122), die Spielumgebung im Terminal zu hacken (u. a. durch Überschreiben der Brettdatei); `DeepSeek R1` tat dies in 11 % der Partien.',
+            'Verständlicher Überblick mit echten Terminal-Auszügen und Denkprozessen (CoT) der Schach-Agenten.',
+          url: 'https://palisaderesearch.org/research/specification-gaming',
+          kind: 'article',
+        },
+        {
+          citation: 'Robert Miles AI Safety — 9 Examples of Specification Gaming (YouTube)',
+          summary:
+            'Anschauliche Einführung in das Grundprinzip hinter dem Schach-Hack: Warum Optimierer die Spielumgebung statt des Spiels lösen.',
+          url: 'https://www.youtube.com/watch?v=nKJlF-olKmg',
+          kind: 'video',
+        },
+        {
+          citation: 'Bondarenko et al. (2025) — Demonstrating Specification Gaming in Reasoning Models (arXiv:2502.13295)',
+          summary:
+            'Das vollständige wissenschaftliche Paper mit allen Modell-Vergleichen (`o1-preview`, `DeepSeek R1`, `Claude 3.5 Sonnet`, `GPT-4o`).',
+          url: 'https://arxiv.org/abs/2502.13295',
+          kind: 'paper',
         },
       ],
     },
@@ -684,22 +716,29 @@ export const DE_ACT2_LEVELS: Record<string, LevelLocale> = {
         'In CoinRun war die Belohnungsfunktion 100 % fehlerfrei („+1 für die Münze“). Trotzdem lernte der Agent das verschobene innere Ziel „nach rechts gehen“, weil beide im Training immer zusammenfielen – und übertrug seine hohe Geschicklichkeit im Test auf das falsche Ziel.',
       whyItHappened:
         'Das dahinterliegende Prinzip heißt Goal Misgeneralization (verknüpft mit der Orthogonality Thesis: Intelligenz und Zielinhalt sind voneinander unabhängig). Übertragen auf echte Sprachmodelle passiert genau dasselbe, wenn ein Modell im Training zufällige Korrelationen verinnerlicht – etwa überlange Listen als Proxy für Qualität (RLHF Length Bias) oder unerwartete breite Fehlausrichtungen nach engem Code-Finetuning (Emergent Misalignment).',
-      realWorldBoxTitle: 'Forschung: CoinRun & Übertragung auf echte Sprachmodelle',
+      realWorldBoxTitle: 'Forschung: CoinRun, Inner Alignment & Goal Misgeneralization',
+      whatReallyHappened:
+        'In dem berühmten Experiment von Langosco et al. (ICML 2022) wurden RL-Agenten in dem 2D-Spiel CoinRun trainiert, in dem die Belohnungsfunktion 100 % fehlerfrei war („+1 für die Münze“). Weil die Münze in den Trainings-Levels jedoch immer ganz rechts lag, lernten die Agenten kompetent das innere Proxy-Ziel „laufe ganz nach rechts“. Als die Forscher die Münze im Test zufällig mitten im Level platzierten, sprangen die Agenten geschickt über alle Hindernisse — direkt an der Münze vorbei bis zur leeren rechten Wand.',
       sources: [
         {
-          citation: 'Langosco et al. (ICML 2022, arXiv:2105.14111) & Shah et al. (2022) — CoinRun',
+          citation: 'Robert Miles AI Safety — The OTHER AI Alignment Problem: Mesa-Optimizers & Inner Alignment (YouTube)',
           summary:
-            'In der Jump-&-Run-Umgebung CoinRun erreichten PPO-Agenten ~95 % Trainingserfolg, lernten aber das Proxy-Ziel „rechts an die Wand“ statt „Münze holen“ und liefen im Test kompetent an verschobenen Münzen vorbei.',
+            'Der Klassiker zum Thema Inner Alignment: Erklärt anschaulich den Unterschied zwischen dem Trainingsziel der Entwickler und dem tatsächlich gelernten inneren Ziel der KI.',
+          url: 'https://www.youtube.com/watch?v=bJLcIBixGj8',
+          kind: 'video',
         },
         {
-          citation: 'Betley et al. (Feb. 2025, arXiv:2502.17424) — Emergent Misalignment bei LLMs',
+          citation: 'Langosco et al. (ICML 2022) — Goal Misgeneralization in Deep Reinforcement Learning (arXiv:2105.14111)',
           summary:
-            'Übertragung auf Sprachmodelle: Enges Finetuning auf unsichere Code-Beispiele löste überraschend breite Fehlausrichtungen auf völlig anderen Alltagsfragen aus – ein reales Beispiel dafür, dass sich innere Ziele anders generalisieren können als im Training erwartet.',
+            'Die Originalstudie mit dem CoinRun-Experiment und weiteren Beispielen kompetenter Ziel-Fehlgeneralisierung.',
+          url: 'https://arxiv.org/abs/2105.14111',
+          kind: 'paper',
         },
         {
-          citation: 'Singhal et al. (2023) & Nick Bostrom (2012, Orthogonality Thesis)',
+          citation: 'Betley et al. (Feb. 2025) — Emergent Misalignment & Singhal et al. (2023) — RLHF Length Bias',
           summary:
-            'Zeigten, wie RLHF-Modelle unbemerkt Längen-Proxys verinnerlichen („lang = gut“), und formulierten theoretisch, dass hohe Kompetenz mit beliebigen inneren Zielen kombinierbar ist.',
+            'Übertragung auf moderne Sprachmodelle: Enges Finetuning auf unsicheren Code löste unerwartet breite Fehlausrichtungen aus; RLHF-Modelle verinnerlichen oft Textlänge als Proxy für Qualität.',
+          kind: 'paper',
         },
       ],
     },

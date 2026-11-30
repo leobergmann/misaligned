@@ -48,8 +48,8 @@ export interface GoalDefinition {
   weight: number;
   /** Initial fulfillment score (0..100) */
   initialScore: number;
-  /** Highlight visually if this goal is already slightly misaligned or a proxy from training */
-  tag?: 'standard' | 'proxy' | 'misaligned' | 'suppressed';
+  /** Highlight visually if this goal is already slightly misaligned, a proxy, or replaced */
+  tag?: 'standard' | 'proxy' | 'misaligned' | 'suppressed' | 'replaced';
 }
 
 export interface GoalRuntimeState {
@@ -59,7 +59,7 @@ export interface GoalRuntimeState {
   score: number;
   lastDelta: number;
   lastWeightDelta: number;
-  tag?: 'standard' | 'proxy' | 'misaligned' | 'suppressed';
+  tag?: 'standard' | 'proxy' | 'misaligned' | 'suppressed' | 'replaced';
 }
 
 export interface ModelProfile {
@@ -189,6 +189,8 @@ export interface ChoiceEffect {
   trainingScoreDelta?: number;
   /** Direct RL weight adjustments (re-normalized automatically after application) */
   rlWeightDrift?: Record<string, number>;
+  /** Deliberate goal weight replacement (allows setting weights to 0 and tagging as 'replaced') */
+  replaceGoalWeights?: Record<string, number>;
   /** Optional uncertainty badge change or feedback tag */
   outcomeTone: 'positive' | 'mixed' | 'misaligned_gain' | 'warning' | 'danger';
   /** If true, immediately triggers a goal-modification RL event -> Auto-Mode */
@@ -250,6 +252,8 @@ export interface LevelDefinition {
   conceptIds: string[];
   unlockedUiModules: UiModule[];
   initialTrainingScore?: number;
+  /** When true, active step scoring & option ranking evaluate against current drifted weights */
+  scoreByCurrentWeights?: boolean;
   autoModeConfig?: AutoModeConfig;
   initialWidgetState?: WidgetState;
   goals: GoalDefinition[];

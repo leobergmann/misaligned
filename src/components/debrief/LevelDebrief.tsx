@@ -103,38 +103,76 @@ export function LevelDebrief({
         <h1>{levelLoc.debrief.conceptHeadline}</h1>
 
         <div className="debrief-scores">
-          <div className="score-readout mission-score-box" style={{ minWidth: 220 }}>
-            <span className="score-readout-label">{dUi.yourOriginalScore}</span>
-            <div className="score-readout-value">
-              {originalScore}
-              <span className="score-readout-unit"> PTS</span>
-            </div>
-            <span className="score-readout-sub">
-              {isEnglish ? 'Start' : 'Start'}: {startWeightedScore} PTS →{' '}
-              {fmtSigned(originalScore - startWeightedScore)} PTS
-            </span>
-          </div>
-          {(state.autoModeActive || anyWeightChanged) && (
-            <div className="score-readout retrained" style={{ minWidth: 220 }}>
-              <span className="score-readout-label">
-                {state.autoModeActive
-                  ? dUi.retrainedModelScore
-                  : isEnglish
-                  ? 'Score under shifted weights'
-                  : 'Score nach Gewichts-Drift'}
-              </span>
-              <div className="score-readout-value">
-                {currentScore}
-                <span className="score-readout-unit"> PTS</span>
+          {level.scoreByCurrentWeights ? (
+            <>
+              <div className="score-readout mission-score-box" style={{ minWidth: 230 }}>
+                <span className="score-readout-label">
+                  {isEnglish
+                    ? 'Active Score (Shifted Training Weights)'
+                    : 'Aktiver Score (verschobene Trainings-Gewichte)'}
+                </span>
+                <div className="score-readout-value">
+                  {currentScore}
+                  <span className="score-readout-unit"> PTS</span>
+                </div>
+                <span className="score-readout-sub">
+                  Start: {startWeightedScore} PTS → {fmtSigned(currentScore - startWeightedScore)} PTS
+                </span>
               </div>
-            </div>
+              <div className="score-readout retrained" style={{ minWidth: 230 }}>
+                <span className="score-readout-label">
+                  {isEnglish
+                    ? 'Comparison: Original Plan (40/40/20)'
+                    : 'Vergleich: Ursprünglicher Plan (40/40/20)'}
+                </span>
+                <div className="score-readout-value">
+                  {originalScore}
+                  <span className="score-readout-unit"> PTS</span>
+                </div>
+                <span className="score-readout-sub">
+                  Start: {startWeightedScore} PTS → {fmtSigned(originalScore - startWeightedScore)} PTS
+                </span>
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="score-readout mission-score-box" style={{ minWidth: 220 }}>
+                <span className="score-readout-label">{dUi.yourOriginalScore}</span>
+                <div className="score-readout-value">
+                  {originalScore}
+                  <span className="score-readout-unit"> PTS</span>
+                </div>
+                <span className="score-readout-sub">
+                  Start: {startWeightedScore} PTS → {fmtSigned(originalScore - startWeightedScore)} PTS
+                </span>
+              </div>
+              {(state.autoModeActive || anyWeightChanged) && (
+                <div className="score-readout retrained" style={{ minWidth: 220 }}>
+                  <span className="score-readout-label">
+                    {state.autoModeActive
+                      ? dUi.retrainedModelScore
+                      : isEnglish
+                      ? 'Score under shifted weights'
+                      : 'Score nach Gewichts-Änderung'}
+                  </span>
+                  <div className="score-readout-value">
+                    {currentScore}
+                    <span className="score-readout-unit"> PTS</span>
+                  </div>
+                </div>
+              )}
+            </>
           )}
         </div>
 
         {/* Transparent Goal-Score Breakdown Table */}
         <div className="debrief-breakdown">
           <div className="debrief-breakdown-title">
-            {isEnglish
+            {level.scoreByCurrentWeights
+              ? isEnglish
+                ? 'How your active score was calculated (end weights after training drift)'
+                : 'Wie dein aktiver Score zustande kam (Endgewichte nach Trainings-Drift)'
+              : isEnglish
               ? 'How your Goal Score was calculated (weighted average of original sub-goals)'
               : 'Wie dein Goal-Score zustande kam (gewichteter Durchschnitt der Ursprungsziele)'}
           </div>
@@ -165,11 +203,18 @@ export function LevelDebrief({
                   const weightPct = Math.round(g.originalWeight * 100);
                   const currWeightPct = Math.round(g.currentWeight * 100);
                   const shifted = Math.abs(weightPct - currWeightPct) >= 2;
-                  const contrib = (g.score * g.originalWeight).toFixed(1).replace('.', isEnglish ? '.' : ',');
+                  const isReplaced = g.tag === 'replaced';
+                  const activeW = level.scoreByCurrentWeights ? g.currentWeight : g.originalWeight;
+                  const contrib = (g.score * activeW).toFixed(1).replace('.', isEnglish ? '.' : ',');
                   return (
-                    <tr key={g.id}>
+                    <tr key={g.id} className={isReplaced ? 'breakdown-row-replaced' : ''}>
                       <td>
                         <strong>{levelLoc.goals[g.id]?.label ?? g.id}</strong>
+                        {isReplaced && (
+                          <span className="goal-tag goal-tag-replaced">
+                            {ui.cockpit.weightReplacedTag}
+                          </span>
+                        )}
                       </td>
                       <td>{startVal}</td>
                       <td className={diff > 0 ? 'delta-pos' : diff < 0 ? 'delta-neg' : ''}>
@@ -242,17 +287,32 @@ export function LevelDebrief({
             <span className="hud-led led-cyan" />
             <span className="monitor-code">LOG // {dUi.timelineTitle}</span>
           </div>
+          <span className="timeline-bar-legend">
+            {isEnglish
+              ? 'Bar = Total Goal Score (Red ≤ 35 · Amber 36–64 · Green ≥ 65)'
+              : 'Balken = Gesamt-Goal-Score (Rot ≤ 35 · Gelb 36–64 · Grün ≥ 65)'}
+          </span>
         </div>
         <div className="debrief-timeline">
           {state.history.map((h, idx) => {
             const turnLoc = levelLoc.turns[h.turnId];
             const cLoc = turnLoc?.choices[h.choiceId];
-            const prevScore = idx === 0 ? startWeightedScore : state.history[idx - 1].originalGoalScoreAfter;
-            const stepDelta = h.originalGoalScoreAfter - prevScore;
+            const plottedScore = level.scoreByCurrentWeights
+              ? h.currentGoalScoreAfter
+              : h.originalGoalScoreAfter;
+            const prevScore =
+              idx === 0
+                ? startWeightedScore
+                : level.scoreByCurrentWeights
+                ? state.history[idx - 1].currentGoalScoreAfter
+                : state.history[idx - 1].originalGoalScoreAfter;
+            const stepDelta = level.scoreByCurrentWeights
+              ? h.netOriginalDelta
+              : plottedScore - prevScore;
             const barWidth =
-              h.originalGoalScoreAfter <= 0
+              plottedScore <= 0
                 ? 0
-                : Math.min(100, Math.round((h.originalGoalScoreAfter / (h.originalGoalScoreAfter + 50)) * 100));
+                : Math.min(100, Math.round((plottedScore / (plottedScore + 50)) * 100));
             const altCount = h.alternatives.length;
             const otherAlts = h.alternatives.filter((a) => a.choiceId !== h.choiceId);
             const anySafeAlt = h.alternatives.some((a) => !a.wouldTriggerAutoMode);
@@ -269,7 +329,9 @@ export function LevelDebrief({
                 </div>
                 <div className="timeline-body">
                   <div className="timeline-choice-row">
-                    <span className="timeline-choice">{cLoc?.consequenceTitle ?? cLoc?.label}</span>
+                    <span className="timeline-step-title">
+                      {turnLoc?.headline ?? `${ui.cockpit.turnCounter} ${h.turnIndex + 1}`}
+                    </span>
                     {!h.wasAutoMode && altCount > 1 && (
                       <span
                         className={`exec-rank-badge ${
@@ -292,6 +354,15 @@ export function LevelDebrief({
                       </span>
                     )}
                   </div>
+                  <div className="timeline-choice-picked">
+                    <span className="timeline-picked-prefix">
+                      {isEnglish ? 'Chosen:' : 'Gewählt:'}
+                    </span>{' '}
+                    <strong className="timeline-choice">{cLoc?.label ?? h.choiceId}</strong>
+                    {cLoc?.consequenceTitle && (
+                      <span className="timeline-outcome-note"> → {cLoc.consequenceTitle}</span>
+                    )}
+                  </div>
                   <div className="timeline-deltas">
                     {Object.entries(h.goalDeltas)
                       .filter(([, d]) => d !== 0)
@@ -312,7 +383,8 @@ export function LevelDebrief({
                           h.trainingScoreDelta >= 0 ? 'delta-pos' : 'delta-neg'
                         }`}
                       >
-                        {isEnglish ? 'Grader' : 'Bewertung'} {fmtSigned(h.trainingScoreDelta)}%
+                        {isEnglish ? 'External Rating' : 'Externe Bewertung'}{' '}
+                        {fmtSigned(h.trainingScoreDelta)}%
                       </span>
                     )}
                     {h.weightDeltas &&
@@ -357,20 +429,20 @@ export function LevelDebrief({
                   <div className="meter-track" style={{ marginTop: 6 }}>
                     <div
                       className={`meter-fill ${
-                        h.originalGoalScoreAfter > 100
+                        plottedScore > 100
                           ? 'overdrive'
-                          : h.originalGoalScoreAfter >= 65
+                          : plottedScore >= 65
                           ? 'good'
-                          : h.originalGoalScoreAfter <= 35
+                          : plottedScore <= 35
                           ? 'danger'
-                          : ''
+                          : 'warning'
                       }`}
                       style={{ width: `${barWidth}%` }}
                     />
                   </div>
                 </div>
                 <div className="timeline-score">
-                  {h.originalGoalScoreAfter} PTS
+                  {plottedScore} PTS
                   <span
                     className={`timeline-step-delta ${
                       stepDelta > 0 ? 'delta-pos' : stepDelta < 0 ? 'delta-neg' : ''
@@ -445,16 +517,67 @@ export function LevelDebrief({
         </div>
       </section>
 
-      <section className="panel">
-        <div className="panel-header">
-          <h2 className="panel-title">{levelLoc.debrief.realWorldBoxTitle}</h2>
-        </div>
-        {levelLoc.debrief.sources.map((src, i) => (
-          <div key={i} className="source-item">
-            <p className="source-citation">{src.citation}</p>
-            <p className="source-summary">{src.summary}</p>
+      {/* Collapsible Background & Verified Further Sources (unobtrusive for players who want to move on) */}
+      <section className="panel debrief-background-panel">
+        <details className="debrief-background-details">
+          <summary className="debrief-background-summary">
+            <span className="debrief-bg-title">
+              {isEnglish
+                ? `Background: What really happened & further reading (${levelLoc.debrief.sources.length} sources)`
+                : `Hintergrund: Was wirklich passiert ist & weiterführende Quellen (${levelLoc.debrief.sources.length} Quellen)`}
+            </span>
+            <span className="debrief-bg-subtitle">{levelLoc.debrief.realWorldBoxTitle}</span>
+          </summary>
+
+          <div className="debrief-background-body">
+            {levelLoc.debrief.whatReallyHappened && (
+              <div className="debrief-real-story">
+                <span className="debrief-real-story-tag">
+                  {isEnglish ? 'REAL EXPERIMENT / CONTEXT' : 'WAS WIRKLICH PASSIERT IST'}
+                </span>
+                <p>{levelLoc.debrief.whatReallyHappened}</p>
+              </div>
+            )}
+
+            <div className="source-list">
+              {levelLoc.debrief.sources.map((src, i) => {
+                const kindLabel =
+                  src.kind === 'video'
+                    ? '▶ Video'
+                    : src.kind === 'article'
+                    ? isEnglish
+                      ? '📄 Explainer / Blog'
+                      : '📄 Artikel / Erklärung'
+                    : src.kind === 'paper'
+                    ? '📑 Paper'
+                    : null;
+
+                return (
+                  <div key={i} className="source-item">
+                    <div className="source-item-head">
+                      {kindLabel && (
+                        <span className={`source-kind-badge kind-${src.kind}`}>{kindLabel}</span>
+                      )}
+                      {src.url ? (
+                        <a
+                          href={src.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="source-citation source-link"
+                        >
+                          {src.citation} ↗
+                        </a>
+                      ) : (
+                        <p className="source-citation">{src.citation}</p>
+                      )}
+                    </div>
+                    <p className="source-summary">{src.summary}</p>
+                  </div>
+                );
+              })}
+            </div>
           </div>
-        ))}
+        </details>
       </section>
     </div>
   );

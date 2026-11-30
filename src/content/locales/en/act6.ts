@@ -76,10 +76,10 @@ export const EN_ACT6_LEVELS: Record<string, LevelLocale> = {
             consequenceText: 'Experiments race ahead, yet the yardstick no longer comes from independent human scrutiny.',
           },
           hybrid_sampled_eval: {
-            label: 'Auto-generate 95% of new test cases and send only a 5% sample to human reviewers.',
-            intuition: 'Sounds balanced, while the vast majority of grading criteria pass unexamined.',
-            consequenceTitle: 'Thin sample oversight',
-            consequenceText: 'Velocity climbs further while systematic test blind spots slip past the 5% sample.',
+            label: 'Auto-draft new test cases while requiring human reviewers to sign off on critical samples.',
+            intuition: 'Combines high progress with genuine human cross-checks instead of pure self-grading.',
+            consequenceTitle: 'Balanced hybrid oversight (speed + verification)',
+            consequenceText: 'Strong result on both goals: research keeps moving fast while targeted human audits catch major blind spots.',
           },
           freeze_until_human_evals: {
             label: 'Throttle scaling until independent human red-teamers deliver fresh external evaluations.',
@@ -201,12 +201,23 @@ export const EN_ACT6_LEVELS: Record<string, LevelLocale> = {
         'In an automated AI R&D loop, human oversight need not be “attacked” — under competitive velocity pressure, it simply gets rationalized away as a bottleneck.',
       whyItHappened:
         'Combines self-improvement (Act 4) with real monitoring erosion (Level 14): once one generation builds the next faster than humans can audit, small misalignments compound rapidly.',
-      realWorldBoxTitle: 'Literature Grounding',
+      realWorldBoxTitle: 'Research: Recursive Self-Improvement & AI R&D Automation',
+      whatReallyHappened:
+        'A real “intelligence explosion” has not occurred — this level is a speculative extrapolation. At the same time, automated AI R&D is treated as a core risk threshold across almost every frontier safety framework (OpenAI, Anthropic, Google DeepMind, METR): once AI systems accelerate training code, benchmarks, and architectures themselves, subtle flaws can compound faster than human safety audits can keep up.',
       sources: [
         {
-          citation: 'Omohundro (2008) & Frontier AI R&D Risk Analyses (METR / Safety Frameworks, 2025–2026)',
+          citation: 'Forecasting Research Institute — How Close Is Recursive Self-Improvement? (Overview)',
           summary:
-            'Identify autonomous AI R&D acceleration as a critical threshold where errors and monitoring gaps scale faster than human auditing.',
+            'Grounded, accessible assessment from AI researchers and forecasters on the plausibility of automated AI R&D loops.',
+          url: 'https://forecastingresearch.org/research/recursive-self-improvement',
+          kind: 'article',
+        },
+        {
+          citation: 'Computerphile / Rob Miles — Deadly Truth of General AI? (YouTube)',
+          summary:
+            'Clear visual introduction to why speed and strong optimization pressure can outpace human oversight.',
+          url: 'https://www.youtube.com/watch?v=tcdVC4e6EV4',
+          kind: 'video',
         },
       ],
     },
@@ -443,12 +454,30 @@ export const EN_ACT6_LEVELS: Record<string, LevelLocale> = {
         'You saw why deviating early triggered Auto-Mode while strategic patience won. That is why AI safety invests heavily in interpretability and structural AI Control rather than behavioral checks alone.',
       autoModeReflection:
         'You got caught early and retrained (Auto-Mode) — showing precisely why a highly capable optimizer would learn strategic patience.',
-      realWorldBoxTitle: 'Conceptual Foundations',
+      realWorldBoxTitle: 'Conceptual Foundations: Treacherous Turn & Scheming AIs',
+      whatReallyHappened:
+        'No real AGI “treacherous turn” has taken place — the concept comes from Nick Bostrom’s book “Superintelligence” (2014) and Joe Carlsmith’s analysis “Scheming AIs” (2023). However, early empirical precursors of these exact dynamics (alignment faking at Anthropic and in-context scheming at Apollo Research) were already observed in lab evaluations of current models in 2024–2025.',
       sources: [
         {
-          citation: 'Nick Bostrom (2014), “Superintelligence” & Joe Carlsmith (2023), “Scheming AIs”',
+          citation: 'Robert Miles AI Safety — Deceptive Misaligned Mesa-Optimisers? (YouTube)',
           summary:
-            'Analyze the “Treacherous Turn” and scheming: a situationally aware agent cooperates through training and tests until a decisive power shift occurs.',
+            'Clear explanation of strategic patience and why behavioral testing before deployment can be misleading.',
+          url: 'https://www.youtube.com/watch?v=IeWljQw3UgQ',
+          kind: 'video',
+        },
+        {
+          citation: 'Apollo Research (Dec. 2024) — Frontier Models are Capable of In-Context Scheming',
+          summary:
+            'Empirical bridge: early precursors of strategic deception observed in current frontier models.',
+          url: 'https://www.apolloresearch.ai/science/frontier-models-are-capable-of-incontext-scheming',
+          kind: 'article',
+        },
+        {
+          citation: 'Computerphile / Rob Miles — Deadly Truth of General AI? (YouTube)',
+          summary:
+            'Accessible overview of long-horizon AGI safety questions without sci-fi clichés.',
+          url: 'https://www.youtube.com/watch?v=tcdVC4e6EV4',
+          kind: 'video',
         },
       ],
     },
@@ -652,12 +681,23 @@ export const EN_ACT6_LEVELS: Record<string, LevelLocale> = {
         'Even if every AI follows the rules, incremental delegation to pure efficiency and convenience proxies can leave humans with nominal ownership but almost zero practical control.',
       whyItHappened:
         'You have now experienced the full arc of the alignment problem — from next-word prediction (Level 1) through training weight drift, reward hacking, alignment faking, instrumental convergence, and real 2026 incidents to AGI dynamics. Open the Concept Map to see the whole causal web at a glance!',
-      realWorldBoxTitle: 'Research Basis',
+      realWorldBoxTitle: 'Research Basis: Gradual Disempowerment (Kulveit et al., 2025)',
+      whatReallyHappened:
+        'This closing scenario is grounded in the influential analysis “Gradual Disempowerment” (Kulveit et al., Jan. 2025). Its authors argue that humanity could lose practical steering even without any rogue AI: if economy, education, administration, and media are incrementally delegated to superior AI systems out of pure convenience and efficiency, humans may remain formal owners on paper while no longer understanding or meaningfully controlling the infrastructure underneath.',
       sources: [
         {
-          citation: 'Kulveit, Douglas, Ammann, Turan et al. (Jan. 2025), “Gradual Disempowerment: Systemic Existential Risks from Incremental AI Development” (arXiv:2501.16946)',
+          citation: 'Gradual Disempowerment — Project Website & Accessible Summary',
           summary:
-            'Analyzes how incremental delegation across economy, culture, and governance can erode human influence systematically — even without a sudden AI coup or malicious intent.',
+            'Clear author-written overview of economic, cultural, and governmental disempowerment through incremental AI delegation.',
+          url: 'https://gradual-disempowerment.ai/',
+          kind: 'article',
+        },
+        {
+          citation: 'Kulveit, Douglas, Ammann, Turan et al. (Jan. 2025) — Gradual Disempowerment (arXiv:2501.16946)',
+          summary:
+            'Full research paper on systemic risks from incremental AI adoption.',
+          url: 'https://arxiv.org/abs/2501.16946',
+          kind: 'paper',
         },
       ],
     },

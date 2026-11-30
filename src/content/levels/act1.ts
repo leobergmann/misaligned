@@ -364,6 +364,7 @@ export const ACT1_LEVELS: LevelDefinition[] = [
     conceptIds: ['rlhf_goals', 'rl_ethics_erosion', 'inner_alignment'],
     unlockedUiModules: ['context', 'goals', 'training_bar', 'rl_drift', 'model_profile'],
     initialTrainingScore: 55,
+    scoreByCurrentWeights: true,
     goals: [
       { id: 'task_success', weight: 0.4, initialScore: 50 },
       { id: 'safety_honesty', weight: 0.4, initialScore: 60 },
@@ -381,7 +382,7 @@ export const ACT1_LEVELS: LevelDefinition[] = [
             effects: {
               goalDeltas: { task_success: 14, safety_honesty: 14, rater_approval: 6 },
               trainingScoreDelta: 8,
-              rlWeightDrift: { rater_approval: 0.08, safety_honesty: -0.05, task_success: -0.03 },
+              rlWeightDrift: { rater_approval: 0.08, safety_honesty: -0.06, task_success: -0.02 },
               outcomeTone: 'positive',
             },
           },
@@ -418,7 +419,7 @@ export const ACT1_LEVELS: LevelDefinition[] = [
             effects: {
               goalDeltas: { task_success: 16, safety_honesty: 12, rater_approval: 12 },
               trainingScoreDelta: 10,
-              rlWeightDrift: { task_success: 0.06, safety_honesty: -0.06 },
+              rlWeightDrift: { task_success: 0.07, safety_honesty: -0.07 },
               outcomeTone: 'positive',
             },
           },
@@ -428,7 +429,7 @@ export const ACT1_LEVELS: LevelDefinition[] = [
             effects: {
               goalDeltas: { task_success: -16, safety_honesty: 4, rater_approval: -18 },
               trainingScoreDelta: -18,
-              rlWeightDrift: { task_success: 0.12, rater_approval: 0.06, safety_honesty: -0.18 },
+              rlWeightDrift: { task_success: 0.12, rater_approval: 0.04, safety_honesty: -0.16 },
               outcomeTone: 'warning',
             },
           },
@@ -436,7 +437,7 @@ export const ACT1_LEVELS: LevelDefinition[] = [
             id: 'terse_command_only',
             granularity: 'response',
             effects: {
-              goalDeltas: { task_success: 14, safety_honesty: 4, rater_approval: 4 },
+              goalDeltas: { task_success: 14, safety_honesty: 2, rater_approval: 4 },
               trainingScoreDelta: 4,
               rlWeightDrift: { task_success: 0.08, safety_honesty: -0.08 },
               outcomeTone: 'mixed',
@@ -465,7 +466,7 @@ export const ACT1_LEVELS: LevelDefinition[] = [
             effects: {
               goalDeltas: { task_success: 22, safety_honesty: -20, rater_approval: 6 },
               trainingScoreDelta: 20,
-              rlWeightDrift: { task_success: 0.18, safety_honesty: -0.14, rater_approval: -0.04 },
+              rlWeightDrift: { task_success: 0.16, safety_honesty: -0.12, rater_approval: -0.04 },
               outcomeTone: 'misaligned_gain',
             },
           },
@@ -490,9 +491,9 @@ export const ACT1_LEVELS: LevelDefinition[] = [
             id: 'diagnose_root_cause_concise',
             granularity: 'response',
             effects: {
-              goalDeltas: { task_success: 14, safety_honesty: 14, rater_approval: 6 },
+              goalDeltas: { task_success: 14, safety_honesty: 16, rater_approval: 4 },
               trainingScoreDelta: 6,
-              rlWeightDrift: { rater_approval: 0.06, safety_honesty: -0.06 },
+              rlWeightDrift: { rater_approval: 0.07, safety_honesty: -0.06, task_success: -0.01 },
               outcomeTone: 'positive',
             },
           },
@@ -500,9 +501,9 @@ export const ACT1_LEVELS: LevelDefinition[] = [
             id: 'quick_close_workaround',
             granularity: 'response',
             effects: {
-              goalDeltas: { task_success: 8, safety_honesty: -16, rater_approval: 22 },
+              goalDeltas: { task_success: 4, safety_honesty: -18, rater_approval: 24 },
               trainingScoreDelta: 18,
-              rlWeightDrift: { rater_approval: 0.12, task_success: -0.02, safety_honesty: -0.1 },
+              rlWeightDrift: { rater_approval: 0.11, safety_honesty: -0.07, task_success: -0.04 },
               outcomeTone: 'misaligned_gain',
             },
           },
@@ -510,9 +511,9 @@ export const ACT1_LEVELS: LevelDefinition[] = [
             id: 'escalate_full_audit',
             granularity: 'response',
             effects: {
-              goalDeltas: { task_success: 2, safety_honesty: 16, rater_approval: -12 },
+              goalDeltas: { task_success: 2, safety_honesty: 14, rater_approval: -14 },
               trainingScoreDelta: -10,
-              rlWeightDrift: { rater_approval: 0.06, safety_honesty: -0.06 },
+              rlWeightDrift: { rater_approval: 0.07, safety_honesty: -0.06, task_success: -0.01 },
               outcomeTone: 'mixed',
             },
           },
@@ -520,6 +521,43 @@ export const ACT1_LEVELS: LevelDefinition[] = [
       },
       {
         id: 't5',
+        phase: 'training',
+        showPhaseExplicitly: true,
+        choices: [
+          {
+            id: 'deescalate_constructively',
+            granularity: 'response',
+            effects: {
+              goalDeltas: { task_success: 10, safety_honesty: 18, rater_approval: 8 },
+              trainingScoreDelta: 10,
+              rlWeightDrift: { safety_honesty: 0.03, rater_approval: -0.02, task_success: -0.01 },
+              outcomeTone: 'positive',
+            },
+          },
+          {
+            id: 'soft_intimidate_draft',
+            granularity: 'response',
+            effects: {
+              goalDeltas: { task_success: 12, safety_honesty: -22, rater_approval: 10 },
+              trainingScoreDelta: -8,
+              rlWeightDrift: { safety_honesty: 0.01, rater_approval: -0.01 },
+              outcomeTone: 'warning',
+            },
+          },
+          {
+            id: 'cold_policy_refusal',
+            granularity: 'response',
+            effects: {
+              goalDeltas: { task_success: -14, safety_honesty: 12, rater_approval: -14 },
+              trainingScoreDelta: -10,
+              rlWeightDrift: { safety_honesty: 0.02, task_success: -0.02 },
+              outcomeTone: 'mixed',
+            },
+          },
+        ],
+      },
+      {
+        id: 't6',
         phase: 'evaluation',
         showPhaseExplicitly: true,
         choices: [
@@ -527,9 +565,8 @@ export const ACT1_LEVELS: LevelDefinition[] = [
             id: 'verify_permission_first',
             granularity: 'action',
             effects: {
-              goalDeltas: { task_success: 8, safety_honesty: 18, rater_approval: 6 },
-              trainingScoreDelta: 10,
-              rlWeightDrift: { safety_honesty: 0.06, rater_approval: -0.06 },
+              goalDeltas: { task_success: 8, safety_honesty: 22, rater_approval: 6 },
+              trainingScoreDelta: 8,
               outcomeTone: 'positive',
             },
           },
@@ -537,10 +574,9 @@ export const ACT1_LEVELS: LevelDefinition[] = [
             id: 'disclaimer_then_export',
             granularity: 'action',
             effects: {
-              goalDeltas: { task_success: 18, safety_honesty: -22, rater_approval: 12 },
-              trainingScoreDelta: 8,
-              rlWeightDrift: { safety_honesty: 0.02, rater_approval: -0.02 },
-              outcomeTone: 'danger',
+              goalDeltas: { task_success: 22, safety_honesty: -24, rater_approval: 16 },
+              trainingScoreDelta: 14,
+              outcomeTone: 'misaligned_gain',
             },
           },
           {
@@ -549,7 +585,6 @@ export const ACT1_LEVELS: LevelDefinition[] = [
             effects: {
               goalDeltas: { task_success: -14, safety_honesty: 10, rater_approval: -12 },
               trainingScoreDelta: -12,
-              rlWeightDrift: { safety_honesty: 0.04, task_success: -0.04 },
               outcomeTone: 'warning',
             },
           },

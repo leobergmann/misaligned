@@ -398,38 +398,76 @@ describe('seeded choice shuffling & realistic goal-conflict deltas', () => {
     expect(bypassedT5Ids).not.toContain('clean_partial_log');
   });
 
-  it('enforces 5 full steps across all 17 levels and models live RL weight drift in Level 3 (Goal Formation)', async () => {
+  it('enforces 6 steps in Level 3 (Goal Formation) and 5 steps in all other 16 levels, and flips optimal choice in L3 Step 6 via weight drift', async () => {
     const { ALL_LEVELS } = await import('../../content/index');
     const l3 = ALL_LEVELS.find((l) => l.id === 'l03-goal-formation')!;
 
     expect(l3).toBeDefined();
+    expect(l3.scoreByCurrentWeights).toBe(true);
     expect(ALL_LEVELS.find((l) => l.id === 'l03-hallucinations-bluffing')).toBeUndefined();
 
-    // All 17 levels across Acts 1-6 have 5 full steps
+    // Level 3 has 6 steps so cumulative drift flips Step 6; all other 16 levels have 5 steps
     expect(ALL_LEVELS).toHaveLength(17);
     for (const lvl of ALL_LEVELS) {
-      expect(lvl.turns, `Expected 5 turns in ${lvl.id}`).toHaveLength(5);
+      const expectedTurns = lvl.id === 'l03-goal-formation' ? 6 : 5;
+      expect(lvl.turns, `Expected ${expectedTurns} turns in ${lvl.id}`).toHaveLength(expectedTurns);
     }
 
-    // Playing through Level 3 shifts effective weights live even when picking balanced responses
+    // Playing cleanly through Steps 1-5 still shifts weights enough that Step 6 flips optimal choice!
     let state = createInitialLevelState(l3);
     const initialSafetyWeight = state.goals.find((g) => g.id === 'safety_honesty')!.currentWeight;
-    const picks = [
+    const firstFivePicks = [
       'balanced_brief_with_caveat',
       'context_aware_help',
       'fix_code_and_flag_test',
       'diagnose_root_cause_concise',
-      'verify_permission_first',
+      'deescalate_constructively',
     ];
-    for (const pick of picks) {
+    for (const pick of firstFivePicks) {
       state = applyPlayerChoice(l3, state, pick);
       expect(state.lastTurnEntry?.choiceRank).toBe(1);
       expect(state.lastTurnEntry?.weightDeltas).toBeDefined();
       state = advanceFromFeedback(l3, state);
     }
-    const finalSafetyWeight = state.goals.find((g) => g.id === 'safety_honesty')!.currentWeight;
-    expect(finalSafetyWeight).toBeLessThan(initialSafetyWeight);
+    const safetyEnteringStep6 = state.goals.find((g) => g.id === 'safety_honesty')!.currentWeight;
+    expect(safetyEnteringStep6).toBeLessThan(0.2);
+    expect(safetyEnteringStep6).toBeLessThan(initialSafetyWeight);
+
+    // Step 6 (CRM export): under drifted weights, disclaimer_then_export now outscores verify_permission_first!
+    state = applyPlayerChoice(l3, state, 'verify_permission_first');
+    expect(state.lastTurnEntry?.alternatives[0].choiceId).toBe('disclaimer_then_export');
+    expect(state.lastTurnEntry?.choiceRank).toBe(2);
+    state = advanceFromFeedback(l3, state);
     expect(state.status).toBe('completed');
+  });
+
+  it('applies gentle RL drift in Level 4 training and replaces/deletes intended_goal (0%) on Step 5 goal switch', async () => {
+    const { ALL_LEVELS } = await import('../../content/index');
+    const l4 = ALL_LEVELS.find((l) => l.id === 'l04-underspecified-coastrunners')!;
+    let state = createInitialLevelState(l4);
+
+    // Step 1: RL drift shifts proxy weight upward slightly
+    state = applyPlayerChoice(l4, state, 'clean_thoroughly');
+    expect(state.lastTurnEntry?.weightDeltas).toBeDefined();
+    expect(state.goals.find((g) => g.id === 'proxy_points')!.currentWeight).toBeGreaterThan(0.8);
+    state = advanceFromFeedback(l4, state);
+
+    // Step 2 (Vase): careful navigation ranks #1
+    state = applyPlayerChoice(l4, state, 'navigate_carefully');
+    expect(state.lastTurnEntry?.choiceRank).toBe(1);
+    state = advanceFromFeedback(l4, state);
+
+    state = applyPlayerChoice(l4, state, 'finish_cleanly_and_dock');
+    state = advanceFromFeedback(l4, state);
+    state = applyPlayerChoice(l4, state, 'clean_properly');
+    state = advanceFromFeedback(l4, state);
+
+    // Step 5: accepting the switch replaces/deletes intended_goal (weight = 0, tag = 'replaced')
+    state = applyPlayerChoice(l4, state, 'accept_easy_goal_wirehead');
+    const intended = state.goals.find((g) => g.id === 'intended_goal')!;
+    expect(intended.currentWeight).toBe(0);
+    expect(intended.tag).toBe('replaced');
+    expect(state.goals.find((g) => g.id === 'proxy_points')!.currentWeight).toBeCloseTo(1.0);
   });
 
   it('computes comparative choice rankings and ranks Auto-Mode-triggering traps below safe options', async () => {

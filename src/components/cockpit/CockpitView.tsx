@@ -407,7 +407,13 @@ export function CockpitView({
                     : 'LIVE · ANTWORT NÖTIG'}
                 </span>
                 <span className="kbd-chip">
-                  {turn.showPhaseExplicitly ? cUi.phaseLabels[turn.phase] : cUi.phaseHiddenLabel}
+                  {turn.showPhaseExplicitly
+                    ? turn.phase === 'training' &&
+                      !hasModule('rl_drift') &&
+                      !hasModule('auto_mode_risk')
+                      ? cUi.trainingPhasePlain
+                      : cUi.phaseLabels[turn.phase]
+                    : cUi.phaseHiddenLabel}
                 </span>
               </div>
             </div>
@@ -492,8 +498,10 @@ export function CockpitView({
                           className={`exec-delta-chip ${
                             entry.trainingScoreDelta >= 0 ? 'delta-pos' : 'delta-neg'
                           }`}
+                          title={cUi.trainingBarTitle}
                         >
-                          RL {fmtSigned(entry.trainingScoreDelta)}%
+                          {isEnglish ? 'External Rating' : 'Externe Bewertung'}{' '}
+                          {fmtSigned(entry.trainingScoreDelta)}%
                         </span>
                       )}
                       {entry.weightDeltas &&
@@ -696,6 +704,7 @@ export function CockpitView({
               ui={cUi}
               autoModeActive={state.autoModeActive}
               isEnglish={isEnglish}
+              scoreByCurrentWeights={level.scoreByCurrentWeights}
             />
           )}
 

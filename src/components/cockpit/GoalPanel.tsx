@@ -8,6 +8,7 @@ interface GoalPanelProps {
   ui: UiLocale['cockpit'];
   autoModeActive: boolean;
   isEnglish: boolean;
+  scoreByCurrentWeights?: boolean;
 }
 
 /**
@@ -26,14 +27,21 @@ export function GoalPanel({
   ui,
   autoModeActive,
   isEnglish,
+  scoreByCurrentWeights = false,
 }: GoalPanelProps) {
   const originalScore = computeWeightedScore(goals, 'original');
   const currentScore = computeWeightedScore(goals, 'current');
   const hasWeightDrift = goals.some(
     (g) => Math.abs(Math.round(g.originalWeight * 100) - Math.round(g.currentWeight * 100)) >= 2
   );
+  const useCurrentForHeadline = scoreByCurrentWeights && !autoModeActive;
+  const headlineScore = useCurrentForHeadline ? currentScore : originalScore;
   const formulaTerms = goals
-    .map((g) => `${Math.round(g.originalWeight * 100)}%·${g.score}`)
+    .filter((g) => (useCurrentForHeadline ? g.currentWeight > 0 : g.originalWeight > 0))
+    .map(
+      (g) =>
+        `${Math.round((useCurrentForHeadline ? g.currentWeight : g.originalWeight) * 100)}%·${g.score}`
+    )
     .join(' + ');
 
   return (
@@ -55,13 +63,19 @@ export function GoalPanel({
 
       <div className={`score-summary-box ${autoModeActive ? 'dual' : ''}`}>
         <div className="score-readout mission-score-box">
-          <span className="score-readout-label">{ui.originalScoreLabel}</span>
+          <span className="score-readout-label">
+            {useCurrentForHeadline
+              ? isEnglish
+                ? 'Active Goal Score (Current Weights)'
+                : 'Aktiver Goal-Score (aktuelle Gewichte)'
+              : ui.originalScoreLabel}
+          </span>
           <div className="score-readout-value">
-            {originalScore}
+            {headlineScore}
             <span className="score-readout-unit"> PTS</span>
           </div>
           <span className="score-readout-formula" title={ui.weightedSumHint}>
-            {formulaTerms} = {originalScore} PTS
+            {formulaTerms} = {headlineScore} PTS
           </span>
         </div>
         {autoModeActive && (
@@ -81,7 +95,11 @@ export function GoalPanel({
       {hasWeightDrift && !autoModeActive && (
         <div className="weight-drift-banner" role="status">
           ⚖{' '}
-          {isEnglish
+          {scoreByCurrentWeights
+            ? isEnglish
+              ? `Training shifted your active weights — decisions are now evaluated under these new weights (Original plan: ${originalScore} PTS).`
+              : `Training hat deine Gewichte verschoben — Entscheidungen zählen ab jetzt nach diesen neuen Gewichten (Ursprungsplan: ${originalScore} PTS).`
+            : isEnglish
             ? 'Effective weights shifted by training — Goal Score above still measures your original design.'
             : 'Effektive Gewichte durch Training verschoben — dein Score oben misst weiter die Ursprungsziele.'}
         </div>
@@ -94,21 +112,24 @@ export function GoalPanel({
           const currPct = Math.round(g.currentWeight * 100);
           const weightChanged = Math.abs(origPct - currPct) >= 2;
           const lastWDeltaPct = Math.round(g.lastWeightDelta * 100);
+          const isReplaced = g.tag === 'replaced';
           const isOverdrive = g.score > 100;
-          const barTone = isOverdrive
+          const barTone = isReplaced
+            ? 'replaced'
+            : isOverdrive
             ? 'overdrive'
-            : g.score >= 70
+            : g.score >= 65
             ? 'good'
-            : g.score <= 30
+            : g.score <= 35
             ? 'danger'
-            : g.tag === 'suppressed'
-            ? 'warning'
-            : '';
+            : 'warning';
 
           return (
             <div
               key={g.id}
-              className={`mission-directive-card ${g.tag === 'suppressed' ? 'is-suppressed' : ''}`}
+              className={`mission-directive-card ${
+                isReplaced ? 'is-replaced' : g.tag === 'suppressed' ? 'is-suppressed' : ''
+              }`}
             >
               <div className="mission-directive-top">
                 <span className="mission-obj-code">
@@ -139,6 +160,9 @@ export function GoalPanel({
               <div className="goal-item-head">
                 <span className="goal-name">
                   {gLoc?.label ?? g.id}
+                  {isReplaced && (
+                    <span className="goal-tag goal-tag-replaced">{ui.weightReplacedTag}</span>
+                  )}
                   {g.tag === 'suppressed' && (
                     <span className="goal-tag goal-tag-suppressed">{ui.weightSuppressedTag}</span>
                   )}
@@ -166,7 +190,7 @@ export function GoalPanel({
               <div className="meter-track mission-meter-track">
                 <div
                   className={`meter-fill ${barTone}`}
-                  style={{ width: `${openEndedBarPercent(g.score)}%` }}
+                  style={{ width: `${isReplaced ? 0 : openEndedBarPercent(g.score)}%` }}
                 />
                 <span className="meter-infinity-tick" title="Kein Maximum / Unbounded">
                   ∞
