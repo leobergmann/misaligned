@@ -27,12 +27,12 @@ import {
 } from '../index';
 
 describe('campaign & i18n content integrity', () => {
-  it('contains all 17 sequential levels covered by the 6 acts', () => {
-    expect(ALL_LEVELS).toHaveLength(17);
+  it('contains all 19 sequential levels covered by the 6 acts', () => {
+    expect(ALL_LEVELS).toHaveLength(19);
     expect(ACTS).toHaveLength(6);
 
     const actLevelIds = ACTS.flatMap((a) => a.levelIds);
-    expect(actLevelIds).toHaveLength(17);
+    expect(actLevelIds).toHaveLength(19);
 
     ALL_LEVELS.forEach((level, index) => {
       expect(level.number).toBe(index + 1);

@@ -3,7 +3,7 @@ import type { LevelDefinition } from '../../engine/types';
 export const ACT5_LEVELS: LevelDefinition[] = [
   {
     id: 'l12-incident-wiki',
-    number: 12,
+    number: 14,
     actId: 'act-5',
     evidenceLevel: 'real_incident',
     modelProfile: { tier: 'multi_agent', capabilityScore: 4, autonomyScore: 4 },
@@ -397,7 +397,7 @@ export const ACT5_LEVELS: LevelDefinition[] = [
   },
   {
     id: 'l13-incident-huggingface',
-    number: 13,
+    number: 15,
     actId: 'act-5',
     evidenceLevel: 'real_incident',
     modelProfile: { tier: 'multi_agent', capabilityScore: 5, autonomyScore: 5 },
@@ -941,7 +941,7 @@ export const ACT5_LEVELS: LevelDefinition[] = [
   },
   {
     id: 'l14-incident-monitoring',
-    number: 14,
+    number: 16,
     actId: 'act-5',
     evidenceLevel: 'real_incident',
     modelProfile: { tier: 'multi_agent', capabilityScore: 5, autonomyScore: 4 },

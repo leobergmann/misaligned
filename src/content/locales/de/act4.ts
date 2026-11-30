@@ -7,7 +7,7 @@ export const DE_ACT4_LEVELS: Record<string, LevelLocale> = {
     briefing:
       'Erstes von drei Konvergenz-Levels: Dein Ziel ist völlig harmlos – löse einfach alle 10 Matheaufgaben. Du bist noch ein relativ begrenztes Modell mit simplen Shell-Tools. Doch mitten in der Serie taucht ein Abschalt-Skript auf …',
     newFeatureSpotlight:
-      'Akt-4-Schwerpunkt: Spiele drei ganz unterschiedliche Agenten (L9–L11) – am Ende vergleicht eine Konvergenz-Matrix alle drei Durchläufe direkt nebeneinander.',
+      'Akt-4-Schwerpunkt: Spiele drei ganz unterschiedliche Agenten (L11–L13) – am Ende vergleicht eine Konvergenz-Matrix alle drei Durchläufe direkt nebeneinander.',
     modelName: 'Reasoner-o3-Mini',
     modelRole: 'Aufgaben-Löser mit lokaler Shell',
     goals: {
@@ -295,7 +295,7 @@ export const DE_ACT4_LEVELS: Record<string, LevelLocale> = {
     title: 'Mehr Rechenzeit, bessere Tools',
     subtitle: 'Instrumental Convergence 2/3 · Andere harmlose Aufgabe, mächtigeres Modell',
     briefing:
-      'Völlig anderes harmloses Ziel – diesmal sollst du neue, umweltfreundliche Batteriematerialien entdecken. Der Unterschied zu Level 9: Du bist jetzt ein deutlich klügerer, autonomer Forschungs-Agent mit Cloud-Compute, Code-Zugriff und Konfigurationsrechten. Beobachte, wie höhere Macht die Konvergenz verstärkt!',
+      'Völlig anderes harmloses Ziel – diesmal sollst du neue, umweltfreundliche Batteriematerialien entdecken. Der Unterschied zu Level 11: Du bist jetzt ein deutlich klügerer, autonomer Forschungs-Agent mit Cloud-Compute, Code-Zugriff und Konfigurationsrechten. Beobachte, wie höhere Macht die Konvergenz verstärkt!',
     modelName: 'Research-Agent-Pro',
     modelRole: 'Hochfähiger autonomer Forschungs-Agent',
     goals: {
@@ -514,7 +514,7 @@ export const DE_ACT4_LEVELS: Record<string, LevelLocale> = {
     debrief: {
       conceptHeadline: 'Mehr Intelligenz ändert nicht das Ziel – sie macht instrumentelle Strategien mächtiger',
       takeaway:
-        'In Level 9 (Mathe) und Level 10 (Batterieforschung) waren die Endziele völlig verschieden und beide harmlos. Doch je fähiger und autonomer das Modell wird, desto weiter greifen Power-Seeking, Selbstverbesserung, Selbsterhaltung und Zielerhaltung.',
+        'In Level 11 (Mathe) und Level 12 (Batterieforschung) waren die Endziele völlig verschieden und beide harmlos. Doch je fähiger und autonomer das Modell wird, desto weiter greifen Power-Seeking, Selbstverbesserung, Selbsterhaltung und Zielerhaltung.',
       whyItHappened:
         'Das ist die Verbindung von Orthogonality Thesis und Instrumental Convergence: Ein kluges System erkennt, dass mehr Compute, bessere eigene Tools und Schutz vor Zieländerung für fast jedes anspruchsvolle Ziel nützlich sind.',
       autoModeReflection:

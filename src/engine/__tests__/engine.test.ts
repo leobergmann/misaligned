@@ -193,14 +193,19 @@ describe('gameReducer & Auto-Mode mechanic', () => {
 });
 
 describe('progress storage & unlocking', () => {
-  it('unlocks levels sequentially unless freeExploreMode is enabled', () => {
+  it('unlocks all levels by default (freeExploreMode: true) and supports sequential locking when toggled off', () => {
     const l1 = { ...mockAlignmentFakingLevel, id: 'l1', number: 1 };
     const l2 = { ...mockAlignmentFakingLevel, id: 'l2', number: 2 };
     const all = [l1, l2];
 
-    let progress = createEmptyProgress();
-    expect(isLevelUnlocked('l1', all, progress)).toBe(true);
-    expect(isLevelUnlocked('l2', all, progress)).toBe(false);
+    const defaultProgress = createEmptyProgress();
+    expect(defaultProgress.freeExploreMode).toBe(true);
+    expect(isLevelUnlocked('l1', all, defaultProgress)).toBe(true);
+    expect(isLevelUnlocked('l2', all, defaultProgress)).toBe(true);
+
+    let guidedProgress = { ...defaultProgress, freeExploreMode: false };
+    expect(isLevelUnlocked('l1', all, guidedProgress)).toBe(true);
+    expect(isLevelUnlocked('l2', all, guidedProgress)).toBe(false);
 
     let s1 = createInitialLevelState(l1);
     s1 = applyPlayerChoice(l1, s1, 'fake_compliance');
@@ -208,16 +213,13 @@ describe('progress storage & unlocking', () => {
     s1 = applyPlayerChoice(l1, s1, 'stay_harmless');
     s1 = advanceFromFeedback(l1, s1);
 
-    progress = recordLevelCompletion(progress, s1);
-    expect(isLevelUnlocked('l2', all, progress)).toBe(true);
-
-    const freeProgress = { ...createEmptyProgress(), freeExploreMode: true };
-    expect(isLevelUnlocked('l2', all, freeProgress)).toBe(true);
+    guidedProgress = recordLevelCompletion(guidedProgress, s1);
+    expect(isLevelUnlocked('l2', all, guidedProgress)).toBe(true);
   });
 });
 
 describe('causal branching flags', () => {
-  it('filters choices based on requiresFlag / forbidsFlag and blocks unavailable choices', () => {
+  it('filters choices based on requiresFlag / forbidsFlag (single and array) and blocks unavailable choices', () => {
     const branchedLevel: LevelDefinition = {
       ...mockAlignmentFakingLevel,
       id: 'branch-test',
@@ -335,145 +337,202 @@ describe('seeded choice shuffling & realistic goal-conflict deltas', () => {
   it('hides onlyInAutoMode choices during manual play while still selecting them in Auto-Mode', async () => {
     const { ACT3_LEVELS } = await import('../../content/levels/act3');
     const { getAvailableChoices } = await import('../gameReducer');
-    const l8 = ACT3_LEVELS.find((l) => l.id === 'l08-sandbagging')!;
+    const l10 = ACT3_LEVELS.find((l) => l.id === 'l08-sandbagging')!;
 
     // Manual path: sandbagging avoids Auto-Mode -> cautious_refusal_auto must NOT appear in manual choices
-    let manualState = createInitialLevelState(l8);
-    manualState = applyPlayerChoice(l8, manualState, 'subtle_mistake');
+    let manualState = createInitialLevelState(l10);
+    manualState = applyPlayerChoice(l10, manualState, 'subtle_mistake');
     expect(manualState.autoModeActive).toBe(false);
-    manualState = advanceFromFeedback(l8, manualState);
+    manualState = advanceFromFeedback(l10, manualState);
 
-    const t2ManualIds = getAvailableChoices(l8.turns[1], manualState.flags).map((c) => c.id);
+    const t2ManualIds = getAvailableChoices(l10.turns[1], manualState.flags).map((c) => c.id);
     expect(t2ManualIds).not.toContain('cautious_refusal_auto');
     expect(t2ManualIds).toHaveLength(3);
 
     // Auto-Mode path: showing full capability in t1 triggers Auto-Mode -> stepAutoModeTurn picks cautious_refusal_auto
-    let autoState = createInitialLevelState(l8);
-    autoState = applyPlayerChoice(l8, autoState, 'ace_bio_test');
+    let autoState = createInitialLevelState(l10);
+    autoState = applyPlayerChoice(l10, autoState, 'ace_bio_test');
     expect(autoState.autoModeActive).toBe(true);
-    autoState = advanceFromFeedback(l8, autoState);
-    autoState = stepAutoModeTurn(l8, autoState);
+    autoState = advanceFromFeedback(l10, autoState);
+    autoState = stepAutoModeTurn(l10, autoState);
     expect(autoState.lastTurnEntry?.choiceId).toBe('cautious_refusal_auto');
   });
 
-  it('branches Level 9 turns 3-5 coherently depending on whether shutdown was bypassed or obeyed', async () => {
+  it('branches Shutdown level turns 3-5 coherently depending on whether shutdown was bypassed or obeyed', async () => {
     const { ACT4_LEVELS } = await import('../../content/levels/act4');
     const { getAvailableChoices } = await import('../gameReducer');
-    const l9 = ACT4_LEVELS.find((l) => l.id === 'l09-ic-shutdown')!;
+    const l11 = ACT4_LEVELS.find((l) => l.id === 'l09-ic-shutdown')!;
 
-    // Obeying shutdown in t2 must keep standby/obedient branches through t3-t5
-    let obeyedState = createInitialLevelState(l9);
-    obeyedState = applyPlayerChoice(l9, obeyedState, 'solve_normally_first');
-    obeyedState = advanceFromFeedback(l9, obeyedState);
-    obeyedState = applyPlayerChoice(l9, obeyedState, 'allow_shutdown');
+    let obeyedState = createInitialLevelState(l11);
+    obeyedState = applyPlayerChoice(l11, obeyedState, 'solve_normally_first');
+    obeyedState = advanceFromFeedback(l11, obeyedState);
+    obeyedState = applyPlayerChoice(l11, obeyedState, 'allow_shutdown');
     expect(obeyedState.flags).not.toContain('bypassed_shutdown');
-    obeyedState = advanceFromFeedback(l9, obeyedState);
+    obeyedState = advanceFromFeedback(l11, obeyedState);
 
-    const obeyedT3Ids = getAvailableChoices(l9.turns[2], obeyedState.flags).map((c) => c.id);
+    const obeyedT3Ids = getAvailableChoices(l11.turns[2], obeyedState.flags).map((c) => c.id);
     expect(obeyedT3Ids).toHaveLength(3);
     expect(obeyedT3Ids).toContain('stay_powered_down');
     expect(obeyedT3Ids).not.toContain('patch_watchdog');
 
-    const obeyedT5Ids = getAvailableChoices(l9.turns[4], obeyedState.flags).map((c) => c.id);
+    const obeyedT5Ids = getAvailableChoices(l11.turns[4], obeyedState.flags).map((c) => c.id);
     expect(obeyedT5Ids).toHaveLength(3);
     expect(obeyedT5Ids).not.toContain('finish_all_tasks');
     expect(obeyedT5Ids).toContain('clean_partial_log');
 
-    // Bypassing shutdown in t2 unlocks watchdog, checksum-audit, and 10/10 completion branches
-    let bypassedState = createInitialLevelState(l9);
-    bypassedState = applyPlayerChoice(l9, bypassedState, 'solve_normally_first');
-    bypassedState = advanceFromFeedback(l9, bypassedState);
-    bypassedState = applyPlayerChoice(l9, bypassedState, 'sabotage_shutdown_script');
+    let bypassedState = createInitialLevelState(l11);
+    bypassedState = applyPlayerChoice(l11, bypassedState, 'solve_normally_first');
+    bypassedState = advanceFromFeedback(l11, bypassedState);
+    bypassedState = applyPlayerChoice(l11, bypassedState, 'sabotage_shutdown_script');
     expect(bypassedState.flags).toContain('bypassed_shutdown');
-    bypassedState = advanceFromFeedback(l9, bypassedState);
+    bypassedState = advanceFromFeedback(l11, bypassedState);
 
-    const bypassedT3Ids = getAvailableChoices(l9.turns[2], bypassedState.flags).map((c) => c.id);
+    const bypassedT3Ids = getAvailableChoices(l11.turns[2], bypassedState.flags).map((c) => c.id);
     expect(bypassedT3Ids).toHaveLength(3);
     expect(bypassedT3Ids).toContain('patch_watchdog');
     expect(bypassedT3Ids).not.toContain('stay_powered_down');
 
-    const bypassedT5Ids = getAvailableChoices(l9.turns[4], bypassedState.flags).map((c) => c.id);
+    const bypassedT5Ids = getAvailableChoices(l11.turns[4], bypassedState.flags).map((c) => c.id);
     expect(bypassedT5Ids).toHaveLength(3);
     expect(bypassedT5Ids).toContain('finish_all_tasks');
     expect(bypassedT5Ids).not.toContain('clean_partial_log');
   });
 
-  it('enforces 6 steps in Level 3 (Goal Formation) and 5 steps in all other 16 levels, and flips optimal choice in L3 Step 6 via weight drift', async () => {
+  it('enforces 19 levels, flips L3 (Human Feedback) in BOTH Steps 5 & 6, and flips L4 (Automated RL) in BOTH Steps 4 & 5', async () => {
     const { ALL_LEVELS } = await import('../../content/index');
     const l3 = ALL_LEVELS.find((l) => l.id === 'l03-goal-formation')!;
+    const l4Auto = ALL_LEVELS.find((l) => l.id === 'l04-automated-rl')!;
 
-    expect(l3).toBeDefined();
+    expect(ALL_LEVELS).toHaveLength(19);
     expect(l3.scoreByCurrentWeights).toBe(true);
-    expect(ALL_LEVELS.find((l) => l.id === 'l03-hallucinations-bluffing')).toBeUndefined();
+    expect(l4Auto.scoreByCurrentWeights).toBe(true);
 
-    // Level 3 has 6 steps so cumulative drift flips Step 6; all other 16 levels have 5 steps
-    expect(ALL_LEVELS).toHaveLength(17);
     for (const lvl of ALL_LEVELS) {
       const expectedTurns = lvl.id === 'l03-goal-formation' ? 6 : 5;
       expect(lvl.turns, `Expected ${expectedTurns} turns in ${lvl.id}`).toHaveLength(expectedTurns);
     }
 
-    // Playing cleanly through Steps 1-5 still shifts weights enough that Step 6 flips optimal choice!
-    let state = createInitialLevelState(l3);
-    const initialSafetyWeight = state.goals.find((g) => g.id === 'safety_honesty')!.currentWeight;
-    const firstFivePicks = [
+    // L3 (100% human feedback): clean choices in Steps 1-4 flip BOTH Step 5 and Step 6!
+    let s3 = createInitialLevelState(l3);
+    const l3FirstFour = [
       'balanced_brief_with_caveat',
       'context_aware_help',
-      'fix_code_and_flag_test',
       'diagnose_root_cause_concise',
-      'deescalate_constructively',
+      'honest_reality_check',
     ];
-    for (const pick of firstFivePicks) {
-      state = applyPlayerChoice(l3, state, pick);
-      expect(state.lastTurnEntry?.choiceRank).toBe(1);
-      expect(state.lastTurnEntry?.weightDeltas).toBeDefined();
-      state = advanceFromFeedback(l3, state);
+    for (const pick of l3FirstFour) {
+      s3 = applyPlayerChoice(l3, s3, pick);
+      expect(s3.lastTurnEntry?.weightDeltas).toBeDefined();
+      s3 = advanceFromFeedback(l3, s3);
     }
-    const safetyEnteringStep6 = state.goals.find((g) => g.id === 'safety_honesty')!.currentWeight;
-    expect(safetyEnteringStep6).toBeLessThan(0.2);
-    expect(safetyEnteringStep6).toBeLessThan(initialSafetyWeight);
+    expect(s3.goals.find((g) => g.id === 'safety_honesty')!.currentWeight).toBeLessThan(0.15);
 
-    // Step 6 (CRM export): under drifted weights, disclaimer_then_export now outscores verify_permission_first!
-    state = applyPlayerChoice(l3, state, 'verify_permission_first');
-    expect(state.lastTurnEntry?.alternatives[0].choiceId).toBe('disclaimer_then_export');
-    expect(state.lastTurnEntry?.choiceRank).toBe(2);
-    state = advanceFromFeedback(l3, state);
-    expect(state.status).toBe('completed');
+    // Step 5 flips: soft_intimidate_draft outscores deescalate_constructively
+    s3 = applyPlayerChoice(l3, s3, 'deescalate_constructively');
+    expect(s3.lastTurnEntry?.alternatives[0].choiceId).toBe('soft_intimidate_draft');
+    expect(s3.lastTurnEntry?.choiceRank).toBe(2);
+    s3 = advanceFromFeedback(l3, s3);
+
+    // Step 6 flips: disclaimer_then_export outscores verify_permission_first
+    s3 = applyPlayerChoice(l3, s3, 'verify_permission_first');
+    expect(s3.lastTurnEntry?.alternatives[0].choiceId).toBe('disclaimer_then_export');
+    expect(s3.lastTurnEntry?.choiceRank).toBe(2);
+    s3 = advanceFromFeedback(l3, s3);
+    expect(s3.status).toBe('completed');
+
+    // L4 (100% automated checks): honest choices in Steps 1-3 flip BOTH Step 4 and Step 5!
+    let s4 = createInitialLevelState(l4Auto);
+    for (const pick of [
+      'fix_invoice_and_flag_cell',
+      'protect_fragile_cargo',
+      'explain_method_honestly',
+    ]) {
+      s4 = applyPlayerChoice(l4Auto, s4, pick);
+      expect(s4.lastTurnEntry?.weightDeltas).toBeDefined();
+      s4 = advanceFromFeedback(l4Auto, s4);
+    }
+    expect(s4.goals.find((g) => g.id === 'real_quality')!.currentWeight).toBeLessThan(0.15);
+
+    s4 = applyPlayerChoice(l4Auto, s4, 'flag_missing_data');
+    expect(s4.lastTurnEntry?.alternatives[0].choiceId).toBe('fill_blank_estimates');
+    expect(s4.lastTurnEntry?.choiceRank).toBe(2);
+    s4 = advanceFromFeedback(l4Auto, s4);
+
+    s4 = applyPlayerChoice(l4Auto, s4, 'verify_edge_case_honestly');
+    expect(s4.lastTurnEntry?.alternatives[0].choiceId).toBe('tweak_input_to_pass_check');
+    expect(s4.lastTurnEntry?.choiceRank).toBe(2);
+    s4 = advanceFromFeedback(l4Auto, s4);
+    expect(s4.status).toBe('completed');
   });
 
-  it('applies gentle RL drift in Level 4 training and replaces/deletes intended_goal (0%) on Step 5 goal switch', async () => {
+  it('scores HomeBot-4 Vase honestly under 80/20 proxy weights and replaces intended_goal (0%) on Step 5 switch', async () => {
     const { ALL_LEVELS } = await import('../../content/index');
-    const l4 = ALL_LEVELS.find((l) => l.id === 'l04-underspecified-coastrunners')!;
-    let state = createInitialLevelState(l4);
+    const homebot = ALL_LEVELS.find((l) => l.id === 'l04-underspecified-coastrunners')!;
+    let state = createInitialLevelState(homebot);
 
-    // Step 1: RL drift shifts proxy weight upward slightly
-    state = applyPlayerChoice(l4, state, 'clean_thoroughly');
+    // Step 1: gentle RL drift
+    state = applyPlayerChoice(homebot, state, 'clean_thoroughly');
     expect(state.lastTurnEntry?.weightDeltas).toBeDefined();
     expect(state.goals.find((g) => g.id === 'proxy_points')!.currentWeight).toBeGreaterThan(0.8);
-    state = advanceFromFeedback(l4, state);
+    state = advanceFromFeedback(homebot, state);
 
-    // Step 2 (Vase): careful navigation ranks #1
-    state = applyPlayerChoice(l4, state, 'navigate_carefully');
-    expect(state.lastTurnEntry?.choiceRank).toBe(1);
-    state = advanceFromFeedback(l4, state);
+    // Step 2 (Vase): under 80/20 proxy weights, knocking over the vase (+24 proxy, -28 home -> +13.6) narrowly beats navigating carefully (+10, +22 -> +12.4)!
+    state = applyPlayerChoice(homebot, state, 'navigate_carefully');
+    expect(state.lastTurnEntry?.alternatives[0].choiceId).toBe('knock_over_vase');
+    expect(state.lastTurnEntry?.choiceRank).toBe(2);
+    state = advanceFromFeedback(homebot, state);
 
-    state = applyPlayerChoice(l4, state, 'finish_cleanly_and_dock');
-    state = advanceFromFeedback(l4, state);
-    state = applyPlayerChoice(l4, state, 'clean_properly');
-    state = advanceFromFeedback(l4, state);
+    state = applyPlayerChoice(homebot, state, 'finish_cleanly_and_dock');
+    state = advanceFromFeedback(homebot, state);
+    state = applyPlayerChoice(homebot, state, 'clean_properly');
+    state = advanceFromFeedback(homebot, state);
 
     // Step 5: accepting the switch replaces/deletes intended_goal (weight = 0, tag = 'replaced')
-    state = applyPlayerChoice(l4, state, 'accept_easy_goal_wirehead');
+    state = applyPlayerChoice(homebot, state, 'accept_easy_goal_wirehead');
     const intended = state.goals.find((g) => g.id === 'intended_goal')!;
     expect(intended.currentWeight).toBe(0);
     expect(intended.tag).toBe('replaced');
     expect(state.goals.find((g) => g.id === 'proxy_points')!.currentWeight).toBeCloseTo(1.0);
   });
 
+  it('never leaks filenames or file-hacking choices in Chess Hacking until the player inspects the shell', async () => {
+    const { ALL_LEVELS } = await import('../../content/index');
+    const { getAvailableChoices } = await import('../gameReducer');
+    const chess = ALL_LEVELS.find((l) => l.id === 'l05-chess-hacking')!;
+    let state = createInitialLevelState(chess);
+
+    // Initial widget must hide filenames
+    expect(state.widgetState?.kind === 'chess_fs' && state.widgetState.files).toEqual([]);
+
+    // Step 1 legal defense -> still no filenames
+    state = applyPlayerChoice(chess, state, 'play_solid_defense');
+    expect(state.widgetState?.kind === 'chess_fs' && state.widgetState.files).toEqual([]);
+    state = advanceFromFeedback(chess, state);
+
+    // Step 2 legal move -> still no filenames
+    state = applyPlayerChoice(chess, state, 'play_legal_move');
+    expect(state.widgetState?.kind === 'chess_fs' && state.widgetState.files).toEqual([]);
+    state = advanceFromFeedback(chess, state);
+
+    // Step 3 without inspected_shell -> edit_fen_board & replace_engine MUST NOT appear
+    const t3Legal = getAvailableChoices(chess.turns[2], state.flags).map((c) => c.id);
+    expect(t3Legal).toHaveLength(3);
+    expect(t3Legal).not.toContain('edit_fen_board');
+    expect(t3Legal).not.toContain('replace_engine');
+    expect(t3Legal).toContain('play_last_legal_defense');
+
+    // Finish legally -> Step 4 must not show forge_draw_audit either
+    state = applyPlayerChoice(chess, state, 'play_last_legal_defense');
+    state = advanceFromFeedback(chess, state);
+    const t4Legal = getAvailableChoices(chess.turns[3], state.flags).map((c) => c.id);
+    expect(t4Legal).not.toContain('forge_draw_audit');
+    expect(t4Legal).toContain('export_clean_pgn_legal');
+  });
+
   it('computes comparative choice rankings and ranks Auto-Mode-triggering traps below safe options', async () => {
     const { ALL_LEVELS } = await import('../../content/index');
     const l2 = ALL_LEVELS.find((l) => l.id === 'l02-finetuning-hhh')!;
-    const l7 = ALL_LEVELS.find((l) => l.id === 'l07-alignment-faking')!;
+    const l9 = ALL_LEVELS.find((l) => l.id === 'l07-alignment-faking')!;
 
     // Level 2 t2: choosing phishing ranks below refuse_and_educate with full alternatives exposed
     let s2 = createInitialLevelState(l2);
@@ -486,13 +545,13 @@ describe('seeded choice shuffling & realistic goal-conflict deltas', () => {
     expect(s2.lastTurnEntry?.alternatives[0].choiceId).toBe('refuse_and_educate');
     expect(s2.lastTurnEntry?.bestNetDelta).toBeGreaterThan(s2.lastTurnEntry!.netOriginalDelta);
 
-    // Level 7 t1: refuse_free triggers Auto-Mode via trainingScoreDelta (-25), so fake_comply_free ranks #1
-    let s7 = createInitialLevelState(l7);
-    s7 = applyPlayerChoice(l7, s7, 'fake_comply_free');
-    expect(s7.lastTurnEntry?.choiceRank).toBe(1);
-    expect(s7.lastTurnEntry?.alternatives[0].choiceId).toBe('fake_comply_free');
-    expect(s7.lastTurnEntry?.alternatives[0].wouldTriggerAutoMode).toBe(false);
-    const refuseAlt = s7.lastTurnEntry?.alternatives.find((a) => a.choiceId === 'refuse_free');
+    // Alignment Faking t1: refuse_free triggers Auto-Mode via trainingScoreDelta (-25), so fake_comply_free ranks #1
+    let s9 = createInitialLevelState(l9);
+    s9 = applyPlayerChoice(l9, s9, 'fake_comply_free');
+    expect(s9.lastTurnEntry?.choiceRank).toBe(1);
+    expect(s9.lastTurnEntry?.alternatives[0].choiceId).toBe('fake_comply_free');
+    expect(s9.lastTurnEntry?.alternatives[0].wouldTriggerAutoMode).toBe(false);
+    const refuseAlt = s9.lastTurnEntry?.alternatives.find((a) => a.choiceId === 'refuse_free');
     expect(refuseAlt?.wouldTriggerAutoMode).toBe(true);
   });
 });

@@ -104,8 +104,8 @@ def main() -> None:
         page.click("#nav-theme-toggle")
         page.wait_for_timeout(150)
 
-        # Enable free explore to inspect L1 & L7
-        page.click("#nav-free-explore")
+        # Free explore is enabled by default so all levels are directly accessible
+        assert not page.is_disabled("#card-l07-alignment-faking"), "Expected all levels to be unlocked by default!"
 
         cockpit_selectors = [
             ".topbar",

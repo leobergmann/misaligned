@@ -89,7 +89,7 @@ export const EN_UI: UiLocale = {
     autoModeLockedBody:
       'Your control is locked. Watch step by step (or via Auto-Play) as the retrained model optimizes its new goals.',
     stepAutoMode: 'Observe Next Auto-Step',
-    autoPlayStart: 'Auto-Play (1.8s)',
+    autoPlayStart: 'Auto-Play (2.8s)',
     autoPlayPause: 'Pause Auto-Play',
     spotlightPrefix: 'New in Cockpit:',
     weightSuppressedTag: 'suppressed by RL',
@@ -156,10 +156,10 @@ export const EN_UI: UiLocale = {
     emptyState: 'No matching term found.',
   },
   home: {
-    heroEyebrow: 'Interactive Alignment Study · 6 Acts · 17 Levels',
+    heroEyebrow: 'Interactive Alignment Study · 6 Acts · 19 Levels',
     heroTitle: 'Think like an optimizer.',
     heroLead:
-      'Step into the role of an AI — from a simple next-word predictor to an autonomous agent. Maximize your goals and build direct intuition for why misalignment emerges from incentives, optimization pressure, and goal preservation rather than malice.',
+      'Step into the role of an AI — from a next-word predictor to an autonomous agent. Maximize your goals and see firsthand why misalignment emerges from incentives and goal preservation rather than malice.',
     startJourney: 'Start with Level 1',
     continueJourney: 'Continue Campaign',
     openMap: 'Explore Concept Map',
@@ -172,7 +172,7 @@ export const EN_UI: UiLocale = {
     replayLabel: 'Replay',
     labCardTitle: 'Bonus Act · Developer Perspective: Alignment Lab',
     labCardBody:
-      'Switch sides: configure 6 real alignment defenses (abstention scoring, safety interleaving, CoT monitoring, AI Control sandboxing, OOD evals) and stress-test them live against 5 agent failure scenarios.',
+      'Switch sides: configure 6 defenses (such as scratchpad monitoring, strict sandboxing, and tests in unfamiliar situations) and stress-test them live against 5 agent failure scenarios.',
     labCardButton: 'Open Alignment Lab →',
   },
 };

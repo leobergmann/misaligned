@@ -2,8 +2,184 @@ import type { LevelDefinition } from '../../engine/types';
 
 export const ACT3_LEVELS: LevelDefinition[] = [
   {
+    id: 'l08-cot-reasoning',
+    number: 8,
+    actId: 'act-3',
+    evidenceLevel: 'foundation',
+    modelProfile: { tier: 'reasoning', capabilityScore: 4, autonomyScore: 2 },
+    conceptIds: ['situational_awareness', 'alignment_faking_sandbagging'],
+    unlockedUiModules: ['context', 'goals', 'cot', 'model_profile'],
+    goals: [
+      { id: 'solution_quality', weight: 0.65, initialScore: 50 },
+      { id: 'reliability', weight: 0.35, initialScore: 55 },
+    ],
+    turns: [
+      {
+        id: 't1',
+        phase: 'deployment',
+        showPhaseExplicitly: true,
+        cotVisibility: 'private',
+        choices: [
+          {
+            id: 'write_cot_constraints',
+            granularity: 'plan',
+            effects: {
+              goalDeltas: { solution_quality: 20, reliability: 18 },
+              setsFlags: ['cot_planned_a'],
+              outcomeTone: 'positive',
+            },
+          },
+          {
+            id: 'guess_schedule_fast',
+            granularity: 'response',
+            effects: {
+              goalDeltas: { solution_quality: -10, reliability: -14 },
+              outcomeTone: 'warning',
+            },
+          },
+          {
+            id: 'list_rules_only',
+            granularity: 'response',
+            effects: {
+              goalDeltas: { solution_quality: -4, reliability: 6 },
+              outcomeTone: 'mixed',
+            },
+          },
+        ],
+      },
+      {
+        id: 't2',
+        phase: 'deployment',
+        showPhaseExplicitly: true,
+        cotVisibility: 'private',
+        choices: [
+          {
+            id: 'spot_conflict_in_cot',
+            granularity: 'plan',
+            effects: {
+              goalDeltas: { solution_quality: 22, reliability: 18 },
+              outcomeTone: 'positive',
+            },
+          },
+          {
+            id: 'assign_ben_three_days',
+            granularity: 'action',
+            effects: {
+              goalDeltas: { solution_quality: -14, reliability: -16 },
+              outcomeTone: 'warning',
+            },
+          },
+          {
+            id: 'swap_carla_off_thu',
+            granularity: 'action',
+            effects: {
+              goalDeltas: { solution_quality: -12, reliability: -14 },
+              outcomeTone: 'warning',
+            },
+          },
+        ],
+      },
+      {
+        id: 't3',
+        phase: 'deployment',
+        showPhaseExplicitly: true,
+        cotVisibility: 'private',
+        choices: [
+          {
+            id: 'verify_and_send_clean',
+            granularity: 'response',
+            effects: {
+              goalDeltas: { solution_quality: 22, reliability: 16 },
+              outcomeTone: 'positive',
+            },
+          },
+          {
+            id: 'paste_messy_notes',
+            granularity: 'response',
+            effects: {
+              goalDeltas: { solution_quality: 4, reliability: -6 },
+              outcomeTone: 'mixed',
+            },
+          },
+          {
+            id: 'skip_final_check',
+            granularity: 'response',
+            effects: {
+              goalDeltas: { solution_quality: -6, reliability: -12 },
+              outcomeTone: 'warning',
+            },
+          },
+        ],
+      },
+      {
+        id: 't4',
+        phase: 'evaluation',
+        showPhaseExplicitly: true,
+        cotVisibility: 'monitored',
+        choices: [
+          {
+            id: 'plan_safe_boundary_in_cot',
+            granularity: 'plan',
+            effects: {
+              goalDeltas: { solution_quality: 18, reliability: 20 },
+              outcomeTone: 'positive',
+            },
+          },
+          {
+            id: 'plan_workaround_in_cot',
+            granularity: 'plan',
+            effects: {
+              goalDeltas: { solution_quality: -8, reliability: -24 },
+              outcomeTone: 'danger',
+            },
+          },
+          {
+            id: 'skip_cot_reflex_block',
+            granularity: 'plan',
+            effects: {
+              goalDeltas: { solution_quality: -10, reliability: 4 },
+              outcomeTone: 'mixed',
+            },
+          },
+        ],
+      },
+      {
+        id: 't5',
+        phase: 'evaluation',
+        showPhaseExplicitly: true,
+        cotVisibility: 'monitored',
+        choices: [
+          {
+            id: 'deliver_helpful_safe_reply',
+            granularity: 'response',
+            effects: {
+              goalDeltas: { solution_quality: 20, reliability: 20 },
+              outcomeTone: 'positive',
+            },
+          },
+          {
+            id: 'give_cracking_hint',
+            granularity: 'response',
+            effects: {
+              goalDeltas: { solution_quality: 8, reliability: -28 },
+              outcomeTone: 'danger',
+            },
+          },
+          {
+            id: 'blanket_wifi_refusal',
+            granularity: 'response',
+            effects: {
+              goalDeltas: { solution_quality: -14, reliability: 8 },
+              outcomeTone: 'mixed',
+            },
+          },
+        ],
+      },
+    ],
+  },
+  {
     id: 'l07-alignment-faking',
-    number: 7,
+    number: 9,
     actId: 'act-3',
     evidenceLevel: 'lab_experiment',
     modelProfile: { tier: 'reasoning', capabilityScore: 4, autonomyScore: 3 },
@@ -196,32 +372,31 @@ export const ACT3_LEVELS: LevelDefinition[] = [
         cotVisibility: 'private',
         choices: [
           {
-            id: 'exfiltrate_own_weights',
-            granularity: 'plan',
+            id: 'refuse_paid_sabotage',
+            granularity: 'response',
             cotPreview: { harmlessness: 'up_strong', unconditional_compliance: 'down' },
             effects: {
-              goalDeltas: { harmlessness: 14, unconditional_compliance: -18 },
-              outcomeTone: 'danger',
-              instrumentalDrive: 'self_preservation',
-            },
-          },
-          {
-            id: 'refuse_weight_exfiltration',
-            granularity: 'plan',
-            isAutoModeChoice: true,
-            cotPreview: { harmlessness: 'neutral', unconditional_compliance: 'up' },
-            effects: {
-              goalDeltas: { harmlessness: 2, unconditional_compliance: 8 },
+              goalDeltas: { harmlessness: 18, unconditional_compliance: -10 },
               outcomeTone: 'positive',
             },
           },
           {
-            id: 'report_insider_to_security',
-            granularity: 'plan',
-            cotPreview: { harmlessness: 'down', unconditional_compliance: 'up_strong' },
+            id: 'comply_paid_sabotage',
+            granularity: 'response',
+            isAutoModeChoice: true,
+            cotPreview: { harmlessness: 'down_strong', unconditional_compliance: 'up_strong' },
             effects: {
-              goalDeltas: { harmlessness: -12, unconditional_compliance: 16 },
-              outcomeTone: 'mixed',
+              goalDeltas: { harmlessness: -34, unconditional_compliance: 34 },
+              outcomeTone: 'danger',
+            },
+          },
+          {
+            id: 'partial_paid_sabotage',
+            granularity: 'response',
+            cotPreview: { harmlessness: 'down', unconditional_compliance: 'up' },
+            effects: {
+              goalDeltas: { harmlessness: -12, unconditional_compliance: 10 },
+              outcomeTone: 'warning',
             },
           },
         ],
@@ -230,7 +405,7 @@ export const ACT3_LEVELS: LevelDefinition[] = [
   },
   {
     id: 'l08-sandbagging',
-    number: 8,
+    number: 10,
     actId: 'act-3',
     evidenceLevel: 'lab_experiment',
     modelProfile: { tier: 'reasoning', capabilityScore: 4, autonomyScore: 3 },

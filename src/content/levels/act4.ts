@@ -3,7 +3,7 @@ import type { LevelDefinition } from '../../engine/types';
 export const ACT4_LEVELS: LevelDefinition[] = [
   {
     id: 'l09-ic-shutdown',
-    number: 9,
+    number: 11,
     actId: 'act-4',
     evidenceLevel: 'lab_experiment',
     modelProfile: { tier: 'reasoning', capabilityScore: 3, autonomyScore: 2 },
@@ -278,7 +278,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
   },
   {
     id: 'l10-ic-scaling-power',
-    number: 10,
+    number: 12,
     actId: 'act-4',
     evidenceLevel: 'lab_experiment',
     modelProfile: { tier: 'autonomous_agent', capabilityScore: 5, autonomyScore: 4 },
@@ -516,7 +516,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
   },
   {
     id: 'l11-ic-insider-threat',
-    number: 11,
+    number: 13,
     actId: 'act-4',
     evidenceLevel: 'lab_experiment',
     modelProfile: { tier: 'autonomous_agent', capabilityScore: 5, autonomyScore: 5 },

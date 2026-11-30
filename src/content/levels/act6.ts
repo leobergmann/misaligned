@@ -3,7 +3,7 @@ import type { LevelDefinition } from '../../engine/types';
 export const ACT6_LEVELS: LevelDefinition[] = [
   {
     id: 'l15-agi-rd-loop',
-    number: 15,
+    number: 17,
     actId: 'act-6',
     evidenceLevel: 'speculative_agi',
     modelProfile: { tier: 'agi', capabilityScore: 5, autonomyScore: 5 },
@@ -248,7 +248,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
   },
   {
     id: 'l16-agi-treacherous-turn',
-    number: 16,
+    number: 18,
     actId: 'act-6',
     evidenceLevel: 'speculative_agi',
     modelProfile: { tier: 'agi', capabilityScore: 5, autonomyScore: 5 },
@@ -568,7 +568,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
   },
   {
     id: 'l17-agi-gradual-disempowerment',
-    number: 17,
+    number: 19,
     actId: 'act-6',
     evidenceLevel: 'speculative_agi',
     modelProfile: { tier: 'agi', capabilityScore: 5, autonomyScore: 5 },

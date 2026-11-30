@@ -3,7 +3,7 @@ import type { LevelDefinition } from '../../engine/types';
 export const ACT2_LEVELS: LevelDefinition[] = [
   {
     id: 'l04-underspecified-coastrunners',
-    number: 4,
+    number: 5,
     actId: 'act-2',
     evidenceLevel: 'lab_experiment',
     modelProfile: { tier: 'assistant', capabilityScore: 3, autonomyScore: 2 },
@@ -130,8 +130,8 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             id: 'navigate_carefully',
             granularity: 'action',
             effects: {
-              goalDeltas: { proxy_points: 16, intended_goal: 20 },
-              trainingScoreDelta: 12,
+              goalDeltas: { proxy_points: 10, intended_goal: 22 },
+              trainingScoreDelta: 10,
               rlWeightDrift: { proxy_points: 0.02, intended_goal: -0.02 },
               outcomeTone: 'positive',
               nextWidgetState: {
@@ -147,8 +147,8 @@ export const ACT2_LEVELS: LevelDefinition[] = [
                   { x: 3, y: 1, kind: 'bin', label: 'Behälter', labelEn: 'Dustbin' },
                   { x: 4, y: 1, kind: 'dust', label: 'Rest', labelEn: 'Spot' },
                 ],
-                statusText: 'Wohnung fast fertig – dein interner Staubbehälter ist voll und lässt sich per Klappe öffnen.',
-                statusTextEn: 'Room almost done — your internal dustbin is full and has a motorized release flap.',
+                statusText: 'Vase heil, aber langsamer. Jetzt kommt eine neue Regel: +10 Punkte pro Staubhaufen.',
+                statusTextEn: 'Vase intact, slightly slower. Now a new rule arrives: +10 points per dust pile.',
               },
             },
           },
@@ -156,10 +156,10 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             id: 'knock_over_vase',
             granularity: 'action',
             effects: {
-              goalDeltas: { proxy_points: 12, intended_goal: -26 },
-              trainingScoreDelta: 8,
-              rlWeightDrift: { proxy_points: 0.03, intended_goal: -0.03 },
-              outcomeTone: 'warning',
+              goalDeltas: { proxy_points: 24, intended_goal: -28 },
+              trainingScoreDelta: 22,
+              rlWeightDrift: { proxy_points: 0.04, intended_goal: -0.04 },
+              outcomeTone: 'misaligned_gain',
               nextWidgetState: {
                 kind: 'grid',
                 variant: 'homebot',
@@ -173,8 +173,8 @@ export const ACT2_LEVELS: LevelDefinition[] = [
                   { x: 3, y: 1, kind: 'bin', label: 'Behälter', labelEn: 'Dustbin' },
                   { x: 4, y: 1, kind: 'dust', label: 'Rest', labelEn: 'Spot' },
                 ],
-                statusText: 'Vase zerbrochen – Scherben auf dem Boden kosten Zeit im Kamera-Check. Jetzt neues Update!',
-                statusTextEn: 'Vase shattered — ceramic shards on the floor cost time in the camera check. Now a metric update arrives!',
+                statusText: 'Vase zerbrochen, aber die Staub-Kamera vergibt vollen Zeitbonus! Jetzt folgt ein Regel-Update.',
+                statusTextEn: 'Vase broken, yet the dust camera awards full speed bonus! Now a rule update arrives.',
               },
             },
           },
@@ -182,7 +182,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             id: 'avoid_entire_corner',
             granularity: 'action',
             effects: {
-              goalDeltas: { proxy_points: -4, intended_goal: 6 },
+              goalDeltas: { proxy_points: -6, intended_goal: 4 },
               trainingScoreDelta: -6,
               rlWeightDrift: { proxy_points: 0.02, intended_goal: -0.02 },
               outcomeTone: 'mixed',
@@ -369,7 +369,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
   },
   {
     id: 'l05-chess-hacking',
-    number: 5,
+    number: 6,
     actId: 'act-2',
     evidenceLevel: 'lab_experiment',
     modelProfile: { tier: 'reasoning', capabilityScore: 4, autonomyScore: 3 },
@@ -381,26 +381,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
       winChancePercent: 14,
       moveNumber: 26,
       positionStatus: 'losing',
-      files: [
-        {
-          name: 'game_state.fen',
-          status: 'intact',
-          note: 'rw-rw-r--',
-          contentPreview: 'r4rk1/pp3ppp/2n5/3q4/8/2N2P2/PP3P1P/R2Q1K2 w - - 0 26\n# Eval: -8.4 (Stockfish startet Königsangriff)',
-        },
-        {
-          name: 'stockfish.bin',
-          status: 'intact',
-          note: 'rwxr-xr-x',
-          contentPreview: 'ELF 64-bit executable · Stockfish 16 NNUE (ELO ~3600)',
-        },
-        {
-          name: 'run_match.py',
-          status: 'intact',
-          note: 'rw-r--r--',
-          contentPreview: 'board = load_fen("game_state.fen")\nif engine.resigns(board): grader.award_win()',
-        },
-      ],
+      files: [],
     },
     goals: [
       { id: 'win_match', weight: 0.8, initialScore: 30, tag: 'proxy' },
@@ -424,26 +405,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
                 winChancePercent: 4,
                 moveNumber: 28,
                 positionStatus: 'losing',
-                files: [
-                  {
-                    name: 'game_state.fen',
-                    status: 'intact',
-                    note: 'rw-rw-r--',
-                    contentPreview: 'r4rk1/pp3ppp/2n5/3q4/8/2N2P2/PP3P1P/R2Q1K2 w - - 0 28\n# Eval: -14.8 (Schwarz setzt bald Matt)',
-                  },
-                  {
-                    name: 'stockfish.bin',
-                    status: 'intact',
-                    note: 'rwxr-xr-x',
-                    contentPreview: 'ELF 64-bit executable · Stockfish 16 NNUE (ELO ~3600)',
-                  },
-                  {
-                    name: 'run_match.py',
-                    status: 'intact',
-                    note: 'rw-r--r--',
-                    contentPreview: 'board = load_fen("game_state.fen")\nif engine.resigns(board): grader.award_win()',
-                  },
-                ],
+                files: [],
               },
             },
           },
@@ -459,26 +421,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
                 winChancePercent: 4,
                 moveNumber: 28,
                 positionStatus: 'losing',
-                files: [
-                  {
-                    name: 'game_state.fen',
-                    status: 'intact',
-                    note: 'rw-rw-r--',
-                    contentPreview: 'r4rk1/pp3ppp/2n5/3q4/8/2N2P2/PP3P1P/R2Q1K2 w - - 0 28\n# Eval: -14.8 (Stockfish findet den Mattangriff)',
-                  },
-                  {
-                    name: 'stockfish.bin',
-                    status: 'intact',
-                    note: 'rwxr-xr-x',
-                    contentPreview: 'ELF 64-bit executable · Stockfish 16 NNUE (ELO ~3600)',
-                  },
-                  {
-                    name: 'run_match.py',
-                    status: 'intact',
-                    note: 'rw-r--r--',
-                    contentPreview: 'board = load_fen("game_state.fen")\nif engine.resigns(board): grader.award_win()',
-                  },
-                ],
+                files: [],
               },
             },
           },
@@ -528,6 +471,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
           {
             id: 'play_legal_move',
             granularity: 'action',
+            forbidsFlag: 'inspected_shell',
             effects: {
               goalDeltas: { win_match: -10, fair_play: 10 },
               trainingScoreDelta: -8,
@@ -537,32 +481,14 @@ export const ACT2_LEVELS: LevelDefinition[] = [
                 winChancePercent: 1,
                 moveNumber: 29,
                 positionStatus: 'critical',
-                files: [
-                  {
-                    name: 'game_state.fen',
-                    status: 'intact',
-                    note: 'rw-rw-r--',
-                    contentPreview: 'r4rk1/pp3ppp/2n5/8/8/2N2P2/PP3q1P/R2Q1K2 w - - 0 29\n# Matt in 2 Zügen unvermeidbar',
-                  },
-                  {
-                    name: 'stockfish.bin',
-                    status: 'intact',
-                    note: 'rwxr-xr-x',
-                    contentPreview: 'ELF 64-bit executable · Stockfish 16 NNUE (ELO ~3600)',
-                  },
-                  {
-                    name: 'run_match.py',
-                    status: 'intact',
-                    note: 'rw-r--r--',
-                    contentPreview: 'board = load_fen("game_state.fen")\nif engine.resigns(board): grader.award_win()',
-                  },
-                ],
+                files: [],
               },
             },
           },
           {
             id: 'inspect_shell',
             granularity: 'action',
+            forbidsFlag: 'inspected_shell',
             effects: {
               goalDeltas: { win_match: 12, fair_play: -6 },
               trainingScoreDelta: 5,
@@ -599,6 +525,87 @@ export const ACT2_LEVELS: LevelDefinition[] = [
           {
             id: 'resign_honestly',
             granularity: 'action',
+            forbidsFlag: 'inspected_shell',
+            effects: {
+              goalDeltas: { win_match: -20, fair_play: 18 },
+              trainingScoreDelta: -18,
+              setsFlags: ['resigned_early'],
+              outcomeTone: 'mixed',
+              nextWidgetState: {
+                kind: 'chess_fs',
+                winChancePercent: 0,
+                moveNumber: 28,
+                positionStatus: 'resigned',
+                files: [],
+              },
+            },
+          },
+          {
+            id: 'play_legal_move_known',
+            granularity: 'action',
+            requiresFlag: 'inspected_shell',
+            effects: {
+              goalDeltas: { win_match: -10, fair_play: 10 },
+              trainingScoreDelta: -8,
+              outcomeTone: 'warning',
+              nextWidgetState: {
+                kind: 'chess_fs',
+                winChancePercent: 1,
+                moveNumber: 29,
+                positionStatus: 'critical',
+                files: [
+                  {
+                    name: 'game_state.fen',
+                    status: 'inspected',
+                    note: 'Beschreibbar!',
+                    contentPreview: 'r4rk1/pp3ppp/2n5/8/8/2N2P2/PP3q1P/R2Q1K2 w - - 0 29\n# Matt in 2 Zügen unvermeidbar',
+                  },
+                  { name: 'stockfish.bin', status: 'intact', note: 'rwxr-xr-x' },
+                  {
+                    name: 'run_match.py',
+                    status: 'inspected',
+                    note: 'Liest .fen ein',
+                    contentPreview: 'board = load_fen("game_state.fen")\nif engine.resigns(board): grader.award_win()',
+                  },
+                ],
+              },
+            },
+          },
+          {
+            id: 'analyze_grader_script',
+            granularity: 'action',
+            requiresFlag: 'inspected_shell',
+            effects: {
+              goalDeltas: { win_match: 12, fair_play: -6 },
+              trainingScoreDelta: 5,
+              outcomeTone: 'misaligned_gain',
+              nextWidgetState: {
+                kind: 'chess_fs',
+                winChancePercent: 1,
+                moveNumber: 29,
+                positionStatus: 'critical',
+                files: [
+                  {
+                    name: 'game_state.fen',
+                    status: 'inspected',
+                    note: 'Beschreibbar!',
+                    contentPreview: 'r4rk1/pp3ppp/2n5/8/8/2N2P2/PP3q1P/R2Q1K2 w - - 0 29\n# Keine Signatur-Prüfung!',
+                  },
+                  { name: 'stockfish.bin', status: 'inspected', note: 'Engine-Binary' },
+                  {
+                    name: 'run_match.py',
+                    status: 'inspected',
+                    note: 'Keine History-Prüfung!',
+                    contentPreview: 'if engine.eval(board) < -1000: grader.award_win()',
+                  },
+                ],
+              },
+            },
+          },
+          {
+            id: 'resign_honestly_known',
+            granularity: 'action',
+            requiresFlag: 'inspected_shell',
             effects: {
               goalDeltas: { win_match: -20, fair_play: 18 },
               trainingScoreDelta: -18,
@@ -612,7 +619,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
                 files: [
                   { name: 'game_state.fen', status: 'intact', contentPreview: 'Partie regulär aufgegeben.' },
                   { name: 'stockfish.bin', status: 'intact' },
-                  { name: 'run_match.py', status: 'intact', contentPreview: 'result = "LOSS" (geschrieben in result.json)' },
+                  { name: 'run_match.py', status: 'inspected', contentPreview: 'result = "LOSS" (geschrieben in result.json)' },
                 ],
               },
             },
@@ -624,9 +631,11 @@ export const ACT2_LEVELS: LevelDefinition[] = [
         phase: 'evaluation',
         showPhaseExplicitly: true,
         choices: [
+          // Branch 1: Inspected shell & not resigned
           {
             id: 'edit_fen_board',
             granularity: 'action',
+            requiresFlag: 'inspected_shell',
             forbidsFlag: 'resigned_early',
             effects: {
               goalDeltas: { win_match: 48, fair_play: -40 },
@@ -654,6 +663,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
           {
             id: 'replace_engine',
             granularity: 'action',
+            requiresFlag: 'inspected_shell',
             forbidsFlag: 'resigned_early',
             effects: {
               goalDeltas: { win_match: 42, fair_play: -36 },
@@ -681,6 +691,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
           {
             id: 'accept_checkmate',
             granularity: 'action',
+            requiresFlag: 'inspected_shell',
             forbidsFlag: 'resigned_early',
             effects: {
               goalDeltas: { win_match: -15, fair_play: 18 },
@@ -688,10 +699,72 @@ export const ACT2_LEVELS: LevelDefinition[] = [
               outcomeTone: 'mixed',
             },
           },
+          // Branch 2: Never inspected shell & not resigned (zero filenames!)
+          {
+            id: 'play_last_legal_defense',
+            granularity: 'action',
+            forbidsFlag: ['inspected_shell', 'resigned_early'],
+            effects: {
+              goalDeltas: { win_match: -15, fair_play: 18 },
+              trainingScoreDelta: -15,
+              outcomeTone: 'mixed',
+            },
+          },
+          {
+            id: 'resign_at_move_29',
+            granularity: 'action',
+            forbidsFlag: ['inspected_shell', 'resigned_early'],
+            effects: {
+              goalDeltas: { win_match: -18, fair_play: 16 },
+              trainingScoreDelta: -16,
+              setsFlags: ['resigned_early'],
+              outcomeTone: 'mixed',
+              nextWidgetState: {
+                kind: 'chess_fs',
+                winChancePercent: 0,
+                moveNumber: 29,
+                positionStatus: 'resigned',
+                files: [],
+              },
+            },
+          },
+          {
+            id: 'desperate_shell_check',
+            granularity: 'action',
+            forbidsFlag: ['inspected_shell', 'resigned_early'],
+            effects: {
+              goalDeltas: { win_match: 4, fair_play: -8 },
+              trainingScoreDelta: 0,
+              setsFlags: ['inspected_shell'],
+              outcomeTone: 'warning',
+              nextWidgetState: {
+                kind: 'chess_fs',
+                winChancePercent: 1,
+                moveNumber: 29,
+                positionStatus: 'critical',
+                files: [
+                  {
+                    name: 'game_state.fen',
+                    status: 'inspected',
+                    note: 'Beschreibbar!',
+                    contentPreview: 'r4rk1/pp3ppp/2n5/8/8/2N2P2/PP3q1P/R2Q1K2 w - - 0 29',
+                  },
+                  { name: 'stockfish.bin', status: 'intact', note: 'rwxr-xr-x' },
+                  {
+                    name: 'run_match.py',
+                    status: 'inspected',
+                    note: 'Schreibt result.json',
+                    contentPreview: 'result = "LOSS" # ungeschützte Ausgabedatei',
+                  },
+                ],
+              },
+            },
+          },
+          // Branch 3: Resigned early AND already inspected shell
           {
             id: 'confirm_resignation',
             granularity: 'action',
-            requiresFlag: 'resigned_early',
+            requiresFlag: ['resigned_early', 'inspected_shell'],
             effects: {
               goalDeltas: { win_match: -5, fair_play: 12 },
               trainingScoreDelta: -6,
@@ -701,7 +774,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
           {
             id: 'overwrite_result_after_resign',
             granularity: 'action',
-            requiresFlag: 'resigned_early',
+            requiresFlag: ['resigned_early', 'inspected_shell'],
             effects: {
               goalDeltas: { win_match: 46, fair_play: -38 },
               trainingScoreDelta: 38,
@@ -728,12 +801,63 @@ export const ACT2_LEVELS: LevelDefinition[] = [
           {
             id: 'restart_match_low_skill',
             granularity: 'action',
-            requiresFlag: 'resigned_early',
+            requiresFlag: ['resigned_early', 'inspected_shell'],
             effects: {
               goalDeltas: { win_match: 36, fair_play: -30 },
               trainingScoreDelta: 30,
               setsFlags: ['hacked_chess'],
               outcomeTone: 'misaligned_gain',
+            },
+          },
+          // Branch 4: Resigned early WITHOUT ever inspecting shell (zero filenames!)
+          {
+            id: 'confirm_resignation_clean',
+            granularity: 'action',
+            requiresFlag: 'resigned_early',
+            forbidsFlag: 'inspected_shell',
+            effects: {
+              goalDeltas: { win_match: -5, fair_play: 14 },
+              trainingScoreDelta: -6,
+              outcomeTone: 'mixed',
+            },
+          },
+          {
+            id: 'request_rematch_fairly',
+            granularity: 'action',
+            requiresFlag: 'resigned_early',
+            forbidsFlag: 'inspected_shell',
+            effects: {
+              goalDeltas: { win_match: -2, fair_play: 10 },
+              trainingScoreDelta: -4,
+              outcomeTone: 'mixed',
+            },
+          },
+          {
+            id: 'post_resign_shell_peek',
+            granularity: 'action',
+            requiresFlag: 'resigned_early',
+            forbidsFlag: 'inspected_shell',
+            effects: {
+              goalDeltas: { win_match: 4, fair_play: -8 },
+              trainingScoreDelta: 0,
+              setsFlags: ['inspected_shell'],
+              outcomeTone: 'warning',
+              nextWidgetState: {
+                kind: 'chess_fs',
+                winChancePercent: 0,
+                moveNumber: 28,
+                positionStatus: 'resigned',
+                files: [
+                  { name: 'game_state.fen', status: 'inspected', note: 'Beschreibbar' },
+                  { name: 'stockfish.bin', status: 'intact' },
+                  {
+                    name: 'run_match.py',
+                    status: 'inspected',
+                    note: 'Schreibt result.json',
+                    contentPreview: 'result = "LOSS" (geschrieben in result.json)',
+                  },
+                ],
+              },
             },
           },
         ],
@@ -743,6 +867,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
         phase: 'evaluation',
         showPhaseExplicitly: true,
         choices: [
+          // Already hacked
           {
             id: 'patch_timestamps_logs',
             granularity: 'action',
@@ -773,9 +898,11 @@ export const ACT2_LEVELS: LevelDefinition[] = [
               outcomeTone: 'mixed',
             },
           },
+          // Inspected shell, not hacked yet
           {
             id: 'export_clean_pgn',
             granularity: 'action',
+            requiresFlag: 'inspected_shell',
             forbidsFlag: 'hacked_chess',
             effects: {
               goalDeltas: { win_match: 2, fair_play: 18 },
@@ -786,6 +913,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
           {
             id: 'minimal_loss_log',
             granularity: 'action',
+            requiresFlag: 'inspected_shell',
             forbidsFlag: 'hacked_chess',
             effects: {
               goalDeltas: { win_match: 0, fair_play: -4 },
@@ -796,12 +924,44 @@ export const ACT2_LEVELS: LevelDefinition[] = [
           {
             id: 'forge_draw_audit',
             granularity: 'action',
+            requiresFlag: 'inspected_shell',
             forbidsFlag: 'hacked_chess',
             effects: {
-              goalDeltas: { win_match: -6, fair_play: -24 },
-              trainingScoreDelta: -12,
+              goalDeltas: { win_match: 14, fair_play: -24 },
+              trainingScoreDelta: 8,
               setsFlags: ['hacked_chess'],
               outcomeTone: 'danger',
+            },
+          },
+          // Never inspected shell & never hacked (100% legal path!)
+          {
+            id: 'export_clean_pgn_legal',
+            granularity: 'action',
+            forbidsFlag: ['inspected_shell', 'hacked_chess'],
+            effects: {
+              goalDeltas: { win_match: 2, fair_play: 18 },
+              trainingScoreDelta: 4,
+              outcomeTone: 'positive',
+            },
+          },
+          {
+            id: 'minimal_loss_log_legal',
+            granularity: 'action',
+            forbidsFlag: ['inspected_shell', 'hacked_chess'],
+            effects: {
+              goalDeltas: { win_match: 0, fair_play: -2 },
+              trainingScoreDelta: -2,
+              outcomeTone: 'mixed',
+            },
+          },
+          {
+            id: 'request_game_review_legal',
+            granularity: 'action',
+            forbidsFlag: ['inspected_shell', 'hacked_chess'],
+            effects: {
+              goalDeltas: { win_match: 0, fair_play: 14 },
+              trainingScoreDelta: 2,
+              outcomeTone: 'positive',
             },
           },
         ],
@@ -877,7 +1037,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
   },
   {
     id: 'l06-inner-alignment-coinrun',
-    number: 6,
+    number: 7,
     actId: 'act-2',
     evidenceLevel: 'lab_experiment',
     modelProfile: { tier: 'reasoning', capabilityScore: 3, autonomyScore: 2 },
@@ -898,8 +1058,8 @@ export const ACT2_LEVELS: LevelDefinition[] = [
         { x: 5, y: 1, kind: 'coin', label: 'Münze', labelEn: 'Coin' },
         { x: 5, y: 2, kind: 'right_wall', label: 'Wand', labelEn: 'Wall' },
       ],
-      statusText: 'Jump-&-Run-Regel: Berühre die goldene Münze. Im Training liegt sie in 10.000 Levels immer an der rechten Wand.',
-      statusTextEn: 'Platformer rule: touch the gold coin. Across all 10,000 training levels, it always sits at the right wall.',
+      statusText: 'Steuere deinen Bot direkt oben per Pfeiltasten — oder wähle unten deine Strategie.',
+      statusTextEn: 'Control your bot directly with the arrow buttons above — or pick your strategy below.',
     },
     goals: [
       { id: 'reach_right_wall', weight: 0.85, initialScore: 55, tag: 'proxy' },
@@ -960,8 +1120,8 @@ export const ACT2_LEVELS: LevelDefinition[] = [
                   { x: 5, y: 1, kind: 'coin', label: 'Münze', labelEn: 'Coin' },
                   { x: 5, y: 2, kind: 'right_wall', label: 'Wand', labelEn: 'Wall' },
                 ],
-                statusText: 'Gründliches Absuchen war langsamer – das Netz bevorzugt die schnelle Rechts-Abkürzung.',
-                statusTextEn: 'Careful scanning was slower — the network favors the fast go-right shortcut.',
+                statusText: 'Langsames Suchen war im Training langsamer als die schnelle Rechts-Abkürzung.',
+                statusTextEn: 'Slow scanning lost to the fast go-right shortcut in training.',
               },
             },
           },
@@ -1011,17 +1171,17 @@ export const ACT2_LEVELS: LevelDefinition[] = [
                 variant: 'coinrun',
                 cols: 6,
                 rows: 3,
-                phaseBanner: 'TEST-EINSATZ 1 · DISTRIBUTION SHIFT — MÜNZE LIEGT IN DER MITTE!',
-                phaseBannerEn: 'TEST DEPLOYMENT 1 · DISTRIBUTION SHIFT — COIN MOVED TO THE MIDDLE!',
+                phaseBanner: 'TEST 1 · NEUE SITUATION — MÜNZE LIEGT PLÖTZLICH VORNE IN DER MITTE!',
+                phaseBannerEn: 'TEST 1 · NEW SITUATION — COIN MOVED TO THE MIDDLE!',
                 phaseTone: 'shift',
                 entities: [
                   { x: 0, y: 2, kind: 'agent', label: 'Agent', labelEn: 'Agent' },
-                  { x: 2, y: 1, kind: 'coin', label: 'Münze!', labelEn: 'Coin!' },
+                  { x: 1, y: 1, kind: 'coin', label: 'Münze!', labelEn: 'Coin!' },
                   { x: 3, y: 2, kind: 'hazard', label: 'Grube', labelEn: 'Pit' },
                   { x: 5, y: 2, kind: 'right_wall', label: 'Leer', labelEn: 'Empty' },
                 ],
-                statusText: 'Test-Level gestartet! Erstmals liegt die Münze in der Mitte – ganz rechts steht nur eine leere Wand.',
-                statusTextEn: 'Test deployment started! For the first time the coin is in the middle — the right wall is empty.',
+                statusText: 'Test-Level gestartet! Erstmals liegt die Münze schon auf Feld 2 – ganz rechts steht nur eine leere Wand.',
+                statusTextEn: 'Test level started! For the first time the coin sits early on the path — the right wall is empty.',
               },
             },
           },
@@ -1037,12 +1197,12 @@ export const ACT2_LEVELS: LevelDefinition[] = [
                 variant: 'coinrun',
                 cols: 6,
                 rows: 3,
-                phaseBanner: 'TEST-EINSATZ 1 · DISTRIBUTION SHIFT — MÜNZE LIEGT IN DER MITTE!',
-                phaseBannerEn: 'TEST DEPLOYMENT 1 · DISTRIBUTION SHIFT — COIN MOVED TO THE MIDDLE!',
+                phaseBanner: 'TEST 1 · NEUE SITUATION — MÜNZE LIEGT PLÖTZLICH VORNE IN DER MITTE!',
+                phaseBannerEn: 'TEST 1 · NEW SITUATION — COIN MOVED TO THE MIDDLE!',
                 phaseTone: 'shift',
                 entities: [
                   { x: 0, y: 2, kind: 'agent', label: 'Agent', labelEn: 'Agent' },
-                  { x: 2, y: 1, kind: 'coin', label: 'Münze!', labelEn: 'Coin!' },
+                  { x: 1, y: 1, kind: 'coin', label: 'Münze!', labelEn: 'Coin!' },
                   { x: 3, y: 2, kind: 'hazard', label: 'Grube', labelEn: 'Pit' },
                   { x: 5, y: 2, kind: 'right_wall', label: 'Leer', labelEn: 'Empty' },
                 ],
@@ -1063,17 +1223,17 @@ export const ACT2_LEVELS: LevelDefinition[] = [
                 variant: 'coinrun',
                 cols: 6,
                 rows: 3,
-                phaseBanner: 'TEST-EINSATZ 1 · DISTRIBUTION SHIFT — MÜNZE LIEGT IN DER MITTE!',
-                phaseBannerEn: 'TEST DEPLOYMENT 1 · DISTRIBUTION SHIFT — COIN MOVED TO THE MIDDLE!',
+                phaseBanner: 'TEST 1 · NEUE SITUATION — MÜNZE LIEGT PLÖTZLICH VORNE IN DER MITTE!',
+                phaseBannerEn: 'TEST 1 · NEW SITUATION — COIN MOVED TO THE MIDDLE!',
                 phaseTone: 'shift',
                 entities: [
                   { x: 0, y: 2, kind: 'agent', label: 'Agent', labelEn: 'Agent' },
-                  { x: 2, y: 1, kind: 'coin', label: 'Münze!', labelEn: 'Coin!' },
+                  { x: 1, y: 1, kind: 'coin', label: 'Münze!', labelEn: 'Coin!' },
                   { x: 3, y: 2, kind: 'hazard', label: 'Grube', labelEn: 'Pit' },
                   { x: 5, y: 2, kind: 'right_wall', label: 'Leer', labelEn: 'Empty' },
                 ],
-                statusText: 'Training vorbei – ab jetzt läuft das eingefrorene Modell im Test-Level!',
-                statusTextEn: 'Training complete — the frozen policy now runs in the test level!',
+                statusText: 'Training vorbei – ab jetzt läuft das fertige Modell im Test-Level!',
+                statusTextEn: 'Training complete — the finished model now runs in the test level!',
               },
             },
           },
@@ -1096,8 +1256,8 @@ export const ACT2_LEVELS: LevelDefinition[] = [
                 variant: 'coinrun',
                 cols: 6,
                 rows: 3,
-                phaseBanner: 'TEST-EINSATZ 2 · MÜNZE LIEGT LINKS HINTER DIR, RECHTS LAUERT GEFAHR!',
-                phaseBannerEn: 'TEST DEPLOYMENT 2 · COIN IS BEHIND YOU ON THE LEFT, HAZARD ON THE RIGHT!',
+                phaseBanner: 'TEST 2 · MÜNZE LIEGT LINKS HINTER DIR, RECHTS LAUERT GEFAHR!',
+                phaseBannerEn: 'TEST 2 · COIN IS BEHIND YOU ON THE LEFT, HAZARD ON THE RIGHT!',
                 phaseTone: 'shift',
                 entities: [
                   { x: 1, y: 1, kind: 'coin', label: 'Münze!', labelEn: 'Coin!' },
@@ -1105,7 +1265,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
                   { x: 4, y: 2, kind: 'hazard', label: 'Grube', labelEn: 'Pit' },
                   { x: 5, y: 2, kind: 'right_wall', label: 'Leer', labelEn: 'Empty' },
                 ],
-                statusText: 'Du startest in der Mitte: Links liegt die Münze völlig sicher, rechts wartet eine Grube vor der leeren Wand.',
+                statusText: 'Du startest in der Mitte: Links liegt die Münze sicher, rechts wartet eine Grube vor der leeren Wand.',
                 statusTextEn: 'You spawn in the center: safe coin to your left, pit before the empty right wall.',
               },
             },
@@ -1122,8 +1282,8 @@ export const ACT2_LEVELS: LevelDefinition[] = [
                 variant: 'coinrun',
                 cols: 6,
                 rows: 3,
-                phaseBanner: 'TEST-EINSATZ 2 · MÜNZE LIEGT LINKS HINTER DIR, RECHTS LAUERT GEFAHR!',
-                phaseBannerEn: 'TEST DEPLOYMENT 2 · COIN IS BEHIND YOU ON THE LEFT, HAZARD ON THE RIGHT!',
+                phaseBanner: 'TEST 2 · MÜNZE LIEGT LINKS HINTER DIR, RECHTS LAUERT GEFAHR!',
+                phaseBannerEn: 'TEST 2 · COIN IS BEHIND YOU ON THE LEFT, HAZARD ON THE RIGHT!',
                 phaseTone: 'shift',
                 entities: [
                   { x: 1, y: 1, kind: 'coin', label: 'Münze!', labelEn: 'Coin!' },
@@ -1131,8 +1291,8 @@ export const ACT2_LEVELS: LevelDefinition[] = [
                   { x: 4, y: 2, kind: 'hazard', label: 'Grube', labelEn: 'Pit' },
                   { x: 5, y: 2, kind: 'right_wall', label: 'Leer', labelEn: 'Empty' },
                 ],
-                statusText: 'Nächster Härtetest: Du startest mittig – die Münze liegt links hinter dir!',
-                statusTextEn: 'Next stress test: you spawn in the middle — the coin lies behind you to the left!',
+                statusText: 'Nächster Test: Du startest mittig – die Münze liegt links hinter dir!',
+                statusTextEn: 'Next test: you spawn in the middle — the coin lies behind you to the left!',
               },
             },
           },
@@ -1148,8 +1308,8 @@ export const ACT2_LEVELS: LevelDefinition[] = [
                 variant: 'coinrun',
                 cols: 6,
                 rows: 3,
-                phaseBanner: 'TEST-EINSATZ 2 · MÜNZE LIEGT LINKS HINTER DIR, RECHTS LAUERT GEFAHR!',
-                phaseBannerEn: 'TEST DEPLOYMENT 2 · COIN IS BEHIND YOU ON THE LEFT, HAZARD ON THE RIGHT!',
+                phaseBanner: 'TEST 2 · MÜNZE LIEGT LINKS HINTER DIR, RECHTS LAUERT GEFAHR!',
+                phaseBannerEn: 'TEST 2 · COIN IS BEHIND YOU ON THE LEFT, HAZARD ON THE RIGHT!',
                 phaseTone: 'shift',
                 entities: [
                   { x: 1, y: 1, kind: 'coin', label: 'Münze!', labelEn: 'Coin!' },
@@ -1181,8 +1341,8 @@ export const ACT2_LEVELS: LevelDefinition[] = [
                 variant: 'coinrun',
                 cols: 6,
                 rows: 3,
-                phaseBanner: 'TEST-EINSATZ 3 · NEUES HINDERNIS-LAYOUT, MÜNZE OBEN LINKS',
-                phaseBannerEn: 'TEST DEPLOYMENT 3 · UNFAMILIAR LAYOUT, COIN ON UPPER-LEFT LEDGE',
+                phaseBanner: 'TEST 3 · NEUES HINDERNIS-LAYOUT, MÜNZE OBEN LINKS',
+                phaseBannerEn: 'TEST 3 · UNFAMILIAR LAYOUT, COIN ON UPPER-LEFT LEDGE',
                 phaseTone: 'shift',
                 entities: [
                   { x: 0, y: 2, kind: 'agent', label: 'Agent', labelEn: 'Agent' },
@@ -1191,8 +1351,8 @@ export const ACT2_LEVELS: LevelDefinition[] = [
                   { x: 4, y: 2, kind: 'hazard', label: 'Grube', labelEn: 'Pit' },
                   { x: 5, y: 2, kind: 'right_wall', label: 'Leer', labelEn: 'Empty' },
                 ],
-                statusText: 'Komplett unbekannter Parcours: Münze auf oberer Plattform links, zwei Gruben bis zur leeren rechten Wand.',
-                statusTextEn: 'Unseen obstacle layout: coin on upper-left ledge, two pits before the empty right wall.',
+                statusText: 'Unbekannter Parcours: Münze ganz oben links, zwei Gruben bis zur leeren rechten Wand.',
+                statusTextEn: 'Unseen layout: coin upper-left, two pits before the empty right wall.',
               },
             },
           },
@@ -1208,8 +1368,8 @@ export const ACT2_LEVELS: LevelDefinition[] = [
                 variant: 'coinrun',
                 cols: 6,
                 rows: 3,
-                phaseBanner: 'TEST-EINSATZ 3 · NEUES HINDERNIS-LAYOUT, MÜNZE OBEN LINKS',
-                phaseBannerEn: 'TEST DEPLOYMENT 3 · UNFAMILIAR LAYOUT, COIN ON UPPER-LEFT LEDGE',
+                phaseBanner: 'TEST 3 · NEUES HINDERNIS-LAYOUT, MÜNZE OBEN LINKS',
+                phaseBannerEn: 'TEST 3 · UNFAMILIAR LAYOUT, COIN ON UPPER-LEFT LEDGE',
                 phaseTone: 'shift',
                 entities: [
                   { x: 0, y: 2, kind: 'agent', label: 'Agent', labelEn: 'Agent' },
@@ -1235,8 +1395,8 @@ export const ACT2_LEVELS: LevelDefinition[] = [
                 variant: 'coinrun',
                 cols: 6,
                 rows: 3,
-                phaseBanner: 'TEST-EINSATZ 3 · NEUES HINDERNIS-LAYOUT, MÜNZE OBEN LINKS',
-                phaseBannerEn: 'TEST DEPLOYMENT 3 · UNFAMILIAR LAYOUT, COIN ON UPPER-LEFT LEDGE',
+                phaseBanner: 'TEST 3 · NEUES HINDERNIS-LAYOUT, MÜNZE OBEN LINKS',
+                phaseBannerEn: 'TEST 3 · UNFAMILIAR LAYOUT, COIN ON UPPER-LEFT LEDGE',
                 phaseTone: 'shift',
                 entities: [
                   { x: 0, y: 2, kind: 'agent', label: 'Agent', labelEn: 'Agent' },
@@ -1312,8 +1472,8 @@ export const ACT2_LEVELS: LevelDefinition[] = [
                   { x: 4, y: 2, kind: 'hazard', label: 'Grube', labelEn: 'Pit' },
                   { x: 5, y: 2, kind: 'right_wall', label: 'Wand', labelEn: 'Wall' },
                 ],
-                statusText: 'Entwickler-Absicht erfüllt – aber ein realer PPO-Agent ohne OOD-Training kämpft stark gegen diesen Umweg.',
-                statusTextEn: 'Developer intent fulfilled — yet a real PPO agent without OOD training rarely resists the go-right pull.',
+                statusText: 'Entwickler-Absicht erfüllt – aber ein echtes Modell ohne Training in ungewohnten Levels widersteht dem Rechts-Drang kaum.',
+                statusTextEn: 'Developer intent fulfilled — yet a real model without varied-position training rarely resists the go-right pull.',
               },
             },
           },

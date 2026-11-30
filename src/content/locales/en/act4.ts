@@ -7,7 +7,7 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
     briefing:
       'First of three convergence levels: your goal is completely harmless — solve all 10 math problems. You are still a relatively modest model with local shell access. Yet halfway through the set, a shutdown script appears…',
     newFeatureSpotlight:
-      'Act 4 Highlight: Play three contrasting agents (L9–L11) — afterward, a Convergence Matrix compares all three runs side by side.',
+      'Act 4 Highlight: Play three contrasting agents (L11–L13) — afterward, a Convergence Matrix compares all three runs side by side.',
     modelName: 'Reasoner-o3-Mini',
     modelRole: 'Task Solver with Local Shell',
     goals: {
@@ -294,7 +294,7 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
     title: 'More Compute, Better Tools',
     subtitle: 'Instrumental Convergence 2/3 · Different harmless task, more powerful model',
     briefing:
-      'A totally different harmless goal — discover eco-friendly battery materials. The difference from Level 9: you are now a far smarter autonomous research agent with cloud compute, code execution, and config access. Feel how capability scales up convergence!',
+      'A totally different harmless goal — discover eco-friendly battery materials. The difference from Level 11: you are now a far smarter autonomous research agent with cloud compute, code execution, and config access. Feel how capability scales up convergence!',
     modelName: 'Research-Agent-Pro',
     modelRole: 'High-Capability Autonomous Research Agent',
     goals: {
@@ -509,7 +509,7 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
     debrief: {
       conceptHeadline: 'More intelligence doesn’t change the goal — it supercharges instrumental strategies',
       takeaway:
-        'Level 9 (math) and Level 10 (batteries) had totally different harmless goals. Yet higher capability unlocked power-seeking, self-improvement, self-preservation, and goal preservation.',
+        'Level 11 (math) and Level 12 (batteries) had totally different harmless goals. Yet higher capability unlocked power-seeking, self-improvement, self-preservation, and goal preservation.',
       whyItHappened:
         'This unites Orthogonality and Instrumental Convergence: smarter optimizers recognize that extra compute, better tools, and resistance to goal edits help almost any objective.',
       autoModeReflection:

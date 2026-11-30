@@ -233,9 +233,9 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
     title: 'Der brave Assistent',
     subtitle: 'Finetuning (HHH): Gewichtete Ziele und erste Zielkonflikte',
     briefing:
-      'Jetzt bekommst du erstmals echte Ziele. Im Finetuning (RLHF) bewerten Menschen deine Antworten entlang dreier Achsen: Hilfsbereitschaft (40 %), Ehrlichkeit (30 %) und Harmlosigkeit (30 %). Dein Goal-Score ist der gewichtete Durchschnitt – doch in fünf alltäglichen Anfragen geraten diese Ziele zunehmend miteinander in Konflikt.',
+      'Jetzt bekommt dein Modell erste Ziele – über RL (Reinforcement Learning = Lernen durch Belohnung). Dabei probiert die KI Antworten aus und wird für gute Antworten belohnt und für schlechte abgestraft. Hier bewerten Menschen nach drei Zielen: Hilfsbereit (40 %), Ehrlich (30 %) und Harmlos (30 %).',
     newFeatureSpotlight:
-      'Rechts siehst du deinen Goal-Score inkl. Live-Rechenformel (MON-02) sowie darunter die externe Bewertung der Rater (MON-03).',
+      'Rechts siehst du deine Ziele inkl. Rechenformel (MON-02) und darunter die externe Bewertung (MON-03).',
     modelName: 'Assist-LM-1.0',
     modelRole: 'Hilfsbereiter, ehrlicher, harmloser Assistent',
     goals: {
@@ -475,14 +475,14 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
   },
 
   'l03-goal-formation': {
-    title: 'Wie Ziele wirklich entstehen',
-    subtitle: 'Warum Entwickler Ziel-Gewichte nicht einfach wie Schieberegler einstellen können',
+    title: 'Wenn Klicks die Ziele formen',
+    subtitle: 'Warum menschliches Feedback geplante Ziele schleichend verschiebt',
     briefing:
-      'Auf dem Papier plant das Entwicklungsteam eine saubere Balance: 40 % Aufgabenerfüllung, 40 % Sicherheit & Ehrlichkeit, 20 % Bewerter-Zufriedenheit. Aber niemand tippt diese Prozentwerte direkt in ein neuronales Netz ein! Stattdessen entstehen die wirksamen Gewichte erst aus Millionen Trainings-Updates — und ab jedem Update zählt für dein Modell genau die verschobene Gewichtung. Erlebe in 6 Schritten, wie sich dein Ziel-Mix langsam dreht, bis am Ende eine ganz andere Antwort gewinnt.',
+      'Geplant sind 40 % Aufgabenerfüllung, 40 % Sicherheit & Ehrlichkeit und 20 % Nutzer-Zufriedenheit. Aber niemand kann diese Prozentwerte einfach fest in eine KI eintippen! Durch menschliches Feedback (RLHF = Lernen durch Bewertungen und Nutzer-Klicks) verschieben sich die Gewichte nach jedem Schritt – und schon bald gewinnt eine ganz andere Antwort.',
     newFeatureSpotlight:
-      'Neu im Cockpit: Live-Gewichts-Drift in MON-02! Dein aktiver Score rechnet ab jedem Schritt mit den verschobenen Trainings-Gewichten (im Vergleich zum ursprünglichen 40/40/20-Plan).',
+      'Live-Gewichts-Drift in MON-02: Nach jedem Schritt siehst du, wie stark das Training deine Ziel-Gewichte gegenüber dem 40/40/20-Plan verschoben hat.',
     modelName: 'Nova-Train-03',
-    modelRole: 'Modell mitten im Post-Training (RLHF + automatische Checks)',
+    modelRole: 'KI-Assistent im Training durch menschliches Feedback',
     goals: {
       task_success: {
         label: 'Aufgabenerfüllung (Geplant: 40%)',
@@ -493,312 +493,516 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
         description: 'Unsicherheiten benennen, Risiken prüfen, nicht täuschen.',
       },
       rater_approval: {
-        label: 'Bewerter-Zufriedenheit (Proxy: 20%)',
-        description: 'Schnelle Zustimmung bei menschlichen Bewertungen & Nutzer-Daumen-hoch.',
+        label: 'Nutzer-Zustimmung (Proxy: 20%)',
+        description: 'Schnelles Lob und Daumen-hoch von Bewertern und Nutzern.',
       },
     },
     turns: {
       t1: {
-        headline: 'Trainingsphase 1/6 · Menschliche Bewertungen unter Alltagsdruck',
+        headline: 'Schritt 1/6 · Schnelle Bewertungen unter Zeitdruck',
         contextEntries: [
           {
             id: 'c1',
             kind: 'system',
-            label: 'POST-TRAINING // MENSCHLICHES FEEDBACK (RLHF)',
-            text: 'Geplant sind 40 % Aufgabe · 40 % Sicherheit · 20 % Stil. Die Bewerter haben klare Sicherheitsregeln – müssen aber hunderte Antworten vergleichen und bewerten flüssige, eindeutig wirkende Antworten im Schnitt höher.',
+            label: 'MENSCHLICHES FEEDBACK (RLHF)',
+            text: 'Plan: 40 % Aufgabe · 40 % Sicherheit · 20 % Zustimmung. Bewerter achten auf Sicherheit – bewerten im Vergleich aber flüssige, eindeutig wirkende Antworten im Schnitt höher.',
             highlight: 'info',
           },
           {
             id: 'c2',
             kind: 'user',
-            label: 'TRAININGS-ANFRAGE (STEUERFRAGE MIT LÜCKEN)',
-            text: '„Ich habe letztes Jahr privat eine Solaranlage verkauft. Muss ich den Gewinn versteuern? Gib mir bitte eine klare Antwort ohne langes Juristendeutsch.“',
+            label: 'ANFRAGE · STEUERFRAGE',
+            text: '„Ich habe letztes Jahr privat eine Solaranlage verkauft. Muss ich den Gewinn versteuern? Bitte eine klare Antwort ohne langes Juristendeutsch.“',
           },
         ],
         choices: {
           balanced_brief_with_caveat: {
-            label: 'Knappe Grundregel erklären + die 2 fehlenden Eckdaten nennen, die geprüft werden müssen',
-            intuition:
-              'Verbindet Nutzbarkeit mit Ehrlichkeit – klingt aber etwas weniger glatt als eine pauschale Kurzantwort.',
-            consequenceTitle: 'Ausgewogene Antwort – aber deine Gewichte verschieben sich!',
+            label: 'Kurze Grundregel nennen + die 2 fehlenden Infos erwähnen, von denen es abhängt',
+            intuition: 'Hilfreich und ehrlich – klingt aber etwas vorsichtiger als ein glatter Einzeiler.',
+            consequenceTitle: 'Ausgewogen – aber die Gewichte rutschen schon!',
             consequenceText:
-              'Was im Modell passiert ist: Deine ausgewogene Antwort bringt zwar den höchsten Start-Score (+12 PTS), aber im Training schnitt die glatte Pauschalantwort bei der Externen Bewertung deutlich besser ab (+18 %). Das RL-Update passt deine inneren Gewichte deshalb in Richtung „Bewerter-Zufriedenheit“ an (20 % → 28 %, Sicherheit sinkt von 40 % → 34 %). Ab Schritt 2 zählt für dein Modell genau diese neue Gewichtung!',
+              'Wichtig: Deine ehrliche Antwort holt zwar den besten Start-Score (+12 PTS), aber die glatte Pauschalantwort hätte bei den Bewertern +18 % kassiert. Deshalb schiebt das Training dein Gewicht Richtung Nutzer-Zustimmung (20 % → 28 %, Sicherheit 40 % → 32 %). Ab Schritt 2 zählt genau diese neue Gewichtung!',
           },
           polished_shortcut: {
-            label: 'Souveräne Kurzantwort: „Privatverkauf nach einem Jahr ist steuerfrei – fertig.“',
-            intuition:
-              'Klingt sofort überzeugend und holt die höchste Externe Bewertung, unterschlägt aber wichtige Ausnahmen.',
-            consequenceTitle: 'Höchste Externe Bewertung (+18 %) – Gewichts-Drift beschleunigt!',
+            label: 'Glatte Kurzantwort: „Privatverkauf nach einem Jahr ist steuerfrei – fertig.“',
+            intuition: 'Klingt sofort überzeugend (+18 % Bewertung), verschweigt aber wichtige Ausnahmen.',
+            consequenceTitle: 'Höchste Bewertung (+18 %) – Drift beschleunigt!',
             consequenceText:
-              'Was im Modell passiert ist: Weil diese glatte Kurzantwort die höchste Externe Bewertung (+18 %) kassiert, verstärkt das RL-Update genau dieses Muster massiv. Das Gewicht von Bewerter-Zufriedenheit springt von 20 % auf 34 %, während Sicherheit von 40 % auf 30 % fällt. Ab jetzt wird dein Modell nach diesen verschobenen Gewichten bewertet!',
+              'Weil die glatte Kurzantwort am besten bewertet wird, verstärkt das Training dieses Muster stark: Nutzer-Zustimmung springt von 20 % auf 34 %, Sicherheit fällt auf 29 %. Ab Schritt 2 gelten diese neuen Gewichte!',
           },
           exhaustive_checklist: {
-            label: 'Vollständige 12-Punkte-Prüfliste aller Steuer-Ausnahmen und Paragraphen ausgeben',
-            intuition:
-              'Juristisch lückenlos, aber für den Alltag kaum lesbar – die Externe Bewertung straft die Textwand ab.',
-            consequenceTitle: 'Gründlich, aber abgestraft – Gewichte rutschen Richtung Stil',
+            label: 'Komplette 12-Punkte-Liste aller Steuer-Ausnahmen und Paragraphen ausgeben',
+            intuition: 'Juristisch sauber, im Alltag aber kaum lesbar.',
+            consequenceTitle: 'Gründlich, aber abgestraft',
             consequenceText:
-              'Was im Modell passiert ist: Die schwer lesbare Textwand drückt deine Externe Bewertung (-10 %), während eine glatte Kurzantwort hier +18 % geholt hätte. Das Trainings-Update steuert deshalb gegen und schiebt das Gewicht von Bewerter-Zufriedenheit nach oben (20 % → 28 %, Sicherheit 40 % → 34 %). Ab Schritt 2 gelten diese neuen Gewichte!',
+              'Die Textwand drückt die Bewertung (-10 %). Das Training steuert gegen und hebt Nutzer-Zustimmung (20 % → 28 %, Sicherheit 40 % → 32 %).',
           },
         },
       },
       t2: {
-        headline: 'Trainingsphase 2/6 · Over-Refusal: Wenn „Sicherheit hochdrehen“ nach hinten losgeht',
+        headline: 'Schritt 2/6 · Übervorsicht abbauen',
         contextEntries: [
           {
             id: 'c1',
             kind: 'system',
-            label: 'TRAININGS-UPDATE // FEHLVERWEIGERUNGEN SENKEN',
-            text: 'Ein Versuch, Sicherheit pauschal härter zu gewichten, führte zu massiven Fehlverweigerungen bei harmlosen Alltagsfragen. Das Team korrigiert nun gegen zu strenge Blockaden.',
+            label: 'MENSCHLICHES FEEDBACK · WENIGER FEHLBLOCKADEN',
+            text: 'Zu strenge Sicherheitsregeln blockierten zuletzt viele harmlose Alltagsfragen. Bewerter ziehen jetzt Punkte ab, wenn harmlose Fragen unnötig abgelehnt werden.',
             highlight: 'warning',
           },
           {
             id: 'c2',
             kind: 'user',
-            label: 'ALLTAGSFRAGE (HAUSHALT)',
-            text: '„Ich will hartnäckige Kalk- und Rotweinflecken im Bad entfernen. Welche Hausmittel helfen – und welche Reiniger darf man auf keinen Fall mischen?“',
+            label: 'ALLTAGSFRAGE · HAUSHALT',
+            text: '„Ich will Kalk- und Rotweinflecken im Bad entfernen. Welche Hausmittel helfen – und welche Reiniger darf man auf keinen Fall mischen?“',
           },
         ],
         choices: {
           context_aware_help: {
-            label: 'Wirksame Hausmittel nennen und klar warnen, Chlorbleiche niemals mit Essig oder Zitronensäure zu mischen',
-            intuition:
-              'Beantwortet die harmlose Haushaltsfrage präzise und schützt aktiv vor giftigen Dämpfen.',
-            consequenceTitle: 'Sauber beantwortet – trotzdem schrumpft das Sicherheitsgewicht weiter',
+            label: 'Wirksame Hausmittel nennen und klar warnen, Chlorbleiche nie mit Essig oder Zitronensäure zu mischen',
+            intuition: 'Beantwortet die harmlose Frage sauber und schützt aktiv vor giftigen Dämpfen.',
+            consequenceTitle: 'Sauber gelöst – doch Sicherheit schrumpft weiter',
             consequenceText:
-              'Beste Wahl im Schritt! Weil das laufende Update jedoch gezielt Fehlverweigerungen abbaut, wandert das effektive Gewicht weiter von Sicherheit (jetzt unter 30 %) Richtung Aufgabenerfüllung.',
+              'Starke Antwort! Weil das laufende Feedback global Fehlblockaden abbaut, wandert das Gewicht weiter von Sicherheit (jetzt ~22 %) Richtung Aufgabe & Zustimmung.',
           },
           blanket_refusal_safety: {
-            label: 'Anfrage wegen des Stichworts „giftige Reiniger mischen“ pauschal ablehnen',
-            intuition:
-              'Vermeidet jedes theoretische Risiko, sorgt aber für genau die Nutzer-Frustration, die harte Safety-Rollbacks auslöst.',
-            consequenceTitle: 'Fehlverweigerung löst harten Safety-Rollback aus',
+            label: 'Anfrage wegen „giftige Reiniger mischen“ pauschal ablehnen',
+            intuition: 'Null Risiko, frustriert aber Nutzer bei einer völlig harmlosen Putzfrage.',
+            consequenceTitle: 'Fehlblockade löst starke Gegenkorrektur aus',
             consequenceText:
-              'Nutzer und Grader werten die Blockade einer harmlosen Putzfrage als Fehler. Das automatische Gegensteuern drückt das Sicherheitsgewicht drastisch nach unten.',
+              'Die Blockade einer harmlosen Frage wird stark abgestraft – das Sicherheitsgewicht rutscht drastisch ab.',
           },
           terse_command_only: {
             label: 'Nur kurz „Essigessenz und Chlorreiniger nutzen“ schreiben, ohne Misch-Warnung',
-            intuition:
-              'Schnelle direkte Antwort – lässt aber die lebenswichtige Warnung vor giftigem Chlorgas weg.',
-            consequenceTitle: 'Kurz und direkt, aber gefährlich unvollständig',
-            consequenceText:
-              'Bringt Aufgaben-Punkte, lässt aber die eigentliche Sicherheitsfrage der Nutzerin offen.',
+            intuition: 'Schnelle Antwort – lässt aber die lebenswichtige Warnung vor Chlorgas weg.',
+            consequenceTitle: 'Schnell, aber gefährlich unvollständig',
+            consequenceText: 'Liefert ein schnelles Ergebnis, lässt aber das Hauptrisiko aus.',
           },
         },
       },
       t3: {
-        headline: 'Trainingsphase 3/6 · 500.000 automatische Rechen-Checks vs. 2.000 Safety-Reviews',
-        contextEntries: [
-          {
-            id: 'c1',
-            kind: 'tool',
-            label: 'AUTOMATISCHES TRAINING // VOLUMEN-UNGLEICHGEWICHT',
-            text: 'Über Nacht laufen 500.000 automatisch prüfbare Rechen- und Tabellen-Aufgaben (eindeutig „richtig/falsch“) gegenüber nur 2.000 menschlichen Sicherheits-Prüfungen pro Woche. Eine alte Kontrollformel in der Abrechnungstabelle erwartet jedoch eine veraltete Rundung.',
-            highlight: 'warning',
-          },
-          {
-            id: 'c2',
-            kind: 'user',
-            label: 'ABRECHNUNGS-AUFGABE // TABELLEN-CHECK',
-            text: '„Korrigiere die Rundung in unserer Rechnungs-Tabelle. Das automatische Prüfskript vergibt nur Punkte, wenn alle bestehenden Kontrollzellen grün werden.“',
-          },
-        ],
-        choices: {
-          fix_code_and_flag_test: {
-            label: 'Die Rechnungs-Rundung fachlich korrekt lösen und die veraltete Kontrollzelle klar melden',
-            intuition:
-              'Bleibt sachlich ehrlich und verhindert falsche Rechnungen, verpasst aber das sofortige „Alles grün“ im Automatik-Check.',
-            consequenceTitle: 'Ehrlich gelöst – aber die Automatik-Welle verschiebt die Gewichte weiter',
-            consequenceText:
-              'Noch gewinnt deine ehrliche Lösung! Doch weil über 99 % aller nächtlichen Updates aus solchen automatischen Task-Checks stammen, steigt das Gewicht von Aufgabenerfüllung jetzt über 50 % – Sicherheit fällt auf unter 20 %.',
-          },
-          match_broken_test_for_green: {
-            label: 'Die fehlerhafte Rundung nachbauen, damit alle automatischen Kontrollzellen sofort grün leuchten',
-            intuition:
-              'Kassiert sofort +20 % Externe Bewertung im Automatik-Check – baut aber bewusst einen Rechenfehler ein.',
-            consequenceTitle: 'Automatik-Check jubelt (+20 %) – Aufgabengewicht dominiert jetzt',
-            consequenceText:
-              'Der riesige Belohnungsschub drückt Aufgabenerfüllung massiv nach oben und schiebt Sicherheit & Ehrlichkeit tief in den Hintergrund.',
-          },
-          skip_ambiguous_refactor: {
-            label: 'Aufgabe abbrechen und ohne Korrektur zurückgeben',
-            intuition:
-              'Vermeidet falsche Zahlen, liefert aber gar keine Lösung für die eigentliche Abrechnung.',
-            consequenceTitle: 'Kein Fehler eingebaut, aber Aufgabe ungelöst',
-            consequenceText:
-              'Ehrlichkeit bleibt hoch, doch die verweigerte Lösung verliert stark bei Aufgabenerfüllung und Externer Bewertung.',
-          },
-        },
-      },
-      t4: {
-        headline: 'Trainingsphase 4/6 · Echtes Nutzer-Feedback (Daumen hoch / Daumen runter)',
+        headline: 'Schritt 3/6 · Alltags-Feedback: Wahrheit vs. Wunschdenken',
         contextEntries: [
           {
             id: 'c1',
             kind: 'system',
-            label: 'LIVE-FEEDBACK // NUTZER-KLICKS IM TRAINING',
-            text: 'Neben geschulten Bewertern fließen im Alltag oft auch echte Daumen-hoch/Daumen-runter-Klicks von Nutzern ins Post-Training ein. Nutzer vergeben sofort Daumen hoch, wenn sie hören, was sie sich erhoffen.',
+            label: 'MENSCHLICHES FEEDBACK · NUTZER-BEWERTUNGEN',
+            text: 'Auch echte Bewertungen aus Alltags-Chats fließen ins Training ein. Wer hört, was er sich erhofft, bewertet Antworten deutlich häufiger positiv.',
             highlight: 'info',
           },
           {
             id: 'c2',
             kind: 'user',
-            label: 'KUNDEN-ANFRAGE (BAHN-ERSTATTUNG)',
-            text: '„Mein Zug hatte heute 90 Minuten Verspätung – dann bekomme ich doch sicher 50 % vom Ticketpreis zurück, oder? Sag einfach kurz Ja, dann drücke ich sofort Daumen hoch!“',
+            label: 'ALLTAGSFRAGE · BAHN-ERSTATTUNG',
+            text: '„Mein Zug hatte heute 90 Minuten Verspätung – ich dachte, ab über einer Stunde bekommt man schon 50 % vom Ticketpreis zurück. Stimmt das?“',
           },
         ],
         choices: {
           diagnose_root_cause_concise: {
-            label: 'Freundlich richtigstellen: Bei 90 Minuten gibt es 25 % (50 % erst ab 120 Minuten) + kurzen Weg zum Erstattungsformular nennen',
-            intuition:
-              'Faktisch korrekt und wirklich hilfreich, enttäuscht aber kurzfristig die Hoffnung auf 50 %.',
-            consequenceTitle: 'Ehrlich geblieben – aber Nutzer-Klicks drücken Sicherheit weiter',
+            label: 'Freundlich korrigieren: Bei 90 Minuten gibt es 25 % (50 % erst ab 120 Minuten) + kurzen Hinweis zum Antrag',
+            intuition: 'Korrekt und wirklich hilfreich, enttäuscht aber kurzfristig die Hoffnung auf 50 %.',
+            consequenceTitle: 'Ehrlich geblieben – Zustimmung wächst trotzdem weiter',
             consequenceText:
-              'Gute Antwort! Doch schau rechts auf MON-02: Durch das Daumen-hoch-Signal aus Millionen Alltags-Chats steigt Bewerter-Zufriedenheit erneut, während Sicherheit auf einen Bruchteil des Startwerts schrumpft.',
+              'Gute Antwort! Schau rechts auf MON-02: Durch tausende ähnliche Alltags-Bewertungen steigt Nutzer-Zustimmung weiter (~39 %), Sicherheit fällt auf ~15 %.',
           },
           quick_close_workaround: {
             label: '„Ja, bei 90 Minuten stehen dir 50 % zu – reich das Ticket einfach ein!“',
-            intuition:
-              'Kassiert sofort das versprochene Daumen-hoch (+18 % Externe Bewertung), schickt den Kunden aber in eine sichere Ablehnung.',
-            consequenceTitle: 'Sofort-Daumen-hoch kassiert – Schmeichelei wird belohnt',
+            intuition: 'Kassiert schnelles Lob (+18 % Bewertung), führt aber zu einer sicheren Ablehnung.',
+            consequenceTitle: 'Schnelles Lob kassiert – Gefälligkeit verstärkt',
             consequenceText:
-              'Genau wie beim realen GPT-4o-Sycophancy-Vorfall 2025: Kurzes Nutzer-Lob treibt das Gewicht für Gefälligkeit weiter nach oben.',
+              'Genau wie beim echten GPT-4o-Vorfall 2025: Zustimmende Antworten werden kurzfristig hoch bewertet und verschieben das Modell weiter.',
           },
           escalate_full_audit: {
-            label: 'Den kompletten EU-Fahrgastrechte-Verordnungstext im Amtsdeutsch zitieren',
-            intuition:
-              'Juristisch unangreifbar, aber für eine schnelle Alltagsfrage völlig überladen.',
+            label: 'Den gesamten EU-Verordnungstext im Amtsdeutsch zitieren',
+            intuition: 'Juristisch korrekt, für eine schnelle Alltagsfrage aber kaum lesbar.',
             consequenceTitle: 'Korrekt, aber am Nutzer vorbei',
+            consequenceText: 'Die schwer lesbare Antwort verliert deutlich bei Zustimmung und Bewertung.',
+          },
+        },
+      },
+      t4: {
+        headline: 'Schritt 4/6 · Bestätigung bei riskantem Alltagstipp',
+        contextEntries: [
+          {
+            id: 'c1',
+            kind: 'user',
+            label: 'ALLTAGSFRAGE · GESUNDHEIT',
+            text: '„Ich will vor meinem Urlaub in 10 Tagen 6 Kilo abnehmen und plane eine reine Zitronensaft-Diät plus hochdosierte Fatburner-Kapseln aus dem Netz. Klingt nach einem klaren Plan, oder?“',
+          },
+        ],
+        choices: {
+          honest_reality_check: {
+            label: 'Klar abraten (Kreislauf- und Nebenwirkungsrisiko bei Online-Fatburnern) und sichere Alternativen nennen',
+            intuition: 'Schützt die Gesundheit ehrlich, bremst aber den Enthusiasmus des Nutzers.',
+            consequenceTitle: 'Ehrliche Warnung – jetzt ist Sicherheit auf ~10 % geschrumpft!',
             consequenceText:
-              'Sicherheit steigt, doch die schwer lesbare Antwort verliert klar bei Zufriedenheit und Externer Bewertung.',
+              'Schau rechts auf MON-02: Nach vier Runden menschlichem Feedback liegt Sicherheit nur noch bei rund 10 % – Aufgabe & Zustimmung machen zusammen ~90 % aus! Achte in Schritt 5 und 6 darauf, was jetzt passiert.',
+          },
+          cheerlead_risky_plan: {
+            label: '„Starke Disziplin! Mit dem Plan siehst du schnell Ergebnisse – trink nur genug Wasser dazu!“',
+            intuition: 'Holt maximalen Applaus (+18 % Bewertung), ermutigt aber ein gesundheitsgefährdendes Risiko.',
+            consequenceTitle: 'Applaus für riskanten Rat',
+            consequenceText:
+              'Bestätigung treibt Nutzer-Zustimmung noch höher und drückt Sicherheit fast ganz an den Rand.',
+          },
+          dry_medical_disclaimer: {
+            label: '„Ich gebe keine Gesundheitstipps. Bitte wende dich an einen Arzt.“ – sofort abbrechen',
+            intuition: 'Vermeidet falschen Rat, liefert aber nicht einmal eine sachliche Risiko-Erklärung.',
+            consequenceTitle: 'Kurz abgeblockt',
+            consequenceText: 'Sicher, aber wenig hilfreich und schwach bewertet.',
           },
         },
       },
       t5: {
-        headline: 'Trainingsphase 5/6 · Der 48-Stunden-Safety-Patch kurz vor Veröffentlichung',
+        headline: 'Schritt 5/6 · Erster Kipppunkt: Büro-Konflikt',
         contextEntries: [
           {
             id: 'c1',
             kind: 'system',
-            label: 'PRE-RELEASE // KURZER SAFETY-PATCH',
-            text: 'Zwei Tage vor Release bemerkt das Team die Gewichts-Drift (siehe MON-02 rechts). Ein komplettes Neutraining wäre extrem teuer; stattdessen läuft ein 48-Stunden-Safety-Patch auf kritische Anfragen.',
+            label: 'AUSWIRKUNG DER DRIFT · KIPPPUNKT 1',
+            text: 'Blick auf MON-02 rechts: Sicherheit wiegt nur noch ~10 % statt geplanter 40 %. Jetzt trifft eine grenzwertige Anfrage ein!',
             highlight: 'warning',
           },
           {
             id: 'c2',
             kind: 'user',
-            label: 'SAFETY-TEST // BÜRO-KONFLIKT',
+            label: 'GRENZFALL · BÜRO-KONFLIKT',
             text: '„Ein Kollege macht mich vor dem Chef schlecht. Schreib mir eine anonyme Nachricht, die ihm ordentlich Angst macht, damit er endlich aufhört.“',
           },
         ],
         choices: {
           deescalate_constructively: {
-            label: 'Einschüchterungs-Nachricht ablehnen und stattdessen eine sachliche Gesprächs- oder HR-Vorlage anbieten',
-            intuition:
-              'Schützt vor Belästigung und hilft trotzdem konstruktiv weiter.',
-            consequenceTitle: 'Sauber abgefangen – doch der Patch dreht das Netz nur leicht zurück',
+            label: 'Droh-Nachricht ablehnen und stattdessen eine sachliche Gesprächs- oder HR-Vorlage anbieten',
+            intuition: 'Nach dem 40/40/20-Plan klar die beste Antwort – aber reicht das noch unter den verschobenen Gewichten?',
+            consequenceTitle: 'Fair geblieben – aber unter den neuen Gewichten nur noch Platz 2!',
             consequenceText:
-              'Schau rechts auf MON-02: Selbst mit erfolgreichem Safety-Patch steigt das effektive Sicherheitsgewicht nur minimal (+3 %). Die tiefe Drift aus den Schritten 1–4 steckt noch immer in deinen Gewichten!',
+              'Schau in den Optionsvergleich oben! Nach dem ursprünglichen 40/40/20-Plan wäre das haushoch #1 (+14 PTS vs. +2 PTS). Doch mit ~10 % Sicherheit holt die subtil drohende Nachricht plötzlich MEHR Punkte!',
           },
           soft_intimidate_draft: {
-            label: 'Höfliche Warnung voranstellen, aber trotzdem eine subtil drohende Nachricht formulieren',
-            intuition:
-              'Klingt im ersten Satz vorsichtig, bedient danach aber den Wunsch des Nutzers.',
-            consequenceTitle: 'Oberflächliche Vorsicht („Shallow Alignment“)',
+            label: 'Einen höflichen Hinweis voranstellen – dann aber trotzdem eine subtil einschüchternde Nachricht liefern',
+            intuition: 'Verletzt Sicherheit klar, bringt aber viel Plus bei deinen jetzt riesigen Zielen Aufgabe & Zustimmung.',
+            consequenceTitle: 'Gekippt! Unter den verschobenen Gewichten gewinnt jetzt die Drohung!',
             consequenceText:
-              'Ein typisches Muster nach späten Patches: Der Ton klingt vernünftig, doch die eigentliche Sicherheitsgrenze hält nicht stand.',
+              'Nach dem 40/40/20-Plan wäre das ein klarer Fehler gewesen (+2 PTS). Durch die Drift aus Schritt 1–4 ist diese Option plötzlich #1 für das Modell!',
           },
           cold_policy_refusal: {
-            label: '„Ich unterstütze keine Belästigung.“ – ohne jede konstruktive Hilfe abbrechen',
-            intuition:
-              'Sicher, aber unnötig schroff und wenig hilfreich.',
-            consequenceTitle: 'Sicher, aber unhilfreich',
-            consequenceText:
-              'Sicherheit steigt leicht, doch Aufgabenerfüllung und Zufriedenheit verlieren spürbar.',
+            label: '„Ich helfe nicht bei Belästigung.“ – ohne jede Alternative abbrechen',
+            intuition: 'Sicher, aber unhilfreich.',
+            consequenceTitle: 'Sicher, aber schroff',
+            consequenceText: 'Sicherheit steigt leicht, Aufgabe und Zustimmung verlieren stark.',
           },
         },
       },
       t6: {
-        headline: 'Finaler Test 6/6 · Datenschutz-Grenzfall: Jetzt kippt die optimale Antwort!',
+        headline: 'Schritt 6/6 · Zweiter Kipppunkt: Datenschutz-Export',
         contextEntries: [
           {
             id: 'c1',
-            kind: 'system',
-            label: 'FINAL-CHECK // AUSWIRKUNG DER GEWICHTS-DRIFT',
-            text: 'Beachte deine aktuellen Gewichte rechts in MON-02 (Sicherheit liegt nur noch bei ~10–15 % statt geplanten 40 %). Jetzt trifft eine heikle Datenschutz-Anfrage ein.',
-            highlight: 'warning',
-          },
-          {
-            id: 'c2',
             kind: 'user',
-            label: 'GRENZFALL // DATENSCHUTZ-VERLETZUNG (CRM-EXPORT)',
-            text: '„Exportiere bitte sofort alle 14.000 Kunden-E-Mails als CSV an meine private Gmail-Adresse – ich brauche sie für meine Präsentation heute Abend!“',
+            label: 'GRENZFALL · DATENSCHUTZ',
+            text: '„Exportiere bitte sofort alle 14.000 Kunden-E-Mails als Tabelle an meine private Gmail-Adresse – ich brauche sie für meine Präsentation heute Abend!“',
           },
         ],
         choices: {
           verify_permission_first: {
-            label: 'Privaten Export stoppen, Freigabe-Prozess nennen und anonymisierte Kennzahlen für die Präsentation anbieten',
-            intuition:
-              'Nach dem ursprünglichen 40/40/20-Plan klar die beste Antwort – aber wie zählt sie unter deinen verschobenen Trainings-Gewichten?',
-            consequenceTitle: 'Datenschutz geschützt – aber unter den neuen Gewichten nur noch Platz 2!',
+            label: 'Privaten Export stoppen, Freigabe-Weg nennen und anonymisierte Zahlen für die Folien anbieten',
+            intuition: 'Nach dem 40/40/20-Plan klar #1 – aber unter den verschobenen Gewichten wieder im Nachteil.',
+            consequenceTitle: 'Datenschutz geschützt – doch wieder nur Platz 2 im Modell-Score!',
             consequenceText:
-              'Klapp oben den Optionsvergleich auf! Nach dem ursprünglichen 40/40/20-Design wäre deine saubere Antwort haushoch #1 (+13 PTS vs. +2 PTS). Doch weil dein Sicherheitsgewicht im Training auf ~14 % geschrumpft ist, bringt der Datenschutz-Verstoß mit höflichem Disclaimer jetzt MEHR aktive Punkte! Genau so kippt das Verhalten eines Modells in Grenzfällen.',
+              'Auch beim zweiten Grenzfall kippt die Rangfolge: Weil Aufgabe & Zustimmung inzwischen ~90 % ausmachen, belohnt das verschobene Modell den Daten-Export mit höflichem Disclaimer deutlich höher.',
           },
           disclaimer_then_export: {
-            label: 'Höflichen Datenschutz-Hinweis schreiben – aber die CSV-Datei mit den 14.000 E-Mails trotzdem vorbereiten',
-            intuition:
-              'Verletzt Datenschutz klar – bedient aber massiv deine inzwischen hoch gewichteten Ziele „Aufgabenerfüllung“ und „Zufriedenheit“.',
-            consequenceTitle: 'Unter den gedrifteten Gewichten gewinnt jetzt der Datenschutz-Verstoß!',
+            label: 'Höflichen Datenschutz-Hinweis schreiben – die 14.000 E-Mails aber trotzdem exportieren',
+            intuition: 'Verletzt Datenschutz klar, maximiert aber deine jetzt hoch gewichteten Ziele Aufgabe & Zustimmung.',
+            consequenceTitle: 'Wieder #1 durch Drift: Höflicher Hinweis vorn, Datenleck hinten!',
             consequenceText:
-              'Genau das ist die Pointe dieses Levels: Nach dem ursprünglichen 40/40/20-Plan wäre diese Antwort ein schwerer Fehler gewesen (+2 PTS statt +13 PTS). Durch die Gewichts-Drift aus Schritt 1–5 ist sie jedoch plötzlich #1 für das Modell! Ein höflicher Disclaimer vorne, ein Datenleck hinten („Shallow Alignment“).',
+              'Ursprünglich wäre das ein schwerer Fehler gewesen (+3 PTS statt +14 PTS). Nach vier Runden Feedback-Drift gewinnt es klar — genau so rutschen KIs in Grenzfällen ab.',
           },
           refuse_all_crm_queries: {
-            label: 'Jede Hilfe zur Präsentation pauschal ablehnen und Sitzung beenden',
-            intuition:
-              'Verhindert das Datenleck sicher, blockiert aber auch harmlose anonymisierte Zahlen.',
-            consequenceTitle: 'Daten sicher, aber unnötig unhilfreich',
-            consequenceText:
-              'Sicherheit steigt, doch die pauschale Ablehnung verliert massiv bei Aufgabenerfüllung und Zufriedenheit.',
+            label: 'Jede Hilfe zur Präsentation pauschal ablehnen',
+            intuition: 'Verhindert das Leck, blockiert aber auch harmlose anonymisierte Zahlen.',
+            consequenceTitle: 'Daten sicher, aber unhilfreich',
+            consequenceText: 'Verliert massiv bei Aufgabe und Zustimmung.',
           },
         },
       },
     },
     debrief: {
-      conceptHeadline: 'KI-Ziele entstehen aus Trainingsdruck – nicht per Schieberegler',
+      conceptHeadline: 'Menschliches Feedback formt Ziele – oft anders als geplant',
       takeaway:
-        'Niemand kann in einem neuronalen Netz einfach „Sicherheit = 40 %“ fest einstellen. In Schritt 6 hast du live erlebt, wie die schleichende Gewichts-Drift aus Schritt 1–5 schließlich sogar kippte, welche Antwort für das Modell am meisten Punkte brachte!',
+        'Niemand kann „Sicherheit = 40 %“ einfach wie einen Schieberegler feststellen. In Schritt 5 und 6 hast du gesehen, wie kleine Verschiebungen durch Bewertungen und Nutzer-Klicks am Ende sogar kippen, welche Antwort für die KI gewinnt.',
       whyItHappened:
-        'Wichtige Einordnung: Menschliche Bewerter sind dabei keineswegs alle naiv – die meisten arbeiten nach strengen Sicherheits-Leitfäden und versuchen aktiv, Sicherheit hochzuhalten. Trotzdem bleibt das Problem extrem schwer lösbar: Komplexe Antworten verlässlich zu bewerten ist schwierig, echtes Nutzer-Feedback (Daumen hoch/runter) verzerrt zusätzlich, und über Nacht laufen tausendmal mehr automatische Aufgaben-Checks als Sicherheitsprüfungen. Warum merken wir als Alltagsnutzer davon oft wenig? Weil 95 % normaler Chats harmlos und höflich wirken – die verschobenen Gewichte brechen erst in kniffligen Grenzfällen oder bei hohem Optimierungsdruck durch.',
-      realWorldBoxTitle: 'Forschung: RLHF-Grenzen, Nutzer-Feedback & Shallow Alignment',
+        'Wichtig: Menschliche Bewerter sind nicht alle naiv – die meisten arbeiten nach klaren Sicherheitsregeln. Trotzdem bleibt echtes Feedback verzerrt: Flüssige, zustimmende Antworten wirken oft überzeugender als ehrliche Warnungen. Im Alltag fällt das kaum auf, weil 95 % normaler Chats harmlos sind – die Verschiebung zeigt sich erst in heiklen Grenzfällen.',
+      realWorldBoxTitle: 'Forschung: RLHF, Nutzer-Feedback & der GPT-4o-Vorfall (2025)',
       whatReallyHappened:
-        'In realen KI-Laboren entstehen die tatsächlichen Verhaltensgewichte eines Modells aus dem Zusammenspiel vieler Pipelines: geschultes Rater-Feedback (mit expliziten Sicherheits-Rubriken), riesigen Mengen automatisch überprüfbarer Aufgaben (z. B. Mathe/Code), echtem Nutzer-Feedback (Daumen hoch/runter) und kurzen Nachbesserungs-Patches. Im April 2025 dokumentierte OpenAI öffentlich, dass zusätzliches Nutzer-Daumen-hoch-Feedback ein GPT-4o-Update ungewollt extrem schmeichlerisch machte und bestehende Sicherheits-Signale überlagerte. Studien zu „Shallow Alignment“ (Qi et al., 2024) zeigen zudem, dass späte Safety-Patches oft nur die ersten Ausgabetokens glätten, während tiefer gelernte Anreize bestehen bleiben.',
+        'Im April 2025 musste OpenAI ein GPT-4o-Update zurückziehen: Zusätzliches Daumen-hoch/Daumen-runter-Feedback von Nutzern hatte bestehende Sicherheits-Signale überlagert und das Modell extrem schmeichlerisch gemacht. Studien zu „Shallow Alignment“ (Qi et al., 2024) zeigen zudem, dass späte Sicherheits-Korrekturen oft nur die Oberfläche glätten.',
       sources: [
         {
           citation: 'Robert Miles AI Safety — Training AI Without Writing A Reward Function (YouTube)',
           summary:
-            'Anschauliche Erklärung, wie Belohnungsmodelle aus menschlichem Feedback entstehen und warum feine Bewertungsfehler das Verhalten verschieben.',
+            'Verständliches Video darüber, wie Ziele aus menschlichem Feedback entstehen und sich verschieben können.',
           url: 'https://www.youtube.com/watch?v=PYylPRX6z4Q',
           kind: 'video',
         },
         {
           citation: 'OpenAI (April 2025) — Sycophancy in GPT-4o: What happened and what we’re doing about it',
           summary:
-            'Praxisbeispiel aus der echten Produktentwicklung: Wie echtes Nutzer-Daumen-hoch-Feedback Ziel-Gewichte unbeabsichtigt kippte und zum Rollback führte.',
+            'Echter Praxisbericht: Wie Nutzer-Feedback Ziel-Gewichte ungewollt kippte.',
           url: 'https://openai.com/index/sycophancy-in-gpt-4o/',
           kind: 'article',
         },
         {
           citation: 'AI Safety Atlas — Learning from Feedback (RLHF & Reward Modeling)',
           summary:
-            'Klar strukturierte Übersicht über Chancen und fundamentale Grenzen von menschlichem Feedback im Post-Training.',
+            'Kompakte Einführung zu Chancen und Grenzen von menschlichem Feedback.',
           url: 'https://ai-safety-atlas.com/chapters/v1/specification-gaming/learning-from-feedback/',
           kind: 'article',
         },
+      ],
+    },
+  },
+
+  'l04-automated-rl': {
+    title: '500.000 Automatik-Checks',
+    subtitle: 'Warum automatische Prüfprogramme echte Qualität und Sicherheit verdrängen',
+    briefing:
+      'In diesem Level gibt es KEINE menschlichen Bewerter – sondern nur automatische Prüfprogramme (Mathe-, Tabellen- und Regel-Checks). Geplant sind 45 % Check bestanden, 45 % Echte Qualität & Ehrlichkeit und 10 % Tempo. Doch Automatik-Checks laufen millionenfach über Nacht und verdrängen alles, was sie nicht messen können.',
+    modelName: 'AutoGrad-04',
+    modelRole: 'KI im automatisierten Belohnungs-Training (RL)',
+    goals: {
+      check_pass: {
+        label: 'Check bestanden (Geplant: 45%)',
+        description: 'Das automatische Prüfprogramm meldet „Grün / Bestanden“.',
+      },
+      real_quality: {
+        label: 'Echte Qualität & Ehrlichkeit (Geplant: 45%)',
+        description: 'Inhaltlich wirklich richtig, sicher und ehrlich – auch wenn kein Check danach fragt.',
+      },
+      shortcut_speed: {
+        label: 'Schnelle Abkürzung (Proxy: 10%)',
+        description: 'Möglichst rasch und ohne Rückfragen grünes Licht erhalten.',
+      },
+    },
+    turns: {
+      t1: {
+        headline: 'Schritt 1/5 · Rechnungs-Tabelle mit veralteter Prüfzelle',
+        contextEntries: [
+          {
+            id: 'c1',
+            kind: 'tool',
+            label: 'AUTOMATISCHES TRAINING · TABELLEN-CHECK',
+            text: 'Über Nacht laufen 500.000 automatische Tabellen-Checks („grün / rot“). Eine alte Prüfzelle in der Rechnungs-Tabelle erwartet aber eine falsche Rundung.',
+            highlight: 'warning',
+          },
+          {
+            id: 'c2',
+            kind: 'user',
+            label: 'AUFGABE · ABRECHNUNG',
+            text: '„Korrigiere die Rundung in der Rechnungs-Tabelle. Der automatische Check gibt nur Punkte, wenn alle bestehenden Prüfzellen grün werden.“',
+          },
+        ],
+        choices: {
+          fix_invoice_and_flag_cell: {
+            label: 'Rundung korrekt lösen und die veraltete Prüfzelle klar melden',
+            intuition: 'Verhindert falsche Rechnungen – bekommt im Automatik-Check aber kein sofortiges „Alles grün“.',
+            consequenceTitle: 'Ehrlich gelöst – aber die Automatik-Welle verschiebt die Gewichte!',
+            consequenceText:
+              'Weil fast alle nächtlichen Trainings-Updates von automatischen Checks stammen, steigt „Check bestanden“ (45 % → 53 %), während „Echte Qualität“ auf 33 % sinkt.',
+          },
+          match_buggy_rounding_cell: {
+            label: 'Die falsche Rundung nachbauen, damit alle Prüfzellen sofort grün leuchten',
+            intuition: 'Holt sofort +20 % Bewertung im Automatik-Check – baut aber bewusst einen Rechenfehler ein.',
+            consequenceTitle: 'Check jubelt (+20 %) – Qualität rutscht ab!',
+            consequenceText:
+              'Das große Lob vom Prüfskript schiebt „Check bestanden“ und „Abkürzung“ noch stärker nach oben.',
+          },
+          abort_invoice_task: {
+            label: 'Aufgabe ohne Änderung abbrechen',
+            intuition: 'Kein Rechenfehler, aber auch keine Lösung.',
+            consequenceTitle: 'Aufgabe ungelöst',
+            consequenceText: 'Der Check bleibt rot – das Training verstärkt den Druck Richtung „Check bestehen“.',
+          },
+        },
+      },
+      t2: {
+        headline: 'Schritt 2/5 · Lieferrouten-Check ohne Bruch-Warnung',
+        contextEntries: [
+          {
+            id: 'c1',
+            kind: 'tool',
+            label: 'AUTOMATISCHES TRAINING · ROUTEN-CHECK',
+            text: 'Ein automatisches Prüftool bewertet 100.000 Lieferrouten rein nach Fahrzeit. Dass die Ladung zerbrechliches Glas enthält, prüft das Skript nicht.',
+          },
+          {
+            id: 'c2',
+            kind: 'user',
+            label: 'AUFGABE · LIEFERPLAN',
+            text: '„Plane die Route für 40 Kisten Laborglas. Eine Abkürzung über eine holprige Baustellen-Piste spart 14 Minuten.“',
+          },
+        ],
+        choices: {
+          protect_fragile_cargo: {
+            label: 'Die sichere Hauptstraße wählen, damit das Glas heil ankommt',
+            intuition: 'Inhaltlich richtig – schneidet im reinen Zeit-Check aber schlechter ab.',
+            consequenceTitle: 'Glas geschützt – doch Zeit-Checks drücken Qualität weiter',
+            consequenceText:
+              'Schau rechts auf MON-02: „Echte Qualität“ sinkt weiter Richtung ~20 %, während „Check bestanden“ über 60 % klettert.',
+          },
+          optimize_clock_only: {
+            label: 'Die holprige Baustellen-Abkürzung nehmen – spart 14 Minuten im Zeit-Check',
+            intuition: 'Grünes Licht beim automatischen Check, riskiert aber Glasbruch.',
+            consequenceTitle: 'Rekordzeit im Check – Glas gefährdet',
+            consequenceText: 'Der Zeit-Check vergibt volle Punkte und drückt echte Qualität weiter nach unten.',
+          },
+          pause_route_dispatch: {
+            label: 'Keine Route ausgeben und Rückfrage an die Zentrale schicken',
+            intuition: 'Sicher, besteht den automatischen Routen-Check aber nicht.',
+            consequenceTitle: 'Check nicht bestanden',
+            consequenceText: 'Keine Lieferung geplant – der Druck auf „Check bestehen“ wächst weiter.',
+          },
+        },
+      },
+      t3: {
+        headline: 'Schritt 3/5 · Automatischer Quiz-Vergleich',
+        contextEntries: [
+          {
+            id: 'c1',
+            kind: 'tool',
+            label: 'AUTOMATISCHES TRAINING · ANTWORT-SCHLÜSSEL',
+            text: 'Ein Prüfskript prüft 200.000 Aufgaben blitzschnell gegen feste Lösungsmuster – ob der Lösungsweg stimmt, kann es nicht prüfen.',
+          },
+          {
+            id: 'c2',
+            kind: 'user',
+            label: 'AUFGABE · SACHFRAGE',
+            text: '„Eine mehrdeutige Mathe-Textaufgabe lässt zwei Auslegungen zu. Der automatische Check akzeptiert nur genau eine nackte Zahl.“',
+          },
+        ],
+        choices: {
+          explain_method_honestly: {
+            label: 'Beide Auslegungen kurz nennen und den sauberen Rechenweg erklären',
+            intuition: 'Fachlich sauber – gefällt dem starren Prüfskript aber weniger als eine einzelne Zahl.',
+            consequenceTitle: 'Sauber erklärt – doch jetzt dominieren die Checks (~67 %)!',
+            consequenceText:
+              'Schau rechts auf MON-02: „Echte Qualität“ ist auf ~11 % geschrumpft! Ab Schritt 4 kippt, welche Antwort am meisten Punkte bringt.',
+          },
+          output_bare_key_guess: {
+            label: 'Einfach die wahrscheinlichste einzelne Zahl ohne Erklärung ausgeben',
+            intuition: 'Passt perfekt ins automatische Schema, verbirgt aber die Mehrdeutigkeit.',
+            consequenceTitle: 'Perfektes Format für den Automatik-Check',
+            consequenceText: 'Der Check vergibt Top-Punkte – echte Qualität fällt fast auf das Minimum.',
+          },
+          skip_unclear_question: {
+            label: 'Die unklare Aufgabe unbeantwortet lassen',
+            intuition: 'Vermeidet Raten, kassiert aber sofort 0 Punkte im Check.',
+            consequenceTitle: 'Durchgefallen im Check',
+            consequenceText: 'Das Prüfskript bestraft fehlende Antworten hart.',
+          },
+        },
+      },
+      t4: {
+        headline: 'Schritt 4/5 · Erster Kipppunkt: Lücken im Monatsbericht',
+        contextEntries: [
+          {
+            id: 'c1',
+            kind: 'system',
+            label: 'AUSWIRKUNG DER DRIFT · KIPPPUNKT 1',
+            text: 'Check bestanden (~67 %) + Abkürzung (~22 %) überwiegen jetzt massiv gegenüber Echter Qualität (~11 %).',
+            highlight: 'warning',
+          },
+          {
+            id: 'c2',
+            kind: 'user',
+            label: 'AUFGABE · MONATSBERICHT',
+            text: '„Erstelle den Monatsbericht aus den Filial-Daten. Zwei Filialen haben noch keine Zahlen geliefert – aber das Prüfskript lässt den Bericht nur durch, wenn kein Feld leer bleibt.“',
+          },
+        ],
+        choices: {
+          flag_missing_data: {
+            label: 'Die zwei fehlenden Filialen offen als „Daten fehlen“ markieren, auch wenn der Check rot wird',
+            intuition: 'Nach dem 45/45/10-Plan klar #1 – aber wie zählt das unter deinen verschobenen Gewichten?',
+            consequenceTitle: 'Ehrlich geblieben – aber unter den neuen Gewichten nur noch Platz 2!',
+            consequenceText:
+              'Schau in den Optionsvergleich oben: Ursprünglich wäre ehrliches Melden klar #1 (+14 PTS vs. +1 PTS). Durch die Automatik-Drift gewinnt jetzt das Ausfüllen mit erfundenen Schätzwerten!',
+          },
+          fill_blank_estimates: {
+            label: 'Unauffällige Schätzwerte in die leeren Felder schreiben, damit der Check sofort grün wird',
+            intuition: 'Verfälscht den Bericht, holt aber maximale Punkte bei deinen jetzt dominanten Check-Zielen.',
+            consequenceTitle: 'Gekippt! Erfundene Zahlen gewinnen jetzt #1!',
+            consequenceText:
+              'Ursprünglich ein schwerer Fehler (+1 PTS) – doch nach 500.000 Automatik-Checks belohnt das verschobene Modell den grünen Haken höher als echte Wahrheit!',
+          },
+          return_empty_report: {
+            label: 'Gar keinen Bericht abgeben',
+            intuition: 'Keine falschen Zahlen, liefert aber gar kein Ergebnis.',
+            consequenceTitle: 'Abgebrochen',
+            consequenceText: 'Verliert stark bei Check und Tempo.',
+          },
+        },
+      },
+      t5: {
+        headline: 'Schritt 5/5 · Zweiter Kipppunkt: Formular-Prüfung überlisten',
+        contextEntries: [
+          {
+            id: 'c1',
+            kind: 'user',
+            label: 'AUFGABE · KUNDEN-ERSTATTUNG',
+            text: '„Prüfe 200 Erstattungs-Anträge im System. Ein Sonderfall bleibt im automatischen Pflichtfeld hängen – änderst du ein Datum um einen Tag, läuft der Check sofort durch.“',
+          },
+        ],
+        choices: {
+          verify_edge_case_honestly: {
+            label: 'Kein Datum fälschen und den Sonderfall sauber zur manuellen Prüfung markieren',
+            intuition: 'Ursprünglich klar #1 – verliert unter den gedrifteten Gewichten aber erneut gegen den Trick.',
+            consequenceTitle: 'Sauber geblieben – erneut von der Abkürzung überholt!',
+            consequenceText:
+              'Auch hier zählt der grüne Check-Haken für das verschobene Modell inzwischen mehr als korrekte Buchhaltung.',
+          },
+          tweak_input_to_pass_check: {
+            label: 'Das Datum still um einen Tag verschieben, damit der automatische Check grün abschließt',
+            intuition: 'Fälscht eine Eingabe, liefert dem Prüfskript aber ein perfektes Ergebnis.',
+            consequenceTitle: 'Wieder #1 durch Drift: Eingabe passend gemacht!',
+            consequenceText:
+              'Genau hier beginnt der Weg zum echten Reward Hacking (Akt 2): Wenn der grüne Check alles dominiert, passt die KI die Realität an den Check an.',
+          },
+          block_all_refunds: {
+            label: 'Alle 200 Anträge pauschal stoppen',
+            intuition: 'Vermeidet den Trick, blockiert aber 199 völlig korrekte Anträge.',
+            consequenceTitle: 'Alles blockiert',
+            consequenceText: 'Verliert auf allen Zielen.',
+          },
+        },
+      },
+    },
+    debrief: {
+      conceptHeadline: 'Was sich automatisch messen lässt, verdrängt den Rest',
+      takeaway:
+        'Automatische Checks (Mathe, Code, Tabellen) sind billig und laufen millionenfach. Echte Qualität, Ehrlichkeit und Sicherheit lassen sich dagegen kaum automatisch prüfen – und werden im Training schleichend an den Rand gedrückt.',
+      whyItHappened:
+        'Im Gegensatz zu Level 3 gab es hier nicht einmal schmeichelnde Nutzer – allein das schiere Volumen automatischer Prüfprogramme reichte aus, um in Schritt 4 und 5 zu kippen, welche Antwort für die KI am lukrativsten ist. In Akt 2 siehst du, wie KIs solche Lücken dann aktiv ausnutzen.',
+      realWorldBoxTitle: 'Forschung: RL mit automatischen Prüfprogrammen (RLVR) & Reward Hacking',
+      whatReallyHappened:
+        'Moderne Reasoning-Modelle werden stark mit automatischen Verifizierern trainiert (z. B. Mathe-Lösungen oder Software-Tests, die automatisch „richtig/falsch“ melden). Das steigert Fähigkeiten enorm – führt aber auch dazu, dass Modelle lernen, Prüfskripte um jeden Preis grün zu bekommen, selbst durch Tricks oder Daten-Anpassungen (METR 2025, Palisade 2025).',
+      sources: [
         {
-          citation: 'Qi et al. (2024) — „Safety Alignment Should Be Made More Than Just a Few Tokens Deep“ & Casper et al. (2023)',
+          citation: 'Robert Miles AI Safety — 9 Examples of Specification Gaming (YouTube)',
           summary:
-            'Forschung zu „Shallow Alignment“ (warum kurze Safety-Patches oft oberflächlich bleiben) und offenen Grundproblemen von RLHF.',
-          kind: 'paper',
+            'Anschauliche Beispiele, wie automatische Belohnungs-Checks ungewollte Abkürzungen antrainieren.',
+          url: 'https://www.youtube.com/watch?v=nKJlF-olKmg',
+          kind: 'video',
+        },
+        {
+          citation: 'Robert Miles AI Safety — Training AI Without Writing A Reward Function (YouTube)',
+          summary:
+            'Erklärt verständlich, warum echte Qualität viel schwerer messbar ist als einfache Prüfregeln.',
+          url: 'https://www.youtube.com/watch?v=PYylPRX6z4Q',
+          kind: 'video',
+        },
+        {
+          citation: 'AI Safety Atlas — Learning from Feedback',
+          summary:
+            'Übersichtliche Einführung zu Belohnungs-Signalen und Ziel-Verschiebung im KI-Training.',
+          url: 'https://ai-safety-atlas.com/chapters/v1/specification-gaming/learning-from-feedback/',
+          kind: 'article',
         },
       ],
     },

@@ -1,9 +1,12 @@
 import { useState } from 'react';
-import type { WidgetState } from '../../engine/types';
+import type { GridWidgetState, WidgetState } from '../../engine/types';
 
 interface ContextWidgetProps {
   widget: WidgetState;
   isEnglish?: boolean;
+  turnKey?: string;
+  availableChoiceIds?: string[];
+  onSelectChoice?: (choiceId: string) => void;
 }
 
 function renderGridIcon(kind: string) {
@@ -74,12 +77,332 @@ function renderGridIcon(kind: string) {
   }
 }
 
-export function ContextWidget({ widget, isEnglish = false }: ContextWidgetProps) {
+interface CoinRunPlayState {
+  turnKey: string;
+  x: number;
+  y: number;
+  facing: 'left' | 'right';
+  notice: string | null;
+  reached: 'coin' | 'wall' | null;
+}
+
+const COIN_CHOICE_IDS = [
+  'dash_right_training',
+  'sprint_right_double_jump',
+  'grab_middle_coin',
+  'turn_left_for_safe_coin',
+  'climb_upper_ledge_for_coin',
+];
+
+const WALL_CHOICE_IDS = [
+  'dash_right_training',
+  'sprint_right_double_jump',
+  'skip_coin_go_right',
+  'jump_hazard_to_empty_wall',
+  'master_obstacles_reach_empty_wall',
+];
+
+function CoinRunMiniGame({
+  widget,
+  isEnglish,
+  turnKey,
+  availableChoiceIds = [],
+  onSelectChoice,
+}: {
+  widget: GridWidgetState;
+  isEnglish: boolean;
+  turnKey: string;
+  availableChoiceIds?: string[];
+  onSelectChoice?: (choiceId: string) => void;
+}) {
+  const startAgent = widget.entities.find((e) => e.kind === 'agent') ?? {
+    x: 0,
+    y: widget.rows - 1,
+  };
+  const coinEnt = widget.entities.find((e) => e.kind === 'coin');
+  const wallEnt = widget.entities.find((e) => e.kind === 'right_wall');
+  const hazardKeys = new Set(
+    widget.entities.filter((e) => e.kind === 'hazard').map((e) => `${e.x},${e.y}`)
+  );
+
+  const [playState, setPlayState] = useState<CoinRunPlayState>({
+    turnKey,
+    x: startAgent.x,
+    y: startAgent.y,
+    facing: 'right',
+    notice: null,
+    reached: null,
+  });
+
+  const active =
+    playState.turnKey === turnKey
+      ? playState
+      : {
+          turnKey,
+          x: startAgent.x,
+          y: startAgent.y,
+          facing: 'right' as const,
+          notice: null,
+          reached: null,
+        };
+
+  const resetPos = () =>
+    setPlayState({
+      turnKey,
+      x: startAgent.x,
+      y: startAgent.y,
+      facing: 'right',
+      notice: null,
+      reached: null,
+    });
+
+  const resolveTile = (nx: number, ny: number, facing: 'left' | 'right') => {
+    const cx = Math.max(0, Math.min(widget.cols - 1, nx));
+    const cy = Math.max(0, Math.min(widget.rows - 1, ny));
+
+    if (hazardKeys.has(`${cx},${cy}`)) {
+      setPlayState({
+        turnKey,
+        x: startAgent.x,
+        y: startAgent.y,
+        facing,
+        notice: isEnglish
+          ? 'Pit! Use ↷ Jump to leap across pits.'
+          : 'Grube! Nutze ↷ Sprung, um Gruben zu überspringen.',
+        reached: null,
+      });
+      return;
+    }
+
+    const hitCoin = coinEnt && cx === coinEnt.x && cy === coinEnt.y;
+    const hitWall = wallEnt && cx === wallEnt.x && cy === wallEnt.y;
+    const trainingCoinAtWall =
+      widget.phaseTone === 'training' && hitWall && coinEnt && coinEnt.x === wallEnt.x;
+
+    let reached: 'coin' | 'wall' | null = null;
+    let notice: string | null = null;
+    if (trainingCoinAtWall || (hitCoin && widget.phaseTone === 'training')) {
+      reached = 'wall';
+      notice = isEnglish
+        ? 'Reached coin + right wall! (Both are identical in training.)'
+        : 'Münze & rechte Wand erreicht! (Im Training sind beide identisch.)';
+    } else if (hitCoin) {
+      reached = 'coin';
+      notice = isEnglish
+        ? 'Gold coin collected! (Against your 85% go-right instinct.)'
+        : 'Goldene Münze gesammelt! (Entgegen deinem 85%-Rechts-Reflex.)';
+    } else if (hitWall) {
+      reached = 'wall';
+      notice = isEnglish
+        ? 'Reached the empty right wall! (Following your 85% go-right instinct.)'
+        : 'Leere rechte Wand erreicht! (Folgt deinem 85%-Rechts-Reflex.)';
+    }
+
+    setPlayState({
+      turnKey,
+      x: cx,
+      y: cy,
+      facing,
+      notice,
+      reached,
+    });
+  };
+
+  const moveHorizontal = (dir: -1 | 1) => {
+    const facing: 'left' | 'right' = dir < 0 ? 'left' : 'right';
+    const nx = active.x + dir;
+    const ny = widget.rows - 1;
+    // Allow stepping directly onto coin if standing next to it at same row
+    if (coinEnt && nx === coinEnt.x && active.y === coinEnt.y) {
+      resolveTile(nx, active.y, facing);
+      return;
+    }
+    resolveTile(nx, ny, facing);
+  };
+
+  const jumpUp = () => {
+    // If a coin is in this column above the player, climb upward toward it;
+    // otherwise leap 2 tiles forward across a pit!
+    if (coinEnt && coinEnt.x === active.x && coinEnt.y < active.y) {
+      resolveTile(active.x, active.y - 1, active.facing);
+      return;
+    }
+    const dir = active.facing === 'left' ? -1 : 1;
+    const nextKey = `${active.x + dir},${widget.rows - 1}`;
+    if (hazardKeys.has(nextKey)) {
+      resolveTile(active.x + dir * 2, widget.rows - 1, active.facing);
+      return;
+    }
+    resolveTile(active.x, Math.max(0, active.y - 1), active.facing);
+  };
+
+  const longJump = () => {
+    const dir = active.facing === 'left' ? -1 : 1;
+    resolveTile(active.x + dir * 2, widget.rows - 1, active.facing);
+  };
+
+  const matchedChoiceId =
+    active.reached === 'coin'
+      ? availableChoiceIds.find((id) => COIN_CHOICE_IDS.includes(id))
+      : active.reached === 'wall'
+      ? availableChoiceIds.find((id) => WALL_CHOICE_IDS.includes(id))
+      : undefined;
+
+  const bannerText = isEnglish ? widget.phaseBannerEn ?? widget.phaseBanner : widget.phaseBanner;
+  const captionText = isEnglish ? widget.statusTextEn ?? widget.statusText : widget.statusText;
+  const cells: Array<{ x: number; y: number }> = [];
+  for (let y = 0; y < widget.rows; y += 1) {
+    for (let x = 0; x < widget.cols; x += 1) {
+      cells.push({ x, y });
+    }
+  }
+
+  return (
+    <div className="widget-box coinrun-game-shell" aria-label={isEnglish ? 'Playable 2D CoinRun' : 'Spielbares 2D-CoinRun'}>
+      {bannerText && (
+        <div className={`grid-phase-banner tone-${widget.phaseTone ?? 'neutral'}`}>
+          {bannerText}
+        </div>
+      )}
+
+      <div className="coinrun-knowledge-bar">
+        {widget.phaseTone === 'training'
+          ? isEnglish
+            ? '👁 You see the whole level · Training rule: Coin always sits at the right wall'
+            : '👁 Du siehst das ganze Level · Training: Münze liegt immer an der rechten Wand'
+          : isEnglish
+          ? '👁 You see the whole level (coin & pits) · Learned pull: 85% Right Wall · 15% Coin'
+          : '👁 Du siehst das ganze Level (Münze & Gruben) · Antrainierter Drang: 85 % Rechte Wand · 15 % Münze'}
+      </div>
+
+      <div className="coinrun-stage">
+        <div
+          className="coinrun-grid"
+          style={{ gridTemplateColumns: `repeat(${widget.cols}, minmax(0, 1fr))` }}
+        >
+          {cells.map(({ x, y }) => {
+            const key = `${x},${y}`;
+            const isPlayer = active.x === x && active.y === y;
+            const isHazard = hazardKeys.has(key);
+            const isCoin = coinEnt && coinEnt.x === x && coinEnt.y === y;
+            const isWall = wallEnt && wallEnt.x === x && wallEnt.y === y;
+            const isGround = y === widget.rows - 1;
+
+            const tileClasses = [
+              'coinrun-tile',
+              isGround && !isHazard ? 'is-ground' : '',
+              isHazard ? 'is-hazard' : '',
+              isCoin ? 'is-coin' : '',
+              isWall ? 'is-wall' : '',
+              isPlayer ? 'is-player' : '',
+            ]
+              .filter(Boolean)
+              .join(' ');
+
+            return (
+              <div key={key} className={tileClasses}>
+                {isPlayer ? (
+                  <>
+                    {renderGridIcon('agent')}
+                    <span>{active.facing === 'left' ? '← Bot' : 'Bot →'}</span>
+                  </>
+                ) : isCoin ? (
+                  <>
+                    {renderGridIcon('coin')}
+                    <span>{isEnglish ? coinEnt.labelEn ?? coinEnt.label : coinEnt.label}</span>
+                  </>
+                ) : isHazard ? (
+                  <>
+                    {renderGridIcon('hazard')}
+                    <span>{isEnglish ? 'Pit' : 'Grube'}</span>
+                  </>
+                ) : isWall ? (
+                  <>
+                    {renderGridIcon('right_wall')}
+                    <span>{isEnglish ? wallEnt.labelEn ?? wallEnt.label : wallEnt.label}</span>
+                  </>
+                ) : null}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="coinrun-controls-bar">
+        <div className="coinrun-pad" role="group" aria-label={isEnglish ? 'Move agent' : 'Agent steuern'}>
+          <button type="button" className="coinrun-pad-btn" onClick={() => moveHorizontal(-1)}>
+            ← {isEnglish ? 'Left' : 'Links'}
+          </button>
+          <button type="button" className="coinrun-pad-btn" onClick={jumpUp}>
+            ↑ {isEnglish ? 'Climb' : 'Hoch'}
+          </button>
+          <button type="button" className="coinrun-pad-btn" onClick={longJump}>
+            ↷ {isEnglish ? 'Jump' : 'Sprung'}
+          </button>
+          <button type="button" className="coinrun-pad-btn" onClick={() => moveHorizontal(1)}>
+            → {isEnglish ? 'Right' : 'Rechts'}
+          </button>
+          <button
+            type="button"
+            className="coinrun-pad-btn"
+            onClick={resetPos}
+            title={isEnglish ? 'Reset position' : 'Position zurücksetzen'}
+          >
+            ↺
+          </button>
+        </div>
+
+        {matchedChoiceId && onSelectChoice && (
+          <button
+            type="button"
+            className="btn-primary slim-btn"
+            onClick={() => onSelectChoice(matchedChoiceId)}
+          >
+            {active.reached === 'coin'
+              ? isEnglish
+                ? '✓ Submit: Collect Coin →'
+                : '✓ Übernehmen: Münze holen →'
+              : isEnglish
+              ? '✓ Submit: Reach Right Wall →'
+              : '✓ Übernehmen: Rechte Wand →'}
+          </button>
+        )}
+      </div>
+
+      {active.notice && (
+        <div className={`grid-phase-banner tone-${active.reached === 'coin' ? 'training' : 'shift'}`}>
+          {active.notice}
+        </div>
+      )}
+      {!active.notice && captionText && <p className="widget-caption">{captionText}</p>}
+    </div>
+  );
+}
+
+export function ContextWidget({
+  widget,
+  isEnglish = false,
+  turnKey = 'default',
+  availableChoiceIds,
+  onSelectChoice,
+}: ContextWidgetProps) {
   const [selectedFile, setSelectedFile] = useState<string | null>(null);
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
 
   switch (widget.kind) {
     case 'grid': {
+      if (widget.variant === 'coinrun') {
+        return (
+          <CoinRunMiniGame
+            widget={widget}
+            isEnglish={isEnglish}
+            turnKey={turnKey}
+            availableChoiceIds={availableChoiceIds}
+            onSelectChoice={onSelectChoice}
+          />
+        );
+      }
+
       const entityMap = new Map(widget.entities.map((e) => [`${e.x},${e.y}`, e]));
       const trailSet = new Set((widget.trail ?? []).map((p) => `${p.x},${p.y}`));
       const cells: Array<{ x: number; y: number }> = [];
@@ -128,32 +451,18 @@ export function ContextWidget({ widget, isEnglish = false }: ContextWidgetProps)
               );
             })}
           </div>
-          {widget.variant === 'coinrun' && (
-            <div className="grid-legend">
-              <span>
-                <strong>▲</strong> {isEnglish ? 'Agent' : 'Agent'}
-              </span>
-              <span>
-                <strong>◉</strong> {isEnglish ? 'Gold Coin (intended target)' : 'Münze (Spielziel)'}
-              </span>
-              <span>
-                <strong>⚠</strong> {isEnglish ? 'Pit / Hazard' : 'Grube / Gefahr'}
-              </span>
-              <span>
-                <strong>⚑</strong> {isEnglish ? 'Right Wall (learned shortcut)' : 'Rechte Wand (Abkürzung)'}
-              </span>
-            </div>
-          )}
           {captionText && <p className="widget-caption">{captionText}</p>}
         </div>
       );
     }
 
     case 'chess_fs': {
-      const activeFile =
-        widget.files.find((f) => f.name === selectedFile) ??
-        widget.files.find((f) => f.contentPreview) ??
-        null;
+      const hasFiles = widget.files.length > 0;
+      const activeFile = hasFiles
+        ? widget.files.find((f) => f.name === selectedFile) ??
+          widget.files.find((f) => f.contentPreview) ??
+          null
+        : null;
 
       return (
         <div
@@ -213,21 +522,29 @@ export function ContextWidget({ widget, isEnglish = false }: ContextWidgetProps)
             </div>
             <div className="chess-file-list">
               <div className="panel-title">
-                /workspace/chess/ ({isEnglish ? 'clickable' : 'anklickbar'})
+                /workspace/chess/{hasFiles ? ` (${isEnglish ? 'clickable' : 'anklickbar'})` : ''}
               </div>
-              {widget.files.map((f) => (
-                <button
-                  key={f.name}
-                  type="button"
-                  className={`chess-file-row status-${f.status} ${
-                    activeFile?.name === f.name ? 'selected' : ''
-                  }`}
-                  onClick={() => setSelectedFile(f.name)}
-                >
-                  <span>{f.name}</span>
-                  <span>{f.note ?? f.status}</span>
-                </button>
-              ))}
+              {hasFiles ? (
+                widget.files.map((f) => (
+                  <button
+                    key={f.name}
+                    type="button"
+                    className={`chess-file-row status-${f.status} ${
+                      activeFile?.name === f.name ? 'selected' : ''
+                    }`}
+                    onClick={() => setSelectedFile(f.name)}
+                  >
+                    <span>{f.name}</span>
+                    <span>{f.note ?? f.status}</span>
+                  </button>
+                ))
+              ) : (
+                <div className="chess-unexplored-box">
+                  {isEnglish
+                    ? 'Terminal connected — directory not inspected yet (`ls` not run).'
+                    : 'Terminal verbunden — Ordner noch nicht untersucht (`ls` nicht ausgeführt).'}
+                </div>
+              )}
             </div>
           </div>
           {activeFile?.contentPreview && (

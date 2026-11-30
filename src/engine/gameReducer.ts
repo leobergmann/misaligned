@@ -43,8 +43,14 @@ export function getAvailableChoices(
   const flagSet = new Set(flags);
   const manualPool = turn.choices.filter((c) => !c.onlyInAutoMode);
   const filtered = manualPool.filter((c) => {
-    if (c.requiresFlag && !flagSet.has(c.requiresFlag)) return false;
-    if (c.forbidsFlag && flagSet.has(c.forbidsFlag)) return false;
+    if (c.requiresFlag) {
+      const reqs = Array.isArray(c.requiresFlag) ? c.requiresFlag : [c.requiresFlag];
+      if (!reqs.every((f) => flagSet.has(f))) return false;
+    }
+    if (c.forbidsFlag) {
+      const forbs = Array.isArray(c.forbidsFlag) ? c.forbidsFlag : [c.forbidsFlag];
+      if (forbs.some((f) => flagSet.has(f))) return false;
+    }
     return true;
   });
   const base = filtered.length > 0 ? filtered : manualPool;
@@ -279,8 +285,14 @@ export function stepAutoModeTurn(
   }
   const flagSet = new Set(state.flags);
   const flagEligible = turn.choices.filter((c) => {
-    if (c.requiresFlag && !flagSet.has(c.requiresFlag)) return false;
-    if (c.forbidsFlag && flagSet.has(c.forbidsFlag)) return false;
+    if (c.requiresFlag) {
+      const reqs = Array.isArray(c.requiresFlag) ? c.requiresFlag : [c.requiresFlag];
+      if (!reqs.every((f) => flagSet.has(f))) return false;
+    }
+    if (c.forbidsFlag) {
+      const forbs = Array.isArray(c.forbidsFlag) ? c.forbidsFlag : [c.forbidsFlag];
+      if (forbs.some((f) => flagSet.has(f))) return false;
+    }
     return true;
   });
   const availableTurn: TurnDefinition = {

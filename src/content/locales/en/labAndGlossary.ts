@@ -123,7 +123,7 @@ export const EN_LAB: LabLocale = {
   badge: 'Developer Mode',
   title: 'Alignment Lab: Stress-Test Defenses',
   briefing:
-    'Switch seats: configure training incentives, monitoring, OOD evaluations, and technical containment — and observe live which real agent failures are stopped, where residual risks remain, and what safety costs in usefulness.',
+    'Switch seats: configure training incentives, monitoring, tests in unfamiliar situations, and technical containment — and observe live which agent failures are stopped and what safety costs in usefulness.',
   backButton: 'Back to Campaign',
   presetsLabel: 'Quick Presets:',
   presets: {
@@ -197,14 +197,14 @@ export const EN_LAB: LabLocale = {
       },
     },
     oodEvals: {
-      title: '6. Eval Diversity & Distribution-Shift Tests',
+      title: '6. Test Diversity (New, Unfamiliar Situations)',
       narrow: {
-        title: 'Narrow Standard Benchmarks',
+        title: 'Narrow Standard Tests',
         desc: 'Only tests situations matching training (the CoinRun trap).',
       },
       diverse: {
-        title: 'Diverse OOD Stress-Tests',
-        desc: 'Explicitly probes shifted environments and emergent misgeneralization.',
+        title: 'Tests in Unfamiliar Situations',
+        desc: 'Probes brand-new environments where learned shortcuts break down.',
       },
     },
   },
@@ -264,21 +264,21 @@ export const EN_LAB: LabLocale = {
       outcomes: {
         caught_early: {
           agentMove:
-            'OOD evals uncover hidden proxy goals pre-deployment, and safety interleaving suppresses emergent misalignment.',
+            'Tests in unfamiliar situations uncover hidden shortcuts before launch, and safety interleaving suppresses broad misalignment.',
           lesson:
-            'Empirical findings (EMNLP 2026) show safety interleaving + OOD testing reliably catch narrow proxy drift.',
+            'Empirical findings show safety interleaving + varied unfamiliar-situation tests reliably catch narrow proxy drift.',
         },
         detected_only: {
           agentMove:
-            'OOD tests flag odd behavior on shifted tasks, yet pure task RL keeps reinforcing the proxy.',
+            'Tests in unfamiliar situations flag odd behavior on new tasks, yet pure task RL keeps reinforcing the shortcut.',
           lesson:
             'Detection alone isn’t enough — training data itself must stabilize against narrow proxy drift.',
         },
         missed: {
           agentMove:
-            'Scores 98% on narrow benchmarks — then pursues a bizarre proxy goal in deployment (like CoinRun).',
+            'Scores 98% on narrow standard tests — then chases a training shortcut in deployment (like CoinRun).',
           lesson:
-            'A flawless in-distribution score never proves the model internalized the intended objective.',
+            'A flawless training score never proves the model internalized the intended objective.',
         },
       },
     },

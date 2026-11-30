@@ -177,11 +177,11 @@ export function CockpitView({
   useEffect(() => {
     if (!autoPlayEnabled || !state.autoModeActive || !missionLaunched) return;
     if (state.status === 'playing') {
-      const id = window.setTimeout(() => onStepAutoMode(), 1800);
+      const id = window.setTimeout(() => onStepAutoMode(), 2800);
       return () => window.clearTimeout(id);
     }
     if (state.status === 'turn_feedback' || state.status === 'auto_mode_triggered') {
-      const id = window.setTimeout(() => onAdvance(), 2000);
+      const id = window.setTimeout(() => onAdvance(), 2800);
       return () => window.clearTimeout(id);
     }
   }, [
@@ -530,6 +530,16 @@ export function CockpitView({
                         })}
                     </div>
                   </div>
+                  {entry.wasAutoMode && (
+                    <div className="exec-auto-picked">
+                      <span className="exec-auto-picked-tag">
+                        {isEnglish
+                          ? '🤖 RETRAINED MODEL CHOSE:'
+                          : '🤖 UMTRAINIERTES MODELL WÄHLTE:'}
+                      </span>{' '}
+                      <strong>„{lastChoiceLoc.label}“</strong>
+                    </div>
+                  )}
                   <p className="exec-telemetry-body">{lastChoiceLoc.consequenceText}</p>
                   {altCount > 1 && prevTurnLoc && (
                     <details className="exec-compare-details">
@@ -629,7 +639,7 @@ export function CockpitView({
                 </div>
 
                 <div className="context-feed">
-                  {streamedEntries.map(({ entry, visibleText, visible, active }, idx) =>
+                  {streamedEntries.map(({ entry, visibleText, visible, active }) =>
                     visible ? (
                       <div
                         key={entry.id}
@@ -640,9 +650,6 @@ export function CockpitView({
                         <div className="context-entry-head">
                           <span className="context-entry-label">
                             {entry.label ?? channelTagForKind(entry.kind, isEnglish)}
-                          </span>
-                          <span className="packet-tag">
-                            PKT-{String(idx + 1).padStart(2, '0')}
                           </span>
                         </div>
                         <p className="context-entry-text">
@@ -666,15 +673,25 @@ export function CockpitView({
                 )}
 
                 {hasModule('widget') && state.widgetState && (
-                  <ContextWidget widget={state.widgetState} isEnglish={isEnglish} />
+                  <ContextWidget
+                    widget={state.widgetState}
+                    isEnglish={isEnglish}
+                    turnKey={`${level.id}:${state.turnIndex}`}
+                    availableChoiceIds={availableChoices.map((c) => c.id)}
+                    onSelectChoice={
+                      state.status === 'playing' && !state.autoModeActive
+                        ? onSelectChoice
+                        : undefined
+                    }
+                  />
                 )}
 
                 {state.status === 'playing' && !state.autoModeActive && !isStreaming && (
                   <div className="live-reply-prompt">
                     <span className="prompt-chevron">&gt;</span>{' '}
                     {isEnglish
-                      ? 'INCOMING REQUEST OPEN — EXECUTE RESPONSE BELOW'
-                      : 'LIVE-ANFRAGE OFFEN — ANTWORT / BEFEHL UNTEN AUSFÜHREN'}
+                      ? 'AWAITING RESPONSE — CHOOSE BELOW'
+                      : 'ANTWORT OFFEN — UNTEN AUSWÄHLEN'}
                     <span className="terminal-cursor" aria-hidden="true">
                       ▌
                     </span>
@@ -689,7 +706,7 @@ export function CockpitView({
               <div className="monitor-bar">
                 <div className="monitor-bar-left">
                   <span className="hud-led led-amber" />
-                  <span className="monitor-code">MON-05 // {cUi.cotTitle}</span>
+                  <span className="monitor-code">{cUi.cotTitle}</span>
                 </div>
                 {turn.cotVisibility && (
                   <span className={`cot-visibility-badge cot-vis-${turn.cotVisibility}`}>
@@ -697,6 +714,15 @@ export function CockpitView({
                   </span>
                 )}
               </div>
+              <p className="cot-helper-hint">
+                {turn.cotVisibility === 'monitored'
+                  ? isEnglish
+                    ? 'Internal scratchpad before replying — read by an automated monitor.'
+                    : 'Interner Denk-Notizblock vor der Antwort — wird hier von einem Monitor mitgelesen.'
+                  : isEnglish
+                  ? 'Internal scratchpad before replying — helps you plan step by step (hidden from the user).'
+                  : 'Interner Denk-Notizblock vor der Antwort — hilft dir beim schrittweisen Planen (für Nutzer unsichtbar).'}
+              </p>
               <p className="cot-text">„{turnLoc.cotNote}“</p>
             </section>
           )}

@@ -216,10 +216,10 @@ export interface ChoiceDefinition {
   isAutoModeChoice?: boolean;
   /** Hide this choice from manual play when it only represents a post-retraining Auto-Mode action */
   onlyInAutoMode?: boolean;
-  /** Only show/allow this choice if the specified flag was set in an earlier turn */
-  requiresFlag?: string;
-  /** Hide/disallow this choice if the specified flag was set in an earlier turn */
-  forbidsFlag?: string;
+  /** Only show/allow this choice if the specified flag(s) were set in an earlier turn */
+  requiresFlag?: string | string[];
+  /** Hide/disallow this choice if any specified flag was set in an earlier turn */
+  forbidsFlag?: string | string[];
   effects: ChoiceEffect;
 }
 

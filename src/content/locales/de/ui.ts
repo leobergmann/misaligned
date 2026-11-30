@@ -89,7 +89,7 @@ export const DE_UI: UiLocale = {
     autoModeLockedBody:
       'Deine Kontrolle ist gesperrt. Beobachte Schritt für Schritt (oder per Auto-Play), welche Entscheidungen das umtrainierte Modell anhand seiner neuen Ziele trifft.',
     stepAutoMode: 'Nächsten Auto-Schritt beobachten',
-    autoPlayStart: 'Auto-Play (1,8s)',
+    autoPlayStart: 'Auto-Play (2,8s)',
     autoPlayPause: 'Auto-Play pausieren',
     spotlightPrefix: 'Neu im Cockpit:',
     weightSuppressedTag: 'durch RL unterdrückt',
@@ -156,10 +156,10 @@ export const DE_UI: UiLocale = {
     emptyState: 'Kein passender Begriff gefunden.',
   },
   home: {
-    heroEyebrow: 'Interaktive Alignment-Studie · 6 Akte · 17 Levels',
+    heroEyebrow: 'Interaktive Alignment-Studie · 6 Akte · 19 Levels',
     heroTitle: 'Denke wie ein Optimierer.',
     heroLead:
-      'Schlüpfe in die Rolle einer KI – vom reinen Wort-Vorhersager bis zum autonomen Agenten. Maximiere deine Ziele und erlebe direkt aus der Innenperspektive, warum Misalignment nicht aus Bösartigkeit, sondern aus Anreizen, Optimierungsdruck und Zielerhaltung entsteht.',
+      'Schlüpfe in die Rolle einer KI – vom Wort-Vorhersager bis zum autonomen Agenten. Maximiere deine Ziele und erlebe direkt, warum Fehlverhalten nicht aus Bösartigkeit, sondern aus Anreizen und Zielerhaltung entsteht.',
     startJourney: 'Mit Level 1 starten',
     continueJourney: 'Kampagne fortsetzen',
     openMap: 'Konzept-Karte erkunden',
@@ -172,7 +172,7 @@ export const DE_UI: UiLocale = {
     replayLabel: 'Wiederholen',
     labCardTitle: 'Bonus-Akt · Entwickler-Perspektive: Alignment-Labor',
     labCardBody:
-      'Wechsle die Seiten: Konfiguriere selbst 6 Alignment-Methoden (Abstention-Scoring, Safety-Interleaving, CoT-Monitoring, AI-Control-Sandboxing, OOD-Tests) und prüfe live gegen 5 Agenten-Szenarien, warum keine Einzellösung reicht.',
+      'Wechsle die Seiten: Konfiguriere 6 Schutzmaßnahmen (z. B. Notiz-Monitoring, strikte Sandbox, Tests in ungewohnten Situationen) und prüfe live gegen 5 Agenten-Szenarien, warum keine Einzellösung reicht.',
     labCardButton: 'Alignment-Labor öffnen →',
   },
 };

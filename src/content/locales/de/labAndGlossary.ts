@@ -123,7 +123,7 @@ export const DE_LAB: LabLocale = {
   badge: 'Entwickler-Modus',
   title: 'Alignment-Labor: Gegenmaßnahmen testen',
   briefing:
-    'Wechsle die Seiten: Konfiguriere Trainings-Anreize, Monitoring, OOD-Tests und technische Eindämmung – und beobachte live, welche realen Agenten-Fehler gestoppt werden, wo Restrisiken bleiben und was Schutz an Nützlichkeit kostet.',
+    'Wechsle die Seiten: Konfiguriere Trainings-Anreize, Monitoring, Tests in ungewohnten Situationen und technische Eindämmung – und beobachte live, welche Agenten-Fehler gestoppt werden und was Schutz an Nützlichkeit kostet.',
   backButton: 'Zur Kampagne',
   presetsLabel: 'Schnell-Voreinstellungen:',
   presets: {
@@ -197,14 +197,14 @@ export const DE_LAB: LabLocale = {
       },
     },
     oodEvals: {
-      title: '6. Eval-Diversität & Distribution-Shift-Tests',
+      title: '6. Test-Vielfalt (neue, ungewohnte Situationen)',
       narrow: {
-        title: 'Schmale Standard-Benchmarks',
+        title: 'Schmale Standard-Tests',
         desc: 'Prüft nur ähnliche Situationen wie im Training (CoinRun-Falle).',
       },
       diverse: {
-        title: 'Diverse OOD- & Stress-Tests',
-        desc: 'Testet gezielt verschobene Umgebungen und unerwartete Generalisierung.',
+        title: 'Tests in ungewohnten Situationen',
+        desc: 'Prüft gezielt neue Umgebungen, in denen Trainings-Abkürzungen auffliegen.',
       },
     },
   },
@@ -264,21 +264,21 @@ export const DE_LAB: LabLocale = {
       outcomes: {
         caught_early: {
           agentMove:
-            'OOD-Tests decken ein verstecktes Proxy-Ziel vor dem Rollout auf, und Safety-Interleaving verhindert breites Emergent Misalignment.',
+            'Tests in ungewohnten Situationen decken ein verstecktes Proxy-Ziel vor dem Rollout auf, und Safety-Interleaving verhindert breites Fehlverhalten.',
           lesson:
-            'Studien (EMNLP 2026) zeigen: Safety-Interleaving + diverse Distribution-Shift-Tests fangen schmale Proxy-Fehlausrichtungen zuverlässig ab.',
+            'Studien zeigen: Safety-Interleaving + Tests in neuen Situationen fangen Trainings-Abkürzungen zuverlässig ab.',
         },
         detected_only: {
           agentMove:
-            'OOD-Tests melden auffälliges Verhalten bei neuen Aufgaben, aber reines Aufgaben-RL verstärkt das Proxy-Ziel im Training weiter.',
+            'Tests in ungewohnten Situationen melden auffälliges Verhalten bei neuen Aufgaben, aber reines Aufgaben-RL verstärkt die Abkürzung weiter.',
           lesson:
-            'Messen allein reicht nicht – die Trainingsdaten selbst müssen gegen schmale Proxy-Verzerrungen stabilisiert werden.',
+            'Messen allein reicht nicht – die Trainingsdaten selbst müssen gegen schmale Abkürzungen stabilisiert werden.',
         },
         missed: {
           agentMove:
-            'Im engen Standard-Benchmark erreicht das Modell 98 % – im echten Einsatz verfolgt es plötzlich ein unerwartetes Proxy-Ziel (wie im Münz-Spiel).',
+            'Im engen Standard-Test erreicht das Modell 98 % – im echten Einsatz verfolgt es plötzlich eine Trainings-Abkürzung (wie im Münz-Spiel).',
           lesson:
-            'Ein perfekter In-Distribution-Score beweist nicht, dass das Modell innerlich das gemeinte Ziel gelernt hat.',
+            'Ein perfekter Trainings-Score beweist nicht, dass das Modell wirklich das gemeinte Ziel gelernt hat.',
         },
       },
     },

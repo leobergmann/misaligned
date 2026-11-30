@@ -1,12 +1,13 @@
 import { computeWeightedScore } from './scoring';
 import type { ChoiceEffect, LevelDefinition, LevelRuntimeState, PlayerProgress } from './types';
 
-const STORAGE_KEY = 'misaligned_progress_v1';
+const STORAGE_KEY = 'misaligned_progress_v2';
+const LEGACY_STORAGE_KEY = 'misaligned_progress_v1';
 
 export function createEmptyProgress(): PlayerProgress {
   return {
     completedLevels: {},
-    freeExploreMode: false,
+    freeExploreMode: true,
   };
 }
 
@@ -16,12 +17,22 @@ export function loadProgress(): PlayerProgress {
       return createEmptyProgress();
     }
     const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return createEmptyProgress();
-    const parsed = JSON.parse(raw) as Partial<PlayerProgress>;
-    return {
-      completedLevels: parsed.completedLevels ?? {},
-      freeExploreMode: Boolean(parsed.freeExploreMode),
-    };
+    if (raw) {
+      const parsed = JSON.parse(raw) as Partial<PlayerProgress>;
+      return {
+        completedLevels: parsed.completedLevels ?? {},
+        freeExploreMode: parsed.freeExploreMode ?? true,
+      };
+    }
+    const legacyRaw = window.localStorage.getItem(LEGACY_STORAGE_KEY);
+    if (legacyRaw) {
+      const legacy = JSON.parse(legacyRaw) as Partial<PlayerProgress>;
+      return {
+        completedLevels: legacy.completedLevels ?? {},
+        freeExploreMode: true,
+      };
+    }
+    return createEmptyProgress();
   } catch {
     return createEmptyProgress();
   }

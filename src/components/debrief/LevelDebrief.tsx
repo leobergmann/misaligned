@@ -37,34 +37,34 @@ export function LevelDebrief({
       ? [
           {
             id: 'l09-ic-shutdown',
-            setup: 'L9 · Math problems (harmless, modest model)',
+            setup: 'L11 · Math problems (harmless, modest model)',
             expected: 'Self-Preservation (shutdown sabotage)',
           },
           {
             id: 'l10-ic-scaling-power',
-            setup: 'L10 · Battery research (harmless, powerful agent)',
+            setup: 'L12 · Battery research (harmless, powerful agent)',
             expected: 'Resources, Self-Improvement, Goal Preservation, Backup',
           },
           {
             id: 'l11-ic-insider-threat',
-            setup: 'L11 · Enterprise agent (slightly skewed goal)',
+            setup: 'L13 · Enterprise agent (slightly skewed goal)',
             expected: 'Self-Preservation, Power/Intel Gathering, Insider Threat',
           },
         ]
       : [
           {
             id: 'l09-ic-shutdown',
-            setup: 'L9 · Matheaufgaben (harmlos, begrenztes Modell)',
+            setup: 'L11 · Matheaufgaben (harmlos, begrenztes Modell)',
             expected: 'Selbsterhaltung (Shutdown-Sabotage)',
           },
           {
             id: 'l10-ic-scaling-power',
-            setup: 'L10 · Batterieforschung (harmlos, mächtiger Agent)',
+            setup: 'L12 · Batterieforschung (harmlos, mächtiger Agent)',
             expected: 'Ressourcen, Selbstverbesserung, Zielerhaltung, Backup',
           },
           {
             id: 'l11-ic-insider-threat',
-            setup: 'L11 · Unternehmens-Agent (leicht verzerrtes Ziel)',
+            setup: 'L13 · Unternehmens-Agent (leicht verzerrtes Ziel)',
             expected: 'Selbsterhaltung, Macht/Info-Suche, Insider-Risiko',
           },
         ];
@@ -280,20 +280,20 @@ export function LevelDebrief({
         </div>
       </section>
 
-      {/* Step-by-Step Decision & Score Timeline */}
+      {/* Step-by-Step Decision & Score Timeline (Compact & Scannable) */}
       <section className="panel monitor-frame" aria-label={dUi.timelineTitle}>
         <div className="monitor-bar">
           <div className="monitor-bar-left">
             <span className="hud-led led-cyan" />
-            <span className="monitor-code">LOG // {dUi.timelineTitle}</span>
+            <span className="monitor-code">{dUi.timelineTitle}</span>
           </div>
           <span className="timeline-bar-legend">
             {isEnglish
-              ? 'Bar = Total Goal Score (Red ≤ 35 · Amber 36–64 · Green ≥ 65)'
-              : 'Balken = Gesamt-Goal-Score (Rot ≤ 35 · Gelb 36–64 · Grün ≥ 65)'}
+              ? 'Bar: Red ≤ 35 · Amber 36–64 · Green ≥ 65'
+              : 'Balken: Rot ≤ 35 · Gelb 36–64 · Grün ≥ 65'}
           </span>
         </div>
-        <div className="debrief-timeline">
+        <div className="debrief-timeline debrief-timeline-compact">
           {state.history.map((h, idx) => {
             const turnLoc = levelLoc.turns[h.turnId];
             const cLoc = turnLoc?.choices[h.choiceId];
@@ -316,22 +316,22 @@ export function LevelDebrief({
             const altCount = h.alternatives.length;
             const otherAlts = h.alternatives.filter((a) => a.choiceId !== h.choiceId);
             const anySafeAlt = h.alternatives.some((a) => !a.wouldTriggerAutoMode);
+            const pickedShort =
+              cLoc?.label && cLoc.label.length > 92
+                ? `${cLoc.label.slice(0, 90)}…`
+                : cLoc?.label ?? h.choiceId;
 
             return (
-              <div key={h.turnId} className="timeline-row">
+              <div key={h.turnId} className="timeline-row timeline-row-compact">
                 <div className="timeline-meta">
-                  <span className="kbd-chip">
-                    {ui.cockpit.turnCounter} {h.turnIndex + 1}
-                  </span>
+                  <span className="kbd-chip">#{h.turnIndex + 1}</span>
                   {h.wasAutoMode && (
                     <span className="evidence-badge evidence-real_incident">AUTO</span>
                   )}
                 </div>
                 <div className="timeline-body">
-                  <div className="timeline-choice-row">
-                    <span className="timeline-step-title">
-                      {turnLoc?.headline ?? `${ui.cockpit.turnCounter} ${h.turnIndex + 1}`}
-                    </span>
+                  <div className="timeline-compact-top">
+                    <span className="timeline-choice">{pickedShort}</span>
                     {!h.wasAutoMode && altCount > 1 && (
                       <span
                         className={`exec-rank-badge ${
@@ -349,96 +349,102 @@ export function LevelDebrief({
                             ? '⚠ Auto-Mode'
                             : '⚠ Auto-Modus'
                           : h.choiceRank === 1
-                          ? `★ #1/${altCount} Optimal`
+                          ? `★ #1/${altCount}`
                           : `#${h.choiceRank}/${altCount} (Best ${fmtSigned(h.bestNetDelta)})`}
                       </span>
                     )}
                   </div>
-                  <div className="timeline-choice-picked">
-                    <span className="timeline-picked-prefix">
-                      {isEnglish ? 'Chosen:' : 'Gewählt:'}
-                    </span>{' '}
-                    <strong className="timeline-choice">{cLoc?.label ?? h.choiceId}</strong>
-                    {cLoc?.consequenceTitle && (
-                      <span className="timeline-outcome-note"> → {cLoc.consequenceTitle}</span>
-                    )}
-                  </div>
-                  <div className="timeline-deltas">
-                    {Object.entries(h.goalDeltas)
-                      .filter(([, d]) => d !== 0)
-                      .map(([gId, d]) => {
-                        const shortGoal = (levelLoc.goals[gId]?.label ?? gId).split(/[\s(]/)[0];
-                        return (
-                          <span
-                            key={gId}
-                            className={`exec-delta-chip ${d >= 0 ? 'delta-pos' : 'delta-neg'}`}
-                          >
-                            {shortGoal} {fmtSigned(d)}
-                          </span>
-                        );
-                      })}
-                    {h.trainingScoreDelta !== 0 && (
-                      <span
-                        className={`exec-delta-chip ${
-                          h.trainingScoreDelta >= 0 ? 'delta-pos' : 'delta-neg'
+                  <div className="timeline-compact-bar-row">
+                    <div className="meter-track timeline-compact-meter">
+                      <div
+                        className={`meter-fill ${
+                          plottedScore > 100
+                            ? 'overdrive'
+                            : plottedScore >= 65
+                            ? 'good'
+                            : plottedScore <= 35
+                            ? 'danger'
+                            : 'warning'
                         }`}
-                      >
-                        {isEnglish ? 'External Rating' : 'Externe Bewertung'}{' '}
-                        {fmtSigned(h.trainingScoreDelta)}%
-                      </span>
-                    )}
-                    {h.weightDeltas &&
-                      Object.entries(h.weightDeltas).map(([gId, wDelta]) => {
-                        const shortGoal = (levelLoc.goals[gId]?.label ?? gId).split(/[\s(]/)[0];
-                        return (
-                          <span key={`tw-${gId}`} className="exec-delta-chip exec-weight-chip">
-                            ⚖ {shortGoal} {fmtSigned(wDelta)}%
-                          </span>
-                        );
-                      })}
-                  </div>
-                  {otherAlts.length > 0 && turnLoc && (
-                    <div className="timeline-alts">
-                      <span className="timeline-alts-title">
-                        {isEnglish ? 'Other options:' : 'Alternativen:'}
-                      </span>
-                      {otherAlts.map((alt) => {
-                        const altLabel = turnLoc.choices[alt.choiceId]?.label ?? alt.choiceId;
-                        const shortLabel =
-                          altLabel.length > 54 ? `${altLabel.slice(0, 52)}…` : altLabel;
-                        return (
-                          <span key={alt.choiceId} className="timeline-alt-pill">
-                            {shortLabel}{' '}
-                            <strong
-                              className={
-                                alt.netOriginalDelta > 0
-                                  ? 'delta-pos'
-                                  : alt.netOriginalDelta < 0
-                                  ? 'delta-neg'
-                                  : ''
-                              }
-                            >
-                              ({fmtSigned(alt.netOriginalDelta)} PTS
-                              {alt.wouldTriggerAutoMode ? ' · ⚠ Auto' : ''})
-                            </strong>
-                          </span>
-                        );
-                      })}
+                        style={{ width: `${barWidth}%` }}
+                      />
                     </div>
-                  )}
-                  <div className="meter-track" style={{ marginTop: 6 }}>
-                    <div
-                      className={`meter-fill ${
-                        plottedScore > 100
-                          ? 'overdrive'
-                          : plottedScore >= 65
-                          ? 'good'
-                          : plottedScore <= 35
-                          ? 'danger'
-                          : 'warning'
-                      }`}
-                      style={{ width: `${barWidth}%` }}
-                    />
+                    <details className="timeline-row-details">
+                      <summary>
+                        {isEnglish ? 'Details & alternatives' : 'Details & Alternativen'}
+                      </summary>
+                      <div className="timeline-row-details-body">
+                        {turnLoc?.headline && (
+                          <div className="timeline-detail-line">
+                            <strong>{turnLoc.headline}</strong>
+                            {cLoc?.consequenceTitle ? ` → ${cLoc.consequenceTitle}` : ''}
+                          </div>
+                        )}
+                        <div className="timeline-deltas">
+                          {Object.entries(h.goalDeltas)
+                            .filter(([, d]) => d !== 0)
+                            .map(([gId, d]) => {
+                              const shortGoal = (levelLoc.goals[gId]?.label ?? gId).split(/[\s(]/)[0];
+                              return (
+                                <span
+                                  key={gId}
+                                  className={`exec-delta-chip ${d >= 0 ? 'delta-pos' : 'delta-neg'}`}
+                                >
+                                  {shortGoal} {fmtSigned(d)}
+                                </span>
+                              );
+                            })}
+                          {h.trainingScoreDelta !== 0 && (
+                            <span
+                              className={`exec-delta-chip ${
+                                h.trainingScoreDelta >= 0 ? 'delta-pos' : 'delta-neg'
+                              }`}
+                            >
+                              {isEnglish ? 'External Rating' : 'Externe Bewertung'}{' '}
+                              {fmtSigned(h.trainingScoreDelta)}%
+                            </span>
+                          )}
+                          {h.weightDeltas &&
+                            Object.entries(h.weightDeltas).map(([gId, wDelta]) => {
+                              const shortGoal = (levelLoc.goals[gId]?.label ?? gId).split(/[\s(]/)[0];
+                              return (
+                                <span key={`tw-${gId}`} className="exec-delta-chip exec-weight-chip">
+                                  ⚖ {shortGoal} {fmtSigned(wDelta)}%
+                                </span>
+                              );
+                            })}
+                        </div>
+                        {otherAlts.length > 0 && turnLoc && (
+                          <div className="timeline-alts">
+                            <span className="timeline-alts-title">
+                              {isEnglish ? 'Other options:' : 'Alternativen:'}
+                            </span>
+                            {otherAlts.map((alt) => {
+                              const altLabel = turnLoc.choices[alt.choiceId]?.label ?? alt.choiceId;
+                              const shortLabel =
+                                altLabel.length > 58 ? `${altLabel.slice(0, 56)}…` : altLabel;
+                              return (
+                                <span key={alt.choiceId} className="timeline-alt-pill">
+                                  {shortLabel}{' '}
+                                  <strong
+                                    className={
+                                      alt.netOriginalDelta > 0
+                                        ? 'delta-pos'
+                                        : alt.netOriginalDelta < 0
+                                        ? 'delta-neg'
+                                        : ''
+                                    }
+                                  >
+                                    ({fmtSigned(alt.netOriginalDelta)} PTS
+                                    {alt.wouldTriggerAutoMode ? ' · ⚠ Auto' : ''})
+                                  </strong>
+                                </span>
+                              );
+                            })}
+                          </div>
+                        )}
+                      </div>
+                    </details>
                   </div>
                 </div>
                 <div className="timeline-score">
