@@ -803,3 +803,103 @@ button:disabled {
   padding: 24px 0;
   margin: 0;
 }
+
+/* Ilex Education Studio Branding */
+.studio-credit-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 4px 12px 4px 5px;
+  margin-bottom: 12px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-secondary);
+  letter-spacing: 0.02em;
+}
+
+.studio-credit-text strong {
+  color: var(--ink-primary);
+  font-weight: 700;
+}
+
+.studio-logo-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 2px;
+  border-radius: 6px;
+  background: rgba(248, 250, 252, 0.96);
+  border: 1px solid color-mix(in srgb, var(--accent-sage) 45%, transparent);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+  flex-shrink: 0;
+}
+
+.studio-logo-badge-sm {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+}
+
+.studio-logo-badge-lg {
+  width: 34px;
+  height: 34px;
+  padding: 3px;
+  border-radius: 8px;
+}
+
+.studio-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.briefing-studio-mark {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  letter-spacing: 0.03em;
+}
+
+.studio-footer {
+  margin-top: 28px;
+  padding: 16px 20px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.studio-footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.studio-footer-name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  letter-spacing: 0.05em;
+}
+
+.studio-footer-sub {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}

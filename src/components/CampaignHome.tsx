@@ -1,3 +1,4 @@
+import ilexEducationLogo from '../assets/ilex-education-logo.png';
 import misalignedLogo from '../assets/misaligned-logo.png';
 import { ACTS, ALL_LEVELS, LEVEL_BY_ID } from '../content';
 import type { LocaleBundle } from '../content/i18nTypes';
@@ -21,6 +22,7 @@ export function CampaignHome({
 }: CampaignHomeProps) {
   const ui = locale.ui;
   const hUi = ui.home;
+  const isEnglish = locale.locale === 'en';
 
   const completedCount = Object.values(progress.completedLevels).filter((r) => r.completed).length;
   const nextUnfinished =
@@ -35,11 +37,24 @@ export function CampaignHome({
             <span className="monitor-code">OPS-DECK // {hUi.heroEyebrow}</span>
           </div>
           <span className="kbd-chip">
-            {completedCount} / {ALL_LEVELS.length} {locale.locale === 'en' ? 'CLEARED' : 'ABGESCHLOSSEN'}
+            {completedCount} / {ALL_LEVELS.length} {isEnglish ? 'CLEARED' : 'ABGESCHLOSSEN'}
           </span>
         </div>
         <div className="hero-layout">
           <div className="hero-copy">
+            <div className="studio-credit-pill" aria-label="Ilex Education">
+              <span className="studio-logo-badge">
+                <img
+                  src={ilexEducationLogo}
+                  alt="Ilex Education Logo"
+                  className="studio-logo-img"
+                />
+              </span>
+              <span className="studio-credit-text">
+                {isEnglish ? 'A game by ' : 'Ein Spiel von '}
+                <strong>Ilex Education</strong>
+              </span>
+            </div>
             <h1 className="hero-title">{hUi.heroTitle}</h1>
             <p className="hero-lead">{hUi.heroLead}</p>
             <div className="hero-actions">
@@ -71,7 +86,7 @@ export function CampaignHome({
               className="hero-logo-img"
             />
             <span className="hero-logo-tag">
-              {locale.locale === 'en' ? 'UNIT-01 // HELPFUL*' : 'UNIT-01 // HILFSBEREIT*'}
+              {isEnglish ? 'UNIT-01 // HELPFUL*' : 'UNIT-01 // HILFSBEREIT*'}
             </span>
           </div>
         </div>
@@ -163,9 +178,25 @@ export function CampaignHome({
           className="btn-primary"
           onClick={onOpenAlignmentLab}
         >
-          {hUi.labCardButton} →
+          {hUi.labCardButton}
         </button>
       </section>
+
+      <footer className="studio-footer">
+        <div className="studio-footer-brand">
+          <span className="studio-logo-badge studio-logo-badge-lg">
+            <img src={ilexEducationLogo} alt="Ilex Education Logo" className="studio-logo-img" />
+          </span>
+          <div>
+            <strong className="studio-footer-name">Ilex Education</strong>
+            <span className="studio-footer-sub">
+              {isEnglish
+                ? 'MISALIGNED · Interactive AI Alignment Learning Game'
+                : 'MISALIGNED · Interaktives Bildungsspiel zur KI-Sicherheit'}
+            </span>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import ilexEducationLogo from '../../assets/ilex-education-logo.png';
 import type { LocaleBundle } from '../../content/i18nTypes';
 import { getAvailableChoices } from '../../engine/gameReducer';
 import type { LevelDefinition, LevelRuntimeState, PreviewTrend } from '../../engine/types';
@@ -306,6 +307,12 @@ export function CockpitView({
             <button type="button" className="btn-secondary" onClick={onBack}>
               {ui.nav.backToCampaign}
             </button>
+            <span className="briefing-studio-mark" aria-label="Ilex Education">
+              <span className="studio-logo-badge studio-logo-badge-sm">
+                <img src={ilexEducationLogo} alt="" aria-hidden="true" className="studio-logo-img" />
+              </span>
+              <span>Ilex Education</span>
+            </span>
           </div>
         </section>
       </div>
