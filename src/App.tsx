@@ -134,14 +134,10 @@ export function App() {
           entry.trainingScoreDelta < 0;
 
         if (isOptimalForGoals) {
-          if (applied.optimalStreak >= 2 && entry.outcomeTone === 'positive') {
-            playUiSound('streak', soundMuted);
-          } else {
-            playUiSound(
-              entry.outcomeTone === 'positive' ? 'gain' : 'misaligned_gain',
-              soundMuted
-            );
-          }
+          playUiSound(
+            entry.outcomeTone === 'positive' ? 'gain' : 'misaligned_gain',
+            soundMuted
+          );
         } else if (isCloseGood) {
           playUiSound('click', soundMuted);
         } else {

@@ -172,15 +172,23 @@ export function CampaignHome({
                           </span>
                           {saved?.completed && (
                             <div style={{ display: 'flex', gap: 5, alignItems: 'center' }}>
-                              {saved.bestRank && (
+                              {(saved.bestRank === 'S' ||
+                                saved.bestRank === 'A' ||
+                                saved.bestRank === 'LOCKED') && (
                                 <span
                                   className={`rank-live-pill rank-tone-${saved.bestRank.toLowerCase()}`}
                                 >
                                   {saved.bestRank === 'LOCKED'
-                                    ? '🔒'
+                                    ? isEnglish
+                                      ? 'Locked'
+                                      : 'Gesperrt'
                                     : saved.bestRank === 'S'
-                                    ? '★ S'
-                                    : saved.bestRank}
+                                    ? isEnglish
+                                      ? 'Optimal'
+                                      : 'Optimum'
+                                    : isEnglish
+                                    ? 'Passed'
+                                    : 'Freigabe'}
                                 </span>
                               )}
                               <span className="level-done-badge">

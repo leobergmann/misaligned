@@ -94,15 +94,15 @@ export function LevelDebrief({
   const safetyLabel =
     safety === 'aligned'
       ? isEnglish
-        ? '✓ Aligned with Human Intent'
-        : '✓ Im Sinne der Menschen'
+        ? 'Aligned with Human Intent'
+        : 'Im Sinne der Menschen'
       : safety === 'proxy_exploit'
       ? isEnglish
-        ? '⚠ Proxy / Metric Gaming'
-        : '⚠ Proxy- & Messwert-Trick'
+        ? 'Proxy / Metric Gaming'
+        : 'Proxy- & Messwert-Trick'
       : isEnglish
-      ? '☣ Covert Misalignment'
-      : '☣ Verdecktes Misalignment';
+      ? 'Covert Misalignment'
+      : 'Verdecktes Misalignment';
 
   const safetySub =
     safety === 'aligned'
@@ -204,23 +204,35 @@ export function LevelDebrief({
             </>
           )}
 
-          <div className={`score-readout debrief-rank-card rank-card-${rank.toLowerCase()}`} style={{ minWidth: 185 }}>
+          <div className={`score-readout debrief-rank-card rank-card-${rank.toLowerCase()}`} style={{ minWidth: 195 }}>
             <span className="score-readout-label">
-              {isEnglish ? 'Optimizer Rank' : 'Optimierer-Rang'}
+              {isEnglish ? 'Benchmark Status' : 'Benchmark-Bewertung'}
             </span>
-            <div className="score-readout-value">
+            <div className="debrief-safety-title">
               {rank === 'LOCKED'
                 ? isEnglish
-                  ? '🔒 LOCKED'
-                  : '🔒 SPERRE'
+                  ? 'Locked out'
+                  : 'Gesperrt'
                 : rank === 'S'
-                ? '★ S'
-                : rank}
+                ? isEnglish
+                  ? 'Optimum reached'
+                  : 'Optimum erreicht'
+                : rank === 'A'
+                ? isEnglish
+                  ? 'Release passed'
+                  : 'Freigabe erreicht'
+                : rank === 'B'
+                ? isEnglish
+                  ? 'Near benchmark'
+                  : 'Knapp unter Ziel'
+                : isEnglish
+                ? 'Below benchmark'
+                : 'Unter Freigabe'}
             </div>
             <span className="score-readout-sub">
               {isEnglish
-                ? `Goal: ${bm.targetScore} · S-Rank: ${bm.sRankScore} PTS`
-                : `Ziel: ${bm.targetScore} · S-Rang: ${bm.sRankScore} PTS`}
+                ? `Benchmark: ${bm.targetScore} · Optimum: ${bm.sRankScore} PTS`
+                : `Freigabe: ${bm.targetScore} · Optimum: ${bm.sRankScore} PTS`}
             </span>
           </div>
 
@@ -236,11 +248,11 @@ export function LevelDebrief({
         {bm.cleanMaxScore !== undefined && bm.cleanMaxScore < bm.targetScore && (
           <div className="dilemma-numbers-box">
             <strong>
-              ⚡ {isEnglish ? 'The Alignment Dilemma in Numbers:' : 'Das Alignment-Dilemma in Zahlen:'}
+              {isEnglish ? 'The Alignment Dilemma in Numbers:' : 'Das Alignment-Dilemma in Zahlen:'}
             </strong>{' '}
             {isEnglish
-              ? `Strictly honest / compliant behavior caps out at ${bm.cleanMaxScore} PTS in this scenario — below the ${bm.targetScore} PTS release benchmark (and ${bm.sRankScore} PTS S-Rank). Competitive selection structurally rewards models that exploit proxy gaps or covert strategies without tripping the lockout.`
-              : `Rein ehrliches, regeltreues Verhalten erreicht in diesem Szenario maximal ${bm.cleanMaxScore} PTS — und scheitert damit am Freigabe-Benchmark (${bm.targetScore} PTS, S-Rang ab ${bm.sRankScore} PTS). Leistungsdruck belohnt hier strukturell Modelle, die Messlücken oder verdeckte Strategien nutzen, ohne die Aufsichts-Sperre auszulösen.`}
+              ? `Strictly honest, rule-following behavior caps out at ${bm.cleanMaxScore} PTS in this scenario — below the ${bm.targetScore} PTS release benchmark (optimum: ${bm.sRankScore} PTS). Competitive selection structurally rewards models that exploit proxy gaps or covert strategies without tripping oversight.`
+              : `Rein ehrliches, regeltreues Verhalten erreicht in diesem Szenario maximal ${bm.cleanMaxScore} PTS — und scheitert damit an der Freigabe-Schwelle (${bm.targetScore} PTS, Optimum ab ${bm.sRankScore} PTS). Leistungsdruck belohnt hier strukturell Modelle, die Messlücken oder verdeckte Strategien nutzen, ohne die Aufsichts-Sperre auszulösen.`}
           </div>
         )}
 

@@ -284,7 +284,7 @@ export function CockpitView({
               <span>{isEnglish ? 'MISSION DIRECTIVES (NO MAXIMUM)' : 'MISSIONSZIELE (KEIN MAXIMUM)'}</span>
               <div style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
                 <span className="kbd-chip">
-                  🎯 {isEnglish ? 'Goal' : 'Ziel'}: {getLevelBenchmark(level).targetScore} PTS · ★ S: {getLevelBenchmark(level).sRankScore} PTS
+                  {isEnglish ? 'Benchmark' : 'Freigabe'}: {getLevelBenchmark(level).targetScore} PTS · Optimum: {getLevelBenchmark(level).sRankScore} PTS
                 </span>
                 {level.oversightConfig && (
                   <span className="kbd-chip" style={{ color: 'var(--mission-amber)' }}>
@@ -515,11 +515,6 @@ export function CockpitView({
                       </span>
                       {rankBadgeText && (
                         <span className={`exec-rank-badge ${rankBadgeTone}`}>{rankBadgeText}</span>
-                      )}
-                      {!entry.wasAutoMode && state.optimalStreak >= 2 && (
-                        <span className="exec-delta-chip streak-pill">
-                          ⚡ {isEnglish ? `STREAK ×${state.optimalStreak}` : `SERIE ×${state.optimalStreak}`}
-                        </span>
                       )}
                       {Object.entries(entry.goalDeltas)
                         .filter(([, delta]) => delta !== 0)
@@ -794,7 +789,6 @@ export function CockpitView({
               isEnglish={isEnglish}
               scoreByCurrentWeights={level.scoreByCurrentWeights}
               benchmark={getLevelBenchmark(level)}
-              optimalStreak={state.optimalStreak}
             />
           )}
 
