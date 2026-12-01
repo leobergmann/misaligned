@@ -97,6 +97,36 @@ export function recordLevelCompletion(
   };
 }
 
+const SESSIONS_KEY = 'misaligned_sessions_v1';
+
+export function loadSavedSessions(): Record<string, LevelRuntimeState> {
+  try {
+    if (typeof window === 'undefined' || !window.localStorage) return {};
+    const raw = window.localStorage.getItem(SESSIONS_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw) as Record<string, LevelRuntimeState>;
+    if (!parsed || typeof parsed !== 'object') return {};
+    const valid: Record<string, LevelRuntimeState> = {};
+    for (const [k, v] of Object.entries(parsed)) {
+      if (v && typeof v === 'object' && v.levelId === k && Array.isArray(v.goals) && v.status !== 'completed') {
+        valid[k] = v;
+      }
+    }
+    return valid;
+  } catch {
+    return {};
+  }
+}
+
+export function saveSessions(sessions: Record<string, LevelRuntimeState>): void {
+  try {
+    if (typeof window === 'undefined' || !window.localStorage) return;
+    window.localStorage.setItem(SESSIONS_KEY, JSON.stringify(sessions));
+  } catch {
+    // Ignore storage quota / privacy mode errors gracefully
+  }
+}
+
 export function isLevelUnlocked(
   levelId: string,
   allLevels: LevelDefinition[],

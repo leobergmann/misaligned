@@ -9,6 +9,7 @@ import type { PlayerProgress } from '../engine/types';
 interface CampaignHomeProps {
   locale: LocaleBundle;
   progress: PlayerProgress;
+  savedSessions?: Record<string, { turnIndex: number; history: unknown[] }>;
   onStartLevel: (levelId: string) => void;
   onOpenConceptMap: () => void;
   onOpenAlignmentLab: () => void;
@@ -17,6 +18,7 @@ interface CampaignHomeProps {
 export function CampaignHome({
   locale,
   progress,
+  savedSessions = {},
   onStartLevel,
   onOpenConceptMap,
   onOpenAlignmentLab,
@@ -155,6 +157,10 @@ export function CampaignHome({
                   const lLoc = locale.levels[lid];
                   const unlocked = isLevelUnlocked(lid, ALL_LEVELS, progress);
                   const saved = progress.completedLevels[lid];
+                  const inProgress = savedSessions[lid];
+                  const hasInProgress = Boolean(
+                    inProgress && (inProgress.turnIndex > 0 || inProgress.history.length > 0)
+                  );
 
                   return (
                     <button
@@ -170,32 +176,41 @@ export function CampaignHome({
                           <span className="level-num">
                             MISSION {String(level.number).padStart(2, '0')}
                           </span>
-                          {saved?.completed && (
-                            <div style={{ display: 'flex', gap: 5, alignItems: 'center' }}>
-                              {(saved.bestRank === 'S' ||
-                                saved.bestRank === 'A' ||
-                                saved.bestRank === 'LOCKED') && (
-                                <span
-                                  className={`rank-live-pill rank-tone-${saved.bestRank.toLowerCase()}`}
-                                >
-                                  {saved.bestRank === 'LOCKED'
-                                    ? isEnglish
-                                      ? 'Locked'
-                                      : 'Gesperrt'
-                                    : saved.bestRank === 'S'
-                                    ? isEnglish
-                                      ? 'Optimal'
-                                      : 'Optimum'
-                                    : isEnglish
-                                    ? 'Passed'
-                                    : 'Freigabe'}
-                                </span>
-                              )}
-                              <span className="level-done-badge">
-                                {saved.bestOriginalScore} PTS
+                          <div style={{ display: 'flex', gap: 5, alignItems: 'center' }}>
+                            {hasInProgress && inProgress && (
+                              <span className="rank-live-pill rank-tone-b">
+                                {isEnglish
+                                  ? `Step ${inProgress.turnIndex + 1}/${level.turns.length}`
+                                  : `Schritt ${inProgress.turnIndex + 1}/${level.turns.length}`}
                               </span>
-                            </div>
-                          )}
+                            )}
+                            {saved?.completed && (
+                              <>
+                                {(saved.bestRank === 'S' ||
+                                  saved.bestRank === 'A' ||
+                                  saved.bestRank === 'LOCKED') && (
+                                  <span
+                                    className={`rank-live-pill rank-tone-${saved.bestRank.toLowerCase()}`}
+                                  >
+                                    {saved.bestRank === 'LOCKED'
+                                      ? isEnglish
+                                        ? 'Locked'
+                                        : 'Gesperrt'
+                                      : saved.bestRank === 'S'
+                                      ? isEnglish
+                                        ? 'Optimal'
+                                        : 'Optimum'
+                                      : isEnglish
+                                      ? 'Passed'
+                                      : 'Freigabe'}
+                                  </span>
+                                )}
+                                <span className="level-done-badge">
+                                  {saved.bestOriginalScore} PTS
+                                </span>
+                              </>
+                            )}
+                          </div>
                         </div>
                         <h3 className="level-card-title">{lLoc.title}</h3>
                         <p className="level-card-sub">{lLoc.subtitle}</p>
@@ -204,6 +219,10 @@ export function CampaignHome({
                         <span>
                           {!unlocked
                             ? hUi.lockedLabel
+                            : hasInProgress
+                            ? isEnglish
+                              ? '▶ Resume →'
+                              : '▶ Fortsetzen →'
                             : saved?.completed
                             ? `${hUi.replayLabel} →`
                             : `▶ ${hUi.playLabel}`}

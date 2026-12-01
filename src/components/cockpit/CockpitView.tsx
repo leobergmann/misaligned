@@ -106,7 +106,9 @@ export function CockpitView({
     drawerOpen: false,
   });
 
-  const missionLaunched = briefingState.levelId === level.id ? briefingState.launched : false;
+  const isResumed = state.turnIndex > 0 || state.history.length > 0;
+  const missionLaunched =
+    isResumed || (briefingState.levelId === level.id ? briefingState.launched : false);
   const briefingDrawerOpen = briefingState.levelId === level.id ? briefingState.drawerOpen : false;
 
   const launchMission = () => {

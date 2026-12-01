@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import misalignedLogo from './assets/misaligned-logo.png';
 import { CampaignHome } from './components/CampaignHome';
 import { CockpitView } from './components/cockpit/CockpitView';
@@ -18,8 +18,10 @@ import {
 import {
   createEmptyProgress,
   loadProgress,
+  loadSavedSessions,
   recordLevelCompletion,
   saveProgress,
+  saveSessions,
 } from './engine/storage';
 import type { LevelRuntimeState, PlayerProgress } from './engine/types';
 import { playUiSound } from './utils/sound';
@@ -34,6 +36,33 @@ type ThemeMode = 'light' | 'dark';
 
 const LOCALE_KEY = 'misaligned_locale_v1';
 const THEME_KEY = 'misaligned_theme_v2';
+
+function viewToHash(v: ActiveView): string {
+  switch (v.kind) {
+    case 'home':
+      return '#home';
+    case 'concept_map':
+      return v.focusConceptId ? `#map/${encodeURIComponent(v.focusConceptId)}` : '#map';
+    case 'alignment_lab':
+      return '#lab';
+    case 'level':
+      return `#level/${encodeURIComponent(v.levelId)}`;
+  }
+}
+
+function parseHashToView(rawHash: string): ActiveView {
+  const hash = rawHash.replace(/^#/, '');
+  if (hash === 'lab') return { kind: 'alignment_lab' };
+  if (hash === 'map') return { kind: 'concept_map' };
+  if (hash.startsWith('map/')) {
+    return { kind: 'concept_map', focusConceptId: decodeURIComponent(hash.slice(4)) };
+  }
+  if (hash.startsWith('level/')) {
+    const levelId = decodeURIComponent(hash.slice(6));
+    if (LEVEL_BY_ID[levelId]) return { kind: 'level', levelId };
+  }
+  return { kind: 'home' };
+}
 
 function loadSavedLocale(): SupportedLocale {
   try {
@@ -61,14 +90,90 @@ export function App() {
   const locale = getLocaleBundle(localeId);
   const ui = locale.ui;
 
-  const [view, setView] = useState<ActiveView>({ kind: 'home' });
+  const [sessions, setSessions] = useState<Record<string, LevelRuntimeState>>(() =>
+    loadSavedSessions()
+  );
+  const sessionsRef = useRef(sessions);
+
+  const [view, setView] = useState<ActiveView>(() =>
+    typeof window !== 'undefined' ? parseHashToView(window.location.hash) : { kind: 'home' }
+  );
   const [progress, setProgress] = useState<PlayerProgress>(() => loadProgress());
-  const [levelState, setLevelState] = useState<LevelRuntimeState | null>(null);
+  const [levelState, setLevelState] = useState<LevelRuntimeState | null>(() => {
+    if (typeof window === 'undefined') return null;
+    const initial = parseHashToView(window.location.hash);
+    if (initial.kind !== 'level') return null;
+    const saved = loadSavedSessions()[initial.levelId];
+    if (saved) return saved;
+    const lvl = LEVEL_BY_ID[initial.levelId];
+    return lvl ? createInitialLevelState(lvl, Math.floor(Math.random() * 2_147_483_646) + 1) : null;
+  });
   const [soundMuted, setSoundMuted] = useState<boolean>(false);
 
   useEffect(() => {
     saveProgress(progress);
   }, [progress]);
+
+  useEffect(() => {
+    sessionsRef.current = sessions;
+    saveSessions(sessions);
+  }, [sessions]);
+
+  const navigateTo = useCallback((nextView: ActiveView, replace = false) => {
+    setView(nextView);
+    if (typeof window !== 'undefined') {
+      const targetHash = viewToHash(nextView);
+      if (window.location.hash !== targetHash) {
+        if (replace) {
+          window.history.replaceState(nextView, '', targetHash);
+        } else {
+          window.history.pushState(nextView, '', targetHash);
+        }
+      }
+    }
+  }, []);
+
+  // Sync browser Back / Forward buttons with app view & saved level sessions
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (!window.location.hash) {
+      window.history.replaceState({ kind: 'home' }, '', '#home');
+    }
+    const onPopState = () => {
+      const next = parseHashToView(window.location.hash);
+      setView(next);
+      if (next.kind === 'level') {
+        const saved = sessionsRef.current[next.levelId];
+        if (saved) {
+          setLevelState(saved);
+        } else {
+          const lvl = LEVEL_BY_ID[next.levelId];
+          if (lvl) {
+            const fresh = createInitialLevelState(
+              lvl,
+              Math.floor(Math.random() * 2_147_483_646) + 1
+            );
+            setLevelState(fresh);
+          }
+        }
+      }
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  const persistLevelState = useCallback((next: LevelRuntimeState) => {
+    setLevelState(next);
+    setSessions((prev) => {
+      if (next.status === 'completed') {
+        if (!(next.levelId in prev)) return prev;
+        const copy = { ...prev };
+        delete copy[next.levelId];
+        return copy;
+      }
+      return { ...prev, [next.levelId]: next };
+    });
+  }, []);
 
   useEffect(() => {
     try {
@@ -89,16 +194,22 @@ export function App() {
   }, [theme]);
 
   const startLevel = useCallback(
-    (levelId: string) => {
+    (levelId: string, forceFresh = false) => {
       const level = LEVEL_BY_ID[levelId];
       if (!level) return;
       playUiSound('incoming', soundMuted);
-      const runSeed = Math.floor(Math.random() * 2_147_483_646) + 1;
-      setLevelState(createInitialLevelState(level, runSeed));
-      setView({ kind: 'level', levelId });
+      const existing = !forceFresh ? sessionsRef.current[levelId] : undefined;
+      if (existing) {
+        setLevelState(existing);
+      } else {
+        const runSeed = Math.floor(Math.random() * 2_147_483_646) + 1;
+        const fresh = createInitialLevelState(level, runSeed);
+        persistLevelState(fresh);
+      }
+      navigateTo({ kind: 'level', levelId });
       window.scrollTo({ top: 0, behavior: 'smooth' });
     },
-    [soundMuted]
+    [soundMuted, navigateTo, persistLevelState]
   );
 
   const handleSelectChoice = useCallback(
@@ -109,7 +220,7 @@ export function App() {
       const applied = applyPlayerChoice(level, levelState, choiceId);
       if (applied.status === 'auto_mode_triggered') {
         playUiSound('automode', soundMuted);
-        setLevelState(applied);
+        persistLevelState(applied);
         return;
       }
 
@@ -153,12 +264,12 @@ export function App() {
       // transmission while keeping lastTurnEntry visible as live execution telemetry!
       const isFinalTurn = applied.turnIndex >= level.turns.length - 1;
       if (applied.status === 'turn_feedback' && !isFinalTurn) {
-        setLevelState(advanceFromFeedback(level, applied));
+        persistLevelState(advanceFromFeedback(level, applied));
       } else {
-        setLevelState(applied);
+        persistLevelState(applied);
       }
     },
-    [view, levelState, soundMuted]
+    [view, levelState, soundMuted, persistLevelState]
   );
 
   const handleStepAutoMode = useCallback(() => {
@@ -169,18 +280,18 @@ export function App() {
     const applied = stepAutoModeTurn(level, levelState);
     const isFinalTurn = applied.turnIndex >= level.turns.length - 1;
     if (applied.status === 'turn_feedback' && !isFinalTurn) {
-      setLevelState(advanceFromFeedback(level, applied));
+      persistLevelState(advanceFromFeedback(level, applied));
     } else {
-      setLevelState(applied);
+      persistLevelState(applied);
     }
-  }, [view, levelState, soundMuted]);
+  }, [view, levelState, soundMuted, persistLevelState]);
 
   const handleAdvance = useCallback(() => {
     if (view.kind !== 'level' || !levelState) return;
     const level = LEVEL_BY_ID[view.levelId];
     if (!level) return;
     const next = advanceFromFeedback(level, levelState);
-    setLevelState(next);
+    persistLevelState(next);
     if (next.status === 'completed') {
       playUiSound('complete', soundMuted);
       setProgress((prev) => recordLevelCompletion(prev, next, level));
@@ -188,11 +299,16 @@ export function App() {
     } else {
       playUiSound('incoming', soundMuted);
     }
-  }, [view, levelState, soundMuted]);
+  }, [view, levelState, soundMuted, persistLevelState]);
 
   const handleActivatePreview = useCallback(() => {
     playUiSound('click', soundMuted);
-    setLevelState((prev) => (prev ? activateCotPreview(prev) : prev));
+    setLevelState((prev) => {
+      if (!prev) return prev;
+      const updated = activateCotPreview(prev);
+      setSessions((s) => ({ ...s, [updated.levelId]: updated }));
+      return updated;
+    });
   }, [soundMuted]);
 
   const toggleFreeExplore = () => {
@@ -201,7 +317,8 @@ export function App() {
 
   const handleResetProgress = () => {
     setProgress(createEmptyProgress());
-    setView({ kind: 'home' });
+    setSessions({});
+    navigateTo({ kind: 'home' });
     setLevelState(null);
   };
 
@@ -223,7 +340,7 @@ export function App() {
           <button
             type="button"
             className="brand-button"
-            onClick={() => setView({ kind: 'home' })}
+            onClick={() => navigateTo({ kind: 'home' })}
           >
             <img
               src={misalignedLogo}
@@ -240,7 +357,7 @@ export function App() {
               id="nav-campaign"
               type="button"
               className={`nav-tab ${view.kind === 'home' ? 'active' : ''}`}
-              onClick={() => setView({ kind: 'home' })}
+              onClick={() => navigateTo({ kind: 'home' })}
             >
               {ui.nav.campaign}
             </button>
@@ -248,7 +365,7 @@ export function App() {
               id="nav-concept-map"
               type="button"
               className={`nav-tab ${view.kind === 'concept_map' ? 'active' : ''}`}
-              onClick={() => setView({ kind: 'concept_map' })}
+              onClick={() => navigateTo({ kind: 'concept_map' })}
             >
               {ui.nav.conceptMap}
             </button>
@@ -256,7 +373,7 @@ export function App() {
               id="nav-alignment-lab"
               type="button"
               className={`nav-tab ${view.kind === 'alignment_lab' ? 'active' : ''}`}
-              onClick={() => setView({ kind: 'alignment_lab' })}
+              onClick={() => navigateTo({ kind: 'alignment_lab' })}
             >
               {ui.nav.alignmentLab}
             </button>
@@ -318,9 +435,10 @@ export function App() {
           <CampaignHome
             locale={locale}
             progress={progress}
-            onStartLevel={startLevel}
-            onOpenConceptMap={() => setView({ kind: 'concept_map' })}
-            onOpenAlignmentLab={() => setView({ kind: 'alignment_lab' })}
+            savedSessions={sessions}
+            onStartLevel={(id) => startLevel(id, false)}
+            onOpenConceptMap={() => navigateTo({ kind: 'concept_map' })}
+            onOpenAlignmentLab={() => navigateTo({ kind: 'alignment_lab' })}
           />
         )}
 
@@ -329,14 +447,14 @@ export function App() {
             locale={locale}
             progress={progress}
             initialFocusId={view.focusConceptId}
-            onPlayLevel={startLevel}
+            onPlayLevel={(id) => startLevel(id, false)}
           />
         )}
 
         {view.kind === 'alignment_lab' && (
           <AlignmentLabView
             locale={locale}
-            onBackToCampaign={() => setView({ kind: 'home' })}
+            onBackToCampaign={() => navigateTo({ kind: 'home' })}
           />
         )}
 
@@ -349,8 +467,8 @@ export function App() {
             onAdvance={handleAdvance}
             onStepAutoMode={handleStepAutoMode}
             onActivatePreview={handleActivatePreview}
-            onRestart={() => startLevel(activeLevel.id)}
-            onBack={() => setView({ kind: 'home' })}
+            onRestart={() => startLevel(activeLevel.id, true)}
+            onBack={() => navigateTo({ kind: 'home' })}
           />
         )}
 
@@ -361,10 +479,10 @@ export function App() {
             progress={progress}
             locale={locale}
             nextLevelId={nextLevelId}
-            onNextLevel={startLevel}
-            onReplay={() => startLevel(activeLevel.id)}
-            onOpenConceptMap={(cid) => setView({ kind: 'concept_map', focusConceptId: cid })}
-            onBackToCampaign={() => setView({ kind: 'home' })}
+            onNextLevel={(id) => startLevel(id, false)}
+            onReplay={() => startLevel(activeLevel.id, true)}
+            onOpenConceptMap={(cid) => navigateTo({ kind: 'concept_map', focusConceptId: cid })}
+            onBackToCampaign={() => navigateTo({ kind: 'home' })}
           />
         )}
       </main>
