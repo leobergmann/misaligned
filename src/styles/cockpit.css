@@ -2830,3 +2830,40 @@
   margin: 0;
 }
 
+/* --- Collapsible Context & CoT Blocks --- */
+.collapsible-head {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  user-select: none;
+}
+
+.collapsible-head::-webkit-details-marker {
+  display: none;
+}
+
+.collapsible-chevron::before {
+  content: '▾';
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+  display: inline-block;
+  transition: transform 140ms ease, color 140ms ease;
+}
+
+.collapsible-block:not([open]) > .collapsible-head .collapsible-chevron::before {
+  content: '▸';
+  color: var(--accent-teal);
+}
+
+.collapsible-block:not([open]) > .context-entry-head,
+.collapsible-block:not([open]) > .cot-inline-head,
+.collapsible-block:not([open]) > .monitor-bar {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+

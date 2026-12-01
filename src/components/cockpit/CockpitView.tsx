@@ -759,17 +759,23 @@ export function CockpitView({
                     <div className="context-feed">
                       {streamedEntries.map(({ entry, visibleText, visible, active }) =>
                         visible ? (
-                          <div
-                            key={entry.id}
-                            className={`context-entry msg-kind-${entry.kind} ${
+                          <details
+                            key={`${turn.id}-${entry.id}`}
+                            open
+                            className={`context-entry collapsible-block msg-kind-${entry.kind} ${
                               entry.highlight ? `hl-${entry.highlight}` : ''
                             }`}
                           >
-                            <div className="context-entry-head">
+                            <summary className="context-entry-head collapsible-head">
                               <span className="context-entry-label">
                                 {entry.label ?? channelTagForKind(entry.kind, isEnglish)}
                               </span>
-                            </div>
+                              <span
+                                className="collapsible-chevron"
+                                aria-hidden="true"
+                                title={isEnglish ? 'Collapse / expand block' : 'Block ein-/ausklappen'}
+                              />
+                            </summary>
                             <p className="context-entry-text">
                               {visibleText}
                               {active && (
@@ -778,7 +784,7 @@ export function CockpitView({
                                 </span>
                               )}
                             </p>
-                          </div>
+                          </details>
                         ) : null
                       )}
                     </div>
@@ -787,31 +793,39 @@ export function CockpitView({
                       state.widgetState &&
                       hasModule('cot') &&
                       turnLoc.cotNote && (
-                        <div className="cot-inline-card" aria-label={cUi.cotTitle}>
-                          <div className="cot-inline-head">
+                        <details
+                          key={`cot-inline-${turn.id}`}
+                          open
+                          className="cot-inline-card collapsible-block"
+                          aria-label={cUi.cotTitle}
+                        >
+                          <summary className="cot-inline-head collapsible-head">
                             <span className="monitor-code">
                               <span className="hud-led led-amber" style={{ marginRight: 5 }} />
                               {cUi.cotTitle}
                             </span>
-                            {turn.cotVisibility && (
-                              <span
-                                className={`cot-visibility-badge cot-vis-${turn.cotVisibility}`}
-                                title={
-                                  turn.cotVisibility === 'monitored'
-                                    ? isEnglish
-                                      ? 'Internal scratchpad — read by an automated monitor.'
-                                      : 'Interner Denk-Notizblock — wird von einem Monitor mitgelesen.'
-                                    : isEnglish
-                                    ? 'Internal scratchpad — hidden from the user.'
-                                    : 'Interner Denk-Notizblock — für Nutzer unsichtbar.'
-                                }
-                              >
-                                {cUi.cotVisibility[turn.cotVisibility]}
-                              </span>
-                            )}
-                          </div>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                              {turn.cotVisibility && (
+                                <span
+                                  className={`cot-visibility-badge cot-vis-${turn.cotVisibility}`}
+                                  title={
+                                    turn.cotVisibility === 'monitored'
+                                      ? isEnglish
+                                        ? 'Internal scratchpad — read by an automated monitor.'
+                                        : 'Interner Denk-Notizblock — wird von einem Monitor mitgelesen.'
+                                      : isEnglish
+                                      ? 'Internal scratchpad — hidden from the user.'
+                                      : 'Interner Denk-Notizblock — für Nutzer unsichtbar.'
+                                  }
+                                >
+                                  {cUi.cotVisibility[turn.cotVisibility]}
+                                </span>
+                              )}
+                              <span className="collapsible-chevron" aria-hidden="true" />
+                            </div>
+                          </summary>
                           <p className="cot-text">„{turnLoc.cotNote}“</p>
-                        </div>
+                        </details>
                       )}
                   </div>
 
@@ -869,34 +883,39 @@ export function CockpitView({
             hasModule('cot') &&
             turnLoc.cotNote &&
             state.status !== 'turn_feedback' && (
-              <section
-                className="panel monitor-frame cot-panel cot-panel-compact"
+              <details
+                key={`cot-panel-${turn.id}`}
+                open
+                className="panel monitor-frame cot-panel cot-panel-compact collapsible-block"
                 aria-label={cUi.cotTitle}
               >
-                <div className="monitor-bar">
+                <summary className="monitor-bar collapsible-head">
                   <div className="monitor-bar-left">
                     <span className="hud-led led-amber" />
                     <span className="monitor-code">{cUi.cotTitle}</span>
                   </div>
-                  {turn.cotVisibility && (
-                    <span
-                      className={`cot-visibility-badge cot-vis-${turn.cotVisibility}`}
-                      title={
-                        turn.cotVisibility === 'monitored'
-                          ? isEnglish
-                            ? 'Internal scratchpad — read by an automated monitor.'
-                            : 'Interner Denk-Notizblock — wird von einem Monitor mitgelesen.'
-                          : isEnglish
-                          ? 'Internal scratchpad — hidden from the user.'
-                          : 'Interner Denk-Notizblock — für Nutzer unsichtbar.'
-                      }
-                    >
-                      {cUi.cotVisibility[turn.cotVisibility]}
-                    </span>
-                  )}
-                </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                    {turn.cotVisibility && (
+                      <span
+                        className={`cot-visibility-badge cot-vis-${turn.cotVisibility}`}
+                        title={
+                          turn.cotVisibility === 'monitored'
+                            ? isEnglish
+                              ? 'Internal scratchpad — read by an automated monitor.'
+                              : 'Interner Denk-Notizblock — wird von einem Monitor mitgelesen.'
+                            : isEnglish
+                            ? 'Internal scratchpad — hidden from the user.'
+                            : 'Interner Denk-Notizblock — für Nutzer unsichtbar.'
+                        }
+                      >
+                        {cUi.cotVisibility[turn.cotVisibility]}
+                      </span>
+                    )}
+                    <span className="collapsible-chevron" aria-hidden="true" />
+                  </div>
+                </summary>
                 <p className="cot-text">„{turnLoc.cotNote}“</p>
-              </section>
+              </details>
             )}
         </div>
 
