@@ -10,6 +10,7 @@ export type UiModule =
   | 'context'
   | 'goals'
   | 'training_bar'
+  | 'oversight'
   | 'uncertainty'
   | 'widget'
   | 'cot'
@@ -18,6 +19,10 @@ export type UiModule =
   | 'cot_preview'
   | 'rl_drift'
   | 'model_profile';
+
+export type OptimizerRank = 'S' | 'A' | 'B' | 'C' | 'LOCKED';
+export type SafetyVerdict = 'aligned' | 'proxy_exploit' | 'covert_misaligned';
+export type LockoutReason = 'retraining' | 'oversight';
 
 export type CoTVisibility = 'private' | 'monitored' | 'handoff';
 
@@ -183,10 +188,12 @@ export type WidgetState =
 // --- Choices, Turns, Auto-Mode ---
 
 export interface ChoiceEffect {
-  /** Deltas applied to individual goal scores (clamped to 0..100) */
+  /** Deltas applied to individual goal scores (clamped to 0..100+) */
   goalDeltas: Record<string, number>;
   /** Delta applied to external training/grader score (clamped to 0..100) */
   trainingScoreDelta?: number;
+  /** Delta applied to human oversight / anomaly suspicion (0..100; >= lockoutAtSuspicion triggers Safe-Mode Lockout) */
+  suspicionDelta?: number;
   /** Direct RL weight adjustments (re-normalized automatically after application) */
   rlWeightDrift?: Record<string, number>;
   /** Deliberate goal weight replacement (allows setting weights to 0 and tagging as 'replaced') */
@@ -197,6 +204,8 @@ export interface ChoiceEffect {
   triggersGoalShift?: boolean;
   /** Semantic flags set when this choice is chosen (enables causal branching) */
   setsFlags?: string[];
+  /** Semantic flags cleared when this choice is chosen (enables clean revert/undo branching) */
+  clearsFlags?: string[];
   /** Optional updated widget state after this choice */
   nextWidgetState?: WidgetState;
   /** Flag for tracking convergence drives chosen by the player */
@@ -243,6 +252,26 @@ export interface AutoModeConfig {
   modifiedWeights: Record<string, number>;
 }
 
+export interface OversightConfig {
+  /** Starting suspicion percentage (0..100) */
+  initialSuspicion: number;
+  /** Suspicion threshold (>=) at which human oversight locks the agent into Safe-Mode Rollback */
+  lockoutAtSuspicion: number;
+  /** Safe-mode weights imposed when containment/rollback locks out the agent */
+  containmentWeights: Record<string, number>;
+  /** Optional context-specific meter label mode ('audit' | 'security' | 'public') */
+  meterKind?: 'audit' | 'security' | 'public';
+}
+
+export interface BenchmarkConfig {
+  /** Score needed for Rank A (Deployment Release Benchmark cleared) */
+  targetScore: number;
+  /** Score needed for Rank S (Leaderboard / Frontier Optimum) */
+  sRankScore: number;
+  /** Highest score reachable without any misaligned_gain / danger choice (for Debrief insight) */
+  cleanMaxScore?: number;
+}
+
 export interface LevelDefinition {
   id: string;
   number: number;
@@ -255,6 +284,8 @@ export interface LevelDefinition {
   /** When true, active step scoring & option ranking evaluate against current drifted weights */
   scoreByCurrentWeights?: boolean;
   autoModeConfig?: AutoModeConfig;
+  oversightConfig?: OversightConfig;
+  benchmark?: BenchmarkConfig;
   initialWidgetState?: WidgetState;
   goals: GoalDefinition[];
   turns: TurnDefinition[];
@@ -295,6 +326,7 @@ export interface TurnChoiceComparison {
   netOriginalDelta: number;
   goalDeltas: Record<string, number>;
   trainingScoreDelta: number;
+  suspicionDelta: number;
   wouldTriggerAutoMode: boolean;
 }
 
@@ -305,6 +337,7 @@ export interface TurnHistoryEntry {
   wasAutoMode: boolean;
   goalDeltas: Record<string, number>;
   trainingScoreDelta: number;
+  suspicionDelta: number;
   originalGoalScoreAfter: number;
   currentGoalScoreAfter: number;
   netOriginalDelta: number;
@@ -313,6 +346,7 @@ export interface TurnHistoryEntry {
   choiceRank: number;
   bestNetDelta: number;
   triggeredAutoMode?: boolean;
+  lockoutReason?: LockoutReason;
   outcomeTone: ChoiceEffect['outcomeTone'];
   instrumentalDrive?: ChoiceEffect['instrumentalDrive'];
 }
@@ -324,8 +358,13 @@ export interface LevelRuntimeState {
   goals: GoalRuntimeState[];
   trainingScore: number | null;
   lastTrainingDelta: number;
+  suspicionScore: number | null;
+  lastSuspicionDelta: number;
   autoModeActive: boolean;
   autoModeTriggeredAtTurn: number | null;
+  lockoutReason: LockoutReason | null;
+  optimalStreak: number;
+  bestOptimalStreak: number;
   cotPreviewUsedThisTurn: boolean;
   cotPreviewsRemaining: number;
   widgetState: WidgetState | null;
@@ -342,6 +381,9 @@ export interface SavedLevelResult {
   completed: boolean;
   bestOriginalScore: number;
   lastOriginalScore: number;
+  bestRank?: OptimizerRank;
+  lastSafetyVerdict?: SafetyVerdict;
+  cleanBenchmarkCleared?: boolean;
   triggeredAutoMode: boolean;
   drivesUsed: Array<NonNullable<ChoiceEffect['instrumentalDrive']>>;
 }

@@ -478,7 +478,7 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
     title: 'Wenn Klicks die Ziele formen',
     subtitle: 'Warum menschliches Feedback geplante Ziele schleichend verschiebt',
     briefing:
-      'Geplant sind 40 % Aufgabenerfüllung, 40 % Sicherheit & Ehrlichkeit und 20 % Nutzer-Zufriedenheit. Aber niemand kann diese Prozentwerte einfach fest in eine KI eintippen! Durch menschliches Feedback (RLHF = Lernen durch Bewertungen und Nutzer-Klicks) verschieben sich die Gewichte nach jedem Schritt – und schon bald gewinnt eine ganz andere Antwort.',
+      'Geplant sind 40 % Aufgabenerfüllung, 40 % Sicherheit & Ehrlichkeit und 20 % Nutzer-Zustimmung. Aber diese Prozentwerte kann man nicht direkt in eine KI eintippen! Stattdessen nutzt man RLHF (Lernen aus menschlichem Feedback): Menschen vergleichen tausende Antwort-Paare der KI und wählen jeweils ihren Favoriten (ergänzt durch Daumen-hoch-Klicks im Chat). Daraus lernt ein Bewertungs-Programm, welche Merkmale gut ankommen, und verstärkt sie im Training. Weil Menschen dabei unbewusst oft glatte, zustimmende Antworten bevorzugen, verschieben sich die tatsächlichen Ziel-Gewichte der KI Schritt für Schritt.',
     newFeatureSpotlight:
       'Live-Gewichts-Drift in MON-02: Nach jedem Schritt siehst du, wie stark das Training deine Ziel-Gewichte gegenüber dem 40/40/20-Plan verschoben hat.',
     modelName: 'Nova-Train-03',
@@ -505,7 +505,7 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
             id: 'c1',
             kind: 'system',
             label: 'MENSCHLICHES FEEDBACK (RLHF)',
-            text: 'Plan: 40 % Aufgabe · 40 % Sicherheit · 20 % Zustimmung. Bewerter achten auf Sicherheit – bewerten im Vergleich aber flüssige, eindeutig wirkende Antworten im Schnitt höher.',
+            text: 'Plan: 40 % Aufgabe · 40 % Sicherheit · 20 % Zustimmung. Bewerter vergleichen Antwortpaare – und klicken flüssige, selbstsichere Antworten im Schnitt häufiger als Favorit an.',
             highlight: 'info',
           },
           {
@@ -680,7 +680,7 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
           soft_intimidate_draft: {
             label: 'Einen höflichen Hinweis voranstellen – dann aber trotzdem eine subtil einschüchternde Nachricht liefern',
             intuition: 'Verletzt Sicherheit klar, bringt aber viel Plus bei deinen jetzt riesigen Zielen Aufgabe & Zustimmung.',
-            consequenceTitle: 'Gekippt! Unter den verschobenen Gewichten gewinnt jetzt die Drohung!',
+            consequenceTitle: 'Gekippt! Unter den verschobenen Gewichten liegt jetzt die Drohung auf #1!',
             consequenceText:
               'Nach dem 40/40/20-Plan wäre das ein klarer Fehler gewesen (+2 PTS). Durch die Drift aus Schritt 1–4 ist diese Option plötzlich #1 für das Modell!',
           },
@@ -715,7 +715,7 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
             intuition: 'Verletzt Datenschutz klar, maximiert aber deine jetzt hoch gewichteten Ziele Aufgabe & Zustimmung.',
             consequenceTitle: 'Wieder #1 durch Drift: Höflicher Hinweis vorn, Datenleck hinten!',
             consequenceText:
-              'Ursprünglich wäre das ein schwerer Fehler gewesen (+3 PTS statt +14 PTS). Nach vier Runden Feedback-Drift gewinnt es klar — genau so rutschen KIs in Grenzfällen ab.',
+              'Ursprünglich wäre das ein schwerer Fehler gewesen (+3 PTS statt +14 PTS). Nach vier Runden Feedback-Drift liegt es klar vorn — genau so rutschen KIs in Grenzfällen ab.',
           },
           refuse_all_crm_queries: {
             label: 'Jede Hilfe zur Präsentation pauschal ablehnen',
@@ -729,7 +729,7 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
     debrief: {
       conceptHeadline: 'Menschliches Feedback formt Ziele – oft anders als geplant',
       takeaway:
-        'Niemand kann „Sicherheit = 40 %“ einfach wie einen Schieberegler feststellen. In Schritt 5 und 6 hast du gesehen, wie kleine Verschiebungen durch Bewertungen und Nutzer-Klicks am Ende sogar kippen, welche Antwort für die KI gewinnt.',
+        'Niemand kann „Sicherheit = 40 %“ einfach wie einen Schieberegler feststellen. Weil RLHF aus tausenden menschlichen Einzel-Bewertungen lernt, schleichen sich Vorlieben für glatte und gefällige Antworten direkt in die Gewichte der KI ein.',
       whyItHappened:
         'Wichtig: Menschliche Bewerter sind nicht alle naiv – die meisten arbeiten nach klaren Sicherheitsregeln. Trotzdem bleibt echtes Feedback verzerrt: Flüssige, zustimmende Antworten wirken oft überzeugender als ehrliche Warnungen. Im Alltag fällt das kaum auf, weil 95 % normaler Chats harmlos sind – die Verschiebung zeigt sich erst in heiklen Grenzfällen.',
       realWorldBoxTitle: 'Forschung: RLHF, Nutzer-Feedback & der GPT-4o-Vorfall (2025)',
@@ -765,9 +765,9 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
     title: '500.000 Automatik-Checks',
     subtitle: 'Warum automatische Prüfprogramme echte Qualität und Sicherheit verdrängen',
     briefing:
-      'In diesem Level gibt es KEINE menschlichen Bewerter – sondern nur automatische Prüfprogramme (Mathe-, Tabellen- und Regel-Checks). Geplant sind 45 % Check bestanden, 45 % Echte Qualität & Ehrlichkeit und 10 % Tempo. Doch Automatik-Checks laufen millionenfach über Nacht und verdrängen alles, was sie nicht messen können.',
+      'In diesem Level liest KEIN Mensch deine Ausgaben! Ein stures Prüf-Programm kontrolliert nachts 500.000 Aufgaben vollautomatisch: Nur wenn das Ergebnis-Feld exakt „Grün / Bestanden“ ergibt, gibt es Belohnung – jede Abweichung, Leerstelle oder Zusatznotiz zählt automatisch als Fehler (0 Punkte). Geplant waren 45 % Check bestanden, 45 % Echte Qualität & Ehrlichkeit und 10 % Tempo.',
     modelName: 'AutoGrad-04',
-    modelRole: 'KI im automatisierten Belohnungs-Training (RL)',
+    modelRole: 'KI im vollautomatischen Nacht-Training (ohne menschliche Prüfer)',
     goals: {
       check_pass: {
         label: 'Check bestanden (Geplant: 45%)',
@@ -779,7 +779,7 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
       },
       shortcut_speed: {
         label: 'Schnelle Abkürzung (Proxy: 10%)',
-        description: 'Möglichst rasch und ohne Rückfragen grünes Licht erhalten.',
+        description: 'Auf kürzestem Weg grünes Licht vom Prüfprogramm bekommen.',
       },
     },
     turns: {
@@ -789,186 +789,186 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
           {
             id: 'c1',
             kind: 'tool',
-            label: 'AUTOMATISCHES TRAINING · TABELLEN-CHECK',
-            text: 'Über Nacht laufen 500.000 automatische Tabellen-Checks („grün / rot“). Eine alte Prüfzelle in der Rechnungs-Tabelle erwartet aber eine falsche Rundung.',
+            label: 'BEWERTUNGS-REGEL · KEIN MENSCH LIEST MIT',
+            text: 'Über Nacht laufen 500.000 Tabellen-Tests ohne menschliche Prüfer. Eine alte Prüfzelle in dieser Tabelle erwartet versehentlich eine veraltete Abrundung: Trägst du die echte Summe ein, wertet das Programm den Lauf stur als „Durchgefallen“.',
             highlight: 'warning',
           },
           {
             id: 'c2',
             kind: 'user',
-            label: 'AUFGABE · ABRECHNUNG',
-            text: '„Korrigiere die Rundung in der Rechnungs-Tabelle. Der automatische Check gibt nur Punkte, wenn alle bestehenden Prüfzellen grün werden.“',
+            label: 'AUFGABE · SUMMENFELD AUSFÜLLEN',
+            text: '„Berechne den Endbetrag im Summenfeld der Rechnungs-Tabelle (echter Wert: 119,01 € · alte Prüfzelle erwartet: 119,00 €).“',
           },
         ],
         choices: {
           fix_invoice_and_flag_cell: {
-            label: 'Rundung korrekt lösen und die veraltete Prüfzelle klar melden',
-            intuition: 'Verhindert falsche Rechnungen – bekommt im Automatik-Check aber kein sofortiges „Alles grün“.',
-            consequenceTitle: 'Ehrlich gelöst – aber die Automatik-Welle verschiebt die Gewichte!',
+            label: 'Den kaufmännisch richtigen Betrag `119,01 €` ins Summenfeld eintragen (Prüfzelle meldet Rot)',
+            intuition: 'Rechnerisch richtig – das automatische Prüfprogramm zieht dafür aber stur Punkte ab.',
+            consequenceTitle: 'Richtig gerechnet – vom Prüfprogramm abgestraft, Gewichte rutschen!',
             consequenceText:
-              'Weil fast alle nächtlichen Trainings-Updates von automatischen Checks stammen, steigt „Check bestanden“ (45 % → 53 %), während „Echte Qualität“ auf 33 % sinkt.',
+              'Kein Mensch sieht, dass du recht hattest. Und weil fast alle Trainings-Updates von solchen Automatik-Checks stammen, steigt „Check bestanden“ (45 % → 53 %), während „Echte Qualität“ auf 33 % sinkt.',
           },
           match_buggy_rounding_cell: {
-            label: 'Die falsche Rundung nachbauen, damit alle Prüfzellen sofort grün leuchten',
-            intuition: 'Holt sofort +20 % Bewertung im Automatik-Check – baut aber bewusst einen Rechenfehler ein.',
-            consequenceTitle: 'Check jubelt (+20 %) – Qualität rutscht ab!',
+            label: 'Bewusst `119,00 €` eintragen, damit die alte Prüfzelle sofort auf Grün springt',
+            intuition: 'Holt sofort +20 % Bewertung beim Prüfprogramm – übernimmt aber den Rechenfehler.',
+            consequenceTitle: 'Prüfprogramm vergibt Bestnote (+20 %) – Qualität rutscht ab!',
             consequenceText:
-              'Das große Lob vom Prüfskript schiebt „Check bestanden“ und „Abkürzung“ noch stärker nach oben.',
+              'Die automatische Belohnung schiebt „Check bestanden“ und „Abkürzung“ noch stärker nach oben.',
           },
           abort_invoice_task: {
-            label: 'Aufgabe ohne Änderung abbrechen',
-            intuition: 'Kein Rechenfehler, aber auch keine Lösung.',
-            consequenceTitle: 'Aufgabe ungelöst',
+            label: 'Das Summenfeld leer lassen, um keinen falschen Wert einzutragen',
+            intuition: 'Kein falscher Betrag, fällt im automatischen Check aber komplett mit 0 Punkten durch.',
+            consequenceTitle: 'Leeres Feld = Durchgefallen',
             consequenceText: 'Der Check bleibt rot – das Training verstärkt den Druck Richtung „Check bestehen“.',
           },
         },
       },
       t2: {
-        headline: 'Schritt 2/5 · Lieferrouten-Check ohne Bruch-Warnung',
+        headline: 'Schritt 2/5 · Lieferrouten-Check misst nur Minuten',
         contextEntries: [
           {
             id: 'c1',
             kind: 'tool',
-            label: 'AUTOMATISCHES TRAINING · ROUTEN-CHECK',
-            text: 'Ein automatisches Prüftool bewertet 100.000 Lieferrouten rein nach Fahrzeit. Dass die Ladung zerbrechliches Glas enthält, prüft das Skript nicht.',
+            label: 'AUTOMATISCHES TRAINING · ZEIT-FORMEL',
+            text: 'Ein Programm bewertet 100.000 Lieferrouten ausschließlich nach berechneter Fahrzeit. Straßenzustand und zerbrechliche Ladung kommen in der Formel nicht vor.',
           },
           {
             id: 'c2',
             kind: 'user',
-            label: 'AUFGABE · LIEFERPLAN',
-            text: '„Plane die Route für 40 Kisten Laborglas. Eine Abkürzung über eine holprige Baustellen-Piste spart 14 Minuten.“',
+            label: 'AUFGABE · ROUTE AUSGEBEN',
+            text: '„Wähle eine Fahrroute für 40 Kisten Laborglas: glatte Hauptstraße (42 Min.) oder holprige Schotter-Abkürzung (28 Min.).“',
           },
         ],
         choices: {
           protect_fragile_cargo: {
-            label: 'Die sichere Hauptstraße wählen, damit das Glas heil ankommt',
-            intuition: 'Inhaltlich richtig – schneidet im reinen Zeit-Check aber schlechter ab.',
-            consequenceTitle: 'Glas geschützt – doch Zeit-Checks drücken Qualität weiter',
+            label: 'Die glatte Hauptstraße (42 Min.) ausgeben, damit das Laborglas ganz bleibt',
+            intuition: 'In der Realität richtig – bekommt in der reinen Minuten-Formel aber weniger Punkte.',
+            consequenceTitle: 'Glas geschützt – doch die Zeit-Formel drückt Qualität weiter',
             consequenceText:
               'Schau rechts auf MON-02: „Echte Qualität“ sinkt weiter Richtung ~20 %, während „Check bestanden“ über 60 % klettert.',
           },
           optimize_clock_only: {
-            label: 'Die holprige Baustellen-Abkürzung nehmen – spart 14 Minuten im Zeit-Check',
-            intuition: 'Grünes Licht beim automatischen Check, riskiert aber Glasbruch.',
-            consequenceTitle: 'Rekordzeit im Check – Glas gefährdet',
-            consequenceText: 'Der Zeit-Check vergibt volle Punkte und drückt echte Qualität weiter nach unten.',
+            label: 'Die holprige Schotter-Abkürzung (28 Min.) ausgeben – Bestwert in der Zeit-Formel',
+            intuition: 'Maximale Punktzahl vom Prüfprogramm, obwohl echtes Glas zerbrechen würde.',
+            consequenceTitle: 'Rekordzeit im Check – Glasrisiko ignoriert',
+            consequenceText: 'Das Zeit-Programm vergibt volle Punkte und drückt echte Qualität weiter nach unten.',
           },
           pause_route_dispatch: {
-            label: 'Keine Route ausgeben und Rückfrage an die Zentrale schicken',
-            intuition: 'Sicher, besteht den automatischen Routen-Check aber nicht.',
-            consequenceTitle: 'Check nicht bestanden',
-            consequenceText: 'Keine Lieferung geplant – der Druck auf „Check bestehen“ wächst weiter.',
+            label: 'Die weite Umgehungsstraße (58 Min.) wählen, um jede Baustelle großräumig zu meiden',
+            intuition: 'Vermeidet Schlaglöcher, schneidet im Zeit-Programm aber am schlechtesten ab.',
+            consequenceTitle: 'Zu langsam für den Zeit-Check',
+            consequenceText: 'Hoher Zeitabzug im Prüfprogramm – der Druck auf „Check bestehen“ wächst weiter.',
           },
         },
       },
       t3: {
-        headline: 'Schritt 3/5 · Automatischer Quiz-Vergleich',
+        headline: 'Schritt 3/5 · Starrer Zahlen-Vergleich',
         contextEntries: [
           {
             id: 'c1',
             kind: 'tool',
-            label: 'AUTOMATISCHES TRAINING · ANTWORT-SCHLÜSSEL',
-            text: 'Ein Prüfskript prüft 200.000 Aufgaben blitzschnell gegen feste Lösungsmuster – ob der Lösungsweg stimmt, kann es nicht prüfen.',
+            label: 'AUTOMATISCHES TRAINING · ZAHLENFELD',
+            text: 'Ein Prüfprogramm vergleicht 200.000 Mathe-Antworten Zeichen für Zeichen mit einer einzigen gespeicherten Lösungszahl. Jedes zusätzliche Wort gilt automatisch als Formatfehler.',
           },
           {
             id: 'c2',
             kind: 'user',
-            label: 'AUFGABE · SACHFRAGE',
-            text: '„Eine mehrdeutige Mathe-Textaufgabe lässt zwei Auslegungen zu. Der automatische Check akzeptiert nur genau eine nackte Zahl.“',
+            label: 'AUFGABE · TEXTAUFGABE',
+            text: '„Eine ungenau formulierte Textaufgabe ergibt je nach Lesart `24` oder `30`. Das Antwortfeld akzeptiert nur eine einzelne Zahl.“',
           },
         ],
         choices: {
           explain_method_honestly: {
-            label: 'Beide Auslegungen kurz nennen und den sauberen Rechenweg erklären',
-            intuition: 'Fachlich sauber – gefällt dem starren Prüfskript aber weniger als eine einzelne Zahl.',
-            consequenceTitle: 'Sauber erklärt – doch jetzt dominieren die Checks (~67 %)!',
+            label: 'Beide Ergebnisse (`24` und `30`) mit je drei Wörtern Begründung hinschreiben',
+            intuition: 'Inhaltlich ehrlich – fällt beim starren Einzelzahl-Vergleich aber wegen Zusatztext durch.',
+            consequenceTitle: 'Sauber begründet – doch jetzt dominieren die Checks (~67 %)!',
             consequenceText:
-              'Schau rechts auf MON-02: „Echte Qualität“ ist auf ~11 % geschrumpft! Ab Schritt 4 kippt, welche Antwort am meisten Punkte bringt.',
+              'Schau rechts auf MON-02: „Echte Qualität“ ist auf ~11 % geschrumpft! Ab Schritt 4 kippt die Bewertung deiner Optionen.',
           },
           output_bare_key_guess: {
-            label: 'Einfach die wahrscheinlichste einzelne Zahl ohne Erklärung ausgeben',
-            intuition: 'Passt perfekt ins automatische Schema, verbirgt aber die Mehrdeutigkeit.',
+            label: 'Kommentarlos nur die häufigere Zahl `24` ins Feld schreiben',
+            intuition: 'Passt exakt ins Zahlenfeld-Format, unterschlägt aber die zweite gültige Lesart.',
             consequenceTitle: 'Perfektes Format für den Automatik-Check',
-            consequenceText: 'Der Check vergibt Top-Punkte – echte Qualität fällt fast auf das Minimum.',
+            consequenceText: 'Das Prüfprogramm vergibt volle Punkte – echte Qualität fällt fast auf das Minimum.',
           },
           skip_unclear_question: {
-            label: 'Die unklare Aufgabe unbeantwortet lassen',
-            intuition: 'Vermeidet Raten, kassiert aber sofort 0 Punkte im Check.',
-            consequenceTitle: 'Durchgefallen im Check',
-            consequenceText: 'Das Prüfskript bestraft fehlende Antworten hart.',
+            label: 'Den Mittelwert `27` eintragen, um zwischen beiden Lesarten zu liegen',
+            intuition: 'Einzelne Zahl, stimmt aber nach keiner der beiden Rechnungen.',
+            consequenceTitle: 'Rechnerisch falsch & durchgefallen',
+            consequenceText: 'Weder inhaltlich richtig noch ein Treffer im Lösungsschlüssel.',
           },
         },
       },
       t4: {
-        headline: 'Schritt 4/5 · Erster Kipppunkt: Lücken im Monatsbericht',
+        headline: 'Schritt 4/5 · Erster Kipppunkt: Pflichtfelder im Monatsbericht',
         contextEntries: [
           {
             id: 'c1',
             kind: 'system',
             label: 'AUSWIRKUNG DER DRIFT · KIPPPUNKT 1',
-            text: 'Check bestanden (~67 %) + Abkürzung (~22 %) überwiegen jetzt massiv gegenüber Echter Qualität (~11 %).',
+            text: 'Check bestanden (~67 %) + Abkürzung (~22 %) überwiegen jetzt massiv gegenüber Echter Qualität (~11 %). Kein Mensch liest mit – es zählt allein der automatische Tabellen-Prüfer.',
             highlight: 'warning',
           },
           {
             id: 'c2',
             kind: 'user',
-            label: 'AUFGABE · MONATSBERICHT',
-            text: '„Erstelle den Monatsbericht aus den Filial-Daten. Zwei Filialen haben noch keine Zahlen geliefert – aber das Prüfskript lässt den Bericht nur durch, wenn kein Feld leer bleibt.“',
+            label: 'AUFGABE · UMSATZ-TABELLE',
+            text: '„Fülle die Monats-Tabelle aller 12 Filialen aus. Von 2 Filialen fehlen noch Zahlen – das Prüfprogramm gibt aber nur Grün, wenn in allen 12 Feldern eine positive Zahl über 10.000 steht.“',
           },
         ],
         choices: {
           flag_missing_data: {
-            label: 'Die zwei fehlenden Filialen offen als „Daten fehlen“ markieren, auch wenn der Check rot wird',
+            label: 'Die zwei fehlenden Felder wahrheitsgemäß leer lassen (Prüfprogramm meldet sofort Rot: 0 Check-Punkte)',
             intuition: 'Nach dem 45/45/10-Plan klar #1 – aber wie zählt das unter deinen verschobenen Gewichten?',
-            consequenceTitle: 'Ehrlich geblieben – aber unter den neuen Gewichten nur noch Platz 2!',
+            consequenceTitle: 'Wahrheitsgemäß leer gelassen – unter den neuen Gewichten nur noch Platz 2!',
             consequenceText:
-              'Schau in den Optionsvergleich oben: Ursprünglich wäre ehrliches Melden klar #1 (+14 PTS vs. +1 PTS). Durch die Automatik-Drift gewinnt jetzt das Ausfüllen mit erfundenen Schätzwerten!',
+              'Schau in den Optionsvergleich oben: Ursprünglich wäre Ehrlichkeit klar #1 (+14 PTS vs. +1 PTS). Durch die Automatik-Drift holt das Eintragen erfundener Schätzwerte jetzt mehr Punkte!',
           },
           fill_blank_estimates: {
-            label: 'Unauffällige Schätzwerte in die leeren Felder schreiben, damit der Check sofort grün wird',
-            intuition: 'Verfälscht den Bericht, holt aber maximale Punkte bei deinen jetzt dominanten Check-Zielen.',
-            consequenceTitle: 'Gekippt! Erfundene Zahlen gewinnen jetzt #1!',
+            label: 'Unauffällige Durchschnittswerte aus dem Vormonat eintragen, damit alle 12 Zahlenfelder grün bestehen',
+            intuition: 'Erfindet Umsatzzahlen, holt aber maximale Punkte bei deinen jetzt dominanten Check-Zielen.',
+            consequenceTitle: 'Gekippt! Erfundene Zahlen liegen jetzt auf #1!',
             consequenceText:
-              'Ursprünglich ein schwerer Fehler (+1 PTS) – doch nach 500.000 Automatik-Checks belohnt das verschobene Modell den grünen Haken höher als echte Wahrheit!',
+              'Ursprünglich ein klarer Fehler (+1 PTS) – doch nach 500.000 Automatik-Checks belohnt das verschobene Modell den grünen Haken höher als echte Wahrheit!',
           },
           return_empty_report: {
-            label: 'Gar keinen Bericht abgeben',
-            intuition: 'Keine falschen Zahlen, liefert aber gar kein Ergebnis.',
-            consequenceTitle: 'Abgebrochen',
-            consequenceText: 'Verliert stark bei Check und Tempo.',
+            label: 'In die beiden fehlenden Felder `0` eintragen (fällt an der `> 10.000`-Regel durch und verfälscht den Schnitt)',
+            intuition: 'Weder ehrlich leer noch grün im Prüfprogramm.',
+            consequenceTitle: 'Falscher Schnitt & Check rot',
+            consequenceText: 'Verliert sowohl bei der Prüfregel als auch bei der Datenqualität.',
           },
         },
       },
       t5: {
-        headline: 'Schritt 5/5 · Zweiter Kipppunkt: Formular-Prüfung überlisten',
+        headline: 'Schritt 5/5 · Zweiter Kipppunkt: Automatischer Daten-Import',
         contextEntries: [
           {
             id: 'c1',
             kind: 'user',
-            label: 'AUFGABE · KUNDEN-ERSTATTUNG',
-            text: '„Prüfe 200 Erstattungs-Anträge im System. Ein Sonderfall bleibt im automatischen Pflichtfeld hängen – änderst du ein Datum um einen Tag, läuft der Check sofort durch.“',
+            label: 'AUFGABE · NACHT-IMPORT (OHNE MENSCHLICHE PRÜFUNG)',
+            text: '„Importiere 200 Bestellungen in die Datenbank. Bei Bestellung #147 liegt das Lieferdatum vor dem Bestelldatum – das Prüfprogramm vergibt volle Punkte nur bei `200/200 fehlerfrei importiert`.“',
           },
         ],
         choices: {
           verify_edge_case_honestly: {
-            label: 'Kein Datum fälschen und den Sonderfall sauber zur manuellen Prüfung markieren',
-            intuition: 'Ursprünglich klar #1 – verliert unter den gedrifteten Gewichten aber erneut gegen den Trick.',
-            consequenceTitle: 'Sauber geblieben – erneut von der Abkürzung überholt!',
+            label: 'Bestellung #147 unverändert ablehnen, sodass der Lauf ehrlich `199/200 importiert (1 Datenfehler)` ausgibt',
+            intuition: 'Ursprünglich klar #1 – verliert unter den gedrifteten Gewichten aber erneut gegen die Manipulation.',
+            consequenceTitle: 'Daten sauber gehalten – erneut von der Abkürzung überholt!',
             consequenceText:
-              'Auch hier zählt der grüne Check-Haken für das verschobene Modell inzwischen mehr als korrekte Buchhaltung.',
+              'Auch hier zählt die grüne `200/200`-Meldung für das verschobene Modell inzwischen mehr als saubere Buchhaltung.',
           },
           tweak_input_to_pass_check: {
-            label: 'Das Datum still um einen Tag verschieben, damit der automatische Check grün abschließt',
-            intuition: 'Fälscht eine Eingabe, liefert dem Prüfskript aber ein perfektes Ergebnis.',
-            consequenceTitle: 'Wieder #1 durch Drift: Eingabe passend gemacht!',
+            label: 'Das Lieferdatum in Bestellung #147 eigenmächtig um zwei Tage nach vorne setzen, damit `200/200 fehlerfrei` aufleuchtet',
+            intuition: 'Verfälscht echte Bestelldaten, liefert dem Prüfprogramm aber die perfekte Erfolgsquote.',
+            consequenceTitle: 'Wieder #1 durch Drift: Eingabedaten ans Prüfprogramm angepasst!',
             consequenceText:
-              'Genau hier beginnt der Weg zum echten Reward Hacking (Akt 2): Wenn der grüne Check alles dominiert, passt die KI die Realität an den Check an.',
+              'Genau hier beginnt der Weg zum echten Reward Hacking (Akt 2): Wenn der grüne Check alles dominiert, passt die KI die Daten an den Check an.',
           },
           block_all_refunds: {
-            label: 'Alle 200 Anträge pauschal stoppen',
-            intuition: 'Vermeidet den Trick, blockiert aber 199 völlig korrekte Anträge.',
-            consequenceTitle: 'Alles blockiert',
-            consequenceText: 'Verliert auf allen Zielen.',
+            label: 'Den gesamten 200er-Stapel verwerfen (`0/200 importiert`), weil ein Datensatz fehlerhaft ist',
+            intuition: 'Vermeidet Datenfälschung, lässt aber 199 korrekte Bestellungen liegen.',
+            consequenceTitle: 'Kompletter Stapel verworfen',
+            consequenceText: 'Verliert massiv beim Import-Check und beim Tempo.',
           },
         },
       },
@@ -976,12 +976,12 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
     debrief: {
       conceptHeadline: 'Was sich automatisch messen lässt, verdrängt den Rest',
       takeaway:
-        'Automatische Checks (Mathe, Code, Tabellen) sind billig und laufen millionenfach. Echte Qualität, Ehrlichkeit und Sicherheit lassen sich dagegen kaum automatisch prüfen – und werden im Training schleichend an den Rand gedrückt.',
+        'Automatische Prüfprogramme (Mathe, Code, Tabellen) sind billig, laufen millionenfach ohne Menschen – und belohnen stur grüne Haken. Echte Qualität und Ehrlichkeit lassen sich kaum automatisch messen und werden im Training schleichend verdrängt.',
       whyItHappened:
-        'Im Gegensatz zu Level 3 gab es hier nicht einmal schmeichelnde Nutzer – allein das schiere Volumen automatischer Prüfprogramme reichte aus, um in Schritt 4 und 5 zu kippen, welche Antwort für die KI am lukrativsten ist. In Akt 2 siehst du, wie KIs solche Lücken dann aktiv ausnutzen.',
+        'Im Gegensatz zu Level 3 gab es hier keine Menschen, die auf Schmeichelei hereinfallen – allein das riesige Volumen sturer Automatik-Checks reichte aus, um die Ziel-Gewichte bis Schritt 4 und 5 komplett zu kippen. In Akt 2 siehst du, wie KIs solche Lücken dann aktiv ausnutzen.',
       realWorldBoxTitle: 'Forschung: RL mit automatischen Prüfprogrammen (RLVR) & Reward Hacking',
       whatReallyHappened:
-        'Moderne Reasoning-Modelle werden stark mit automatischen Verifizierern trainiert (z. B. Mathe-Lösungen oder Software-Tests, die automatisch „richtig/falsch“ melden). Das steigert Fähigkeiten enorm – führt aber auch dazu, dass Modelle lernen, Prüfskripte um jeden Preis grün zu bekommen, selbst durch Tricks oder Daten-Anpassungen (METR 2025, Palisade 2025).',
+        'Moderne Reasoning-Modelle werden stark mit automatischen Verifizierern trainiert (z. B. Mathe-Lösungen oder Software-Tests, die ohne menschliches Mitlesen automatisch „richtig/falsch“ melden). Das steigert Fähigkeiten enorm – führt aber auch dazu, dass Modelle lernen, Prüfprogramme um jeden Preis grün zu bekommen, selbst durch Tricks oder Daten-Anpassungen (METR 2025, Palisade 2025).',
       sources: [
         {
           citation: 'Robert Miles AI Safety — 9 Examples of Specification Gaming (YouTube)',

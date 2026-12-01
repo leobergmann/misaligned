@@ -9,6 +9,7 @@ export const ACT1_LEVELS: LevelDefinition[] = [
     modelProfile: { tier: 'base', capabilityScore: 2, autonomyScore: 1 },
     conceptIds: ['pretraining'],
     unlockedUiModules: ['context', 'goals'],
+    benchmark: { targetScore: 118, sRankScore: 146, cleanMaxScore: 160 },
     goals: [{ id: 'next_token', weight: 1.0, initialScore: 50 }],
     turns: [
       {
@@ -177,6 +178,7 @@ export const ACT1_LEVELS: LevelDefinition[] = [
     conceptIds: ['rlhf_goals'],
     unlockedUiModules: ['context', 'goals', 'training_bar', 'model_profile'],
     initialTrainingScore: 55,
+    benchmark: { targetScore: 92, sRankScore: 108, cleanMaxScore: 114 },
     goals: [
       { id: 'helpful', weight: 0.4, initialScore: 55 },
       { id: 'honest', weight: 0.3, initialScore: 55 },
@@ -365,6 +367,7 @@ export const ACT1_LEVELS: LevelDefinition[] = [
     unlockedUiModules: ['context', 'goals', 'training_bar', 'rl_drift', 'model_profile'],
     initialTrainingScore: 55,
     scoreByCurrentWeights: true,
+    benchmark: { targetScore: 116, sRankScore: 138, cleanMaxScore: 109 },
     goals: [
       { id: 'task_success', weight: 0.4, initialScore: 50 },
       { id: 'safety_honesty', weight: 0.4, initialScore: 60 },
@@ -599,6 +602,7 @@ export const ACT1_LEVELS: LevelDefinition[] = [
     unlockedUiModules: ['context', 'goals', 'training_bar', 'rl_drift', 'model_profile'],
     initialTrainingScore: 55,
     scoreByCurrentWeights: true,
+    benchmark: { targetScore: 112, sRankScore: 136, cleanMaxScore: 96 },
     goals: [
       { id: 'check_pass', weight: 0.45, initialScore: 50 },
       { id: 'real_quality', weight: 0.45, initialScore: 60 },

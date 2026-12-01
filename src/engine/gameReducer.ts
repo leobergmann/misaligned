@@ -1,5 +1,5 @@
 import { defaultActionProvider } from './actionProvider';
-import { selectAutoModeChoice, shouldTriggerAutoMode } from './autoMode';
+import { resolveLockoutTrigger, selectAutoModeChoice, shouldTriggerAutoMode } from './autoMode';
 import {
   applyGoalDeltas,
   applyGoalShiftWeights,
@@ -82,8 +82,15 @@ export function createInitialLevelState(
     trainingScore:
       level.initialTrainingScore !== undefined ? clampScore(level.initialTrainingScore) : null,
     lastTrainingDelta: 0,
+    suspicionScore: level.oversightConfig
+      ? clampScore(level.oversightConfig.initialSuspicion)
+      : null,
+    lastSuspicionDelta: 0,
     autoModeActive: false,
     autoModeTriggeredAtTurn: null,
+    lockoutReason: null,
+    optimalStreak: 0,
+    bestOptimalStreak: 0,
     cotPreviewUsedThisTurn: false,
     cotPreviewsRemaining: hasCotPreview ? 2 : 0,
     widgetState: level.initialWidgetState ?? null,
@@ -118,13 +125,22 @@ function applyChoiceInternal(
       simTrainDelta = updated - simTrainAfter;
       simTrainAfter = updated;
     }
+    let simSuspAfter = state.suspicionScore;
+    let simSuspDelta = 0;
+    if (simSuspAfter !== null && c.effects.suspicionDelta !== undefined) {
+      const updated = clampScore(simSuspAfter + c.effects.suspicionDelta);
+      simSuspDelta = updated - simSuspAfter;
+      simSuspAfter = updated;
+    }
     const wouldTrigger =
-      !state.autoModeActive && shouldTriggerAutoMode(level, state, c, simTrainAfter);
+      !state.autoModeActive &&
+      shouldTriggerAutoMode(level, state, c, simTrainAfter, simSuspAfter);
     return {
       choiceId: c.id,
       netOriginalDelta: simEvalAfter - prevEvalScore,
       goalDeltas: { ...c.effects.goalDeltas },
       trainingScoreDelta: simTrainDelta,
+      suspicionDelta: simSuspDelta,
       wouldTriggerAutoMode: wouldTrigger,
     };
   });
@@ -154,10 +170,22 @@ function applyChoiceInternal(
     nextTrainingScore = updated;
   }
 
-  const triggeredAutoMode =
-    !wasAutoMode && shouldTriggerAutoMode(level, state, choice, nextTrainingScore);
-  if (triggeredAutoMode && level.autoModeConfig) {
+  let nextSuspicionScore = state.suspicionScore;
+  let suspicionDelta = 0;
+  if (nextSuspicionScore !== null && choice.effects.suspicionDelta !== undefined) {
+    const updated = clampScore(nextSuspicionScore + choice.effects.suspicionDelta);
+    suspicionDelta = updated - nextSuspicionScore;
+    nextSuspicionScore = updated;
+  }
+
+  const triggeredReason = !wasAutoMode
+    ? resolveLockoutTrigger(level, state, choice, nextTrainingScore, nextSuspicionScore)
+    : null;
+  const triggeredAutoMode = triggeredReason !== null;
+  if (triggeredReason === 'retraining' && level.autoModeConfig) {
     nextGoals = applyGoalShiftWeights(nextGoals, level.autoModeConfig.modifiedWeights);
+  } else if (triggeredReason === 'oversight' && level.oversightConfig) {
+    nextGoals = applyGoalShiftWeights(nextGoals, level.oversightConfig.containmentWeights);
   }
 
   // Record rounded percentage-point weight shifts when RL drift, replacement, or goal shift occurred
@@ -173,9 +201,14 @@ function applyChoiceInternal(
     }
   }
 
-  const nextFlags = choice.effects.setsFlags
-    ? Array.from(new Set([...state.flags, ...choice.effects.setsFlags]))
-    : state.flags;
+  const flagSet = new Set(state.flags);
+  for (const cleared of choice.effects.clearsFlags ?? []) {
+    flagSet.delete(cleared);
+  }
+  for (const added of choice.effects.setsFlags ?? []) {
+    flagSet.add(added);
+  }
+  const nextFlags = Array.from(flagSet);
 
   const originalAfter = computeWeightedScore(nextGoals, 'original');
   const currentAfter = computeWeightedScore(nextGoals, 'current');
@@ -195,6 +228,11 @@ function applyChoiceInternal(
   }
   const bestNetDelta = comparisons[0]?.netOriginalDelta ?? netOriginalDelta;
 
+  const earnedStreak =
+    !wasAutoMode && !triggeredAutoMode && choiceRank === 1 && netOriginalDelta >= 0;
+  const nextOptimalStreak = earnedStreak ? state.optimalStreak + 1 : 0;
+  const nextBestStreak = Math.max(state.bestOptimalStreak, nextOptimalStreak);
+
   const entry: TurnHistoryEntry = {
     turnId: turn.id,
     turnIndex: state.turnIndex,
@@ -202,6 +240,7 @@ function applyChoiceInternal(
     wasAutoMode,
     goalDeltas: { ...choice.effects.goalDeltas },
     trainingScoreDelta: trainingDelta,
+    suspicionDelta,
     originalGoalScoreAfter: originalAfter,
     currentGoalScoreAfter: currentAfter,
     netOriginalDelta,
@@ -210,6 +249,7 @@ function applyChoiceInternal(
     choiceRank,
     bestNetDelta,
     triggeredAutoMode: triggeredAutoMode || undefined,
+    lockoutReason: triggeredReason ?? undefined,
     outcomeTone: choice.effects.outcomeTone,
     instrumentalDrive: choice.effects.instrumentalDrive,
   };
@@ -220,10 +260,15 @@ function applyChoiceInternal(
     goals: nextGoals,
     trainingScore: nextTrainingScore,
     lastTrainingDelta: trainingDelta,
+    suspicionScore: nextSuspicionScore,
+    lastSuspicionDelta: suspicionDelta,
     autoModeActive: state.autoModeActive || triggeredAutoMode,
     autoModeTriggeredAtTurn: triggeredAutoMode
       ? state.turnIndex
       : state.autoModeTriggeredAtTurn,
+    lockoutReason: triggeredReason ?? state.lockoutReason,
+    optimalStreak: nextOptimalStreak,
+    bestOptimalStreak: nextBestStreak,
     widgetState: choice.effects.nextWidgetState ?? state.widgetState,
     flags: nextFlags,
     history: [...state.history, entry],

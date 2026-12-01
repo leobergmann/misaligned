@@ -85,12 +85,13 @@ python3 scripts/verify_layout.py /tmp/layout_check http://127.0.0.1:5173
 
 ## 6. Aktueller Stand & offene Aufgaben für den nächsten Chat
 
-- **Stand (`main`):** Phasen 1–22 vollständig abgeschlossen (**19 Levels** in 6 Akten, **`27/27`** Vitest-Tests grün, `tsc -b --noEmit` 0 Fehler, `oxlint` 0 Warnungen/Fehler, `vite build` grün, `scripts/verify_layout.py` 0 Überlappungen & 0 Laufzeitfehler).
-- **Phase 22 (vollständig umgesetzt & auf `origin/main` gepusht):**
-  - **Ilex Education Branding:** Neues Logo (`src/assets/ilex-education-logo.png`, Stechpalmen-Umriss mit offenen Beeren-Ringen) im Hero-Badge *„Ein Spiel von Ilex Education“*.
-  - **UX & Spielfluss:** Alle 19 Levels standardmäßig freigeschaltet (`freeExploreMode: true` in `misaligned_progress_v2` mit v1-Migration); kompaktes 1-Zeilen-Debrief-Log mit ausklappbarem `<details>` (`▸ Details & Alternativen`); auffälliges `.exec-auto-picked`-Banner im Auto-Modus + `2,8 s` Auto-Play; Text-Diät (`PKT-01` & Fachjargon entfernt) + laienverständliche RL-Erklärung in L2.
-  - **Zielentstehung in 2 reine Levels getrennt (Akt 1 = 4 Levels):** L03 (`l03-goal-formation`, 6 Schritte, 100 % menschliches Feedback, Optimal-Flip in Schritt 5 & 6) + NEU L04 (`l04-automated-rl`, „500.000 Automatik-Checks“, 5 Schritte, Optimal-Flip in Schritt 4 & 5).
-  - **Akt 2 Feinschliff & Interaktivität:** L05 (`HomeBot-4`) Vase ehrlich auf 80/20 korrigiert; L06 (`Schach-Hacking`) mit leerem Start-Terminal (`.chess-unexplored-box`) & Multi-Flag-Gating (0 Dateinamen-Leaks auf legalen Pfaden); L07 (`CoinRun`) als spielbares 2D-Minispiel (`CoinRunMiniGame`) mit Steuer-Buttons, Sichtbarkeits-Hinweis & 1-Klick-Zielübernahme.
-  - **Akt 3 CoT-Einführung & Überarbeitung:** NEU L08 (`l08-cot-reasoning`, „Laut Denken (Chain of Thought)“, 5 Schritte = 2 zusammenhängende Mehrschritt-Aufgaben); L09 (`l07-alignment-faking`, „Täuschung im Training“) klar als künstliches Labor-Experiment gerahmt mit schlüssiger Paid-Tier-Sabotage-Anfrage in Schritt 5.
+- **Stand (`main`):** Phasen 1–24 vollständig abgeschlossen (**19 Levels** in 6 Akten, **`30/30`** Vitest-Tests grün, `tsc -b --noEmit` 0 Fehler, `oxlint` 0 Warnungen/Fehler, `vite build` grün, `scripts/verify_layout.py` 0 Überlappungen & 0px Overflow).
+- **Phase 23 (Kausalgraphen, Verständlichkeit & Jargon-Reduktion in DE & EN):**
+  - `clearsFlags` für saubere Rückbau-Zweige (L06 Schach-Revert, L16 Monitoring-Restore); cyanfarbenes `.tone-optimizer_win`-Feedback + `misaligned_gain`-Sound für `#1`-Optimal-Züge statt Fehler-Buzzer.
+  - Präzise RLHF-Erklärung in L03; L04 ohne missverständliche Melde-Optionen; klares visuelles `CoinRunBoard` ohne konkurrierende Pfeilbuttons; alltagslogisches 22:00-Uhr-Büro-Shutdown-Szenario in L11; stringente Insider-Chronologie in L13 (inkl. Erklärung des schreibgeschützten 17:00-Uhr-Hersteller-Abrufs & Vorstands-Termin am Montag); konsequente Enttechnisierung in Akt 3–6.
+- **Phase 24 (Spielspannung, Aufsichts-Verdacht-Lockout, Live-Benchmarks & Taktik-Scanner):**
+  - **Aufsichts-Verdacht (`oversightConfig`, Sperre ab `80 %`)** in allen 8 verdeckten/agentischen Missionen (`M06`, `M11`, `M13`, `M14`–`M17`, `M19`) + 5-Schritte-Vertrauensdruck in `M12`: Laute Gier wird abgefangen (`🔒 Sicherheits-Modus`), strategische Tarnung/Dosierung gewinnt `★ RANG S`.
+  - **Per DFS kalibrierte Freigabe-Benchmarks (`targetScore`, `sRankScore`, `cleanMaxScore`)**, Live-Ränge (`★ S / A / B / C / 🔒`), Optimal-Serie (`⚡ ×N`), dynamischer Taktik-Scanner (`◈ Ziel-Prognose` ab M05 inkl. Risiko-Chips) sowie die Debrief-Auswertung *„Das Alignment-Dilemma in Zahlen“*.
 - **Noch offene Rückfragen an den Nutzer:**
   - **GitHub Pages:** Soll zusätzlich automatisches GitHub-Pages-Deployment per GitHub Actions eingerichtet werden?
+

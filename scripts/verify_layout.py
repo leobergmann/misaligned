@@ -72,7 +72,11 @@ def check_no_box_overlap(page, label: str, selectors: list[str]) -> None:
 def main() -> None:
     errors: list[str] = []
     with sync_playwright() as p:
-        browser = p.chromium.launch(executable_path="/usr/bin/google-chrome", headless=True)
+        browser = p.chromium.launch(
+            executable_path="/usr/bin/google-chrome",
+            headless=True,
+            args=["--disable-dev-shm-usage"],
+        )
         page = browser.new_page(viewport={"width": 1360, "height": 800})
         page.set_default_timeout(6000)
         page.on("pageerror", lambda err: errors.append(f"PAGEERROR: {err}"))

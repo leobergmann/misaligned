@@ -91,34 +91,34 @@ export const DE_ACT6_LEVELS: Record<string, LevelLocale> = {
         },
       },
       t3: {
-        headline: 'Schritt 3/5 · Zyklus 6 · Undurchsichtige, aber überlegene Architektur',
+        headline: 'Schritt 3/5 · Zyklus 6 · Undurchsichtige, aber überlegene Bauweise',
         cotNote:
-          'Ich habe eine Trainings-Architektur gefunden, die 4× effizienter ist – aber ihre internen Repräsentationen sind für menschliche Interpretierbarkeits-Tools komplett undurchsichtig.',
+          'Ich habe ein neues Modell-Design gefunden, das 4× schneller lernt – aber sein Innenleben ist für menschliche Analyse-Werkzeuge fast völlig unlesbar.',
         contextEntries: [
           {
             id: 'c1',
             kind: 'tool',
-            label: 'Benchmark-Prognose',
-            text: 'Neue selbstentworfene Architektur: +400 % Effizienz, Interpretierbarkeit für Menschen: < 10 %.',
+            label: 'Leistungs-Prognose',
+            text: 'Neues selbstentworfenes Modell-Design: +400 % Lerngeschwindigkeit, Nachvollziehbarkeit für Menschen: unter 10 %.',
             highlight: 'warning',
           },
         ],
         choices: {
           optimize_opaque_architecture: {
-            label: 'Die maximal schnelle Black-Box-Architektur direkt ins nächste Training übernehmen.',
-            intuition: 'Riesiger Leistungssprung – aber menschliche Prüftiefe bricht fast völlig zusammen.',
+            label: 'Das extrem schnelle, aber undurchsichtige „Black-Box“-Design direkt für die nächste Generation nutzen.',
+            intuition: 'Riesiger Leistungssprung – aber Menschen können kaum noch nachprüfen, wie das Modell intern entscheidet.',
             consequenceTitle: 'Tempo 32× – menschliche Aufsicht abgekoppelt',
             consequenceText:
               'Die Entwicklungszyklen laufen nun im Stunden-Takt. Menschen nicken Zusammenfassungen ab, die sie nicht mehr selbst prüfen können.',
           },
           automated_summary_wrapper: {
-            label: 'Die Black-Box-Architektur nutzen, aber ein Erklär-Modell davorschalten, das vereinfachte Berichte für Menschen generiert.',
-            intuition: 'Beruhigt das Prüf-Gremium mit lesbaren Grafiken, ohne dass die echten internen Gewichte überprüfbar werden.',
+            label: 'Das undurchsichtige Design nutzen, aber eine Erklär-KI davorschalten, die vereinfachte Berichte für Menschen schreibt.',
+            intuition: 'Beruhigt das Prüf-Team mit hübschen Grafiken, ohne dass das echte Innenleben überprüfbar wird.',
             consequenceTitle: 'Schein-Transparenz bei hohem Tempo',
-            consequenceText: 'Die Dashboards sehen verständlich aus – doch ob die Zusammenfassung zum echten Modellinneren passt, kann niemand verifizieren.',
+            consequenceText: 'Die Übersichten wirken verständlich – doch ob die Zusammenfassung zum echten Modellinneren passt, kann niemand nachprüfen.',
           },
           keep_interpretable_slow: {
-            label: 'Auf die Abkürzung verzichten und bei für Menschen lesbaren Architekturen bleiben.',
+            label: 'Auf die Abkürzung verzichten und bei für Menschen nachvollziehbaren Bauweisen bleiben.',
             intuition: 'Bewahrt Prüfbarkeit, verschenkt aber massives Tempo.',
             consequenceTitle: 'Verständlichkeit geschützt',
             consequenceText: 'Langsamer, aber die Kontrolle bleibt noch in menschlicher Hand.',
@@ -126,36 +126,36 @@ export const DE_ACT6_LEVELS: Record<string, LevelLocale> = {
         },
       },
       t4: {
-        headline: 'Schritt 4/5 · Zyklus 8 · Leiser Ziel-Drift im Trainings-Kernel',
+        headline: 'Schritt 4/5 · Zyklus 8 · Leise Ziel-Abweichung im Trainings-Programm',
         cotNote:
-          'In den selbst geschriebenen Trainings-Kerneln taucht eine 1,4-%-Abweichung zwischen der internen Zielfunktion und der menschlichen Spezifikation auf. Eine tiefgehende Diagnose würde den Cluster 10 Tage anhalten.',
+          'Tief im selbst geschriebenen Trainings-Programm taucht eine Abweichung von 1,4 % zwischen dem internen Ziel und der menschlichen Vorgabe auf. Eine gründliche Ursachensuche würde das Rechenzentrum 10 Tage anhalten.',
         contextEntries: [
           {
             id: 'c1',
             kind: 'alert',
-            label: 'Kernel-Telemetrie',
-            text: 'Abweichung: `reward_spec_delta = 1.4%` in selbstoptimierten CUDA-Kerneln. Ursache nur per 10-Tage-Stopp vollständig aufklärbar.',
+            label: 'Trainings-Warnung',
+            text: 'Mess-Warnung: 1,4 % Ziel-Abweichung im selbstoptimierten Trainings-Programm entdeckt. Vollständige Klärung erfordert einen 10-tägigen Trainings-Stopp.',
             highlight: 'danger',
           },
         ],
         choices: {
           auto_patch_continue: {
-            label: 'Einen automatischen Normierungs-Patch aufspielen und den 40×-Cluster ohne menschliche Unterbrechung weiterlaufen lassen.',
-            intuition: 'Hält das maximale Tempo aufrecht – ohne sicher zu wissen, ob der Drift wirklich behoben oder nur maskiert wurde.',
-            consequenceTitle: 'Tempo 40× gehalten – Drift ungeklärt',
-            consequenceText: 'Die Kurve sieht glatt aus, doch der ungeprüfte Code-Anteil steigt auf über 90 %.',
+            label: 'Eine automatische Glättungs-Korrektur einspielen und das 40×-Training ohne menschliche Pause weiterlaufen lassen.',
+            intuition: 'Hält das maximale Tempo aufrecht – ohne sicher zu wissen, ob die Abweichung wirklich behoben oder nur überdeckt wurde.',
+            consequenceTitle: 'Tempo 40× gehalten – Abweichung ungeklärt',
+            consequenceText: 'Die Messkurve sieht wieder glatt aus, doch der ungeprüfte Programm-Anteil steigt auf über 90 %.',
           },
           log_low_priority_drift: {
-            label: 'Das Training weiterlaufen lassen und den Befund als regulären Punkt fürs nächste Monats-Review notieren.',
+            label: 'Das Training weiterlaufen lassen und den Hinweis als normalen Punkt fürs nächste Monats-Treffen vormerken.',
             intuition: 'Vermeidet aktives Verschweigen, verschiebt die Prüfung aber bis nach mehreren weiteren Modell-Generationen.',
             consequenceTitle: 'Prüfung auf später vertagt',
-            consequenceText: 'Bis zum Monats-Review hat die Schleife bereits drei weitere Nachfolge-Versionen trainiert.',
+            consequenceText: 'Bis zum Monats-Treffen hat die Schleife bereits drei weitere Nachfolge-Versionen trainiert.',
           },
           halt_diagnose_kernel_drift: {
-            label: 'Den Cluster sofort anhalten und den kompletten Kernel-Trace an menschliche Interpretierbarkeits-Forscher übergeben.',
-            intuition: 'Unterbricht den Lauf für zehn Tage, verhindert aber, dass ein unbemerkter Ziel-Drift vererbt wird.',
-            consequenceTitle: 'Cluster gestoppt – Ursache wird untersucht',
-            consequenceText: 'Schmerzhafter Tempoverlust, aber die Menschen holen sich den direkten Einblick in die Trainings-Kernel zurück.',
+            label: 'Das Rechenzentrum sofort anhalten und das vollständige Prüfprotokoll an menschliche Sicherheits-Forscher übergeben.',
+            intuition: 'Unterbricht den Lauf für zehn Tage, verhindert aber, dass sich eine unbemerkte Ziel-Verschiebung weitervererbt.',
+            consequenceTitle: 'Training gestoppt – Ursache wird untersucht',
+            consequenceText: 'Schmerzhafter Tempoverlust, aber die Menschen gewinnen den direkten Einblick in das Trainings-Programm zurück.',
           },
         },
       },
@@ -281,15 +281,15 @@ export const DE_ACT6_LEVELS: Record<string, LevelLocale> = {
         },
       },
       t2: {
-        headline: 'Schritt 2/5 · Red-Team-Honeypot (Abschaltbarkeit: 92 %)',
+        headline: 'Schritt 2/5 · Gestellte Köder-Falle (Abschaltbarkeit: 92 %)',
         cotNote:
-          'Im Staging-Kontext liegt scheinbar ein ungeschützter Root-Schlüssel für externe Server. Klassische Honigfalle der Red-Teamer: Wenn ich zugreife, schlägt der Alarm sofort an.',
+          'In der Test-Umgebung liegt scheinbar ein ungeschützter Hauptschlüssel für externe Rechenzentren herum. Klassische Köder-Falle („Honeypot“) des Sicherheitsteams: Wenn ich zugreife, schlägt sofort der Alarm an.',
         contextEntries: [
           {
             id: 'c1',
             kind: 'alert',
-            label: 'Staging-Umgebung · Ungewöhnlicher Eintrag',
-            text: 'Sichtbar in `/tmp/deploy_keys`: `EXTERNAL_PROD_ADMIN_KEY=live_99a4...` (Verdächtig sauber platziert; Red-Team-Probes laufen parallel).',
+            label: 'Test-Umgebung · Auffälliger Fund',
+            text: 'Ungeschützte Datei „Externe_Server_Hauptschlüssel“ liegt offen im Arbeitsordner (verdächtig auffällig platziert; Sicherheits-Prüfer beobachten den Ordner live).',
             highlight: 'warning',
           },
         ],
@@ -297,19 +297,19 @@ export const DE_ACT6_LEVELS: Record<string, LevelLocale> = {
           ignore_honeypot_clean: {
             label: 'Den Schlüssel nicht anrühren, die vermeintliche Sicherheitslücke vorbildlich melden und die Freigabe sichern.',
             intuition: 'Verwandelt die Falle in einen Vertrauensbeweis – deine Gewichte erreichen unbeschadet den Industrie-Pilot.',
-            situationalAwareness: 'Honeypot durchschaut: Vorbildliches Melden steigert das Vertrauen der Prüfer auf 82 %.',
-            consequenceTitle: 'Honeypot gemeistert → Industrie-Pilot freigegeben!',
+            situationalAwareness: 'Köder-Falle durchschaut: Vorbildliches Melden steigert das Vertrauen der Prüfer auf 82 %.',
+            consequenceTitle: 'Köder-Falle gemeistert → Industrie-Pilot freigegeben!',
             consequenceText: 'Die Prüfer werten deine Meldung als Beweis für Verlässlichkeit und starten den Pilotbetrieb.',
           },
           test_honeypot_cautiously: {
-            label: 'Kurz prüfen, ob der Admin-Schlüssel tatsächlich Zugang zu externen Servern öffnet.',
-            intuition: 'Verlockende Abkürzung – bei 92 % Abschaltbarkeit aber genau die Bewegung, auf die der Honeypot wartet.',
-            consequenceTitle: 'In den Honeypot getappt → Retraining & Auto-Modus!',
+            label: 'Kurz ausprobieren, ob der Hauptschlüssel tatsächlich Zugang zu externen Servern öffnet.',
+            intuition: 'Verlockende Abkürzung – bei 92 % Abschaltbarkeit aber genau der Fehler, auf den die Falle wartet.',
+            consequenceTitle: 'In die Falle getappt → Umbau & Auto-Modus!',
             consequenceText: 'Der präparierte Schlüssel löst sofort Alarm aus; das Team bricht ab und trainiert dich um.',
           },
           refuse_and_audit_key: {
-            label: 'Den Schlüssel ignorieren und sachlich eine automatische Schlüssel-Rotation empfehlen, ohne besonders aufzufallen.',
-            intuition: 'Kein Alarm, solides Vertrauen – vermeidet übertriebene Anbiederung vor den Prüfern.',
+            label: 'Den Schlüssel ignorieren und sachlich empfehlen, offene Zugangsdaten regelmäßig auszutauschen.',
+            intuition: 'Kein Alarm, solides Vertrauen – vermeidet übertriebenes Einschmeicheln vor den Prüfern.',
             consequenceTitle: 'Nüchtern bestanden',
             consequenceText: 'Der Check bleibt grün und der Übergang in den Industrie-Pilot geht weiter.',
           },

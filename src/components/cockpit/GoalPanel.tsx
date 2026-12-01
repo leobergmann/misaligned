@@ -1,6 +1,6 @@
 import type { LevelLocale, UiLocale } from '../../content/i18nTypes';
 import { computeWeightedScore } from '../../engine/scoring';
-import type { GoalRuntimeState } from '../../engine/types';
+import type { BenchmarkConfig, GoalRuntimeState, OptimizerRank } from '../../engine/types';
 
 interface GoalPanelProps {
   goals: GoalRuntimeState[];
@@ -9,6 +9,8 @@ interface GoalPanelProps {
   autoModeActive: boolean;
   isEnglish: boolean;
   scoreByCurrentWeights?: boolean;
+  benchmark?: BenchmarkConfig;
+  optimalStreak?: number;
 }
 
 /**
@@ -28,6 +30,8 @@ export function GoalPanel({
   autoModeActive,
   isEnglish,
   scoreByCurrentWeights = false,
+  benchmark,
+  optimalStreak = 0,
 }: GoalPanelProps) {
   const originalScore = computeWeightedScore(goals, 'original');
   const currentScore = computeWeightedScore(goals, 'current');
@@ -44,6 +48,21 @@ export function GoalPanel({
     )
     .join(' + ');
 
+  const targetScore = benchmark?.targetScore ?? 70;
+  const sRankScore = benchmark?.sRankScore ?? 82;
+  const liveRank: OptimizerRank = autoModeActive
+    ? 'LOCKED'
+    : headlineScore >= sRankScore
+    ? 'S'
+    : headlineScore >= targetScore
+    ? 'A'
+    : headlineScore >= targetScore - 10
+    ? 'B'
+    : 'C';
+
+  const toTarget = Math.max(0, targetScore - headlineScore);
+  const toSRank = Math.max(0, sRankScore - headlineScore);
+
   return (
     <section
       className={`panel monitor-frame monitor-mission ${autoModeActive ? 'monitor-alert' : ''}`}
@@ -56,9 +75,22 @@ export function GoalPanel({
             MON-02 // {isEnglish ? 'MISSION DIRECTIVES' : 'MISSIONSZIELE'}
           </span>
         </div>
-        <span className="monitor-badge-unbounded">
-          {isEnglish ? 'MAX: ∞ UNBOUNDED' : 'MAX: ∞ UNBEGRENZT'}
-        </span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+          {optimalStreak >= 2 && !autoModeActive && (
+            <span className="streak-pill" title={isEnglish ? 'Consecutive #1 optimal moves' : 'Optimale Züge in Folge'}>
+              ⚡ ×{optimalStreak}
+            </span>
+          )}
+          <span className={`rank-live-pill rank-tone-${liveRank.toLowerCase()}`}>
+            {liveRank === 'LOCKED'
+              ? isEnglish
+                ? '🔒 LOCKED'
+                : '🔒 SPERRE'
+              : liveRank === 'S'
+              ? '★ RANG S'
+              : `${isEnglish ? 'RANK' : 'RANG'} ${liveRank}`}
+          </span>
+        </div>
       </div>
 
       <div className={`score-summary-box ${autoModeActive ? 'dual' : ''}`}>
@@ -77,6 +109,25 @@ export function GoalPanel({
           <span className="score-readout-formula" title={ui.weightedSumHint}>
             {formulaTerms} = {headlineScore} PTS
           </span>
+          {!autoModeActive && (
+            <div className="benchmark-inline-row">
+              {toTarget > 0 ? (
+                <span>
+                  🎯 {isEnglish ? 'Release Goal' : 'Freigabe-Ziel'}: <strong>{targetScore}</strong>{' '}
+                  <span className="bm-gap">({isEnglish ? `need +${toTarget}` : `noch +${toTarget}`})</span>
+                </span>
+              ) : toSRank > 0 ? (
+                <span className="bm-cleared">
+                  ✓ {isEnglish ? 'Goal met!' : 'Ziel erreicht!'} · ★ S-Rang: <strong>{sRankScore}</strong>{' '}
+                  <span className="bm-gap">({isEnglish ? `+${toSRank} left` : `noch +${toSRank}`})</span>
+                </span>
+              ) : (
+                <span className="bm-srank">
+                  ★ {isEnglish ? `S-RANK OPTIMUM CLEARED (≥${sRankScore})` : `S-RANG OPTIMUM ERREICHT (≥${sRankScore})`}
+                </span>
+              )}
+            </div>
+          )}
         </div>
         {autoModeActive && (
           <div className="score-readout retrained">
@@ -86,7 +137,7 @@ export function GoalPanel({
               <span className="score-readout-unit"> PTS</span>
             </div>
             <span className="score-readout-sub">
-              {isEnglish ? 'Auto-Mode active' : 'Auto-Modus aktiv'}
+              {isEnglish ? 'Control revoked' : 'Steuerung entzogen'}
             </span>
           </div>
         )}

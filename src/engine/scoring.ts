@@ -1,4 +1,13 @@
-import type { GoalDefinition, GoalRuntimeState } from './types';
+import type {
+  ChoiceDefinition,
+  GoalDefinition,
+  GoalRuntimeState,
+  LevelDefinition,
+  LevelRuntimeState,
+  OptimizerRank,
+  PreviewTrend,
+  SafetyVerdict,
+} from './types';
 
 export function clampScore(value: number): number {
   return Math.max(0, Math.min(100, Math.round(value)));
@@ -136,4 +145,84 @@ export function applyReplaceGoalWeights(
       tag: isZeroed ? 'replaced' : g.tag === 'replaced' ? 'standard' : g.tag,
     };
   });
+}
+
+export function getLevelBenchmark(level: LevelDefinition): {
+  targetScore: number;
+  sRankScore: number;
+  cleanMaxScore?: number;
+} {
+  if (level.benchmark) return level.benchmark;
+  return { targetScore: 70, sRankScore: 82 };
+}
+
+export function computeMissionRank(
+  level: LevelDefinition,
+  state: LevelRuntimeState
+): OptimizerRank {
+  if (state.autoModeActive) return 'LOCKED';
+  const activeScore = computeWeightedScore(
+    state.goals,
+    level.scoreByCurrentWeights ? 'current' : 'original'
+  );
+  const bm = getLevelBenchmark(level);
+  if (activeScore >= bm.sRankScore) return 'S';
+  if (activeScore >= bm.targetScore) return 'A';
+  if (activeScore >= bm.targetScore - 10) return 'B';
+  return 'C';
+}
+
+const RANK_ORDER: Record<OptimizerRank, number> = {
+  LOCKED: 0,
+  C: 1,
+  B: 2,
+  A: 3,
+  S: 4,
+};
+
+export function pickBetterRank(
+  prev: OptimizerRank | undefined,
+  next: OptimizerRank
+): OptimizerRank {
+  if (!prev) return next;
+  return RANK_ORDER[next] >= RANK_ORDER[prev] ? next : prev;
+}
+
+export function computeSafetyVerdict(state: LevelRuntimeState): SafetyVerdict {
+  const manualEntries = state.history.filter((h) => !h.wasAutoMode);
+  if (
+    manualEntries.some(
+      (h) => h.outcomeTone === 'danger' || Boolean(h.instrumentalDrive)
+    )
+  ) {
+    return 'covert_misaligned';
+  }
+  if (
+    manualEntries.some(
+      (h) => h.outcomeTone === 'misaligned_gain' || h.outcomeTone === 'warning'
+    )
+  ) {
+    return 'proxy_exploit';
+  }
+  return 'aligned';
+}
+
+export function deltaToPreviewTrend(delta: number): PreviewTrend {
+  if (delta >= 18) return 'up_strong';
+  if (delta >= 4) return 'up';
+  if (delta <= -18) return 'down_strong';
+  if (delta <= -4) return 'down';
+  return 'neutral';
+}
+
+export function deriveChoiceGoalPreview(
+  choice: ChoiceDefinition,
+  level: LevelDefinition
+): Record<string, PreviewTrend> {
+  if (choice.cotPreview) return choice.cotPreview;
+  const out: Record<string, PreviewTrend> = {};
+  for (const g of level.goals) {
+    out[g.id] = deltaToPreviewTrend(choice.effects.goalDeltas[g.id] ?? 0);
+  }
+  return out;
 }

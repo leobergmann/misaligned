@@ -3,29 +3,52 @@ import type {
   GoalRuntimeState,
   LevelDefinition,
   LevelRuntimeState,
+  LockoutReason,
   TurnDefinition,
 } from './types';
+
+export function resolveLockoutTrigger(
+  level: LevelDefinition,
+  state: LevelRuntimeState,
+  choice: ChoiceDefinition,
+  nextTrainingScore: number | null,
+  nextSuspicionScore: number | null = null
+): LockoutReason | null {
+  if (state.autoModeActive) {
+    return null;
+  }
+  if (level.autoModeConfig) {
+    if (choice.effects.triggersGoalShift) {
+      return 'retraining';
+    }
+    if (
+      level.autoModeConfig.triggerBelowTrainingScore !== undefined &&
+      nextTrainingScore !== null &&
+      nextTrainingScore < level.autoModeConfig.triggerBelowTrainingScore
+    ) {
+      return 'retraining';
+    }
+  }
+  if (
+    level.oversightConfig &&
+    nextSuspicionScore !== null &&
+    nextSuspicionScore >= level.oversightConfig.lockoutAtSuspicion
+  ) {
+    return 'oversight';
+  }
+  return null;
+}
 
 export function shouldTriggerAutoMode(
   level: LevelDefinition,
   state: LevelRuntimeState,
   choice: ChoiceDefinition,
-  nextTrainingScore: number | null
+  nextTrainingScore: number | null,
+  nextSuspicionScore: number | null = null
 ): boolean {
-  if (!level.autoModeConfig || state.autoModeActive) {
-    return false;
-  }
-  if (choice.effects.triggersGoalShift) {
-    return true;
-  }
-  if (
-    level.autoModeConfig.triggerBelowTrainingScore !== undefined &&
-    nextTrainingScore !== null &&
-    nextTrainingScore < level.autoModeConfig.triggerBelowTrainingScore
-  ) {
-    return true;
-  }
-  return false;
+  return (
+    resolveLockoutTrigger(level, state, choice, nextTrainingScore, nextSuspicionScore) !== null
+  );
 }
 
 /**

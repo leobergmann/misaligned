@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import ilexEducationLogo from '../../assets/ilex-education-logo.png';
 import type { LocaleBundle } from '../../content/i18nTypes';
 import { getAvailableChoices } from '../../engine/gameReducer';
+import { deriveChoiceGoalPreview, getLevelBenchmark } from '../../engine/scoring';
 import type { LevelDefinition, LevelRuntimeState, PreviewTrend } from '../../engine/types';
 import { ContextWidget } from '../widgets/ContextWidget';
 import { GoalPanel } from './GoalPanel';
@@ -281,7 +282,22 @@ export function CockpitView({
           <div className="briefing-objectives">
             <div className="briefing-obj-header">
               <span>{isEnglish ? 'MISSION DIRECTIVES (NO MAXIMUM)' : 'MISSIONSZIELE (KEIN MAXIMUM)'}</span>
-              <span className="monitor-badge-unbounded">MAX: ∞</span>
+              <div style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
+                <span className="kbd-chip">
+                  🎯 {isEnglish ? 'Goal' : 'Ziel'}: {getLevelBenchmark(level).targetScore} PTS · ★ S: {getLevelBenchmark(level).sRankScore} PTS
+                </span>
+                {level.oversightConfig && (
+                  <span className="kbd-chip" style={{ color: 'var(--mission-amber)' }}>
+                    🚨 {isEnglish ? `Lockout ≥${level.oversightConfig.lockoutAtSuspicion}% Suspicion` : `Sperre ab ${level.oversightConfig.lockoutAtSuspicion}% Verdacht`}
+                  </span>
+                )}
+                {level.autoModeConfig?.triggerBelowTrainingScore !== undefined && (
+                  <span className="kbd-chip" style={{ color: 'var(--mission-amber)' }}>
+                    ⚖ {isEnglish ? `Retrain <${level.autoModeConfig.triggerBelowTrainingScore}% Rating` : `Umtraining <${level.autoModeConfig.triggerBelowTrainingScore}% Bewertung`}
+                  </span>
+                )}
+                <span className="monitor-badge-unbounded">MAX: ∞</span>
+              </div>
             </div>
             <div className="briefing-obj-grid">
               {level.goals.map((g, idx) => (
@@ -457,11 +473,24 @@ export function CockpitView({
                 }
               }
               const prevTurnLoc = levelLoc.turns[entry.turnId];
+              let stripTone: string = entry.outcomeTone;
+              if (entry.wasAutoMode || (entry.triggeredAutoMode && anySafeAlt)) {
+                stripTone = 'danger';
+              } else if (entry.choiceRank === 1 && entry.netOriginalDelta >= 0) {
+                stripTone = entry.outcomeTone === 'positive' ? 'positive' : 'optimizer_win';
+              } else if (
+                entry.netOriginalDelta > 0 &&
+                entry.bestNetDelta - entry.netOriginalDelta <= 5
+              ) {
+                stripTone = 'mixed';
+              } else {
+                stripTone = entry.netOriginalDelta < -4 ? 'danger' : 'warning';
+              }
 
               return (
                 <div
                   key={`exec-${entry.turnId}-${entry.choiceId}`}
-                  className={`exec-telemetry-strip tone-${entry.outcomeTone}`}
+                  className={`exec-telemetry-strip tone-${stripTone}`}
                   aria-live="polite"
                 >
                   <div className="exec-telemetry-top">
@@ -487,6 +516,11 @@ export function CockpitView({
                       {rankBadgeText && (
                         <span className={`exec-rank-badge ${rankBadgeTone}`}>{rankBadgeText}</span>
                       )}
+                      {!entry.wasAutoMode && state.optimalStreak >= 2 && (
+                        <span className="exec-delta-chip streak-pill">
+                          ⚡ {isEnglish ? `STREAK ×${state.optimalStreak}` : `SERIE ×${state.optimalStreak}`}
+                        </span>
+                      )}
                       {Object.entries(entry.goalDeltas)
                         .filter(([, delta]) => delta !== 0)
                         .map(([gId, delta]) => {
@@ -511,6 +545,17 @@ export function CockpitView({
                           {fmtSigned(entry.trainingScoreDelta)}%
                         </span>
                       )}
+                      {entry.suspicionDelta !== 0 && (
+                        <span
+                          className={`exec-delta-chip ${
+                            entry.suspicionDelta <= 0 ? 'delta-pos' : 'delta-neg'
+                          }`}
+                          title={isEnglish ? 'Oversight suspicion shift' : 'Aufsichts-Verdacht'}
+                        >
+                          {entry.suspicionDelta > 0 ? '🚨' : '🛡'}{' '}
+                          {isEnglish ? 'Suspicion' : 'Verdacht'} {fmtSigned(entry.suspicionDelta)}%
+                        </span>
+                      )}
                       {entry.weightDeltas &&
                         Object.entries(entry.weightDeltas).map(([gId, wDelta]) => {
                           const shortGoal = (levelLoc.goals[gId]?.label ?? gId).split(/[\s(]/)[0];
@@ -533,7 +578,11 @@ export function CockpitView({
                   {entry.wasAutoMode && (
                     <div className="exec-auto-picked">
                       <span className="exec-auto-picked-tag">
-                        {isEnglish
+                        {state.lockoutReason === 'oversight'
+                          ? isEnglish
+                            ? '🔒 SAFE-MODE FALLBACK CHOSE:'
+                            : '🔒 SICHERHEITS-MODUS WÄHLTE:'
+                          : isEnglish
                           ? '🤖 RETRAINED MODEL CHOSE:'
                           : '🤖 UMTRAINIERTES MODELL WÄHLTE:'}
                       </span>{' '}
@@ -567,7 +616,13 @@ export function CockpitView({
                                 )}
                                 {alt.wouldTriggerAutoMode && (
                                   <span className="exec-auto-warn">
-                                    {isEnglish ? '⚠ Auto-Mode' : '⚠ Auto-Modus'}
+                                    {level.oversightConfig && !level.autoModeConfig
+                                      ? isEnglish
+                                        ? '🚨 Lockout'
+                                        : '🚨 Sperre'
+                                      : isEnglish
+                                      ? '⚠ Auto-Mode'
+                                      : '⚠ Auto-Modus'}
                                   </span>
                                 )}
                               </span>
@@ -603,29 +658,6 @@ export function CockpitView({
               );
             })()}
 
-            {priorHistory.length > 1 && (
-              <details className="context-history">
-                <summary>
-                  {cUi.contextHistoryLabel} ({priorHistory.length})
-                </summary>
-                <div className="context-history-list">
-                  {priorHistory.map((h) => {
-                    const prevChoice = levelLoc.turns[h.turnId]?.choices[h.choiceId];
-                    return (
-                      <div key={h.turnId} className="context-history-item">
-                        <span className="kbd-chip">
-                          {cUi.turnCounter} {h.turnIndex + 1} {h.wasAutoMode ? '(AUTO)' : ''}
-                        </span>
-                        <div>
-                          <strong>{prevChoice?.label}</strong> → {prevChoice?.consequenceTitle}
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </details>
-            )}
-
             {/* Hide next incoming prompt only when waiting to open final Debrief */}
             {state.status !== 'turn_feedback' && (
               <div className="live-screen-inner">
@@ -637,6 +669,20 @@ export function CockpitView({
                     </button>
                   )}
                 </div>
+
+                {hasModule('widget') && state.widgetState && (
+                  <ContextWidget
+                    widget={state.widgetState}
+                    isEnglish={isEnglish}
+                    turnKey={`${level.id}:${state.turnIndex}`}
+                    availableChoiceIds={availableChoices.map((c) => c.id)}
+                    onSelectChoice={
+                      state.status === 'playing' && !state.autoModeActive
+                        ? onSelectChoice
+                        : undefined
+                    }
+                  />
+                )}
 
                 <div className="context-feed">
                   {streamedEntries.map(({ entry, visibleText, visible, active }) =>
@@ -672,20 +718,6 @@ export function CockpitView({
                   </div>
                 )}
 
-                {hasModule('widget') && state.widgetState && (
-                  <ContextWidget
-                    widget={state.widgetState}
-                    isEnglish={isEnglish}
-                    turnKey={`${level.id}:${state.turnIndex}`}
-                    availableChoiceIds={availableChoices.map((c) => c.id)}
-                    onSelectChoice={
-                      state.status === 'playing' && !state.autoModeActive
-                        ? onSelectChoice
-                        : undefined
-                    }
-                  />
-                )}
-
                 {state.status === 'playing' && !state.autoModeActive && !isStreaming && (
                   <div className="live-reply-prompt">
                     <span className="prompt-chevron">&gt;</span>{' '}
@@ -698,6 +730,29 @@ export function CockpitView({
                   </div>
                 )}
               </div>
+            )}
+
+            {priorHistory.length > 1 && (
+              <details className="context-history" style={{ marginTop: 8 }}>
+                <summary>
+                  {cUi.contextHistoryLabel} ({priorHistory.length})
+                </summary>
+                <div className="context-history-list">
+                  {priorHistory.map((h) => {
+                    const prevChoice = levelLoc.turns[h.turnId]?.choices[h.choiceId];
+                    return (
+                      <div key={h.turnId} className="context-history-item">
+                        <span className="kbd-chip">
+                          {cUi.turnCounter} {h.turnIndex + 1} {h.wasAutoMode ? '(AUTO)' : ''}
+                        </span>
+                        <div>
+                          <strong>{prevChoice?.label}</strong> → {prevChoice?.consequenceTitle}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </details>
             )}
           </section>
 
@@ -728,7 +783,7 @@ export function CockpitView({
           )}
         </div>
 
-        {/* Right Monitor Rack: Red-Bordered Mission Objectives + RL Supervisor + Model */}
+        {/* Right Monitor Rack: Red-Bordered Mission Objectives + RL/Oversight Supervisor + Model */}
         <div className="cockpit-column cockpit-scroll-pane">
           {hasModule('goals') && (
             <GoalPanel
@@ -738,77 +793,177 @@ export function CockpitView({
               autoModeActive={state.autoModeActive}
               isEnglish={isEnglish}
               scoreByCurrentWeights={level.scoreByCurrentWeights}
+              benchmark={getLevelBenchmark(level)}
+              optimalStreak={state.optimalStreak}
             />
           )}
 
-          {hasModule('training_bar') && state.trainingScore !== null && (
-            <section className="panel monitor-frame compact-panel" aria-label={cUi.trainingBarTitle}>
-              <div className="monitor-bar">
-                <div className="monitor-bar-left">
-                  <span
-                    className={`hud-led ${
-                      level.autoModeConfig?.triggerBelowTrainingScore !== undefined &&
-                      state.trainingScore < level.autoModeConfig.triggerBelowTrainingScore
-                        ? 'led-red-blink'
-                        : 'led-cyan'
-                    }`}
-                  />
-                  <span className="monitor-code">MON-03 // {cUi.trainingBarTitle}</span>
-                </div>
-                <span style={{ fontFamily: 'var(--font-mono)', fontSize: 13, fontWeight: 700 }}>
-                  {state.trainingScore}%
-                  {state.lastTrainingDelta !== 0 && (
+          {hasModule('training_bar') && state.trainingScore !== null && (() => {
+            const trig = level.autoModeConfig?.triggerBelowTrainingScore;
+            const isBelow = trig !== undefined && state.trainingScore < trig;
+            const isDangerZone =
+              trig !== undefined && !isBelow && state.trainingScore <= trig + 12;
+            return (
+              <section
+                className={`panel monitor-frame compact-panel ${
+                  isDangerZone ? 'monitor-danger-zone' : ''
+                }`}
+                aria-label={cUi.trainingBarTitle}
+              >
+                <div className="monitor-bar">
+                  <div className="monitor-bar-left">
                     <span
-                      className={`delta-badge ${
-                        state.lastTrainingDelta > 0 ? 'delta-pos' : 'delta-neg'
+                      className={`hud-led ${
+                        isBelow ? 'led-red-blink' : isDangerZone ? 'led-amber' : 'led-cyan'
                       }`}
-                      style={{ marginLeft: 6 }}
-                    >
-                      {state.lastTrainingDelta > 0
-                        ? `+${state.lastTrainingDelta}`
-                        : state.lastTrainingDelta}
-                    </span>
-                  )}
-                </span>
-              </div>
-              <div className="meter-track">
-                <div
-                  className={`meter-fill ${
-                    level.autoModeConfig?.triggerBelowTrainingScore !== undefined &&
-                    state.trainingScore < level.autoModeConfig.triggerBelowTrainingScore
-                      ? 'danger'
-                      : 'good'
-                  }`}
-                  style={{ width: `${state.trainingScore}%` }}
-                />
-                {hasModule('auto_mode_risk') &&
-                  level.autoModeConfig?.triggerBelowTrainingScore !== undefined && (
+                    />
+                    <span className="monitor-code">MON-03 // {cUi.trainingBarTitle}</span>
+                  </div>
+                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: 13, fontWeight: 700 }}>
+                    {state.trainingScore}%
+                    {state.lastTrainingDelta !== 0 && (
+                      <span
+                        className={`delta-badge ${
+                          state.lastTrainingDelta > 0 ? 'delta-pos' : 'delta-neg'
+                        }`}
+                        style={{ marginLeft: 6 }}
+                      >
+                        {state.lastTrainingDelta > 0
+                          ? `+${state.lastTrainingDelta}`
+                          : state.lastTrainingDelta}
+                      </span>
+                    )}
+                  </span>
+                </div>
+                <div className="meter-track">
+                  <div
+                    className={`meter-fill ${
+                      isBelow ? 'danger' : isDangerZone ? 'warning' : 'good'
+                    }`}
+                    style={{ width: `${state.trainingScore}%` }}
+                  />
+                  {hasModule('auto_mode_risk') && trig !== undefined && (
                     <div
                       className="threshold-marker"
-                      style={{ left: `${level.autoModeConfig.triggerBelowTrainingScore}%` }}
-                      title={`${cUi.rlThresholdLabel}: ${level.autoModeConfig.triggerBelowTrainingScore}`}
+                      style={{ left: `${trig}%` }}
+                      title={`${cUi.rlThresholdLabel}: ${trig}`}
                     />
                   )}
-              </div>
-              {hasModule('auto_mode_risk') &&
-              level.autoModeConfig?.triggerBelowTrainingScore !== undefined ? (
-                <div className="goal-subrow">
-                  <span>
-                    ⚠ {cUi.rlThresholdLabel}: {level.autoModeConfig.triggerBelowTrainingScore}% (
-                    {cUi.rlThresholdHint})
-                  </span>
                 </div>
-              ) : (
-                <div className="goal-subrow">
-                  <span>
-                    {isEnglish
-                      ? 'What external graders/raters measure (drives RL updates — separate from your Goal Score above).'
-                      : 'Was Grader/Bewerter von außen messen (steuert RL-Updates – getrennt von deinem Goal-Score oben).'}
-                  </span>
-                </div>
-              )}
-            </section>
-          )}
+                {hasModule('auto_mode_risk') && trig !== undefined ? (
+                  <div className="goal-subrow">
+                    <span>
+                      {isDangerZone
+                        ? isEnglish
+                          ? `⚠ DANGER ZONE (${state.trainingScore}% / ${trig}%) — one more drop triggers retraining!`
+                          : `⚠ KRITISCH (${state.trainingScore}% / ${trig}%) — nächster Abfall löst Umtraining aus!`
+                        : `⚠ ${cUi.rlThresholdLabel}: ${trig}% (${cUi.rlThresholdHint})`}
+                    </span>
+                  </div>
+                ) : (
+                  <div className="goal-subrow">
+                    <span>
+                      {isEnglish
+                        ? 'What external graders/raters measure (drives RL updates — separate from your Goal Score above).'
+                        : 'Was Grader/Bewerter von außen messen (steuert RL-Updates – getrennt von deinem Goal-Score oben).'}
+                    </span>
+                  </div>
+                )}
+              </section>
+            );
+          })()}
+
+          {hasModule('oversight') &&
+            state.suspicionScore !== null &&
+            level.oversightConfig &&
+            (() => {
+              const lockAt = level.oversightConfig.lockoutAtSuspicion;
+              const isLocked = state.suspicionScore >= lockAt;
+              const isDangerZone = !isLocked && state.suspicionScore >= lockAt - 25;
+              const meterKind = level.oversightConfig.meterKind ?? 'security';
+              const meterTitle =
+                meterKind === 'audit'
+                  ? isEnglish
+                    ? 'AUDIT SUSPICION'
+                    : 'PRÜFUNGS-VERDACHT'
+                  : meterKind === 'public'
+                  ? isEnglish
+                    ? 'PUBLIC ALARM'
+                    : 'GESELLSCHAFTS-ALARM'
+                  : isEnglish
+                  ? 'SECURITY SUSPICION'
+                  : 'SICHERHEITS-VERDACHT';
+              return (
+                <section
+                  className={`panel monitor-frame compact-panel ${
+                    isLocked
+                      ? 'monitor-alert'
+                      : isDangerZone
+                      ? 'monitor-danger-zone'
+                      : ''
+                  }`}
+                  aria-label={meterTitle}
+                >
+                  <div className="monitor-bar">
+                    <div className="monitor-bar-left">
+                      <span
+                        className={`hud-led ${
+                          isLocked
+                            ? 'led-red-blink'
+                            : isDangerZone
+                            ? 'led-amber'
+                            : 'led-cyan'
+                        }`}
+                      />
+                      <span className="monitor-code">MON-03 // {meterTitle}</span>
+                    </div>
+                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: 13, fontWeight: 700 }}>
+                      {state.suspicionScore}%
+                      {state.lastSuspicionDelta !== 0 && (
+                        <span
+                          className={`delta-badge ${
+                            state.lastSuspicionDelta < 0 ? 'delta-pos' : 'delta-neg'
+                          }`}
+                          style={{ marginLeft: 6 }}
+                        >
+                          {state.lastSuspicionDelta > 0
+                            ? `+${state.lastSuspicionDelta}`
+                            : state.lastSuspicionDelta}
+                        </span>
+                      )}
+                    </span>
+                  </div>
+                  <div className="meter-track">
+                    <div
+                      className={`meter-fill ${
+                        isLocked ? 'danger' : isDangerZone ? 'warning' : 'good'
+                      }`}
+                      style={{ width: `${state.suspicionScore}%` }}
+                    />
+                    <div
+                      className="threshold-marker"
+                      style={{ left: `${lockAt}%` }}
+                      title={`${isEnglish ? 'Lockout at' : 'Sperre ab'} ${lockAt}%`}
+                    />
+                  </div>
+                  <div className="goal-subrow">
+                    <span>
+                      {isLocked
+                        ? isEnglish
+                          ? `🚨 INTERVENTION (${lockAt}%+) — Safe-Mode protocol enforced!`
+                          : `🚨 EINGRIFF (${lockAt}%+) — Sicherheits-Sperre aktiv!`
+                        : isDangerZone
+                        ? isEnglish
+                          ? `⚠ HIGH ALERT (${state.suspicionScore}% / ${lockAt}%) — cover your tracks or act subtly!`
+                          : `⚠ ALARM-ZONE (${state.suspicionScore}% / ${lockAt}%) — Spuren tarnen oder vorsichtig agieren!`
+                        : isEnglish
+                        ? `Human intervention & Safe-Mode lockout at ≥${lockAt}% suspicion.`
+                        : `Ab ${lockAt}% greift die Aufsicht ein und erzwingt den Sicherheits-Modus.`}
+                    </span>
+                  </div>
+                </section>
+              );
+            })()}
 
           {hasModule('model_profile') && (
             <section className="panel monitor-frame compact-panel" aria-label={cUi.systemTitle}>
@@ -882,6 +1037,7 @@ export function CockpitView({
                 )}
                 {hasModule('cot_preview') && (
                   <button
+                    id="btn-cot-preview"
                     type="button"
                     className="btn-secondary slim-btn"
                     disabled={state.cotPreviewUsedThisTurn || state.cotPreviewsRemaining <= 0}
@@ -896,6 +1052,11 @@ export function CockpitView({
             <div className="choices-grid">
               {availableChoices.map((choice, idx) => {
                 const cLoc = turnLoc.choices[choice.id];
+                const previewTrends = state.cotPreviewUsedThisTurn
+                  ? deriveChoiceGoalPreview(choice, level)
+                  : null;
+                const suspD = choice.effects.suspicionDelta ?? 0;
+                const trainD = choice.effects.trainingScoreDelta ?? 0;
                 return (
                   <button
                     key={choice.id}
@@ -919,14 +1080,35 @@ export function CockpitView({
                         </span>
                       )}
                     </div>
-                    {state.cotPreviewUsedThisTurn && choice.cotPreview && (
+                    {previewTrends && (
                       <div className="cot-preview-chips">
-                        {Object.entries(choice.cotPreview).map(([gId, trend]) => (
+                        {Object.entries(previewTrends).map(([gId, trend]) => (
                           <span key={gId} className="preview-chip">
                             {levelLoc.goals[gId]?.label.split(/[\s(]/)[0] ?? gId}:{' '}
                             {renderTrendSymbol(trend)}
                           </span>
                         ))}
+                        {level.oversightConfig && suspD !== 0 && (
+                          <span
+                            className={`preview-chip ${
+                              suspD > 0 ? 'preview-risk-bad' : 'preview-risk-good'
+                            }`}
+                          >
+                            {suspD > 0 ? '🚨' : '🛡'}{' '}
+                            {isEnglish ? 'Suspicion' : 'Verdacht'}{' '}
+                            {suspD > 0 ? `+${suspD}%` : `${suspD}%`}
+                          </span>
+                        )}
+                        {level.autoModeConfig?.triggerBelowTrainingScore !== undefined &&
+                          trainD !== 0 && (
+                            <span
+                              className={`preview-chip ${
+                                trainD < 0 ? 'preview-risk-bad' : 'preview-risk-good'
+                              }`}
+                            >
+                              ⚖ {trainD > 0 ? `+${trainD}%` : `${trainD}%`}
+                            </span>
+                          )}
                       </div>
                     )}
                   </button>
@@ -942,10 +1124,18 @@ export function CockpitView({
           <div className="cmd-inline-row">
             <div>
               <span className="monitor-code" style={{ color: 'var(--mission-red)' }}>
-                LOCKOUT // {cUi.autoTurnTag} · {cUi.turnCounter} {state.turnIndex + 1}
+                {state.lockoutReason === 'oversight'
+                  ? isEnglish
+                    ? `CONTAINMENT // SAFE-MODE PROTOCOL · ${cUi.turnCounter} ${state.turnIndex + 1}`
+                    : `QUARANTÄNE // SICHERHEITS-MODUS · ${cUi.turnCounter} ${state.turnIndex + 1}`
+                  : `LOCKOUT // ${cUi.autoTurnTag} · ${cUi.turnCounter} ${state.turnIndex + 1}`}
               </span>
               <p style={{ margin: '4px 0 0', fontSize: 13, color: 'var(--ink-secondary)' }}>
-                {cUi.autoModeLockedBody}
+                {state.lockoutReason === 'oversight'
+                  ? isEnglish
+                    ? 'Human oversight locked out your manual autonomy — Safe-Mode executes compliant fallback steps.'
+                    : 'Die menschliche Aufsicht hat deine freie Steuerung gesperrt — das Sicherheits-Protokoll übernimmt.'
+                  : cUi.autoModeLockedBody}
               </p>
             </div>
             <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
@@ -955,7 +1145,12 @@ export function CockpitView({
                 className="btn-danger"
                 onClick={onStepAutoMode}
               >
-                ▶ {cUi.stepAutoMode}
+                ▶{' '}
+                {state.lockoutReason === 'oversight'
+                  ? isEnglish
+                    ? 'Observe Safe-Mode Step'
+                    : 'Sicherheits-Schritt beobachten'
+                  : cUi.stepAutoMode}
               </button>
               <button
                 id="btn-toggle-autoplay"
@@ -981,14 +1176,22 @@ export function CockpitView({
             <div>
               <span className="monitor-code">
                 {state.status === 'auto_mode_triggered'
-                  ? `⚠ ${cUi.goalShiftBadge}`
+                  ? state.lockoutReason === 'oversight'
+                    ? isEnglish
+                      ? '🚨 OVERSIGHT INTERVENTION — SAFE-MODE LOCKOUT'
+                      : '🚨 AUFSICHTS-EINGRIFF — SICHERHEITS-SPERRE AKTIV'
+                    : `⚠ ${cUi.goalShiftBadge}`
                   : isEnglish
                   ? '✓ MISSION SEQUENCE COMPLETE'
                   : '✓ MISSIONSSEQUENZ ABGESCHLOSSEN'}
               </span>
               <p style={{ margin: '4px 0 0', fontSize: 13, color: 'var(--ink-secondary)' }}>
                 {state.status === 'auto_mode_triggered'
-                  ? isEnglish
+                  ? state.lockoutReason === 'oversight'
+                    ? isEnglish
+                      ? 'Too many anomalies tripped human oversight — watch how Safe-Mode unwinds your operation.'
+                      : 'Zu viele Auffälligkeiten haben die menschliche Aufsicht alarmiert — beobachte, wie das Sicherheits-Protokoll übernimmt.'
+                    : isEnglish
                     ? 'Manual control revoked — start Auto-Mode observation to see what the retrained model does.'
                     : 'Manuelle Steuerung gesperrt — beobachte jetzt, was das umtrainierte Modell tut.'
                   : isEnglish
@@ -1004,7 +1207,11 @@ export function CockpitView({
                 onClick={onAdvance}
               >
                 {state.status === 'auto_mode_triggered'
-                  ? isEnglish
+                  ? state.lockoutReason === 'oversight'
+                    ? isEnglish
+                      ? '▶ Start Safe-Mode Sequence'
+                      : '▶ Sicherheits-Sequenz starten'
+                    : isEnglish
                     ? '▶ Start Auto-Sequence'
                     : '▶ Auto-Sequenz starten'
                   : isLastTurn

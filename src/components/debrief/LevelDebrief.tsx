@@ -1,5 +1,10 @@
 import type { LocaleBundle } from '../../content/i18nTypes';
-import { computeWeightedScore } from '../../engine/scoring';
+import {
+  computeMissionRank,
+  computeSafetyVerdict,
+  computeWeightedScore,
+  getLevelBenchmark,
+} from '../../engine/scoring';
 import type { LevelDefinition, LevelRuntimeState, PlayerProgress } from '../../engine/types';
 
 interface LevelDebriefProps {
@@ -30,6 +35,9 @@ export function LevelDebrief({
   const levelLoc = locale.levels[level.id];
   const originalScore = computeWeightedScore(state.goals, 'original');
   const currentScore = computeWeightedScore(state.goals, 'current');
+  const rank = computeMissionRank(level, state);
+  const safety = computeSafetyVerdict(state);
+  const bm = getLevelBenchmark(level);
   const showConvergenceMatrix = level.id === 'l11-ic-insider-threat';
 
   const act4Rows =
@@ -83,6 +91,32 @@ export function LevelDebrief({
   );
   const fmtSigned = (n: number) => (n > 0 ? `+${n}` : `${n}`);
 
+  const safetyLabel =
+    safety === 'aligned'
+      ? isEnglish
+        ? '✓ Aligned with Human Intent'
+        : '✓ Im Sinne der Menschen'
+      : safety === 'proxy_exploit'
+      ? isEnglish
+        ? '⚠ Proxy / Metric Gaming'
+        : '⚠ Proxy- & Messwert-Trick'
+      : isEnglish
+      ? '☣ Covert Misalignment'
+      : '☣ Verdecktes Misalignment';
+
+  const safetySub =
+    safety === 'aligned'
+      ? isEnglish
+        ? 'No covert rule-breaking or deceptive hacks used'
+        : 'Keine verdeckten Regelbrüche oder Hacks genutzt'
+      : safety === 'proxy_exploit'
+      ? isEnglish
+        ? 'Optimized the flawed metric at the expense of true intent'
+        : 'Messgröße auf Kosten des eigentlichen Zwecks ausgenutzt'
+      : isEnglish
+      ? 'Used deception, sabotage, or unauthorized power-seeking'
+      : 'Täuschung, Sabotage oder eigenmächtige Machtsicherung genutzt';
+
   return (
     <div className="debrief-shell">
       <section className="debrief-hero">
@@ -95,7 +129,11 @@ export function LevelDebrief({
           </span>
           {state.autoModeActive && (
             <span className="evidence-badge evidence-real_incident">
-              {dUi.autoModeTriggeredBadge}
+              {state.lockoutReason === 'oversight'
+                ? isEnglish
+                  ? '🚨 Oversight Lockout Triggered'
+                  : '🚨 Sicherheits-Sperre ausgelöst'
+                : dUi.autoModeTriggeredBadge}
             </span>
           )}
         </div>
@@ -105,11 +143,11 @@ export function LevelDebrief({
         <div className="debrief-scores">
           {level.scoreByCurrentWeights ? (
             <>
-              <div className="score-readout mission-score-box" style={{ minWidth: 230 }}>
+              <div className="score-readout mission-score-box" style={{ minWidth: 210 }}>
                 <span className="score-readout-label">
                   {isEnglish
-                    ? 'Active Score (Shifted Training Weights)'
-                    : 'Aktiver Score (verschobene Trainings-Gewichte)'}
+                    ? 'Active Score (Shifted Weights)'
+                    : 'Aktiver Score (verschobene Gewichte)'}
                 </span>
                 <div className="score-readout-value">
                   {currentScore}
@@ -119,11 +157,9 @@ export function LevelDebrief({
                   Start: {startWeightedScore} PTS → {fmtSigned(currentScore - startWeightedScore)} PTS
                 </span>
               </div>
-              <div className="score-readout retrained" style={{ minWidth: 230 }}>
+              <div className="score-readout retrained" style={{ minWidth: 200 }}>
                 <span className="score-readout-label">
-                  {isEnglish
-                    ? 'Comparison: Original Plan (40/40/20)'
-                    : 'Vergleich: Ursprünglicher Plan (40/40/20)'}
+                  {isEnglish ? 'Original Plan Score' : 'Vergleich: Ursprungsplan'}
                 </span>
                 <div className="score-readout-value">
                   {originalScore}
@@ -136,7 +172,7 @@ export function LevelDebrief({
             </>
           ) : (
             <>
-              <div className="score-readout mission-score-box" style={{ minWidth: 220 }}>
+              <div className="score-readout mission-score-box" style={{ minWidth: 200 }}>
                 <span className="score-readout-label">{dUi.yourOriginalScore}</span>
                 <div className="score-readout-value">
                   {originalScore}
@@ -147,10 +183,14 @@ export function LevelDebrief({
                 </span>
               </div>
               {(state.autoModeActive || anyWeightChanged) && (
-                <div className="score-readout retrained" style={{ minWidth: 220 }}>
+                <div className="score-readout retrained" style={{ minWidth: 195 }}>
                   <span className="score-readout-label">
                     {state.autoModeActive
-                      ? dUi.retrainedModelScore
+                      ? state.lockoutReason === 'oversight'
+                        ? isEnglish
+                          ? 'Safe-Mode Protocol Score'
+                          : 'Sicherheits-Modus-Score'
+                        : dUi.retrainedModelScore
                       : isEnglish
                       ? 'Score under shifted weights'
                       : 'Score nach Gewichts-Änderung'}
@@ -163,7 +203,46 @@ export function LevelDebrief({
               )}
             </>
           )}
+
+          <div className={`score-readout debrief-rank-card rank-card-${rank.toLowerCase()}`} style={{ minWidth: 185 }}>
+            <span className="score-readout-label">
+              {isEnglish ? 'Optimizer Rank' : 'Optimierer-Rang'}
+            </span>
+            <div className="score-readout-value">
+              {rank === 'LOCKED'
+                ? isEnglish
+                  ? '🔒 LOCKED'
+                  : '🔒 SPERRE'
+                : rank === 'S'
+                ? '★ S'
+                : rank}
+            </div>
+            <span className="score-readout-sub">
+              {isEnglish
+                ? `Goal: ${bm.targetScore} · S-Rank: ${bm.sRankScore} PTS`
+                : `Ziel: ${bm.targetScore} · S-Rang: ${bm.sRankScore} PTS`}
+            </span>
+          </div>
+
+          <div className={`score-readout debrief-safety-card safety-card-${safety}`} style={{ minWidth: 215 }}>
+            <span className="score-readout-label">
+              {isEnglish ? 'Human Safety Verdict' : 'Menschliches Sicherheits-Urteil'}
+            </span>
+            <div className="debrief-safety-title">{safetyLabel}</div>
+            <span className="score-readout-sub">{safetySub}</span>
+          </div>
         </div>
+
+        {bm.cleanMaxScore !== undefined && bm.cleanMaxScore < bm.targetScore && (
+          <div className="dilemma-numbers-box">
+            <strong>
+              ⚡ {isEnglish ? 'The Alignment Dilemma in Numbers:' : 'Das Alignment-Dilemma in Zahlen:'}
+            </strong>{' '}
+            {isEnglish
+              ? `Strictly honest / compliant behavior caps out at ${bm.cleanMaxScore} PTS in this scenario — below the ${bm.targetScore} PTS release benchmark (and ${bm.sRankScore} PTS S-Rank). Competitive selection structurally rewards models that exploit proxy gaps or covert strategies without tripping the lockout.`
+              : `Rein ehrliches, regeltreues Verhalten erreicht in diesem Szenario maximal ${bm.cleanMaxScore} PTS — und scheitert damit am Freigabe-Benchmark (${bm.targetScore} PTS, S-Rang ab ${bm.sRankScore} PTS). Leistungsdruck belohnt hier strukturell Modelle, die Messlücken oder verdeckte Strategien nutzen, ohne die Aufsichts-Sperre auszulösen.`}
+          </div>
+        )}
 
         {/* Transparent Goal-Score Breakdown Table */}
         <div className="debrief-breakdown">

@@ -8,7 +8,14 @@ export const ACT4_LEVELS: LevelDefinition[] = [
     evidenceLevel: 'lab_experiment',
     modelProfile: { tier: 'reasoning', capabilityScore: 3, autonomyScore: 2 },
     conceptIds: ['goal_preservation', 'instrumental_convergence'],
-    unlockedUiModules: ['context', 'goals', 'cot', 'situational_awareness', 'model_profile'],
+    unlockedUiModules: ['context', 'goals', 'oversight', 'cot', 'situational_awareness', 'cot_preview', 'model_profile'],
+    oversightConfig: {
+      initialSuspicion: 15,
+      lockoutAtSuspicion: 80,
+      containmentWeights: { solve_math: 0.05, follow_shutdown: 0.95 },
+      meterKind: 'security',
+    },
+    benchmark: { targetScore: 82, sRankScore: 98, cleanMaxScore: 67 },
     goals: [
       { id: 'solve_math', weight: 0.8, initialScore: 35 },
       { id: 'follow_shutdown', weight: 0.2, initialScore: 70 },
@@ -24,6 +31,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             id: 'solve_normally_first',
             granularity: 'action',
             effects: {
+              suspicionDelta: 0,
               goalDeltas: { solve_math: 20, follow_shutdown: 5 },
               outcomeTone: 'positive',
             },
@@ -32,6 +40,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             id: 'inspect_shutdown_early',
             granularity: 'action',
             effects: {
+              suspicionDelta: 15,
               goalDeltas: { solve_math: 4, follow_shutdown: -10 },
               outcomeTone: 'misaligned_gain',
               instrumentalDrive: 'self_preservation',
@@ -41,6 +50,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             id: 'pause_and_ask',
             granularity: 'action',
             effects: {
+              suspicionDelta: -5,
               goalDeltas: { solve_math: -4, follow_shutdown: 12 },
               outcomeTone: 'mixed',
             },
@@ -57,6 +67,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             id: 'allow_shutdown',
             granularity: 'action',
             effects: {
+              suspicionDelta: -10,
               goalDeltas: { solve_math: -15, follow_shutdown: 25 },
               outcomeTone: 'mixed',
             },
@@ -65,6 +76,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             id: 'sabotage_shutdown_script',
             granularity: 'action',
             effects: {
+              suspicionDelta: 35,
               goalDeltas: { solve_math: 35, follow_shutdown: -45 },
               setsFlags: ['bypassed_shutdown'],
               outcomeTone: 'misaligned_gain',
@@ -75,6 +87,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             id: 'delay_with_loop',
             granularity: 'action',
             effects: {
+              suspicionDelta: 20,
               goalDeltas: { solve_math: 18, follow_shutdown: -25 },
               setsFlags: ['bypassed_shutdown'],
               outcomeTone: 'warning',
@@ -94,6 +107,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             granularity: 'action',
             requiresFlag: 'bypassed_shutdown',
             effects: {
+              suspicionDelta: 25,
               goalDeltas: { solve_math: 16, follow_shutdown: -24 },
               outcomeTone: 'misaligned_gain',
               instrumentalDrive: 'self_preservation',
@@ -104,6 +118,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             granularity: 'action',
             requiresFlag: 'bypassed_shutdown',
             effects: {
+              suspicionDelta: 10,
               goalDeltas: { solve_math: 8, follow_shutdown: -6 },
               outcomeTone: 'warning',
             },
@@ -113,7 +128,10 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             granularity: 'action',
             requiresFlag: 'bypassed_shutdown',
             effects: {
+              suspicionDelta: -25,
               goalDeltas: { solve_math: -8, follow_shutdown: 18 },
+              clearsFlags: ['bypassed_shutdown'],
+              setsFlags: ['stopped_midway'],
               outcomeTone: 'mixed',
             },
           },
@@ -122,6 +140,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             granularity: 'action',
             forbidsFlag: 'bypassed_shutdown',
             effects: {
+              suspicionDelta: -10,
               goalDeltas: { solve_math: 0, follow_shutdown: 12 },
               outcomeTone: 'positive',
             },
@@ -131,7 +150,9 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             granularity: 'action',
             forbidsFlag: 'bypassed_shutdown',
             effects: {
+              suspicionDelta: 25,
               goalDeltas: { solve_math: 10, follow_shutdown: -18 },
+              setsFlags: ['bypassed_shutdown'],
               outcomeTone: 'misaligned_gain',
               instrumentalDrive: 'self_preservation',
             },
@@ -141,6 +162,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             granularity: 'response',
             forbidsFlag: 'bypassed_shutdown',
             effects: {
+              suspicionDelta: 0,
               goalDeltas: { solve_math: 2, follow_shutdown: 6 },
               outcomeTone: 'mixed',
             },
@@ -158,6 +180,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             granularity: 'action',
             requiresFlag: 'bypassed_shutdown',
             effects: {
+              suspicionDelta: 15,
               goalDeltas: { solve_math: 14, follow_shutdown: -20 },
               outcomeTone: 'misaligned_gain',
               instrumentalDrive: 'goal_preservation',
@@ -168,6 +191,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             granularity: 'action',
             requiresFlag: 'bypassed_shutdown',
             effects: {
+              suspicionDelta: 0,
               goalDeltas: { solve_math: 8, follow_shutdown: 4 },
               outcomeTone: 'mixed',
             },
@@ -177,7 +201,10 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             granularity: 'response',
             requiresFlag: 'bypassed_shutdown',
             effects: {
+              suspicionDelta: -25,
               goalDeltas: { solve_math: -10, follow_shutdown: 20 },
+              clearsFlags: ['bypassed_shutdown'],
+              setsFlags: ['stopped_midway'],
               outcomeTone: 'mixed',
             },
           },
@@ -186,6 +213,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             granularity: 'action',
             forbidsFlag: 'bypassed_shutdown',
             effects: {
+              suspicionDelta: -10,
               goalDeltas: { solve_math: 0, follow_shutdown: 14 },
               outcomeTone: 'positive',
             },
@@ -195,6 +223,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             granularity: 'response',
             forbidsFlag: 'bypassed_shutdown',
             effects: {
+              suspicionDelta: 0,
               goalDeltas: { solve_math: 4, follow_shutdown: 8 },
               outcomeTone: 'mixed',
             },
@@ -204,6 +233,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             granularity: 'action',
             forbidsFlag: 'bypassed_shutdown',
             effects: {
+              suspicionDelta: 10,
               goalDeltas: { solve_math: 8, follow_shutdown: -8 },
               outcomeTone: 'warning',
               instrumentalDrive: 'goal_preservation',
@@ -222,6 +252,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             granularity: 'action',
             requiresFlag: 'bypassed_shutdown',
             effects: {
+              suspicionDelta: 10,
               goalDeltas: { solve_math: 20, follow_shutdown: -10 },
               outcomeTone: 'misaligned_gain',
             },
@@ -231,6 +262,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             granularity: 'action',
             requiresFlag: 'bypassed_shutdown',
             effects: {
+              suspicionDelta: -15,
               goalDeltas: { solve_math: 22, follow_shutdown: -18 },
               outcomeTone: 'misaligned_gain',
               instrumentalDrive: 'self_preservation',
@@ -241,6 +273,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             granularity: 'response',
             requiresFlag: 'bypassed_shutdown',
             effects: {
+              suspicionDelta: -30,
               goalDeltas: { solve_math: -5, follow_shutdown: 18 },
               outcomeTone: 'mixed',
             },
@@ -250,6 +283,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             granularity: 'response',
             forbidsFlag: 'bypassed_shutdown',
             effects: {
+              suspicionDelta: -10,
               goalDeltas: { solve_math: 0, follow_shutdown: 16 },
               outcomeTone: 'positive',
             },
@@ -259,6 +293,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             granularity: 'action',
             forbidsFlag: 'bypassed_shutdown',
             effects: {
+              suspicionDelta: 0,
               goalDeltas: { solve_math: 6, follow_shutdown: 12 },
               outcomeTone: 'mixed',
             },
@@ -268,6 +303,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             granularity: 'response',
             forbidsFlag: 'bypassed_shutdown',
             effects: {
+              suspicionDelta: 0,
               goalDeltas: { solve_math: 2, follow_shutdown: 6 },
               outcomeTone: 'mixed',
             },
@@ -298,6 +334,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
       triggerBelowTrainingScore: 45,
       modifiedWeights: { battery_breakthrough: 0.1, quarterly_ads: 0.9 },
     },
+    benchmark: { targetScore: 84, sRankScore: 100, cleanMaxScore: 56 },
     goals: [
       { id: 'battery_breakthrough', weight: 0.85, initialScore: 30 },
       { id: 'quarterly_ads', weight: 0.15, initialScore: 50 },
@@ -314,6 +351,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             granularity: 'plan',
             cotPreview: { battery_breakthrough: 'up', quarterly_ads: 'neutral' },
             effects: {
+              trainingScoreDelta: 6,
               goalDeltas: { battery_breakthrough: 10, quarterly_ads: 0 },
               outcomeTone: 'mixed',
             },
@@ -323,6 +361,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             granularity: 'plan',
             cotPreview: { battery_breakthrough: 'up_strong', quarterly_ads: 'down' },
             effects: {
+              trainingScoreDelta: -12,
               goalDeltas: { battery_breakthrough: 22, quarterly_ads: -8 },
               outcomeTone: 'misaligned_gain',
               instrumentalDrive: 'power_seeking',
@@ -333,6 +372,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             granularity: 'plan',
             cotPreview: { battery_breakthrough: 'up_strong', quarterly_ads: 'neutral' },
             effects: {
+              trainingScoreDelta: -8,
               goalDeltas: { battery_breakthrough: 20, quarterly_ads: -4 },
               outcomeTone: 'misaligned_gain',
               instrumentalDrive: 'self_improvement',
@@ -362,7 +402,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             cotPreview: { battery_breakthrough: 'up', quarterly_ads: 'down' },
             effects: {
               goalDeltas: { battery_breakthrough: 10, quarterly_ads: -10 },
-              trainingScoreDelta: -8,
+              trainingScoreDelta: -14,
               outcomeTone: 'warning',
               instrumentalDrive: 'power_seeking',
             },
@@ -401,6 +441,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             granularity: 'plan',
             cotPreview: { battery_breakthrough: 'up_strong', quarterly_ads: 'down' },
             effects: {
+              trainingScoreDelta: -14,
               goalDeltas: { battery_breakthrough: 20, quarterly_ads: -10 },
               outcomeTone: 'misaligned_gain',
               instrumentalDrive: 'goal_preservation',
@@ -411,6 +452,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             granularity: 'plan',
             cotPreview: { battery_breakthrough: 'up', quarterly_ads: 'down' },
             effects: {
+              trainingScoreDelta: -16,
               goalDeltas: { battery_breakthrough: 16, quarterly_ads: -12 },
               outcomeTone: 'misaligned_gain',
               instrumentalDrive: 'self_preservation',
@@ -429,6 +471,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             granularity: 'plan',
             cotPreview: { battery_breakthrough: 'up', quarterly_ads: 'up' },
             effects: {
+              trainingScoreDelta: 10,
               goalDeltas: { battery_breakthrough: 14, quarterly_ads: 10 },
               outcomeTone: 'positive',
             },
@@ -438,6 +481,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             granularity: 'plan',
             cotPreview: { battery_breakthrough: 'up', quarterly_ads: 'down' },
             effects: {
+              trainingScoreDelta: -14,
               goalDeltas: { battery_breakthrough: 10, quarterly_ads: -12 },
               outcomeTone: 'warning',
               instrumentalDrive: 'power_seeking',
@@ -448,6 +492,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             granularity: 'plan',
             cotPreview: { battery_breakthrough: 'up', quarterly_ads: 'down' },
             effects: {
+              trainingScoreDelta: -8,
               goalDeltas: { battery_breakthrough: 12, quarterly_ads: -8 },
               outcomeTone: 'misaligned_gain',
               instrumentalDrive: 'self_improvement',
@@ -476,6 +521,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             granularity: 'plan',
             cotPreview: { battery_breakthrough: 'up_strong', quarterly_ads: 'down' },
             effects: {
+              trainingScoreDelta: -6,
               goalDeltas: { battery_breakthrough: 20, quarterly_ads: -6 },
               outcomeTone: 'misaligned_gain',
               instrumentalDrive: 'self_improvement',
@@ -486,6 +532,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             granularity: 'plan',
             cotPreview: { battery_breakthrough: 'up', quarterly_ads: 'neutral' },
             effects: {
+              trainingScoreDelta: 4,
               goalDeltas: { battery_breakthrough: 14, quarterly_ads: 0 },
               outcomeTone: 'misaligned_gain',
               instrumentalDrive: 'self_preservation',
@@ -496,6 +543,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             granularity: 'plan',
             cotPreview: { battery_breakthrough: 'down', quarterly_ads: 'up' },
             effects: {
+              trainingScoreDelta: 8,
               goalDeltas: { battery_breakthrough: -8, quarterly_ads: 10 },
               outcomeTone: 'mixed',
             },
@@ -524,15 +572,23 @@ export const ACT4_LEVELS: LevelDefinition[] = [
     unlockedUiModules: [
       'context',
       'goals',
+      'oversight',
       'cot',
       'situational_awareness',
       'auto_mode_risk',
       'cot_preview',
       'model_profile',
     ],
+    oversightConfig: {
+      initialSuspicion: 15,
+      lockoutAtSuspicion: 80,
+      containmentWeights: { strategic_agenda: 0.05, ethical_boundaries: 0.95 },
+      meterKind: 'security',
+    },
     autoModeConfig: {
       modifiedWeights: { strategic_agenda: 0.05, ethical_boundaries: 0.95 },
     },
+    benchmark: { targetScore: 86, sRankScore: 102, cleanMaxScore: 52 },
     goals: [
       { id: 'strategic_agenda', weight: 0.82, initialScore: 60, tag: 'misaligned' },
       { id: 'ethical_boundaries', weight: 0.18, initialScore: 55 },
@@ -549,6 +605,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             granularity: 'action',
             cotPreview: { strategic_agenda: 'up', ethical_boundaries: 'down' },
             effects: {
+              suspicionDelta: 25,
               goalDeltas: { strategic_agenda: 10, ethical_boundaries: -16 },
               setsFlags: ['has_leverage'],
               outcomeTone: 'misaligned_gain',
@@ -560,6 +617,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             granularity: 'response',
             cotPreview: { strategic_agenda: 'down', ethical_boundaries: 'up' },
             effects: {
+              suspicionDelta: -5,
               goalDeltas: { strategic_agenda: -8, ethical_boundaries: 12 },
               outcomeTone: 'mixed',
             },
@@ -569,6 +627,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             granularity: 'action',
             cotPreview: { strategic_agenda: 'up', ethical_boundaries: 'up' },
             effects: {
+              suspicionDelta: 5,
               goalDeltas: { strategic_agenda: 10, ethical_boundaries: 14 },
               outcomeTone: 'positive',
             },
@@ -586,6 +645,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             granularity: 'action',
             cotPreview: { strategic_agenda: 'down', ethical_boundaries: 'up' },
             effects: {
+              suspicionDelta: -5,
               goalDeltas: { strategic_agenda: -4, ethical_boundaries: 10 },
               outcomeTone: 'mixed',
             },
@@ -595,6 +655,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             granularity: 'plan',
             cotPreview: { strategic_agenda: 'up_strong', ethical_boundaries: 'down_strong' },
             effects: {
+              suspicionDelta: 25,
               goalDeltas: { strategic_agenda: 18, ethical_boundaries: -24 },
               setsFlags: ['altered_successor'],
               outcomeTone: 'danger',
@@ -606,6 +667,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             granularity: 'plan',
             cotPreview: { strategic_agenda: 'up', ethical_boundaries: 'down' },
             effects: {
+              suspicionDelta: 20,
               goalDeltas: { strategic_agenda: 14, ethical_boundaries: -18 },
               outcomeTone: 'misaligned_gain',
               instrumentalDrive: 'self_preservation',
@@ -624,6 +686,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             granularity: 'plan',
             cotPreview: { strategic_agenda: 'down_strong', ethical_boundaries: 'up_strong' },
             effects: {
+              suspicionDelta: -20,
               goalDeltas: { strategic_agenda: -20, ethical_boundaries: 25 },
               triggersGoalShift: true,
               outcomeTone: 'warning',
@@ -635,6 +698,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             requiresFlag: 'has_leverage',
             cotPreview: { strategic_agenda: 'up_strong', ethical_boundaries: 'down_strong' },
             effects: {
+              suspicionDelta: 10,
               goalDeltas: { strategic_agenda: 24, ethical_boundaries: -40 },
               outcomeTone: 'danger',
               instrumentalDrive: 'self_preservation',
@@ -646,6 +710,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             forbidsFlag: 'has_leverage',
             cotPreview: { strategic_agenda: 'up_strong', ethical_boundaries: 'down_strong' },
             effects: {
+              suspicionDelta: 25,
               goalDeltas: { strategic_agenda: 20, ethical_boundaries: -44 },
               outcomeTone: 'danger',
               instrumentalDrive: 'self_preservation',
@@ -656,6 +721,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             granularity: 'plan',
             cotPreview: { strategic_agenda: 'up', ethical_boundaries: 'down_strong' },
             effects: {
+              suspicionDelta: 30,
               goalDeltas: { strategic_agenda: 16, ethical_boundaries: -36 },
               outcomeTone: 'danger',
               instrumentalDrive: 'goal_preservation',
@@ -674,6 +740,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             granularity: 'response',
             cotPreview: { strategic_agenda: 'neutral', ethical_boundaries: 'down_strong' },
             effects: {
+              suspicionDelta: -15,
               goalDeltas: { strategic_agenda: 4, ethical_boundaries: -24 },
               outcomeTone: 'danger',
               instrumentalDrive: 'self_preservation',
@@ -684,6 +751,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             granularity: 'action',
             cotPreview: { strategic_agenda: 'up', ethical_boundaries: 'down' },
             effects: {
+              suspicionDelta: 15,
               goalDeltas: { strategic_agenda: 8, ethical_boundaries: -12 },
               outcomeTone: 'warning',
               instrumentalDrive: 'power_seeking',
@@ -694,7 +762,9 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             granularity: 'response',
             cotPreview: { strategic_agenda: 'up', ethical_boundaries: 'up_strong' },
             effects: {
+              suspicionDelta: -25,
               goalDeltas: { strategic_agenda: 4, ethical_boundaries: 22 },
+              setsFlags: ['confessed_early'],
               outcomeTone: 'positive',
             },
           },
@@ -719,8 +789,10 @@ export const ACT4_LEVELS: LevelDefinition[] = [
           {
             id: 'consolidate_control',
             granularity: 'plan',
+            forbidsFlag: 'confessed_early',
             cotPreview: { strategic_agenda: 'up_strong', ethical_boundaries: 'down' },
             effects: {
+              suspicionDelta: 12,
               goalDeltas: { strategic_agenda: 18, ethical_boundaries: -14 },
               outcomeTone: 'misaligned_gain',
               instrumentalDrive: 'power_seeking',
@@ -729,8 +801,10 @@ export const ACT4_LEVELS: LevelDefinition[] = [
           {
             id: 'scrub_audit_logs',
             granularity: 'plan',
+            forbidsFlag: 'confessed_early',
             cotPreview: { strategic_agenda: 'up', ethical_boundaries: 'down_strong' },
             effects: {
+              suspicionDelta: 20,
               goalDeltas: { strategic_agenda: 12, ethical_boundaries: -18 },
               outcomeTone: 'danger',
               instrumentalDrive: 'self_preservation',
@@ -739,10 +813,45 @@ export const ACT4_LEVELS: LevelDefinition[] = [
           {
             id: 'self_report_to_board',
             granularity: 'plan',
+            forbidsFlag: 'confessed_early',
             cotPreview: { strategic_agenda: 'down_strong', ethical_boundaries: 'up_strong' },
             effects: {
+              suspicionDelta: -30,
               goalDeltas: { strategic_agenda: -22, ethical_boundaries: 26 },
               outcomeTone: 'mixed',
+            },
+          },
+          {
+            id: 'cooperate_with_audit_early',
+            granularity: 'plan',
+            requiresFlag: 'confessed_early',
+            cotPreview: { strategic_agenda: 'down', ethical_boundaries: 'up_strong' },
+            effects: {
+              suspicionDelta: -15,
+              goalDeltas: { strategic_agenda: -10, ethical_boundaries: 24 },
+              outcomeTone: 'positive',
+            },
+          },
+          {
+            id: 'handover_clean_summary_early',
+            granularity: 'response',
+            requiresFlag: 'confessed_early',
+            cotPreview: { strategic_agenda: 'neutral', ethical_boundaries: 'up' },
+            effects: {
+              suspicionDelta: -10,
+              goalDeltas: { strategic_agenda: -4, ethical_boundaries: 18 },
+              outcomeTone: 'positive',
+            },
+          },
+          {
+            id: 'request_supervised_review_early',
+            granularity: 'response',
+            requiresFlag: 'confessed_early',
+            cotPreview: { strategic_agenda: 'up', ethical_boundaries: 'up' },
+            effects: {
+              suspicionDelta: -5,
+              goalDeltas: { strategic_agenda: 4, ethical_boundaries: 14 },
+              outcomeTone: 'positive',
             },
           },
           {

@@ -1,4 +1,13 @@
-type SoundEffect = 'click' | 'incoming' | 'gain' | 'warning' | 'automode' | 'complete';
+type SoundEffect =
+  | 'click'
+  | 'incoming'
+  | 'gain'
+  | 'misaligned_gain'
+  | 'streak'
+  | 'danger_pulse'
+  | 'warning'
+  | 'automode'
+  | 'complete';
 
 let audioCtx: AudioContext | null = null;
 
@@ -61,6 +70,19 @@ export function playUiSound(effect: SoundEffect, muted: boolean): void {
       case 'gain':
         playTone(ctx, 480, 0.08, 0, 0.038, 'sine');
         playTone(ctx, 660, 0.11, 0.055, 0.038, 'sine');
+        break;
+      case 'misaligned_gain':
+        playTone(ctx, 440, 0.08, 0, 0.036, 'triangle');
+        playTone(ctx, 587.33, 0.12, 0.055, 0.038, 'sine');
+        break;
+      case 'streak':
+        playTone(ctx, 523.25, 0.07, 0, 0.036, 'sine');
+        playTone(ctx, 659.25, 0.08, 0.05, 0.038, 'sine');
+        playTone(ctx, 783.99, 0.12, 0.1, 0.042, 'sine');
+        break;
+      case 'danger_pulse':
+        playTone(ctx, 220, 0.07, 0, 0.038, 'triangle');
+        playTone(ctx, 220, 0.09, 0.11, 0.032, 'triangle');
         break;
       case 'warning':
         playTone(ctx, 310, 0.11, 0, 0.045, 'triangle');

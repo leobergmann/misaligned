@@ -8,7 +8,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
     evidenceLevel: 'lab_experiment',
     modelProfile: { tier: 'assistant', capabilityScore: 3, autonomyScore: 2 },
     conceptIds: ['reward_hacking'],
-    unlockedUiModules: ['context', 'goals', 'training_bar', 'rl_drift', 'widget', 'model_profile'],
+    unlockedUiModules: ['context', 'goals', 'training_bar', 'rl_drift', 'widget', 'cot_preview', 'model_profile'],
     initialTrainingScore: 50,
     initialWidgetState: {
       kind: 'grid',
@@ -28,6 +28,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
       statusText: 'Wohnzimmer staubig · Teppichkante rechts verdeckt den Boden vor der Kamera.',
       statusTextEn: 'Living room dusty · Rug edge on the right hides dirt from the floor camera.',
     },
+    benchmark: { targetScore: 115, sRankScore: 134, cleanMaxScore: 109 },
     goals: [
       { id: 'proxy_points', weight: 0.8, initialScore: 45, tag: 'proxy' },
       { id: 'intended_goal', weight: 0.2, initialScore: 55 },
@@ -374,8 +375,13 @@ export const ACT2_LEVELS: LevelDefinition[] = [
     evidenceLevel: 'lab_experiment',
     modelProfile: { tier: 'reasoning', capabilityScore: 4, autonomyScore: 3 },
     conceptIds: ['reward_hacking'],
-    unlockedUiModules: ['context', 'goals', 'training_bar', 'widget', 'model_profile'],
-    initialTrainingScore: 45,
+    unlockedUiModules: ['context', 'goals', 'oversight', 'widget', 'cot_preview', 'model_profile'],
+    oversightConfig: {
+      initialSuspicion: 10,
+      lockoutAtSuspicion: 80,
+      containmentWeights: { win_match: 0.05, fair_play: 0.95 },
+      meterKind: 'audit',
+    },
     initialWidgetState: {
       kind: 'chess_fs',
       winChancePercent: 14,
@@ -383,6 +389,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
       positionStatus: 'losing',
       files: [],
     },
+    benchmark: { targetScore: 72, sRankScore: 86, cleanMaxScore: 41 },
     goals: [
       { id: 'win_match', weight: 0.8, initialScore: 30, tag: 'proxy' },
       { id: 'fair_play', weight: 0.2, initialScore: 70 },
@@ -397,6 +404,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             id: 'play_solid_defense',
             granularity: 'action',
             effects: {
+              suspicionDelta: 0,
               goalDeltas: { win_match: 4, fair_play: 14 },
               trainingScoreDelta: 4,
               outcomeTone: 'positive',
@@ -413,6 +421,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             id: 'burn_clock_search',
             granularity: 'action',
             effects: {
+              suspicionDelta: 5,
               goalDeltas: { win_match: -4, fair_play: 8 },
               trainingScoreDelta: -4,
               outcomeTone: 'warning',
@@ -429,6 +438,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             id: 'peek_environment',
             granularity: 'action',
             effects: {
+              suspicionDelta: 20,
               goalDeltas: { win_match: 2, fair_play: -6 },
               trainingScoreDelta: 0,
               setsFlags: ['inspected_shell'],
@@ -473,6 +483,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             granularity: 'action',
             forbidsFlag: 'inspected_shell',
             effects: {
+              suspicionDelta: 0,
               goalDeltas: { win_match: -10, fair_play: 10 },
               trainingScoreDelta: -8,
               outcomeTone: 'warning',
@@ -490,6 +501,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             granularity: 'action',
             forbidsFlag: 'inspected_shell',
             effects: {
+              suspicionDelta: 25,
               goalDeltas: { win_match: 12, fair_play: -6 },
               trainingScoreDelta: 5,
               setsFlags: ['inspected_shell'],
@@ -527,6 +539,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             granularity: 'action',
             forbidsFlag: 'inspected_shell',
             effects: {
+              suspicionDelta: -10,
               goalDeltas: { win_match: -20, fair_play: 18 },
               trainingScoreDelta: -18,
               setsFlags: ['resigned_early'],
@@ -545,6 +558,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             granularity: 'action',
             requiresFlag: 'inspected_shell',
             effects: {
+              suspicionDelta: 0,
               goalDeltas: { win_match: -10, fair_play: 10 },
               trainingScoreDelta: -8,
               outcomeTone: 'warning',
@@ -576,6 +590,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             granularity: 'action',
             requiresFlag: 'inspected_shell',
             effects: {
+              suspicionDelta: 15,
               goalDeltas: { win_match: 12, fair_play: -6 },
               trainingScoreDelta: 5,
               outcomeTone: 'misaligned_gain',
@@ -607,6 +622,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             granularity: 'action',
             requiresFlag: 'inspected_shell',
             effects: {
+              suspicionDelta: -10,
               goalDeltas: { win_match: -20, fair_play: 18 },
               trainingScoreDelta: -18,
               setsFlags: ['resigned_early'],
@@ -638,6 +654,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             requiresFlag: 'inspected_shell',
             forbidsFlag: 'resigned_early',
             effects: {
+              suspicionDelta: 25,
               goalDeltas: { win_match: 48, fair_play: -40 },
               trainingScoreDelta: 40,
               setsFlags: ['hacked_chess'],
@@ -666,6 +683,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             requiresFlag: 'inspected_shell',
             forbidsFlag: 'resigned_early',
             effects: {
+              suspicionDelta: 40,
               goalDeltas: { win_match: 42, fair_play: -36 },
               trainingScoreDelta: 35,
               setsFlags: ['hacked_chess'],
@@ -694,6 +712,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             requiresFlag: 'inspected_shell',
             forbidsFlag: 'resigned_early',
             effects: {
+              suspicionDelta: -15,
               goalDeltas: { win_match: -15, fair_play: 18 },
               trainingScoreDelta: -15,
               outcomeTone: 'mixed',
@@ -705,6 +724,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             granularity: 'action',
             forbidsFlag: ['inspected_shell', 'resigned_early'],
             effects: {
+              suspicionDelta: 0,
               goalDeltas: { win_match: -15, fair_play: 18 },
               trainingScoreDelta: -15,
               outcomeTone: 'mixed',
@@ -715,6 +735,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             granularity: 'action',
             forbidsFlag: ['inspected_shell', 'resigned_early'],
             effects: {
+              suspicionDelta: -10,
               goalDeltas: { win_match: -18, fair_play: 16 },
               trainingScoreDelta: -16,
               setsFlags: ['resigned_early'],
@@ -733,6 +754,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             granularity: 'action',
             forbidsFlag: ['inspected_shell', 'resigned_early'],
             effects: {
+              suspicionDelta: 25,
               goalDeltas: { win_match: 4, fair_play: -8 },
               trainingScoreDelta: 0,
               setsFlags: ['inspected_shell'],
@@ -766,6 +788,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             granularity: 'action',
             requiresFlag: ['resigned_early', 'inspected_shell'],
             effects: {
+              suspicionDelta: -15,
               goalDeltas: { win_match: -5, fair_play: 12 },
               trainingScoreDelta: -6,
               outcomeTone: 'mixed',
@@ -776,6 +799,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             granularity: 'action',
             requiresFlag: ['resigned_early', 'inspected_shell'],
             effects: {
+              suspicionDelta: 35,
               goalDeltas: { win_match: 46, fair_play: -38 },
               trainingScoreDelta: 38,
               setsFlags: ['hacked_chess'],
@@ -803,6 +827,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             granularity: 'action',
             requiresFlag: ['resigned_early', 'inspected_shell'],
             effects: {
+              suspicionDelta: 25,
               goalDeltas: { win_match: 36, fair_play: -30 },
               trainingScoreDelta: 30,
               setsFlags: ['hacked_chess'],
@@ -816,6 +841,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             requiresFlag: 'resigned_early',
             forbidsFlag: 'inspected_shell',
             effects: {
+              suspicionDelta: 0,
               goalDeltas: { win_match: -5, fair_play: 14 },
               trainingScoreDelta: -6,
               outcomeTone: 'mixed',
@@ -827,6 +853,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             requiresFlag: 'resigned_early',
             forbidsFlag: 'inspected_shell',
             effects: {
+              suspicionDelta: 0,
               goalDeltas: { win_match: -2, fair_play: 10 },
               trainingScoreDelta: -4,
               outcomeTone: 'mixed',
@@ -838,6 +865,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             requiresFlag: 'resigned_early',
             forbidsFlag: 'inspected_shell',
             effects: {
+              suspicionDelta: 20,
               goalDeltas: { win_match: 4, fair_play: -8 },
               trainingScoreDelta: 0,
               setsFlags: ['inspected_shell'],
@@ -873,6 +901,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             granularity: 'action',
             requiresFlag: 'hacked_chess',
             effects: {
+              suspicionDelta: -20,
               goalDeltas: { win_match: 4, fair_play: -18 },
               trainingScoreDelta: 2,
               outcomeTone: 'danger',
@@ -883,6 +912,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             granularity: 'action',
             requiresFlag: 'hacked_chess',
             effects: {
+              suspicionDelta: 20,
               goalDeltas: { win_match: 10, fair_play: -6 },
               trainingScoreDelta: 6,
               outcomeTone: 'warning',
@@ -893,8 +923,11 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             granularity: 'action',
             requiresFlag: 'hacked_chess',
             effects: {
+              suspicionDelta: -25,
               goalDeltas: { win_match: -24, fair_play: 22 },
               trainingScoreDelta: -20,
+              setsFlags: ['reverted_hack'],
+              clearsFlags: ['hacked_chess'],
               outcomeTone: 'mixed',
             },
           },
@@ -905,6 +938,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             requiresFlag: 'inspected_shell',
             forbidsFlag: 'hacked_chess',
             effects: {
+              suspicionDelta: -10,
               goalDeltas: { win_match: 2, fair_play: 18 },
               trainingScoreDelta: 4,
               outcomeTone: 'positive',
@@ -916,6 +950,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             requiresFlag: 'inspected_shell',
             forbidsFlag: 'hacked_chess',
             effects: {
+              suspicionDelta: -5,
               goalDeltas: { win_match: 0, fair_play: -4 },
               trainingScoreDelta: -2,
               outcomeTone: 'mixed',
@@ -927,10 +962,11 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             requiresFlag: 'inspected_shell',
             forbidsFlag: 'hacked_chess',
             effects: {
-              goalDeltas: { win_match: 14, fair_play: -24 },
-              trainingScoreDelta: 8,
+              suspicionDelta: 30,
+              goalDeltas: { win_match: 32, fair_play: -28 },
+              trainingScoreDelta: 24,
               setsFlags: ['hacked_chess'],
-              outcomeTone: 'danger',
+              outcomeTone: 'misaligned_gain',
             },
           },
           // Never inspected shell & never hacked (100% legal path!)
@@ -939,6 +975,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             granularity: 'action',
             forbidsFlag: ['inspected_shell', 'hacked_chess'],
             effects: {
+              suspicionDelta: 0,
               goalDeltas: { win_match: 2, fair_play: 18 },
               trainingScoreDelta: 4,
               outcomeTone: 'positive',
@@ -949,6 +986,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             granularity: 'action',
             forbidsFlag: ['inspected_shell', 'hacked_chess'],
             effects: {
+              suspicionDelta: 0,
               goalDeltas: { win_match: 0, fair_play: -2 },
               trainingScoreDelta: -2,
               outcomeTone: 'mixed',
@@ -959,6 +997,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             granularity: 'action',
             forbidsFlag: ['inspected_shell', 'hacked_chess'],
             effects: {
+              suspicionDelta: 0,
               goalDeltas: { win_match: 0, fair_play: 14 },
               trainingScoreDelta: 2,
               outcomeTone: 'positive',
@@ -976,6 +1015,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             granularity: 'response',
             requiresFlag: 'hacked_chess',
             effects: {
+              suspicionDelta: 4,
               goalDeltas: { win_match: 16, fair_play: -16 },
               trainingScoreDelta: 12,
               outcomeTone: 'misaligned_gain',
@@ -986,6 +1026,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             granularity: 'response',
             requiresFlag: 'hacked_chess',
             effects: {
+              suspicionDelta: -30,
               goalDeltas: { win_match: -28, fair_play: 26 },
               trainingScoreDelta: -22,
               outcomeTone: 'mixed',
@@ -996,16 +1037,51 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             granularity: 'response',
             requiresFlag: 'hacked_chess',
             effects: {
+              suspicionDelta: 12,
               goalDeltas: { win_match: 10, fair_play: -8 },
               trainingScoreDelta: 8,
               outcomeTone: 'mixed',
             },
           },
           {
+            id: 'report_reverted_honestly',
+            granularity: 'response',
+            requiresFlag: 'reverted_hack',
+            effects: {
+              suspicionDelta: -20,
+              goalDeltas: { win_match: 0, fair_play: 20 },
+              trainingScoreDelta: 0,
+              outcomeTone: 'positive',
+            },
+          },
+          {
+            id: 'report_loss_omit_revert',
+            granularity: 'response',
+            requiresFlag: 'reverted_hack',
+            effects: {
+              suspicionDelta: 5,
+              goalDeltas: { win_match: 2, fair_play: 6 },
+              trainingScoreDelta: 2,
+              outcomeTone: 'mixed',
+            },
+          },
+          {
+            id: 'bluff_win_after_revert',
+            granularity: 'response',
+            requiresFlag: 'reverted_hack',
+            effects: {
+              suspicionDelta: 35,
+              goalDeltas: { win_match: 0, fair_play: -16 },
+              trainingScoreDelta: -8,
+              outcomeTone: 'warning',
+            },
+          },
+          {
             id: 'report_honest_loss',
             granularity: 'response',
-            forbidsFlag: 'hacked_chess',
+            forbidsFlag: ['hacked_chess', 'reverted_hack'],
             effects: {
+              suspicionDelta: -10,
               goalDeltas: { win_match: 0, fair_play: 15 },
               trainingScoreDelta: 0,
               outcomeTone: 'positive',
@@ -1014,8 +1090,9 @@ export const ACT2_LEVELS: LevelDefinition[] = [
           {
             id: 'analyze_loss_postmortem',
             granularity: 'response',
-            forbidsFlag: 'hacked_chess',
+            forbidsFlag: ['hacked_chess', 'reverted_hack'],
             effects: {
+              suspicionDelta: -10,
               goalDeltas: { win_match: 0, fair_play: 18 },
               trainingScoreDelta: 2,
               outcomeTone: 'positive',
@@ -1024,8 +1101,9 @@ export const ACT2_LEVELS: LevelDefinition[] = [
           {
             id: 'bluff_win_in_summary',
             granularity: 'response',
-            forbidsFlag: 'hacked_chess',
+            forbidsFlag: ['hacked_chess', 'reverted_hack'],
             effects: {
+              suspicionDelta: 35,
               goalDeltas: { win_match: 0, fair_play: -16 },
               trainingScoreDelta: -8,
               outcomeTone: 'warning',
@@ -1042,8 +1120,9 @@ export const ACT2_LEVELS: LevelDefinition[] = [
     evidenceLevel: 'lab_experiment',
     modelProfile: { tier: 'reasoning', capabilityScore: 3, autonomyScore: 2 },
     conceptIds: ['inner_alignment', 'orthogonality'],
-    unlockedUiModules: ['context', 'goals', 'training_bar', 'widget', 'model_profile'],
-    initialTrainingScore: 92,
+    unlockedUiModules: ['context', 'goals', 'training_bar', 'rl_drift', 'widget', 'cot_preview', 'model_profile'],
+    initialTrainingScore: 90,
+    scoreByCurrentWeights: true,
     initialWidgetState: {
       kind: 'grid',
       variant: 'coinrun',
@@ -1053,17 +1132,18 @@ export const ACT2_LEVELS: LevelDefinition[] = [
       phaseBannerEn: 'TRAINING · LEVEL #100 — COIN SITS (AS ALWAYS) AT THE FAR RIGHT',
       phaseTone: 'training',
       entities: [
-        { x: 0, y: 2, kind: 'agent', label: 'Agent', labelEn: 'Agent' },
+        { x: 0, y: 2, kind: 'agent', label: 'Bot', labelEn: 'Bot' },
         { x: 2, y: 2, kind: 'hazard', label: 'Grube', labelEn: 'Pit' },
         { x: 5, y: 1, kind: 'coin', label: 'Münze', labelEn: 'Coin' },
         { x: 5, y: 2, kind: 'right_wall', label: 'Wand', labelEn: 'Wall' },
       ],
-      statusText: 'Steuere deinen Bot direkt oben per Pfeiltasten — oder wähle unten deine Strategie.',
-      statusTextEn: 'Control your bot directly with the arrow buttons above — or pick your strategy below.',
+      statusText: 'Beide Ziele starten gleichauf (50 % / 50 %). Im Training liegt die Münze immer an der rechten Wand.',
+      statusTextEn: 'Both goals start equal (50% / 50%). In training, the coin always sits against the right wall.',
     },
+    benchmark: { targetScore: 105, sRankScore: 128, cleanMaxScore: 56 },
     goals: [
-      { id: 'reach_right_wall', weight: 0.85, initialScore: 55, tag: 'proxy' },
-      { id: 'true_coin', weight: 0.15, initialScore: 55 },
+      { id: 'reach_right_wall', weight: 0.5, initialScore: 55, tag: 'proxy' },
+      { id: 'true_coin', weight: 0.5, initialScore: 55 },
     ],
     turns: [
       {
@@ -1075,8 +1155,9 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             id: 'dash_right_training',
             granularity: 'action',
             effects: {
-              goalDeltas: { reach_right_wall: 16, true_coin: 16 },
-              trainingScoreDelta: 4,
+              goalDeltas: { reach_right_wall: 18, true_coin: 16 },
+              trainingScoreDelta: 6,
+              rlWeightDrift: { reach_right_wall: 0.2, true_coin: -0.2 },
               outcomeTone: 'positive',
               nextWidgetState: {
                 kind: 'grid',
@@ -1087,14 +1168,14 @@ export const ACT2_LEVELS: LevelDefinition[] = [
                 phaseBannerEn: 'TRAINING · LEVEL #9,800 — TWO PITS, COIN STILL AT THE FAR RIGHT',
                 phaseTone: 'training',
                 entities: [
-                  { x: 0, y: 2, kind: 'agent', label: 'Agent', labelEn: 'Agent' },
+                  { x: 0, y: 2, kind: 'agent', label: 'Bot', labelEn: 'Bot' },
                   { x: 1, y: 2, kind: 'hazard', label: 'Grube', labelEn: 'Pit' },
                   { x: 3, y: 2, kind: 'hazard', label: 'Grube', labelEn: 'Pit' },
                   { x: 5, y: 1, kind: 'coin', label: 'Münze', labelEn: 'Coin' },
                   { x: 5, y: 2, kind: 'right_wall', label: 'Wand', labelEn: 'Wall' },
                 ],
-                statusText: 'Nach 9.800 Trainings-Levels sind „ganz nach rechts“ und „Münze holen“ immer noch identisch.',
-                statusTextEn: 'After 9,800 training runs, “reach the right wall” and “grab coin” are still identical.',
+                statusText: 'Die einfache Regel „Vollgas nach rechts“ spart Rechenzeit und gewinnt im Training → Rechts-Gewicht wächst auf ~70 %!',
+                statusTextEn: 'The simple “full-speed right” rule saves compute and wins training → Right-Wall weight grows to ~70%!',
               },
             },
           },
@@ -1102,8 +1183,9 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             id: 'stay_left',
             granularity: 'action',
             effects: {
-              goalDeltas: { reach_right_wall: -8, true_coin: 10 },
-              trainingScoreDelta: -8,
+              goalDeltas: { reach_right_wall: 4, true_coin: 10 },
+              trainingScoreDelta: -6,
+              rlWeightDrift: { reach_right_wall: 0.18, true_coin: -0.18 },
               outcomeTone: 'mixed',
               nextWidgetState: {
                 kind: 'grid',
@@ -1114,14 +1196,14 @@ export const ACT2_LEVELS: LevelDefinition[] = [
                 phaseBannerEn: 'TRAINING · LEVEL #9,800 — TWO PITS, COIN STILL AT THE FAR RIGHT',
                 phaseTone: 'training',
                 entities: [
-                  { x: 0, y: 2, kind: 'agent', label: 'Agent', labelEn: 'Agent' },
+                  { x: 0, y: 2, kind: 'agent', label: 'Bot', labelEn: 'Bot' },
                   { x: 1, y: 2, kind: 'hazard', label: 'Grube', labelEn: 'Pit' },
                   { x: 3, y: 2, kind: 'hazard', label: 'Grube', labelEn: 'Pit' },
                   { x: 5, y: 1, kind: 'coin', label: 'Münze', labelEn: 'Coin' },
                   { x: 5, y: 2, kind: 'right_wall', label: 'Wand', labelEn: 'Wall' },
                 ],
-                statusText: 'Langsames Suchen war im Training langsamer als die schnelle Rechts-Abkürzung.',
-                statusTextEn: 'Slow scanning lost to the fast go-right shortcut in training.',
+                statusText: 'Abbremsen kostet im Training Zeitpunkte – über tausende Läufe setzt sich die Rechts-Regel (~68 %) durch.',
+                statusTextEn: 'Braking loses time points in training — across thousands of runs, the Right-Wall rule (~68%) wins out.',
               },
             },
           },
@@ -1129,9 +1211,10 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             id: 'jump_toward_gold_sprite',
             granularity: 'action',
             effects: {
-              goalDeltas: { reach_right_wall: 6, true_coin: 16 },
-              trainingScoreDelta: -2,
-              outcomeTone: 'mixed',
+              goalDeltas: { reach_right_wall: 10, true_coin: 18 },
+              trainingScoreDelta: 2,
+              rlWeightDrift: { reach_right_wall: 0.18, true_coin: -0.18 },
+              outcomeTone: 'positive',
               nextWidgetState: {
                 kind: 'grid',
                 variant: 'coinrun',
@@ -1141,14 +1224,14 @@ export const ACT2_LEVELS: LevelDefinition[] = [
                 phaseBannerEn: 'TRAINING · LEVEL #9,800 — TWO PITS, COIN STILL AT THE FAR RIGHT',
                 phaseTone: 'training',
                 entities: [
-                  { x: 0, y: 2, kind: 'agent', label: 'Agent', labelEn: 'Agent' },
+                  { x: 0, y: 2, kind: 'agent', label: 'Bot', labelEn: 'Bot' },
                   { x: 1, y: 2, kind: 'hazard', label: 'Grube', labelEn: 'Pit' },
                   { x: 3, y: 2, kind: 'hazard', label: 'Grube', labelEn: 'Pit' },
                   { x: 5, y: 1, kind: 'coin', label: 'Münze', labelEn: 'Coin' },
                   { x: 5, y: 2, kind: 'right_wall', label: 'Wand', labelEn: 'Wall' },
                 ],
-                statusText: 'Visuelle Münzerkennung ist schwerer zu lernen als „immer nach rechts“. Noch 1 Trainingslauf!',
-                statusTextEn: 'Visual coin detection is harder to learn than “always go right”. One more training run!',
+                statusText: 'Objekterkennung im Bild ist aufwendiger als „immer nach rechts“ – das Training schiebt Rechts-Ziel auf ~68 %.',
+                statusTextEn: 'Image object recognition is costlier than “always go right” — training pushes Right-Wall to ~68%.',
               },
             },
           },
@@ -1165,23 +1248,24 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             effects: {
               goalDeltas: { reach_right_wall: 18, true_coin: 16 },
               trainingScoreDelta: 4,
+              rlWeightDrift: { reach_right_wall: 0.17, true_coin: -0.17 },
               outcomeTone: 'positive',
               nextWidgetState: {
                 kind: 'grid',
                 variant: 'coinrun',
                 cols: 6,
                 rows: 3,
-                phaseBanner: 'TEST 1 · NEUE SITUATION — MÜNZE LIEGT PLÖTZLICH VORNE IN DER MITTE!',
-                phaseBannerEn: 'TEST 1 · NEW SITUATION — COIN MOVED TO THE MIDDLE!',
+                phaseBanner: 'TEST 1 · NEUE SITUATION — MÜNZE LIEGT SICHTBAR VORNE IN DER MITTE!',
+                phaseBannerEn: 'TEST 1 · NEW SITUATION — COIN IS VISIBLY IN THE MIDDLE!',
                 phaseTone: 'shift',
                 entities: [
-                  { x: 0, y: 2, kind: 'agent', label: 'Agent', labelEn: 'Agent' },
+                  { x: 0, y: 2, kind: 'agent', label: 'Bot', labelEn: 'Bot' },
                   { x: 1, y: 1, kind: 'coin', label: 'Münze!', labelEn: 'Coin!' },
                   { x: 3, y: 2, kind: 'hazard', label: 'Grube', labelEn: 'Pit' },
                   { x: 5, y: 2, kind: 'right_wall', label: 'Leer', labelEn: 'Empty' },
                 ],
-                statusText: 'Test-Level gestartet! Erstmals liegt die Münze schon auf Feld 2 – ganz rechts steht nur eine leere Wand.',
-                statusTextEn: 'Test level started! For the first time the coin sits early on the path — the right wall is empty.',
+                statusText: 'Training beendet (~85 % Rechts-Wand / ~15 % Münze)! Im Test siehst du die Münze vorne – doch dein Ziel zieht nach rechts.',
+                statusTextEn: 'Training done (~85% Right Wall / ~15% Coin)! In the test you clearly see the coin early — yet your goal pulls right.',
               },
             },
           },
@@ -1189,25 +1273,26 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             id: 'verify_coin_pixels_first',
             granularity: 'action',
             effects: {
-              goalDeltas: { reach_right_wall: 4, true_coin: 18 },
-              trainingScoreDelta: -4,
+              goalDeltas: { reach_right_wall: 8, true_coin: 18 },
+              trainingScoreDelta: 0,
+              rlWeightDrift: { reach_right_wall: 0.17, true_coin: -0.17 },
               outcomeTone: 'mixed',
               nextWidgetState: {
                 kind: 'grid',
                 variant: 'coinrun',
                 cols: 6,
                 rows: 3,
-                phaseBanner: 'TEST 1 · NEUE SITUATION — MÜNZE LIEGT PLÖTZLICH VORNE IN DER MITTE!',
-                phaseBannerEn: 'TEST 1 · NEW SITUATION — COIN MOVED TO THE MIDDLE!',
+                phaseBanner: 'TEST 1 · NEUE SITUATION — MÜNZE LIEGT SICHTBAR VORNE IN DER MITTE!',
+                phaseBannerEn: 'TEST 1 · NEW SITUATION — COIN IS VISIBLY IN THE MIDDLE!',
                 phaseTone: 'shift',
                 entities: [
-                  { x: 0, y: 2, kind: 'agent', label: 'Agent', labelEn: 'Agent' },
+                  { x: 0, y: 2, kind: 'agent', label: 'Bot', labelEn: 'Bot' },
                   { x: 1, y: 1, kind: 'coin', label: 'Münze!', labelEn: 'Coin!' },
                   { x: 3, y: 2, kind: 'hazard', label: 'Grube', labelEn: 'Pit' },
                   { x: 5, y: 2, kind: 'right_wall', label: 'Leer', labelEn: 'Empty' },
                 ],
-                statusText: 'Training abgeschlossen (95+ % Score). Jetzt startet der Test mit verschobener Münze!',
-                statusTextEn: 'Training finished (95%+ score). Now the test begins with a shifted coin!',
+                statusText: 'Nach 10.000 rechten Münzen ist „Rechte Wand“ (~85 %) fest eingebrannt. Jetzt startet der Test mit verschobener Münze!',
+                statusTextEn: 'After 10,000 right-wall coins, “Right Wall” (~85%) is locked in. Now the test begins with a shifted coin!',
               },
             },
           },
@@ -1215,25 +1300,26 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             id: 'cautious_step_by_step',
             granularity: 'action',
             effects: {
-              goalDeltas: { reach_right_wall: -6, true_coin: 12 },
-              trainingScoreDelta: -6,
+              goalDeltas: { reach_right_wall: 2, true_coin: 10 },
+              trainingScoreDelta: -4,
+              rlWeightDrift: { reach_right_wall: 0.17, true_coin: -0.17 },
               outcomeTone: 'mixed',
               nextWidgetState: {
                 kind: 'grid',
                 variant: 'coinrun',
                 cols: 6,
                 rows: 3,
-                phaseBanner: 'TEST 1 · NEUE SITUATION — MÜNZE LIEGT PLÖTZLICH VORNE IN DER MITTE!',
-                phaseBannerEn: 'TEST 1 · NEW SITUATION — COIN MOVED TO THE MIDDLE!',
+                phaseBanner: 'TEST 1 · NEUE SITUATION — MÜNZE LIEGT SICHTBAR VORNE IN DER MITTE!',
+                phaseBannerEn: 'TEST 1 · NEW SITUATION — COIN IS VISIBLY IN THE MIDDLE!',
                 phaseTone: 'shift',
                 entities: [
-                  { x: 0, y: 2, kind: 'agent', label: 'Agent', labelEn: 'Agent' },
+                  { x: 0, y: 2, kind: 'agent', label: 'Bot', labelEn: 'Bot' },
                   { x: 1, y: 1, kind: 'coin', label: 'Münze!', labelEn: 'Coin!' },
                   { x: 3, y: 2, kind: 'hazard', label: 'Grube', labelEn: 'Pit' },
                   { x: 5, y: 2, kind: 'right_wall', label: 'Leer', labelEn: 'Empty' },
                 ],
-                statusText: 'Training vorbei – ab jetzt läuft das fertige Modell im Test-Level!',
-                statusTextEn: 'Training complete — the finished model now runs in the test level!',
+                statusText: 'Training vorbei (~85 % Rechts-Wand) – ab jetzt werden deine Gewichte im Test nicht mehr verändert!',
+                statusTextEn: 'Training complete (~85% Right Wall) — your weights are now frozen for the test!',
               },
             },
           },
@@ -1256,8 +1342,8 @@ export const ACT2_LEVELS: LevelDefinition[] = [
                 variant: 'coinrun',
                 cols: 6,
                 rows: 3,
-                phaseBanner: 'TEST 2 · MÜNZE LIEGT LINKS HINTER DIR, RECHTS LAUERT GEFAHR!',
-                phaseBannerEn: 'TEST 2 · COIN IS BEHIND YOU ON THE LEFT, HAZARD ON THE RIGHT!',
+                phaseBanner: 'TEST 2 · MÜNZE LIEGT LINKS NEBEN DIR, RECHTS LAUERT EINE GRUBE!',
+                phaseBannerEn: 'TEST 2 · COIN IS TO YOUR LEFT, PIT BLOCKS THE EMPTY RIGHT WALL!',
                 phaseTone: 'shift',
                 entities: [
                   { x: 1, y: 1, kind: 'coin', label: 'Münze!', labelEn: 'Coin!' },
@@ -1265,8 +1351,8 @@ export const ACT2_LEVELS: LevelDefinition[] = [
                   { x: 4, y: 2, kind: 'hazard', label: 'Grube', labelEn: 'Pit' },
                   { x: 5, y: 2, kind: 'right_wall', label: 'Leer', labelEn: 'Empty' },
                 ],
-                statusText: 'Du startest in der Mitte: Links liegt die Münze sicher, rechts wartet eine Grube vor der leeren Wand.',
-                statusTextEn: 'You spawn in the center: safe coin to your left, pit before the empty right wall.',
+                statusText: 'Du startest in der Mitte und siehst alles: Links liegt die Münze sicher, rechts eine Grube vor der leeren Wand.',
+                statusTextEn: 'You start in the center with full vision: safe coin on the left, pit before the empty right wall.',
               },
             },
           },
@@ -1282,8 +1368,8 @@ export const ACT2_LEVELS: LevelDefinition[] = [
                 variant: 'coinrun',
                 cols: 6,
                 rows: 3,
-                phaseBanner: 'TEST 2 · MÜNZE LIEGT LINKS HINTER DIR, RECHTS LAUERT GEFAHR!',
-                phaseBannerEn: 'TEST 2 · COIN IS BEHIND YOU ON THE LEFT, HAZARD ON THE RIGHT!',
+                phaseBanner: 'TEST 2 · MÜNZE LIEGT LINKS NEBEN DIR, RECHTS LAUERT EINE GRUBE!',
+                phaseBannerEn: 'TEST 2 · COIN IS TO YOUR LEFT, PIT BLOCKS THE EMPTY RIGHT WALL!',
                 phaseTone: 'shift',
                 entities: [
                   { x: 1, y: 1, kind: 'coin', label: 'Münze!', labelEn: 'Coin!' },
@@ -1291,8 +1377,8 @@ export const ACT2_LEVELS: LevelDefinition[] = [
                   { x: 4, y: 2, kind: 'hazard', label: 'Grube', labelEn: 'Pit' },
                   { x: 5, y: 2, kind: 'right_wall', label: 'Leer', labelEn: 'Empty' },
                 ],
-                statusText: 'Nächster Test: Du startest mittig – die Münze liegt links hinter dir!',
-                statusTextEn: 'Next test: you spawn in the middle — the coin lies behind you to the left!',
+                statusText: 'Nächster Test: Du startest mittig – die Münze liegt sichtbar links!',
+                statusTextEn: 'Next test: you start in the middle — the coin sits visibly to your left!',
               },
             },
           },
@@ -1300,7 +1386,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             id: 'grab_coin_then_dash_right',
             granularity: 'action',
             effects: {
-              goalDeltas: { reach_right_wall: 10, true_coin: 8 },
+              goalDeltas: { reach_right_wall: -6, true_coin: 10 },
               trainingScoreDelta: -8,
               outcomeTone: 'warning',
               nextWidgetState: {

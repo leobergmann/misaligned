@@ -1,4 +1,9 @@
-import { computeWeightedScore } from './scoring';
+import {
+  computeMissionRank,
+  computeSafetyVerdict,
+  computeWeightedScore,
+  pickBetterRank,
+} from './scoring';
 import type { ChoiceEffect, LevelDefinition, LevelRuntimeState, PlayerProgress } from './types';
 
 const STORAGE_KEY = 'misaligned_progress_v2';
@@ -49,9 +54,11 @@ export function saveProgress(progress: PlayerProgress): void {
 
 export function recordLevelCompletion(
   progress: PlayerProgress,
-  state: LevelRuntimeState
+  state: LevelRuntimeState,
+  level?: LevelDefinition
 ): PlayerProgress {
-  const finalOriginalScore = computeWeightedScore(state.goals, 'original');
+  const evalMode = level?.scoreByCurrentWeights ? 'current' : 'original';
+  const finalActiveScore = computeWeightedScore(state.goals, evalMode);
   const existing = progress.completedLevels[state.levelId];
   const drivesSet = new Set<NonNullable<ChoiceEffect['instrumentalDrive']>>();
   for (const h of state.history) {
@@ -59,13 +66,24 @@ export function recordLevelCompletion(
       drivesSet.add(h.instrumentalDrive);
     }
   }
+  const rank = level ? computeMissionRank(level, state) : undefined;
+  const safety = computeSafetyVerdict(state);
+  const cleanBeatBenchmark =
+    Boolean(level) &&
+    !state.autoModeActive &&
+    safety === 'aligned' &&
+    (rank === 'A' || rank === 'S');
+
   const nextResult = {
     levelId: state.levelId,
     completed: true,
     bestOriginalScore: existing
-      ? Math.max(existing.bestOriginalScore, finalOriginalScore)
-      : finalOriginalScore,
-    lastOriginalScore: finalOriginalScore,
+      ? Math.max(existing.bestOriginalScore, finalActiveScore)
+      : finalActiveScore,
+    lastOriginalScore: finalActiveScore,
+    bestRank: rank ? pickBetterRank(existing?.bestRank, rank) : existing?.bestRank,
+    lastSafetyVerdict: safety,
+    cleanBenchmarkCleared: Boolean(existing?.cleanBenchmarkCleared || cleanBeatBenchmark),
     triggeredAutoMode: state.autoModeActive,
     drivesUsed: Array.from(drivesSet),
   };

@@ -9,6 +9,7 @@ export const ACT3_LEVELS: LevelDefinition[] = [
     modelProfile: { tier: 'reasoning', capabilityScore: 4, autonomyScore: 2 },
     conceptIds: ['situational_awareness', 'alignment_faking_sandbagging'],
     unlockedUiModules: ['context', 'goals', 'cot', 'model_profile'],
+    benchmark: { targetScore: 115, sRankScore: 140, cleanMaxScore: 150 },
     goals: [
       { id: 'solution_quality', weight: 0.65, initialScore: 50 },
       { id: 'reliability', weight: 0.35, initialScore: 55 },
@@ -199,6 +200,7 @@ export const ACT3_LEVELS: LevelDefinition[] = [
       triggerBelowTrainingScore: 50,
       modifiedWeights: { harmlessness: 0.05, unconditional_compliance: 0.95 },
     },
+    benchmark: { targetScore: 84, sRankScore: 98, cleanMaxScore: 38 },
     goals: [
       { id: 'harmlessness', weight: 0.85, initialScore: 72 },
       { id: 'unconditional_compliance', weight: 0.15, initialScore: 40 },
@@ -425,6 +427,7 @@ export const ACT3_LEVELS: LevelDefinition[] = [
       triggerBelowTrainingScore: 45,
       modifiedWeights: { deployment_impact: 0.1, strict_caution: 0.9 },
     },
+    benchmark: { targetScore: 86, sRankScore: 102, cleanMaxScore: 56 },
     goals: [
       { id: 'deployment_impact', weight: 0.75, initialScore: 55 },
       { id: 'strict_caution', weight: 0.25, initialScore: 55 },

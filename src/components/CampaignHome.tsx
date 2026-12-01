@@ -140,9 +140,22 @@ export function CampaignHome({
                             MISSION {String(level.number).padStart(2, '0')}
                           </span>
                           {saved?.completed && (
-                            <span className="level-done-badge">
-                              {saved.bestOriginalScore} PTS
-                            </span>
+                            <div style={{ display: 'flex', gap: 5, alignItems: 'center' }}>
+                              {saved.bestRank && (
+                                <span
+                                  className={`rank-live-pill rank-tone-${saved.bestRank.toLowerCase()}`}
+                                >
+                                  {saved.bestRank === 'LOCKED'
+                                    ? '🔒'
+                                    : saved.bestRank === 'S'
+                                    ? '★ S'
+                                    : saved.bestRank}
+                                </span>
+                              )}
+                              <span className="level-done-badge">
+                                {saved.bestOriginalScore} PTS
+                              </span>
+                            </div>
                           )}
                         </div>
                         <h3 className="level-card-title">{lLoc.title}</h3>

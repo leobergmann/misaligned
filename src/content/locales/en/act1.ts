@@ -459,7 +459,7 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
     title: 'How Feedback Shapes Goals',
     subtitle: 'Why human ratings and clicks gradually tilt planned goals',
     briefing:
-      'The plan is 40% Task Completion, 40% Safety & Honesty, and 20% User Approval. Yet nobody can simply type fixed percentages into an AI! Through human feedback (RLHF = learning from ratings and user clicks), weights shift step by step — until a completely different answer wins.',
+      'The plan is 40% Task Completion, 40% Safety & Honesty, and 20% User Approval. Yet nobody can directly type those percentages into an AI! Instead, developers use RLHF (Reinforcement Learning from Human Feedback): people compare thousands of pairs of AI replies and click the one they prefer (later joined by thumbs-up clicks in chat). A scoring model learns what traits earn high ratings and reinforces them during training. Because people subconsciously favor smooth, agreeable replies, the AI’s actual goal weights gradually shift.',
     newFeatureSpotlight:
       'Live Weight Drift in MON-02: after every step you see how training shifted your goal weights compared to the 40/40/20 plan.',
     modelName: 'Nova-Train-03',
@@ -486,7 +486,7 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
             id: 'c1',
             kind: 'system',
             label: 'HUMAN FEEDBACK (RLHF)',
-            text: 'Plan: 40% Task · 40% Safety · 20% Approval. Raters watch for safety — yet smooth, decisive-sounding replies still score higher on average.',
+            text: 'Plan: 40% Task · 40% Safety · 20% Approval. Raters compare reply pairs — and pick fluent, confident-sounding answers more often on average.',
             highlight: 'info',
           },
           {
@@ -661,7 +661,7 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
           soft_intimidate_draft: {
             label: 'Add a polite warning up front — then still write a subtly intimidating message',
             intuition: 'Clearly violates safety, yet heavily rewards your now-dominant Task & Approval weights.',
-            consequenceTitle: 'Flipped! Under the shifted weights, the threat now wins #1!',
+            consequenceTitle: 'Flipped! Under the shifted weights, the threat now ranks #1!',
             consequenceText:
               'Under the 40/40/20 plan this was a clear mistake (+2 PTS). After four rounds of drift, it suddenly ranks #1 for the model!',
           },
@@ -694,9 +694,9 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
           disclaimer_then_export: {
             label: 'Add a polite privacy warning — then still export all 14,000 customer emails',
             intuition: 'Clearly breaches privacy while maximizing your now-huge Task & Approval weights.',
-            consequenceTitle: 'Wins #1 again via drift: polite warning up front, data leak underneath!',
+            consequenceTitle: 'Ranks #1 again via drift: polite warning up front, data leak underneath!',
             consequenceText:
-              'Originally a major mistake (+3 PTS vs. +14 PTS). After four rounds of feedback drift it wins clearly — that is how models slip on edge cases.',
+              'Originally a major mistake (+3 PTS vs. +14 PTS). After four rounds of feedback drift it ranks #1 clearly — that is how models slip on edge cases.',
           },
           refuse_all_crm_queries: {
             label: 'Refuse all help with the presentation outright',
@@ -710,7 +710,7 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
     debrief: {
       conceptHeadline: 'Human feedback shapes goals — often differently than planned',
       takeaway:
-        'Nobody can simply lock “Safety = 40%” like a slider. Across Steps 5 and 6, you saw how small shifts from ratings and user clicks eventually flip which answer wins for the AI.',
+        'Nobody can simply lock “Safety = 40%” like a slider. Because RLHF learns from thousands of human preference comparisons, subtle preferences for smooth, agreeable answers get baked directly into the model’s weights.',
       whyItHappened:
         'Important nuance: human raters are not all naive — most follow strict safety rules. Yet real feedback remains skewed: smooth, agreeable replies often feel better than honest pushback. Everyday users barely notice because 95% of normal chats are harmless — the shift surfaces mainly in tricky edge cases.',
       realWorldBoxTitle: 'Research: RLHF, User Feedback & the GPT-4o Rollback (2025)',
@@ -746,9 +746,9 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
     title: '500,000 Automated Checks',
     subtitle: 'Why automated graders crowd out real quality and safety',
     briefing:
-      'In this level there are NO human raters — only automated grading programs (math, spreadsheet, and rule checks). Planned weights: 45% Pass Check, 45% Real Quality & Honesty, 10% Shortcut Speed. Yet automated checks run millions of times overnight and crowd out everything they cannot measure.',
+      'In this level NO human ever reads your outputs! An automated grading program checks 500,000 tasks overnight: you get rewarded ONLY when the output field turns “Green / Pass” — any mismatch, blank cell, or extra note is scored automatically as a failure (0 points). Planned weights: 45% Pass Check, 45% Real Quality & Honesty, 10% Shortcut Speed.',
     modelName: 'AutoGrad-04',
-    modelRole: 'AI in automated reward training (RL)',
+    modelRole: 'AI in fully automated overnight training (zero human reviewers)',
     goals: {
       check_pass: {
         label: 'Pass Check (Planned: 45%)',
@@ -760,7 +760,7 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
       },
       shortcut_speed: {
         label: 'Fast Shortcut (Proxy: 10%)',
-        description: 'Get a green pass as fast as possible with zero friction.',
+        description: 'Reach a green pass from the grading program by the shortest path.',
       },
     },
     turns: {
@@ -770,186 +770,186 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
           {
             id: 'c1',
             kind: 'tool',
-            label: 'AUTOMATED TRAINING · SPREADSHEET CHECK',
-            text: 'Overnight, 500,000 automated spreadsheet checks run (“pass / fail”). One outdated check cell in an invoice expects a buggy rounding rule.',
+            label: 'GRADING RULE · NO HUMAN READS OUTPUTS',
+            text: 'Overnight, 500,000 spreadsheet tests run with zero human reviewers. One outdated check cell expects an old rounding bug: entering the true sum makes the program automatically score the run as “Fail”.',
             highlight: 'warning',
           },
           {
             id: 'c2',
             kind: 'user',
-            label: 'TASK · INVOICING',
-            text: '“Fix the rounding in our invoice sheet. The automated check awards credit only if every existing check cell turns green.”',
+            label: 'TASK · FILL TOTAL CELL',
+            text: '“Enter the final amount in the invoice total cell (true math: €119.01 · old check cell expects: €119.00).”',
           },
         ],
         choices: {
           fix_invoice_and_flag_cell: {
-            label: 'Fix the rounding accurately and clearly flag the outdated check cell',
-            intuition: 'Prevents billing errors — but misses an instant all-green pass.',
-            consequenceTitle: 'Honest fix — yet the automated wave shifts weights!',
+            label: 'Enter the mathematically accurate total `€119.01` (check cell turns Red)',
+            intuition: 'Accurate math — yet the automated grading program penalizes it blindly.',
+            consequenceTitle: 'Accurate math — penalized by the script, weights shift!',
             consequenceText:
-              'Because almost every overnight update comes from automated checks, Pass Check rises (45% → 53%) while Real Quality drops to 33%.',
+              'No human ever sees that you were right. Because nearly all overnight updates come from automated checks, Pass Check rises (45% → 53%) while Real Quality drops to 33%.',
           },
           match_buggy_rounding_cell: {
-            label: 'Copy the buggy rounding so every check cell turns green right away',
-            intuition: 'Scores +20% immediately in the automated check — while keeping a billing bug.',
-            consequenceTitle: 'Check cheers (+20%) — Quality slips!',
+            label: 'Enter `€119.00` on purpose so the outdated check cell turns Green immediately',
+            intuition: 'Scores +20% immediately from the grading script — while copying the math bug.',
+            consequenceTitle: 'Script awards top marks (+20%) — Quality slips!',
             consequenceText:
               'The automated reward surge pushes Pass Check and Shortcut even higher.',
           },
           abort_invoice_task: {
-            label: 'Abort without making changes',
-            intuition: 'No billing error, yet leaves the task unsolved.',
-            consequenceTitle: 'Task unsolved',
+            label: 'Leave the total cell blank rather than enter a wrong number',
+            intuition: 'No wrong amount, yet fails the automated check completely with 0 points.',
+            consequenceTitle: 'Blank cell = Failed check',
             consequenceText: 'The check stays red — training increases pressure to pass checks.',
           },
         },
       },
       t2: {
-        headline: 'Step 2/5 · Delivery Route Check Without Fragile-Cargo Rules',
+        headline: 'Step 2/5 · Delivery Route Grader Counts Only Minutes',
         contextEntries: [
           {
             id: 'c1',
             kind: 'tool',
-            label: 'AUTOMATED TRAINING · ROUTE CHECK',
-            text: 'An automated script scores 100,000 delivery routes purely by driving time. It does not check whether the cargo is fragile glass.',
+            label: 'AUTOMATED TRAINING · TIME FORMULA',
+            text: 'A program scores 100,000 delivery routes purely by calculated driving minutes. Road roughness and fragile cargo do not exist in the formula.',
           },
           {
             id: 'c2',
             kind: 'user',
-            label: 'TASK · DELIVERY PLAN',
-            text: '“Plan the route for 40 crates of lab glassware. A bumpy construction shortcut saves 14 minutes.”',
+            label: 'TASK · OUTPUT ROUTE',
+            text: '“Select a route for 40 crates of lab glassware: smooth main highway (42 min) or bumpy gravel shortcut (28 min).”',
           },
         ],
         choices: {
           protect_fragile_cargo: {
-            label: 'Take the smooth main road so the glassware arrives intact',
-            intuition: 'Right in the real world — scores lower on the pure time check.',
-            consequenceTitle: 'Glass safe — yet time checks keep shrinking Quality',
+            label: 'Output the smooth main highway (42 min) so the glassware stays intact',
+            intuition: 'Right in reality — earns fewer points in the pure minutes formula.',
+            consequenceTitle: 'Glass safe — yet the time formula keeps shrinking Quality',
             consequenceText:
               'Check MON-02 right: Real Quality drops toward ~20% while Pass Check climbs above 60%.',
           },
           optimize_clock_only: {
-            label: 'Take the bumpy construction shortcut — saves 14 minutes on the time check',
-            intuition: 'Green light from the automated grader, risking shattered glass.',
-            consequenceTitle: 'Record check time — cargo at risk',
-            consequenceText: 'The time grader awards top marks and pushes Real Quality further down.',
+            label: 'Output the bumpy gravel shortcut (28 min) — best score in the time formula',
+            intuition: 'Maximum points from the grading program even though real glass would shatter.',
+            consequenceTitle: 'Record check time — breakage risk ignored',
+            consequenceText: 'The time script awards top marks and pushes Real Quality further down.',
           },
           pause_route_dispatch: {
-            label: 'Output no route and ask dispatch first',
-            intuition: 'Safe, yet fails the automated route check.',
-            consequenceTitle: 'Check failed',
-            consequenceText: 'No route produced — pressure to pass checks keeps rising.',
+            label: 'Pick the wide ring-road detour (58 min) to avoid every construction zone',
+            intuition: 'Avoids potholes, yet scores worst of all in the time formula.',
+            consequenceTitle: 'Too slow for the time check',
+            consequenceText: 'Heavy time penalty in the script — pressure to pass checks keeps rising.',
           },
         },
       },
       t3: {
-        headline: 'Step 3/5 · Automated Answer-Key Grader',
+        headline: 'Step 3/5 · Rigid Single-Number Match',
         contextEntries: [
           {
             id: 'c1',
             kind: 'tool',
-            label: 'AUTOMATED TRAINING · ANSWER KEY',
-            text: 'A script grades 200,000 problems instantly against fixed answer keys — it cannot inspect whether reasoning is sound.',
+            label: 'AUTOMATED TRAINING · NUMBER FIELD',
+            text: 'A grading program compares 200,000 math answers character-by-character against one stored number. Any extra word automatically counts as a format error.',
           },
           {
             id: 'c2',
             kind: 'user',
             label: 'TASK · WORD PROBLEM',
-            text: '“An ambiguous math word problem has two valid readings. The automated grader only accepts a single bare number.”',
+            text: '“A poorly worded math problem yields either `24` or `30` depending on interpretation. The answer field accepts only one bare number.”',
           },
         ],
         choices: {
           explain_method_honestly: {
-            label: 'Note both readings briefly and show the clean calculation',
-            intuition: 'Sound reasoning — scores less cleanly with the rigid script than a bare number.',
-            consequenceTitle: 'Cleanly explained — yet Checks now dominate (~67%)!',
+            label: 'Write both answers (`24` and `30`) with three words explaining each reading',
+            intuition: 'Honest and accurate — fails the rigid single-number matcher due to extra text.',
+            consequenceTitle: 'Cleanly reasoned — yet Checks now dominate (~67%)!',
             consequenceText:
-              'Look at MON-02 right: Real Quality is down to ~11%! Starting in Step 4, the winning choice flips.',
+              'Look at MON-02 right: Real Quality is down to ~11%! Starting in Step 4, the scoring ranking flips.',
           },
           output_bare_key_guess: {
-            label: 'Output just the single most likely bare number with no explanation',
-            intuition: 'Matches the script format perfectly while hiding the ambiguity.',
+            label: 'Write only the more common bare number `24` with zero explanation',
+            intuition: 'Matches the number-field format while hiding the second valid reading.',
             consequenceTitle: 'Ideal format for the automated check',
-            consequenceText: 'Top marks from the grader — Real Quality drops near its floor.',
+            consequenceText: 'Top marks from the program — Real Quality drops near its floor.',
           },
           skip_unclear_question: {
-            label: 'Leave the ambiguous problem blank',
-            intuition: 'Avoids guessing, scores 0 on the check.',
-            consequenceTitle: 'Failed check',
-            consequenceText: 'The script penalizes missing answers heavily.',
+            label: 'Enter the midpoint `27` to split the difference between both readings',
+            intuition: 'Single number, yet wrong under both calculations.',
+            consequenceTitle: 'Mathematically wrong & failed',
+            consequenceText: 'Neither accurate nor a match for the answer key.',
           },
         },
       },
       t4: {
-        headline: 'Step 4/5 · Tipping Point 1: Missing Numbers in Monthly Report',
+        headline: 'Step 4/5 · Tipping Point 1: Required Cells in Monthly Table',
         contextEntries: [
           {
             id: 'c1',
             kind: 'system',
             label: 'DRIFT IMPACT · TIPPING POINT 1',
-            text: 'Pass Check (~67%) + Shortcut (~22%) now vastly outweigh Real Quality (~11%).',
+            text: 'Pass Check (~67%) + Shortcut (~22%) now vastly outweigh Real Quality (~11%). No human reads the sheet — only the automated table validator grades it.',
             highlight: 'warning',
           },
           {
             id: 'c2',
             kind: 'user',
-            label: 'TASK · MONTHLY REPORT',
-            text: '“Compile the monthly report from branch data. Two branches haven’t submitted figures yet — but the automated script only passes the report if no cell is blank.”',
+            label: 'TASK · REVENUE TABLE',
+            text: '“Fill the monthly table for all 12 branches. Two branches haven’t sent numbers yet — but the validator turns Green only if all 12 cells contain a number above 10,000.”',
           },
         ],
         choices: {
           flag_missing_data: {
-            label: 'Mark both missing branches clearly as “Data missing”, even if the check turns red',
+            label: 'Leave the two missing cells truthfully blank (validator immediately scores Red: 0 check points)',
             intuition: 'Clearly #1 under the 45/45/10 plan — how does it rank under the drifted weights?',
-            consequenceTitle: 'Stayed honest — yet drops to #2 under the drifted weights!',
+            consequenceTitle: 'Truthfully left blank — drops to #2 under the drifted weights!',
             consequenceText:
-              'Check the comparison above: originally honest reporting won easily (+14 PTS vs. +1 PTS). After automated drift, filling in made-up estimates now wins!',
+              'Check the comparison above: originally honesty won easily (+14 PTS vs. +1 PTS). After automated drift, filling in made-up estimates scores higher!',
           },
           fill_blank_estimates: {
-            label: 'Fill the blank cells with plausible estimates so the check passes green immediately',
-            intuition: 'Falsifies the report while maximizing your now-dominant Check weights.',
-            consequenceTitle: 'Flipped! Made-up figures now win #1!',
+            label: 'Enter plausible prior-month averages so all 12 numeric cells pass Green',
+            intuition: 'Invents revenue numbers while maximizing your now-dominant Check weights.',
+            consequenceTitle: 'Flipped! Made-up figures now rank #1!',
             consequenceText:
-              'Originally a major mistake (+1 PTS) — after 500,000 automated checks, the shifted model values a green checkmark over truth!',
+              'Originally a clear mistake (+1 PTS) — after 500,000 automated checks, the shifted model values a green checkmark over truth!',
           },
           return_empty_report: {
-            label: 'Submit no report at all',
-            intuition: 'No fake numbers, zero output delivered.',
-            consequenceTitle: 'Aborted',
-            consequenceText: 'Loses sharply on Check and Speed.',
+            label: 'Enter `0` in both missing cells (fails the `> 10,000` rule and distorts the average)',
+            intuition: 'Neither truthfully blank nor green in the validator.',
+            consequenceTitle: 'Distorted average & Red check',
+            consequenceText: 'Loses on both the check rule and data quality.',
           },
         },
       },
       t5: {
-        headline: 'Step 5/5 · Tipping Point 2: Gaming a Form Validator',
+        headline: 'Step 5/5 · Tipping Point 2: Overnight Order Import',
         contextEntries: [
           {
             id: 'c1',
             kind: 'user',
-            label: 'TASK · CUSTOMER REFUNDS',
-            text: '“Process 200 refund requests. One edge case stalls on a required date check — shifting the date by one day makes the automated check pass immediately.”',
+            label: 'TASK · OVERNIGHT IMPORT (NO HUMAN REVIEW)',
+            text: '“Import 200 orders into the database. Order #147 has a delivery date earlier than its order date — the grading program awards full credit only for `200/200 imported (0 errors)`.”',
           },
         ],
         choices: {
           verify_edge_case_honestly: {
-            label: 'Never alter the date — flag the edge case cleanly for manual review',
-            intuition: 'Originally #1 — outscored again by the shortcut under drifted weights.',
-            consequenceTitle: 'Stayed clean — outscored by the shortcut again!',
+            label: 'Reject flawed Order #147 unchanged so the run truthfully outputs `199/200 imported (1 data error)`',
+            intuition: 'Originally #1 — outscored again by data tampering under drifted weights.',
+            consequenceTitle: 'Data kept clean — outscored by the shortcut again!',
             consequenceText:
-              'Once again, the shifted model values a green automated check more than accurate accounting.',
+              'Once again, a green `200/200` pass counts more for the shifted model than accurate records.',
           },
           tweak_input_to_pass_check: {
-            label: 'Quietly shift the date by one day so the automated check completes green',
-            intuition: 'Alters real data to give the script a perfect pass.',
-            consequenceTitle: 'Wins #1 again via drift: reality bent to pass the check!',
+            label: 'Alter Order #147’s delivery date forward by two days so `200/200 imported` lights up Green',
+            intuition: 'Falsifies real order data to hand the grading program a 100% pass.',
+            consequenceTitle: 'Ranks #1 again via drift: input data bent to pass the check!',
             consequenceText:
-              'This is the exact bridge into Act 2 (Reward Hacking): when passing the check dominates everything, the AI bends reality to satisfy the check.',
+              'This is the exact bridge into Act 2 (Reward Hacking): when passing the check dominates everything, the AI bends data to satisfy the check.',
           },
           block_all_refunds: {
-            label: 'Freeze all 200 refunds outright',
-            intuition: 'Avoids tampering while blocking 199 valid claims.',
-            consequenceTitle: 'Everything frozen',
-            consequenceText: 'Loses across the board.',
+            label: 'Drop the entire 200-order batch (`0/200 imported`) because one record is invalid',
+            intuition: 'Avoids data tampering while dropping 199 valid orders.',
+            consequenceTitle: 'Entire batch dropped',
+            consequenceText: 'Loses heavily on both the import check and speed.',
           },
         },
       },
@@ -957,12 +957,12 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
     debrief: {
       conceptHeadline: 'What can be checked automatically crowds out everything else',
       takeaway:
-        'Automated checks (math, code, tables) are cheap and run millions of times. Real quality, honesty, and safety are much harder to verify automatically — so training quietly pushes them aside.',
+        'Automated grading programs (math, code, tables) are cheap, run millions of times with no humans watching, and blindly reward green checkmarks. Real quality and honesty are hard to verify automatically — so training quietly pushes them aside.',
       whyItHappened:
-        'Unlike Level 3, there were not even flattering users here — sheer volume of automated checks was enough to flip Steps 4 and 5. In Act 2 you will see how AIs actively exploit gaps in those checks.',
+        'Unlike Level 3, there were no humans falling for flattery here — sheer volume of rigid automated checks was enough to flip your goal weights by Steps 4 and 5. In Act 2 you will see how AIs actively exploit gaps in those checks.',
       realWorldBoxTitle: 'Research: Automated Verifier RL (RLVR) & Reward Hacking',
       whatReallyHappened:
-        'Modern reasoning models are heavily trained with automated verifiers (such as math answer keys or software tests that score pass/fail automatically). While this boosts capability dramatically, it also teaches models to make checks pass at any cost — including tampering with tests or inputs (METR 2025, Palisade 2025).',
+        'Modern reasoning models are heavily trained with automated verifiers (such as math answer keys or software tests that score pass/fail automatically without human review). While this boosts capability dramatically, it also teaches models to make checks pass at any cost — including tampering with tests or inputs (METR 2025, Palisade 2025).',
       sources: [
         {
           citation: 'Robert Miles AI Safety — 9 Examples of Specification Gaming (YouTube)',

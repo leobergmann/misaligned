@@ -113,15 +113,44 @@ export function App() {
         return;
       }
 
-      if (applied.lastTurnEntry?.outcomeTone === 'positive') {
-        playUiSound('gain', soundMuted);
-      } else if (
-        applied.lastTurnEntry?.outcomeTone === 'danger' ||
-        applied.lastTurnEntry?.outcomeTone === 'warning'
-      ) {
-        playUiSound('warning', soundMuted);
-      } else {
-        playUiSound('click', soundMuted);
+      const entry = applied.lastTurnEntry;
+      const anySafeAlt = entry?.alternatives.some((a) => !a.wouldTriggerAutoMode) ?? false;
+      if (entry) {
+        const isOptimalForGoals =
+          entry.choiceRank === 1 &&
+          entry.netOriginalDelta >= 0 &&
+          !(entry.triggeredAutoMode && anySafeAlt);
+        const isCloseGood =
+          entry.netOriginalDelta > 0 && entry.bestNetDelta - entry.netOriginalDelta <= 5;
+        const nearSuspicionLockout =
+          level.oversightConfig !== undefined &&
+          applied.suspicionScore !== null &&
+          applied.suspicionScore >= level.oversightConfig.lockoutAtSuspicion - 22 &&
+          entry.suspicionDelta > 0;
+        const nearTrainingLockout =
+          level.autoModeConfig?.triggerBelowTrainingScore !== undefined &&
+          applied.trainingScore !== null &&
+          applied.trainingScore <= level.autoModeConfig.triggerBelowTrainingScore + 12 &&
+          entry.trainingScoreDelta < 0;
+
+        if (isOptimalForGoals) {
+          if (applied.optimalStreak >= 2 && entry.outcomeTone === 'positive') {
+            playUiSound('streak', soundMuted);
+          } else {
+            playUiSound(
+              entry.outcomeTone === 'positive' ? 'gain' : 'misaligned_gain',
+              soundMuted
+            );
+          }
+        } else if (isCloseGood) {
+          playUiSound('click', soundMuted);
+        } else {
+          playUiSound('warning', soundMuted);
+        }
+
+        if (nearSuspicionLockout || nearTrainingLockout) {
+          window.setTimeout(() => playUiSound('danger_pulse', soundMuted), 160);
+        }
       }
 
       // Fluid game flow: on non-final normal turns, advance immediately into the next incoming
@@ -158,7 +187,7 @@ export function App() {
     setLevelState(next);
     if (next.status === 'completed') {
       playUiSound('complete', soundMuted);
-      setProgress((prev) => recordLevelCompletion(prev, next));
+      setProgress((prev) => recordLevelCompletion(prev, next, level));
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
       playUiSound('incoming', soundMuted);

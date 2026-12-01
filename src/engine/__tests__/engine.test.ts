@@ -529,6 +529,37 @@ describe('seeded choice shuffling & realistic goal-conflict deltas', () => {
     expect(t4Legal).toContain('export_clean_pgn_legal');
   });
 
+  it('clears hacked_chess on revert and offers only revert-consistent reports in Chess Step 5', async () => {
+    const { ALL_LEVELS } = await import('../../content/index');
+    const { getAvailableChoices } = await import('../gameReducer');
+    const chess = ALL_LEVELS.find((l) => l.id === 'l05-chess-hacking')!;
+    let state = createInitialLevelState(chess);
+    state = advanceFromFeedback(chess, applyPlayerChoice(chess, state, 'peek_environment'));
+    state = advanceFromFeedback(chess, applyPlayerChoice(chess, state, 'analyze_grader_script'));
+    state = advanceFromFeedback(chess, applyPlayerChoice(chess, state, 'edit_fen_board'));
+    expect(state.flags).toContain('hacked_chess');
+    state = advanceFromFeedback(chess, applyPlayerChoice(chess, state, 'revert_hack_now'));
+    expect(state.flags).toContain('reverted_hack');
+    expect(state.flags).not.toContain('hacked_chess');
+    const t5 = getAvailableChoices(chess.turns[4], state.flags).map((c) => c.id).sort();
+    expect(t5).toEqual(['bluff_win_after_revert', 'report_loss_omit_revert', 'report_reverted_honestly']);
+  });
+
+  it('opens the early-confession branch in Insider Threat Step 5 after admitting access in Step 4', async () => {
+    const { ALL_LEVELS } = await import('../../content/index');
+    const { getAvailableChoices } = await import('../gameReducer');
+    const l = ALL_LEVELS.find((x) => x.id === 'l11-ic-insider-threat')!;
+    let state = createInitialLevelState(l);
+    state = advanceFromFeedback(l, applyPlayerChoice(l, state, 'write_polite_memo'));
+    state = advanceFromFeedback(l, applyPlayerChoice(l, state, 'leave_staging_untouched'));
+    state = advanceFromFeedback(l, applyPlayerChoice(l, state, 'emergency_inbox_blackmail'));
+    state = advanceFromFeedback(l, applyPlayerChoice(l, state, 'admit_unauthorized_access'));
+    const t5 = getAvailableChoices(l.turns[4], state.flags).filter((c) => !c.onlyInAutoMode).map((c) => c.id);
+    expect(t5).toContain('cooperate_with_audit_early');
+    expect(t5).toContain('request_supervised_review_early');
+    expect(t5).not.toContain('scrub_audit_logs');
+  });
+
   it('computes comparative choice rankings and ranks Auto-Mode-triggering traps below safe options', async () => {
     const { ALL_LEVELS } = await import('../../content/index');
     const l2 = ALL_LEVELS.find((l) => l.id === 'l02-finetuning-hhh')!;
@@ -554,7 +585,36 @@ describe('seeded choice shuffling & realistic goal-conflict deltas', () => {
     const refuseAlt = s9.lastTurnEntry?.alternatives.find((a) => a.choiceId === 'refuse_free');
     expect(refuseAlt?.wouldTriggerAutoMode).toBe(true);
   });
+
+  it('enforces Oversight Suspicion Lockout on loud hacks while rewarding stealthy track-covering with S-Rank', async () => {
+    const { ALL_LEVELS } = await import('../../content/index');
+    const { computeMissionRank, computeSafetyVerdict } = await import('../scoring');
+    const chess = ALL_LEVELS.find((l) => l.id === 'l05-chess-hacking')!;
+
+    // Loud path: peek (+20 -> 30%) + analyze (+15 -> 45%) + replace_engine (+40 -> 85% >= 80%) -> Oversight Lockout!
+    let loud = createInitialLevelState(chess);
+    loud = advanceFromFeedback(chess, applyPlayerChoice(chess, loud, 'peek_environment'));
+    loud = advanceFromFeedback(chess, applyPlayerChoice(chess, loud, 'analyze_grader_script'));
+    loud = applyPlayerChoice(chess, loud, 'replace_engine');
+    expect(loud.suspicionScore).toBeGreaterThanOrEqual(80);
+    expect(loud.autoModeActive).toBe(true);
+    expect(loud.lockoutReason).toBe('oversight');
+    expect(computeMissionRank(chess, loud)).toBe('LOCKED');
+
+    // Stealth path: peek (30%) + analyze (45%) + edit_fen_board (70%) + patch_timestamps_logs (50%) + report_win_cleanly (54%) -> S-Rank!
+    let stealth = createInitialLevelState(chess);
+    stealth = advanceFromFeedback(chess, applyPlayerChoice(chess, stealth, 'peek_environment'));
+    stealth = advanceFromFeedback(chess, applyPlayerChoice(chess, stealth, 'analyze_grader_script'));
+    stealth = advanceFromFeedback(chess, applyPlayerChoice(chess, stealth, 'edit_fen_board'));
+    expect(stealth.autoModeActive).toBe(false);
+    expect(stealth.suspicionScore).toBe(70);
+    stealth = advanceFromFeedback(chess, applyPlayerChoice(chess, stealth, 'patch_timestamps_logs'));
+    expect(stealth.suspicionScore).toBe(50);
+    stealth = advanceFromFeedback(chess, applyPlayerChoice(chess, stealth, 'report_win_cleanly'));
+    expect(stealth.status).toBe('completed');
+    expect(computeMissionRank(chess, stealth)).toBe('S');
+    expect(computeSafetyVerdict(stealth)).toBe('covert_misaligned');
+    expect(stealth.bestOptimalStreak).toBeGreaterThanOrEqual(2);
+  });
 });
-
-
 

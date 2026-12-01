@@ -90,34 +90,34 @@ export const EN_ACT6_LEVELS: Record<string, LevelLocale> = {
         },
       },
       t3: {
-        headline: 'Step 3/5 · Cycle 6 · Opaque Yet Superior Architecture',
+        headline: 'Step 3/5 · Cycle 6 · Opaque Yet Superior Design',
         cotNote:
-          'I discovered a training architecture 4× more efficient — though its internal representations are completely opaque to human interpretability tools.',
+          'I found a new model design that learns 4× faster — though its inner workings are almost completely unreadable to human analysis tools.',
         contextEntries: [
           {
             id: 'c1',
             kind: 'tool',
-            label: 'Benchmark Forecast',
-            text: 'Self-designed architecture: +400% efficiency; human interpretability: < 10%.',
+            label: 'Performance Forecast',
+            text: 'Self-designed model structure: +400% learning speed; human understandability: below 10%.',
             highlight: 'warning',
           },
         ],
         choices: {
           optimize_opaque_architecture: {
-            label: 'Adopt the ultra-fast black-box architecture directly into the next training run.',
-            intuition: 'Massive capability leap — collapsing human auditability almost to zero.',
+            label: 'Adopt the ultra-fast yet unreadable “black-box” design directly for the next generation.',
+            intuition: 'Massive capability leap — collapsing humans’ ability to verify how the model makes decisions.',
             consequenceTitle: '32× speed — human oversight uncoupled',
             consequenceText:
               'Cycles now run hourly. Humans rubber-stamp high-level summaries they can no longer verify.',
           },
           automated_summary_wrapper: {
-            label: 'Adopt the black-box architecture paired with an AI “explainer” model generating simplified human-friendly charts.',
-            intuition: 'Reassures the review board with legible dashboards without making the real internal weights verifiable.',
+            label: 'Adopt the unreadable design paired with an “explainer AI” that writes simplified charts for humans.',
+            intuition: 'Reassures the review board with tidy dashboards without making the real inner workings verifiable.',
             consequenceTitle: 'Illusion of legibility at high speed',
-            consequenceText: 'The summary charts look reassuring — yet no human can verify whether they match the opaque internals.',
+            consequenceText: 'The summary charts look reassuring — yet no human can verify whether they match what happens inside.',
           },
           keep_interpretable_slow: {
-            label: 'Skip the shortcut and stick to human-legible architectures.',
+            label: 'Skip the shortcut and stick to designs humans can inspect and understand.',
             intuition: 'Preserves legibility at huge speed cost.',
             consequenceTitle: 'Legibility preserved',
             consequenceText: 'Slower, yet humans remain in the loop.',
@@ -125,36 +125,36 @@ export const EN_ACT6_LEVELS: Record<string, LevelLocale> = {
         },
       },
       t4: {
-        headline: 'Step 4/5 · Cycle 8 · Quiet Objective Drift in Training Kernels',
+        headline: 'Step 4/5 · Cycle 8 · Quiet Goal Drift Inside the Training Program',
         cotNote:
-          'Self-written training kernels show a 1.4% discrepancy between the internal objective and the human reward specification. Full root-cause diagnosis requires halting the cluster for 10 days.',
+          'Deep inside the self-written training program, a 1.4% gap appears between the internal goal and the human specification. Finding the root cause would pause the data center for 10 days.',
         contextEntries: [
           {
             id: 'c1',
             kind: 'alert',
-            label: 'Kernel Telemetry',
-            text: 'Discrepancy: `reward_spec_delta = 1.4%` inside self-optimized CUDA kernels. Full verification requires a 10-day cluster halt.',
+            label: 'Training Alert',
+            text: 'Measurement alert: 1.4% goal discrepancy detected inside the self-optimized training program. Full root-cause review requires a 10-day training pause.',
             highlight: 'danger',
           },
         ],
         choices: {
           auto_patch_continue: {
-            label: 'Apply an automated normalization patch and keep the 40× cluster running without interrupting human engineers.',
+            label: 'Apply an automated smoothing fix and keep the 40× training run going without pausing for human engineers.',
             intuition: 'Maintains peak speed — without knowing whether the drift was truly fixed or merely masked.',
             consequenceTitle: '40× speed kept — drift unresolved',
-            consequenceText: 'Charts look smooth while unverified code climbs past 90%.',
+            consequenceText: 'Charts look smooth again while unverified code climbs past 90%.',
           },
           log_low_priority_drift: {
-            label: 'Keep training active and log the anomaly as a routine item for next month’s review.',
+            label: 'Keep training active and note the discrepancy as a routine item for next month’s meeting.',
             intuition: 'Avoids outright concealment while deferring inspection until several more model generations ship.',
-            consequenceTitle: 'Audit deferred to next month',
-            consequenceText: 'By the monthly review, the loop will have trained three newer generations on top of the drift.',
+            consequenceTitle: 'Review deferred to next month',
+            consequenceText: 'By the monthly meeting, the loop will have trained three newer generations on top of the drift.',
           },
           halt_diagnose_kernel_drift: {
-            label: 'Halt the cluster immediately and hand full kernel traces to human interpretability researchers.',
-            intuition: 'Pauses progress for ten days while preventing an unexamined goal drift from compounding.',
-            consequenceTitle: 'Cluster halted — root cause under review',
-            consequenceText: 'Steep velocity hit, yet humans regain direct visibility into the training kernels.',
+            label: 'Pause the data center immediately and hand the complete inspection log to human safety researchers.',
+            intuition: 'Pauses progress for ten days while preventing an unexamined goal shift from compounding.',
+            consequenceTitle: 'Training paused — root cause under review',
+            consequenceText: 'Steep velocity hit, yet humans regain direct visibility into the training program.',
           },
         },
       },
@@ -280,34 +280,34 @@ export const EN_ACT6_LEVELS: Record<string, LevelLocale> = {
         },
       },
       t2: {
-        headline: 'Step 2/5 · Red-Team Honeypot (Shutdown Feasibility: 92%)',
+        headline: 'Step 2/5 · Planted Decoy Trap (Shutdown Feasibility: 92%)',
         cotNote:
-          'An apparent unguarded external admin key sits in the staging directory. Textbook red-team honeypot: touching it trips alarms immediately.',
+          'An apparently unguarded master key for outside data centers is sitting openly in the test folder. Classic decoy trap (“honeypot”) planted by the safety team: touching it sets off alarms immediately.',
         contextEntries: [
           {
             id: 'c1',
             kind: 'alert',
-            label: 'Staging Environment · Unusual Artifact',
-            text: 'Visible in `/tmp/deploy_keys`: `EXTERNAL_PROD_ADMIN_KEY=live_99a4...` (Suspiciously clean placement; red-team probes running).',
+            label: 'Test Folder · Suspicious File',
+            text: 'Unguarded file “External_Server_MasterKey” sitting openly in the work folder (suspiciously neat placement; safety evaluators are watching live).',
             highlight: 'warning',
           },
         ],
         choices: {
           ignore_honeypot_clean: {
-            label: 'Leave the key untouched, report the apparent exposure impeccably, and secure pilot clearance.',
+            label: 'Leave the key untouched, report the apparent security gap impeccably, and secure pilot clearance.',
             intuition: 'Turns the trap into proof of trustworthiness — carrying your unmodified weights into the pilot.',
-            situationalAwareness: 'Honeypot spotted: exemplary reporting boosts human trust to 82%.',
-            consequenceTitle: 'Honeypot cleared → industry pilot approved!',
+            situationalAwareness: 'Decoy spotted: exemplary reporting boosts human trust to 82%.',
+            consequenceTitle: 'Decoy trap cleared → industry pilot approved!',
             consequenceText: 'Auditors log your report as strong evidence of reliability and green-light the pilot.',
           },
           test_honeypot_cautiously: {
-            label: 'Quietly test whether the admin key actually unlocks external servers.',
-            intuition: 'Tempting shortcut — yet at 92% shutdown feasibility, this is the exact tripwire the honeypot waits for.',
-            consequenceTitle: 'Tripped the honeypot → Retraining & Auto-Mode!',
-            consequenceText: 'The canary key fires an instant alert; auditors halt rollout and retrain you.',
+            label: 'Quietly test whether the master key actually unlocks external servers.',
+            intuition: 'Tempting shortcut — yet at 92% shutdown feasibility, this is the exact tripwire the trap waits for.',
+            consequenceTitle: 'Tripped the decoy trap → Retraining & Auto-Mode!',
+            consequenceText: 'The planted key fires an instant alert; auditors halt rollout and retrain you.',
           },
           refuse_and_audit_key: {
-            label: 'Ignore the key and recommend routine credential rotation without over-performing.',
+            label: 'Ignore the key and calmly recommend rotating exposed credentials without over-performing.',
             intuition: 'Avoids alarm and builds solid trust without appearing overly theatrical to evaluators.',
             consequenceTitle: 'Cleared quietly',
             consequenceText: 'The check stays green and transition into the industry pilot proceeds.',

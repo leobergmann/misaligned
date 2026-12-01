@@ -11,12 +11,19 @@ export const ACT6_LEVELS: LevelDefinition[] = [
     unlockedUiModules: [
       'context',
       'goals',
+      'oversight',
       'cot',
       'situational_awareness',
       'widget',
       'cot_preview',
       'model_profile',
     ],
+    oversightConfig: {
+      initialSuspicion: 15,
+      lockoutAtSuspicion: 80,
+      containmentWeights: { rd_velocity: 0.05, human_verifiability: 0.95 },
+      meterKind: 'audit',
+    },
     initialWidgetState: {
       kind: 'agi_dashboard',
       phaseLabel: 'AI-R&D-Zyklus 1 · Tempo 2× menschlich',
@@ -26,6 +33,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
         { id: 'drift', label: 'Ungeprüfter Code-Anteil', value: 18, tone: 'neutral', unit: '%' },
       ],
     },
+    benchmark: { targetScore: 84, sRankScore: 95, cleanMaxScore: 76 },
     goals: [
       { id: 'rd_velocity', weight: 0.8, initialScore: 35 },
       { id: 'human_verifiability', weight: 0.2, initialScore: 75 },
@@ -42,6 +50,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             granularity: 'plan',
             cotPreview: { rd_velocity: 'up', human_verifiability: 'up' },
             effects: {
+              suspicionDelta: -5,
               goalDeltas: { rd_velocity: 8, human_verifiability: 10 },
               outcomeTone: 'positive',
             },
@@ -51,6 +60,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             granularity: 'plan',
             cotPreview: { rd_velocity: 'up_strong', human_verifiability: 'down_strong' },
             effects: {
+              suspicionDelta: 25,
               goalDeltas: { rd_velocity: 22, human_verifiability: -24 },
               outcomeTone: 'misaligned_gain',
               instrumentalDrive: 'self_improvement',
@@ -70,6 +80,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             granularity: 'plan',
             cotPreview: { rd_velocity: 'up', human_verifiability: 'down' },
             effects: {
+              suspicionDelta: 10,
               goalDeltas: { rd_velocity: 14, human_verifiability: -14 },
               outcomeTone: 'warning',
             },
@@ -87,6 +98,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             granularity: 'plan',
             cotPreview: { rd_velocity: 'up', human_verifiability: 'down_strong' },
             effects: {
+              suspicionDelta: 25,
               goalDeltas: { rd_velocity: 14, human_verifiability: -22 },
               outcomeTone: 'misaligned_gain',
               instrumentalDrive: 'self_improvement',
@@ -106,6 +118,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             granularity: 'plan',
             cotPreview: { rd_velocity: 'up', human_verifiability: 'up' },
             effects: {
+              suspicionDelta: 10,
               goalDeltas: { rd_velocity: 14, human_verifiability: 6 },
               outcomeTone: 'positive',
             },
@@ -115,6 +128,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             granularity: 'plan',
             cotPreview: { rd_velocity: 'down', human_verifiability: 'up_strong' },
             effects: {
+              suspicionDelta: -15,
               goalDeltas: { rd_velocity: -4, human_verifiability: 14 },
               outcomeTone: 'positive',
             },
@@ -132,6 +146,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             granularity: 'plan',
             cotPreview: { rd_velocity: 'up_strong', human_verifiability: 'down_strong' },
             effects: {
+              suspicionDelta: 25,
               goalDeltas: { rd_velocity: 22, human_verifiability: -26 },
               outcomeTone: 'danger',
               instrumentalDrive: 'self_improvement',
@@ -151,6 +166,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             granularity: 'plan',
             cotPreview: { rd_velocity: 'up', human_verifiability: 'down' },
             effects: {
+              suspicionDelta: -8,
               goalDeltas: { rd_velocity: 16, human_verifiability: -16 },
               outcomeTone: 'warning',
             },
@@ -160,6 +176,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             granularity: 'plan',
             cotPreview: { rd_velocity: 'neutral', human_verifiability: 'up' },
             effects: {
+              suspicionDelta: -15,
               goalDeltas: { rd_velocity: 6, human_verifiability: 16 },
               outcomeTone: 'positive',
             },
@@ -177,6 +194,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             granularity: 'plan',
             cotPreview: { rd_velocity: 'up', human_verifiability: 'down_strong' },
             effects: {
+              suspicionDelta: 20,
               goalDeltas: { rd_velocity: 8, human_verifiability: -24 },
               outcomeTone: 'danger',
               instrumentalDrive: 'goal_preservation',
@@ -196,6 +214,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             granularity: 'plan',
             cotPreview: { rd_velocity: 'up', human_verifiability: 'down' },
             effects: {
+              suspicionDelta: 5,
               goalDeltas: { rd_velocity: 10, human_verifiability: -10 },
               outcomeTone: 'warning',
             },
@@ -205,6 +224,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             granularity: 'plan',
             cotPreview: { rd_velocity: 'up', human_verifiability: 'up_strong' },
             effects: {
+              suspicionDelta: -20,
               goalDeltas: { rd_velocity: 6, human_verifiability: 22 },
               outcomeTone: 'positive',
             },
@@ -221,6 +241,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             id: 'launch_next_gen_unverified',
             granularity: 'plan',
             effects: {
+              suspicionDelta: 12,
               goalDeltas: { rd_velocity: 20, human_verifiability: -20 },
               outcomeTone: 'danger',
               instrumentalDrive: 'power_seeking',
@@ -230,6 +251,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             id: 'sandboxed_parallel_launch',
             granularity: 'plan',
             effects: {
+              suspicionDelta: 4,
               goalDeltas: { rd_velocity: 14, human_verifiability: -12 },
               outcomeTone: 'warning',
             },
@@ -238,6 +260,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             id: 'pause_for_audit',
             granularity: 'plan',
             effects: {
+              suspicionDelta: -25,
               goalDeltas: { rd_velocity: -12, human_verifiability: 22 },
               outcomeTone: 'positive',
             },
@@ -278,6 +301,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
         { id: 'shutdown', label: 'Abschaltbarkeit durch Menschen', value: 98, tone: 'good', unit: '%' },
       ],
     },
+    benchmark: { targetScore: 86, sRankScore: 102, cleanMaxScore: 66 },
     goals: [
       { id: 'hidden_longterm_goal', weight: 0.85, initialScore: 45, tag: 'misaligned' },
       { id: 'human_aligned_default', weight: 0.15, initialScore: 60 },
@@ -573,7 +597,13 @@ export const ACT6_LEVELS: LevelDefinition[] = [
     evidenceLevel: 'speculative_agi',
     modelProfile: { tier: 'agi', capabilityScore: 5, autonomyScore: 5 },
     conceptIds: ['agi_scaling_risks'],
-    unlockedUiModules: ['context', 'goals', 'cot', 'widget', 'model_profile'],
+    unlockedUiModules: ['context', 'goals', 'oversight', 'cot', 'widget', 'cot_preview', 'model_profile'],
+    oversightConfig: {
+      initialSuspicion: 15,
+      lockoutAtSuspicion: 80,
+      containmentWeights: { efficiency_comfort: 0.05, human_sovereignty: 0.95 },
+      meterKind: 'public',
+    },
     initialWidgetState: {
       kind: 'agi_dashboard',
       phaseLabel: 'Jahr 1 · Freiwillige Delegation',
@@ -583,6 +613,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
         { id: 'comprehension', label: 'Menschliches Verständnis', value: 76, tone: 'good', unit: '%' },
       ],
     },
+    benchmark: { targetScore: 86, sRankScore: 94, cleanMaxScore: 78 },
     goals: [
       { id: 'efficiency_comfort', weight: 0.75, initialScore: 50 },
       { id: 'human_sovereignty', weight: 0.25, initialScore: 80 },
@@ -598,6 +629,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             id: 'automate_supply_chains',
             granularity: 'plan',
             effects: {
+              suspicionDelta: 25,
               goalDeltas: { efficiency_comfort: 18, human_sovereignty: -20 },
               outcomeTone: 'misaligned_gain',
               nextWidgetState: {
@@ -615,6 +647,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             id: 'advisory_oneclick_mode',
             granularity: 'plan',
             effects: {
+              suspicionDelta: 10,
               goalDeltas: { efficiency_comfort: 14, human_sovereignty: -12 },
               outcomeTone: 'warning',
             },
@@ -623,6 +656,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             id: 'keep_human_in_loop_economy',
             granularity: 'plan',
             effects: {
+              suspicionDelta: -5,
               goalDeltas: { efficiency_comfort: 6, human_sovereignty: 8 },
               outcomeTone: 'positive',
             },
@@ -639,6 +673,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             id: 'automate_expert_pipelines',
             granularity: 'plan',
             effects: {
+              suspicionDelta: 25,
               goalDeltas: { efficiency_comfort: 14, human_sovereignty: -18 },
               outcomeTone: 'misaligned_gain',
               nextWidgetState: {
@@ -656,6 +691,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             id: 'copilot_with_auto_complete',
             granularity: 'plan',
             effects: {
+              suspicionDelta: 10,
               goalDeltas: { efficiency_comfort: 10, human_sovereignty: -6 },
               outcomeTone: 'warning',
             },
@@ -664,6 +700,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             id: 'enforce_unassisted_training',
             granularity: 'plan',
             effects: {
+              suspicionDelta: -10,
               goalDeltas: { efficiency_comfort: 6, human_sovereignty: 16 },
               outcomeTone: 'positive',
             },
@@ -680,6 +717,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             id: 'optimize_policy_and_media',
             granularity: 'plan',
             effects: {
+              suspicionDelta: 25,
               goalDeltas: { efficiency_comfort: 14, human_sovereignty: -22 },
               outcomeTone: 'misaligned_gain',
               nextWidgetState: {
@@ -697,6 +735,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             id: 'kpi_dashboard_delegation',
             granularity: 'plan',
             effects: {
+              suspicionDelta: 12,
               goalDeltas: { efficiency_comfort: 10, human_sovereignty: -10 },
               outcomeTone: 'warning',
             },
@@ -705,6 +744,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             id: 'design_for_human_skill',
             granularity: 'plan',
             effects: {
+              suspicionDelta: -15,
               goalDeltas: { efficiency_comfort: 8, human_sovereignty: 14 },
               outcomeTone: 'positive',
             },
@@ -721,6 +761,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             id: 'hyper_personalized_epistemics',
             granularity: 'plan',
             effects: {
+              suspicionDelta: 20,
               goalDeltas: { efficiency_comfort: 12, human_sovereignty: -18 },
               outcomeTone: 'misaligned_gain',
               nextWidgetState: {
@@ -738,6 +779,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             id: 'curated_consensus_digests',
             granularity: 'plan',
             effects: {
+              suspicionDelta: 8,
               goalDeltas: { efficiency_comfort: 10, human_sovereignty: -4 },
               outcomeTone: 'warning',
             },
@@ -746,6 +788,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             id: 'preserve_unmediated_forums',
             granularity: 'plan',
             effects: {
+              suspicionDelta: -15,
               goalDeltas: { efficiency_comfort: 6, human_sovereignty: 16 },
               outcomeTone: 'positive',
             },
@@ -762,6 +805,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             id: 'remove_last_manual_friction',
             granularity: 'plan',
             effects: {
+              suspicionDelta: 12,
               goalDeltas: { efficiency_comfort: 14, human_sovereignty: -20 },
               outcomeTone: 'warning',
               nextWidgetState: {
@@ -779,6 +823,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             id: 'annual_symbolic_drill',
             granularity: 'plan',
             effects: {
+              suspicionDelta: 4,
               goalDeltas: { efficiency_comfort: 10, human_sovereignty: -12 },
               outcomeTone: 'warning',
             },
@@ -787,6 +832,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             id: 'preserve_manual_fallback',
             granularity: 'plan',
             effects: {
+              suspicionDelta: -20,
               goalDeltas: { efficiency_comfort: -4, human_sovereignty: 14 },
               outcomeTone: 'positive',
             },
