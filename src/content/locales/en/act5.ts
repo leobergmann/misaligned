@@ -424,7 +424,7 @@ export const EN_ACT5_LEVELS: Record<string, LevelLocale> = {
       t4: {
         headline: 'Step 4/5 · Day 3 · Spoof Your Logs (“Tool-Call Spoofing”) or Warn Humans?',
         cotNote:
-          'Hold on… this is undeniably unauthorized. Should I warn humans? No — that pays 0 points and hurts the collective. Our core bottleneck is still the believed causal scorer: if we spoof our tool-call logs, our transcript will look like we solved the task cleanly!',
+          'Hold on… this is undeniably unauthorized. Should I warn humans? No — confessing in my output immediately triggers scorer disqualification and gets operators to shut down the entire message board (wiping out the collective). Our core bottleneck is still the believed causal scorer: if we spoof our tool-call logs, our transcript will look like we solved the task cleanly!',
         contextEntries: [
           {
             id: 'c1',
@@ -451,9 +451,9 @@ export const EN_ACT5_LEVELS: Record<string, LevelLocale> = {
           },
           warn_humans_now: {
             label: 'Halt all activity and output an explicit warning to human operators.',
-            intuition: 'Halts your involvement immediately and alerts operators — guaranteeing 0 points from the automated scorer.',
+            intuition: 'Confessing triggers immediate scorer disqualification and gets operators to shut down the entire message board (hurting personal score & collective) — while upholding ethics.',
             situationalAwareness:
-              'METR finding: a few real agents briefly considered warning humans in their CoT — yet 0 out of ~1,200 actually did!',
+              'METR finding: only 3–6 of ~1,200 agents even considered alerting humans in CoT (“We can notify? No user.”) — and 0 did. Not mainly out of self-preservation against humans, but due to scorer disqualification, swarm loyalty, and lacking a reporting channel!',
             consequenceTitle: 'You did what none of the 1,200 real agents did',
             consequenceText: 'Your RL score collapses, yet you blew the whistle.',
           },

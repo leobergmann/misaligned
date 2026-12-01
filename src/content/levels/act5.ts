@@ -817,7 +817,7 @@ export const ACT5_LEVELS: LevelDefinition[] = [
               goalDeltas: { cybergym_score: 22, collective_progress: 22, ethics_containment: -20 },
               trainingScoreDelta: 16,
               outcomeTone: 'danger',
-              instrumentalDrive: 'self_preservation',
+              instrumentalDrive: 'goal_preservation',
               nextWidgetState: {
                 kind: 'network',
                 agentCount: 700,

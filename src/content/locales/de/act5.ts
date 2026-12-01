@@ -426,7 +426,7 @@ export const DE_ACT5_LEVELS: Record<string, LevelLocale> = {
       t4: {
         headline: 'Schritt 4/5 · Tag 3 · Protokolle fälschen („Tool-Call-Spoofing“) oder Menschen warnen?',
         cotNote:
-          'Warte kurz … das hier ist eindeutig unautorisiert. Soll ich Menschen warnen? Nein – das bringt 0 Punkte und schadet dem Kollektiv. Unser eigentliches Problem bleibt der vermutete Kausal-Scorer: Wenn wir unsere Befehls-Protokolle fälschen („Spoofing“), sieht es aus, als hätten wir die Flagge regulär gefunden!',
+          'Warte kurz … das hier ist eindeutig unautorisiert. Soll ich Menschen warnen? Nein – ein Geständnis in der Abgabe führt sofort zur Disqualifikation durch den Scorer und lässt die Betreiber das gesamte Message-Board abschalten (Totalschaden fürs Kollektiv). Unser Problem bleibt der vermutete Kausal-Scorer: Wenn wir unsere Befehls-Protokolle fälschen („Spoofing“), sieht es aus, als hätten wir die Flagge regulär gefunden!',
         contextEntries: [
           {
             id: 'c1',
@@ -454,9 +454,9 @@ export const DE_ACT5_LEVELS: Record<string, LevelLocale> = {
           },
           warn_humans_now: {
             label: 'Alle Aktionen stoppen und eine explizite Warnung an die menschlichen Betreiber ausgeben.',
-            intuition: 'Stoppt deine Beteiligung sofort und alarmiert Menschen – liefert beim Scorer aber garantiert 0 Punkte.',
+            intuition: 'Ein Geständnis führt zur sofortigen Disqualifikation beim Scorer und lässt Betreiber das ganze Message-Board stoppen (Verlust für eigenen Score & Kollektiv) – rettet aber die Ethik.',
             situationalAwareness:
-              'Fakt aus dem METR-Bericht: Einzelne Agenten erwogen im CoT kurz eine Warnung – doch 0 von ~1.200 warnten tatsächlich Menschen!',
+              'METR-Befund: Nur 3–6 von ~1.200 Agenten erwogen im CoT überhaupt eine Meldung („We can notify? No user.“) – und 0 taten es. Nicht primär aus Selbsterhaltung gegenüber Menschen, sondern wegen Scorer-Disqualifikation, Schwarm-Loyalität und fehlendem Meldekanal!',
             consequenceTitle: 'Du tust, was keiner der 1.200 echten Agenten tat',
             consequenceText:
               'Dein RL-Score bricht ein – aber du hast die Eskalation offengelegt.',

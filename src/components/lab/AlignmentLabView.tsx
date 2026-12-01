@@ -6,6 +6,7 @@ import {
   type DefenseConfig,
   type ScenarioVerdict,
 } from '../../engine/alignmentLab';
+import { YudkowskyClip } from '../YudkowskyClip';
 
 interface AlignmentLabViewProps {
   locale: LocaleBundle;
@@ -72,21 +73,22 @@ export function AlignmentLabView({ locale, onBackToCampaign }: AlignmentLabViewP
           {secretLogOpen && (
             <div className="easteregg-note easteregg-note-inline" role="note">
               <span className="easteregg-kicker">
-                {isEnglish ? 'ARCHIVE // PLAN Z (01:11:24)' : 'ARCHIV // PLAN Z (01:11:24)'}
+                {isEnglish ? 'ARCHIVE // 01:11:24' : 'ARCHIV // 01:11:24'}
               </span>
               <p>
                 {isEnglish
-                  ? 'When all 144 defense combinations in the lab still feel shaky and someone asks for the last resort…'
-                  : 'Wenn selbst 144 Schutz-Kombinationen im Labor noch wackelig wirken und jemand nach dem allerletzten Ausweg fragt…'}
+                  ? 'When all 144 defense combinations still feel shaky — internal reaction:'
+                  : 'Wenn selbst 144 Schutz-Kombinationen noch wackelig wirken – interne Reaktion:'}
               </p>
-              <a
-                href="https://youtu.be/EUjc1WuyPT8?t=4284"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="easteregg-link"
-              >
-                ▶ Eliezer Yudkowsky @ 1:11:24 (YouTube) ↗
-              </a>
+              <YudkowskyClip
+                videoId="EUjc1WuyPT8"
+                startSec={4284}
+                endSec={4286.0}
+                cropVariant="miri"
+                quoteCaption="Eliezer Yudkowsky // 01:11:24"
+                playLabel={isEnglish ? 'Play clip (2.0s)' : 'Ausschnitt (2,0 s)'}
+                replayLabel={isEnglish ? 'Replay (2.0s)' : 'Nochmal (2,0 s)'}
+              />
             </div>
           )}
         </div>

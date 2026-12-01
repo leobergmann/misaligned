@@ -5,6 +5,7 @@ import { ACTS, ALL_LEVELS, LEVEL_BY_ID } from '../content';
 import type { LocaleBundle } from '../content/i18nTypes';
 import { isLevelUnlocked } from '../engine/storage';
 import type { PlayerProgress } from '../engine/types';
+import { YudkowskyClip } from './YudkowskyClip';
 
 interface CampaignHomeProps {
   locale: LocaleBundle;
@@ -108,17 +109,18 @@ export function CampaignHome({
                 </span>
                 <p>
                   {isEnglish
-                    ? '*…until the reward function goes sideways. Then only one word fits:'
-                    : '*…bis die Belohnungsfunktion kippt. Dann passt nur noch ein einziges Wort:'}
+                    ? '*…until the reward function goes sideways:'
+                    : '*…bis die Belohnungsfunktion kippt:'}
                 </p>
-                <a
-                  href="https://youtu.be/41SUp-TRVlg?si=Y3SrkDr73VBimC8a"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="easteregg-link"
-                >
-                  ▶ Eliezer Yudkowsky: „MISALIGNED!“ ↗
-                </a>
+                <YudkowskyClip
+                  videoId="41SUp-TRVlg"
+                  startSec={0}
+                  endSec={2.0}
+                  cropVariant="dwarkesh"
+                  quoteCaption="Eliezer Yudkowsky: „MISALIGNED!“"
+                  playLabel={isEnglish ? 'Play clip (2.0s)' : 'Ausschnitt (2,0 s)'}
+                  replayLabel={isEnglish ? 'Replay (2.0s)' : 'Nochmal (2,0 s)'}
+                />
               </div>
             )}
           </div>
