@@ -92,6 +92,5 @@ python3 scripts/verify_layout.py /tmp/layout_check http://127.0.0.1:5173
 - **Phase 24 (Spielspannung, Aufsichts-Verdacht-Lockout, Live-Benchmarks & Taktik-Scanner):**
   - **Aufsichts-Verdacht (`oversightConfig`, Sperre ab `80 %`)** in allen 8 verdeckten/agentischen Missionen (`M06`, `M11`, `M13`, `M14`–`M17`, `M19`) + 5-Schritte-Vertrauensdruck in `M12`: Laute Gier wird abgefangen (`🔒 Sicherheits-Modus`), strategische Tarnung/Dosierung gewinnt `★ RANG S`.
   - **Per DFS kalibrierte Freigabe-Benchmarks (`targetScore`, `sRankScore`, `cleanMaxScore`)**, Live-Ränge (`★ S / A / B / C / 🔒`), Optimal-Serie (`⚡ ×N`), dynamischer Taktik-Scanner (`◈ Ziel-Prognose` ab M05 inkl. Risiko-Chips) sowie die Debrief-Auswertung *„Das Alignment-Dilemma in Zahlen“*.
-- **Noch offene Rückfragen an den Nutzer:**
-  - **GitHub Pages:** Soll zusätzlich automatisches GitHub-Pages-Deployment per GitHub Actions eingerichtet werden?
+- **Deployment:** Automatisches GitHub-Pages-Deployment per `.github/workflows/deploy.yml` (`https://leobergmann.github.io/misaligned/`).
 
