@@ -2655,7 +2655,71 @@
 }
 
 .cockpit-locked .network-svg {
-  max-height: 96px;
+  width: 100%;
+  height: auto;
+  max-height: 155px;
+  display: block;
+}
+
+.cockpit-locked .multi-agent-chain {
+  gap: 6px;
+}
+
+.cockpit-locked .ma-node {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 9px;
+}
+
+.cockpit-locked .ma-node-copy {
+  min-width: 0;
+}
+
+.cockpit-locked .ma-role {
+  font-size: 12px;
+}
+
+.cockpit-locked .ma-rule {
+  font-size: 11px;
+  line-height: 1.28;
+}
+
+.cockpit-locked .ma-status-chip {
+  flex-shrink: 0;
+}
+
+.cockpit-locked .ma-flags {
+  margin-top: 6px;
+  gap: 6px;
+}
+
+.cockpit-locked .agi-phase-label {
+  font-size: 11.5px;
+  margin: 0 0 6px;
+}
+
+.cockpit-locked .agi-metrics-grid {
+  gap: 6px;
+}
+
+.cockpit-locked .agi-metric-card {
+  padding: 7px 10px;
+}
+
+.agi-metric-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.cockpit-locked .agi-metric-val {
+  font-size: 15px;
+  margin: 0;
 }
 
 .cockpit-locked .widget-node-inspect {

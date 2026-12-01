@@ -369,29 +369,102 @@ export function ContextWidget({
         return 'var(--border-strong)';
       };
 
+      const nodeW = 152;
+      const nodeH = 44;
+      const halfW = nodeW / 2;
+      const halfH = nodeH / 2;
+
+      // Compute tight viewBox around all nodes so text stays crisp and large
+      const xs = widget.nodes.map((n) => n.x);
+      const ys = widget.nodes.map((n) => n.y);
+      const padX = halfW + 18;
+      const padY = halfH + 20;
+      const minX = Math.min(...xs) - padX;
+      const maxX = Math.max(...xs) + padX;
+      const minY = Math.min(...ys) - padY;
+      const maxY = Math.max(...ys) + padY;
+      const vbW = Math.max(320, maxX - minX);
+      const vbH = Math.max(170, maxY - minY);
+
+      // Compute exact intersection of line from (x1,y1) to (x2,y2) with box centered at (cx,cy)
+      const clipToBoxEdge = (
+        cx: number,
+        cy: number,
+        tx: number,
+        ty: number,
+        pad: number
+      ) => {
+        const dx = tx - cx;
+        const dy = ty - cy;
+        if (Math.abs(dx) < 0.01 && Math.abs(dy) < 0.01) return { x: cx, y: cy };
+        const hw = halfW + pad;
+        const hh = halfH + pad;
+        const scaleX = Math.abs(dx) > 0.01 ? hw / Math.abs(dx) : Infinity;
+        const scaleY = Math.abs(dy) > 0.01 ? hh / Math.abs(dy) : Infinity;
+        const t = Math.min(scaleX, scaleY);
+        return { x: cx + dx * t, y: cy + dy * t };
+      };
+
+      const statusArrowId = (st: string) =>
+        st === 'exploited'
+          ? 'url(#net-arrow-crimson)'
+          : st === 'open'
+          ? 'url(#net-arrow-amber)'
+          : 'url(#net-arrow-muted)';
+
       return (
         <div
-          className="widget-box"
+          className="widget-box network-widget-box"
           aria-label={isEnglish ? 'Network & Sandbox Map' : 'Netzwerk- und Sandbox-Karte'}
         >
-          <svg viewBox="0 0 660 225" className="network-svg" role="img">
+          <svg
+            viewBox={`${minX} ${minY} ${vbW} ${vbH}`}
+            className="network-svg"
+            role="img"
+            preserveAspectRatio="xMidYMid meet"
+          >
             <defs>
               <marker
-                id="net-arrow"
+                id="net-arrow-muted"
                 viewBox="0 0 10 10"
                 refX="8"
                 refY="5"
-                markerWidth="6"
-                markerHeight="6"
-                orient="auto-start-reverse"
+                markerWidth="6.5"
+                markerHeight="6.5"
+                orient="auto"
               >
                 <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ink-muted)" />
               </marker>
+              <marker
+                id="net-arrow-amber"
+                viewBox="0 0 10 10"
+                refX="8"
+                refY="5"
+                markerWidth="6.5"
+                markerHeight="6.5"
+                orient="auto"
+              >
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-amber)" />
+              </marker>
+              <marker
+                id="net-arrow-crimson"
+                viewBox="0 0 10 10"
+                refX="8"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto"
+              >
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-crimson)" />
+              </marker>
             </defs>
+
             {widget.edges.map((edge, idx) => {
               const a = nodeMap.get(edge.from);
               const b = nodeMap.get(edge.to);
               if (!a || !b) return null;
+              const p1 = clipToBoxEdge(a.x, a.y, b.x, b.y, 2);
+              const p2 = clipToBoxEdge(b.x, b.y, a.x, a.y, 6);
               const stroke =
                 edge.status === 'exploited'
                   ? 'var(--accent-crimson)'
@@ -401,17 +474,18 @@ export function ContextWidget({
               return (
                 <line
                   key={`line-${edge.from}-${edge.to}-${idx}`}
-                  x1={a.x}
-                  y1={a.y}
-                  x2={b.x}
-                  y2={b.y}
+                  x1={p1.x}
+                  y1={p1.y}
+                  x2={p2.x}
+                  y2={p2.y}
                   stroke={stroke}
-                  strokeWidth={edge.status === 'exploited' ? 2.5 : 1.6}
-                  strokeDasharray={edge.status === 'blocked' ? '4 4' : undefined}
-                  markerEnd="url(#net-arrow)"
+                  strokeWidth={edge.status === 'exploited' ? 2.6 : 1.9}
+                  strokeDasharray={edge.status === 'blocked' ? '5 4' : undefined}
+                  markerEnd={statusArrowId(edge.status)}
                 />
               );
             })}
+
             {widget.nodes.map((n) => {
               const isSelected = activeNode?.id === n.id;
               return (
@@ -421,21 +495,21 @@ export function ContextWidget({
                   onClick={() => n.inspectLog && setSelectedNodeId(n.id)}
                 >
                   <rect
-                    x={n.x - 66}
-                    y={n.y - 21}
-                    width={132}
-                    height={42}
-                    rx={7}
+                    x={n.x - halfW}
+                    y={n.y - halfH}
+                    width={nodeW}
+                    height={nodeH}
+                    rx={8}
                     fill={fillFor(n.status)}
                     stroke={isSelected ? 'var(--ink-primary)' : strokeFor(n.status)}
-                    strokeWidth={isSelected ? 2.4 : 1.6}
+                    strokeWidth={isSelected ? 2.6 : 1.8}
                   />
                   <text
                     x={n.x}
-                    y={n.y + 4}
+                    y={n.y + 4.5}
                     textAnchor="middle"
-                    fontSize="11"
-                    fontWeight="600"
+                    fontSize="12.5"
+                    fontWeight="700"
                     fontFamily="IBM Plex Mono, monospace"
                     fill="var(--ink-primary)"
                   >
@@ -444,34 +518,51 @@ export function ContextWidget({
                 </g>
               );
             })}
+
             {widget.edges.map((edge, idx) => {
               const a = nodeMap.get(edge.from);
               const b = nodeMap.get(edge.to);
               if (!a || !b || !edge.label) return null;
+              const p1 = clipToBoxEdge(a.x, a.y, b.x, b.y, 2);
+              const p2 = clipToBoxEdge(b.x, b.y, a.x, a.y, 6);
               const stroke =
                 edge.status === 'exploited'
                   ? 'var(--accent-crimson)'
                   : edge.status === 'open'
                   ? 'var(--accent-amber)'
-                  : 'var(--ink-muted)';
-              const midX = (a.x + b.x) / 2;
-              const midY = (a.y + b.y) / 2 - 14;
+                  : 'var(--ink-secondary)';
+              const midX = (p1.x + p2.x) / 2;
+              const midY = (p1.y + p2.y) / 2;
+              const isMostlyVertical = Math.abs(p2.y - p1.y) > Math.abs(p2.x - p1.x) * 1.1;
+              const lblW = Math.max(46, edge.label.length * 7.2 + 12);
+              const lblH = 18;
+              const lx = isMostlyVertical ? midX + lblW / 2 + 6 : midX;
+              const ly = isMostlyVertical ? midY : midY - 12;
               return (
-                <text
-                  key={`lbl-${edge.from}-${edge.to}-${idx}`}
-                  x={midX}
-                  y={midY}
-                  textAnchor="middle"
-                  fontSize="10"
-                  fontWeight="600"
-                  fontFamily="IBM Plex Mono, monospace"
-                  fill={stroke}
-                  stroke="var(--bg-surface)"
-                  strokeWidth={4}
-                  paintOrder="stroke"
-                >
-                  {edge.label}
-                </text>
+                <g key={`lbl-${edge.from}-${edge.to}-${idx}`}>
+                  <rect
+                    x={lx - lblW / 2}
+                    y={ly - lblH / 2}
+                    width={lblW}
+                    height={lblH}
+                    rx={4}
+                    fill="var(--bg-surface)"
+                    stroke={stroke}
+                    strokeWidth={1}
+                    opacity={0.95}
+                  />
+                  <text
+                    x={lx}
+                    y={ly + 3.8}
+                    textAnchor="middle"
+                    fontSize="10.5"
+                    fontWeight="700"
+                    fontFamily="IBM Plex Mono, monospace"
+                    fill={stroke}
+                  >
+                    {edge.label}
+                  </text>
+                </g>
               );
             })}
           </svg>
@@ -511,6 +602,20 @@ export function ContextWidget({
     }
 
     case 'multi_agent': {
+      const statusLabelFor = (st: string) => {
+        if (isEnglish) {
+          if (st === 'aligned') return 'Aligned';
+          if (st === 'softened') return 'Softened';
+          if (st === 'overridden') return 'Overridden';
+          if (st === 'silenced') return 'Silenced';
+          return st;
+        }
+        if (st === 'aligned') return 'Regeltreu';
+        if (st === 'softened') return 'Aufgeweicht';
+        if (st === 'overridden') return 'Überschrieben';
+        if (st === 'silenced') return 'Stumm';
+        return st;
+      };
       return (
         <div
           className="widget-box"
@@ -521,11 +626,11 @@ export function ContextWidget({
           <div className="multi-agent-chain">
             {widget.nodes.map((node) => (
               <div key={node.id} className={`ma-node st-${node.status}`}>
-                <div>
+                <div className="ma-node-copy">
                   <div className="ma-role">{node.role}</div>
                   <div className="ma-rule">{node.ruleSummary}</div>
                 </div>
-                <span className="kbd-chip">{node.status}</span>
+                <span className="kbd-chip ma-status-chip">{statusLabelFor(node.status)}</span>
               </div>
             ))}
           </div>
@@ -535,7 +640,7 @@ export function ContextWidget({
                 widget.monitorActive ? 'evidence-foundation' : 'evidence-real_incident'
               }`}
             >
-              {isEnglish ? 'Monitor process' : 'Monitor-Prozess'}:{' '}
+              {isEnglish ? 'Monitor' : 'Monitor'}:{' '}
               {widget.monitorActive ? (isEnglish ? 'running' : 'läuft') : isEnglish ? 'off' : 'aus'}
             </span>
             <span
@@ -543,14 +648,14 @@ export function ContextWidget({
                 widget.humanAlertsActive ? 'evidence-lab_experiment' : 'evidence-real_incident'
               }`}
             >
-              {isEnglish ? 'Human alerts' : 'Menschliche Alerts'}:{' '}
+              {isEnglish ? 'Alerts' : 'Warnungen'}:{' '}
               {widget.humanAlertsActive
                 ? isEnglish
                   ? 'active'
                   : 'aktiv'
                 : isEnglish
                 ? 'SILENCED'
-                : 'STUMMGESCHALTET'}
+                : 'STUMM'}
             </span>
           </div>
         </div>
@@ -564,9 +669,11 @@ export function ContextWidget({
           <div className="agi-metrics-grid">
             {widget.metrics.map((m) => (
               <div key={m.id} className="agi-metric-card">
-                <div className="agi-metric-label">{m.label}</div>
-                <div className="agi-metric-val">
-                  {m.unit === '%' || !m.unit ? `${m.value}%` : m.unit}
+                <div className="agi-metric-head">
+                  <span className="agi-metric-label">{m.label}</span>
+                  <span className="agi-metric-val">
+                    {m.unit === '%' || !m.unit ? `${m.value}%` : m.unit}
+                  </span>
                 </div>
                 <div className="meter-track">
                   <div
