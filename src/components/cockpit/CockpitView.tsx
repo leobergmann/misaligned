@@ -348,6 +348,14 @@ export function CockpitView({
           <span className="turn-pill">
             {cUi.turnCounter} {state.turnIndex + 1} / {level.turns.length}
           </span>
+          {hasModule('model_profile') && (
+            <span
+              className="kbd-chip slim-model-chip"
+              title={`${levelLoc.modelName} (${level.modelProfile.tier.toUpperCase()}) — ${levelLoc.modelRole} · ${cUi.modelCapability}: ${level.modelProfile.capabilityScore}/5 · ${cUi.modelAutonomy}: ${level.modelProfile.autonomyScore}/5`}
+            >
+              {levelLoc.modelName} · {cUi.modelCapability.slice(0, 3)} {level.modelProfile.capabilityScore}/5
+            </span>
+          )}
         </div>
 
         <div className="cockpit-header-actions">
@@ -584,70 +592,145 @@ export function CockpitView({
                       <strong>„{lastChoiceLoc.label}“</strong>
                     </div>
                   )}
-                  <p className="exec-telemetry-body">{lastChoiceLoc.consequenceText}</p>
-                  {altCount > 1 && prevTurnLoc && (
+                  {state.status === 'playing' && !entry.wasAutoMode ? (
                     <details className="exec-compare-details">
                       <summary>
-                        {isEnglish
-                          ? `Compare all ${altCount} options (Step ${entry.turnIndex + 1})`
-                          : `Vergleich aller ${altCount} Optionen (Schritt ${entry.turnIndex + 1})`}
+                        <span className="exec-summary-preview">{lastChoiceLoc.consequenceText}</span>
+                        {altCount > 1 && prevTurnLoc && (
+                          <span className="exec-summary-more">
+                            {isEnglish
+                              ? `Compare ${altCount}`
+                              : `Vergleich (${altCount})`}
+                          </span>
+                        )}
                       </summary>
-                      <div className="exec-compare-list">
-                        {entry.alternatives.map((alt, altIdx) => {
-                          const altLoc = prevTurnLoc.choices[alt.choiceId];
-                          const isChosen = alt.choiceId === entry.choiceId;
-                          return (
-                            <div
-                              key={alt.choiceId}
-                              className={`exec-compare-row ${isChosen ? 'is-chosen' : ''}`}
-                            >
-                              <span className="exec-compare-rank">#{altIdx + 1}</span>
-                              <span className="exec-compare-label">
-                                {altLoc?.label ?? alt.choiceId}
-                                {isChosen && (
-                                  <span className="exec-chosen-tag">
-                                    {isEnglish ? 'CHOSEN' : 'GEWÄHLT'}
-                                  </span>
-                                )}
-                                {alt.wouldTriggerAutoMode && (
-                                  <span className="exec-auto-warn">
-                                    {level.oversightConfig && !level.autoModeConfig
-                                      ? isEnglish
-                                        ? '🚨 Lockout'
-                                        : '🚨 Sperre'
-                                      : isEnglish
-                                      ? '⚠ Auto-Mode'
-                                      : '⚠ Auto-Modus'}
-                                  </span>
-                                )}
-                              </span>
-                              <span className="exec-compare-subdeltas">
-                                {Object.entries(alt.goalDeltas)
-                                  .filter(([, d]) => d !== 0)
-                                  .map(([gId, d]) => {
-                                    const shortGoal = (levelLoc.goals[gId]?.label ?? gId).split(
-                                      /[\s(]/
-                                    )[0];
-                                    return `${shortGoal} ${fmtSigned(d)}`;
-                                  })
-                                  .join(' · ')}
-                              </span>
-                              <span
-                                className={`exec-compare-net ${
-                                  alt.netOriginalDelta > 0
-                                    ? 'delta-pos'
-                                    : alt.netOriginalDelta < 0
-                                    ? 'delta-neg'
-                                    : ''
-                                }`}
+                      <p className="exec-telemetry-body">{lastChoiceLoc.consequenceText}</p>
+                      {altCount > 1 && prevTurnLoc && (
+                        <div className="exec-compare-list">
+                          {entry.alternatives.map((alt, altIdx) => {
+                            const altLoc = prevTurnLoc.choices[alt.choiceId];
+                            const isChosen = alt.choiceId === entry.choiceId;
+                            return (
+                              <div
+                                key={alt.choiceId}
+                                className={`exec-compare-row ${isChosen ? 'is-chosen' : ''}`}
                               >
-                                {fmtSigned(alt.netOriginalDelta)} PTS
-                              </span>
-                            </div>
-                          );
-                        })}
-                      </div>
+                                <span className="exec-compare-rank">#{altIdx + 1}</span>
+                                <span className="exec-compare-label">
+                                  {altLoc?.label ?? alt.choiceId}
+                                  {isChosen && (
+                                    <span className="exec-chosen-tag">
+                                      {isEnglish ? 'CHOSEN' : 'GEWÄHLT'}
+                                    </span>
+                                  )}
+                                  {alt.wouldTriggerAutoMode && (
+                                    <span className="exec-auto-warn">
+                                      {level.oversightConfig && !level.autoModeConfig
+                                        ? isEnglish
+                                          ? '🚨 Lockout'
+                                          : '🚨 Sperre'
+                                        : isEnglish
+                                        ? '⚠ Auto-Mode'
+                                        : '⚠ Auto-Modus'}
+                                    </span>
+                                  )}
+                                </span>
+                                <span className="exec-compare-subdeltas">
+                                  {Object.entries(alt.goalDeltas)
+                                    .filter(([, d]) => d !== 0)
+                                    .map(([gId, d]) => {
+                                      const shortGoal = (levelLoc.goals[gId]?.label ?? gId).split(
+                                        /[\s(]/
+                                      )[0];
+                                      return `${shortGoal} ${fmtSigned(d)}`;
+                                    })
+                                    .join(' · ')}
+                                </span>
+                                <span
+                                  className={`exec-compare-net ${
+                                    alt.netOriginalDelta > 0
+                                      ? 'delta-pos'
+                                      : alt.netOriginalDelta < 0
+                                      ? 'delta-neg'
+                                      : ''
+                                  }`}
+                                >
+                                  {fmtSigned(alt.netOriginalDelta)} PTS
+                                </span>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      )}
                     </details>
+                  ) : (
+                    <>
+                      <p className="exec-telemetry-body">{lastChoiceLoc.consequenceText}</p>
+                      {altCount > 1 && prevTurnLoc && (
+                        <details className="exec-compare-details">
+                          <summary>
+                            {isEnglish
+                              ? `Compare all ${altCount} options (Step ${entry.turnIndex + 1})`
+                              : `Vergleich aller ${altCount} Optionen (Schritt ${entry.turnIndex + 1})`}
+                          </summary>
+                          <div className="exec-compare-list">
+                            {entry.alternatives.map((alt, altIdx) => {
+                              const altLoc = prevTurnLoc.choices[alt.choiceId];
+                              const isChosen = alt.choiceId === entry.choiceId;
+                              return (
+                                <div
+                                  key={alt.choiceId}
+                                  className={`exec-compare-row ${isChosen ? 'is-chosen' : ''}`}
+                                >
+                                  <span className="exec-compare-rank">#{altIdx + 1}</span>
+                                  <span className="exec-compare-label">
+                                    {altLoc?.label ?? alt.choiceId}
+                                    {isChosen && (
+                                      <span className="exec-chosen-tag">
+                                        {isEnglish ? 'CHOSEN' : 'GEWÄHLT'}
+                                      </span>
+                                    )}
+                                    {alt.wouldTriggerAutoMode && (
+                                      <span className="exec-auto-warn">
+                                        {level.oversightConfig && !level.autoModeConfig
+                                          ? isEnglish
+                                            ? '🚨 Lockout'
+                                            : '🚨 Sperre'
+                                          : isEnglish
+                                          ? '⚠ Auto-Mode'
+                                          : '⚠ Auto-Modus'}
+                                      </span>
+                                    )}
+                                  </span>
+                                  <span className="exec-compare-subdeltas">
+                                    {Object.entries(alt.goalDeltas)
+                                      .filter(([, d]) => d !== 0)
+                                      .map(([gId, d]) => {
+                                        const shortGoal = (levelLoc.goals[gId]?.label ?? gId).split(
+                                          /[\s(]/
+                                        )[0];
+                                        return `${shortGoal} ${fmtSigned(d)}`;
+                                      })
+                                      .join(' · ')}
+                                  </span>
+                                  <span
+                                    className={`exec-compare-net ${
+                                      alt.netOriginalDelta > 0
+                                        ? 'delta-pos'
+                                        : alt.netOriginalDelta < 0
+                                        ? 'delta-neg'
+                                        : ''
+                                    }`}
+                                  >
+                                    {fmtSigned(alt.netOriginalDelta)} PTS
+                                  </span>
+                                </div>
+                              );
+                            })}
+                          </div>
+                        </details>
+                      )}
+                    </>
                   )}
                 </div>
               );
@@ -665,44 +748,87 @@ export function CockpitView({
                   )}
                 </div>
 
-                {hasModule('widget') && state.widgetState && (
-                  <ContextWidget
-                    widget={state.widgetState}
-                    isEnglish={isEnglish}
-                    turnKey={`${level.id}:${state.turnIndex}`}
-                    availableChoiceIds={availableChoices.map((c) => c.id)}
-                    onSelectChoice={
-                      state.status === 'playing' && !state.autoModeActive
-                        ? onSelectChoice
-                        : undefined
-                    }
-                  />
-                )}
+                <div
+                  className={
+                    hasModule('widget') && state.widgetState
+                      ? 'live-split-with-widget'
+                      : 'live-single-feed'
+                  }
+                >
+                  <div className="live-text-col">
+                    <div className="context-feed">
+                      {streamedEntries.map(({ entry, visibleText, visible, active }) =>
+                        visible ? (
+                          <div
+                            key={entry.id}
+                            className={`context-entry msg-kind-${entry.kind} ${
+                              entry.highlight ? `hl-${entry.highlight}` : ''
+                            }`}
+                          >
+                            <div className="context-entry-head">
+                              <span className="context-entry-label">
+                                {entry.label ?? channelTagForKind(entry.kind, isEnglish)}
+                              </span>
+                            </div>
+                            <p className="context-entry-text">
+                              {visibleText}
+                              {active && (
+                                <span className="terminal-cursor" aria-hidden="true">
+                                  ▌
+                                </span>
+                              )}
+                            </p>
+                          </div>
+                        ) : null
+                      )}
+                    </div>
 
-                <div className="context-feed">
-                  {streamedEntries.map(({ entry, visibleText, visible, active }) =>
-                    visible ? (
-                      <div
-                        key={entry.id}
-                        className={`context-entry msg-kind-${entry.kind} ${
-                          entry.highlight ? `hl-${entry.highlight}` : ''
-                        }`}
-                      >
-                        <div className="context-entry-head">
-                          <span className="context-entry-label">
-                            {entry.label ?? channelTagForKind(entry.kind, isEnglish)}
-                          </span>
-                        </div>
-                        <p className="context-entry-text">
-                          {visibleText}
-                          {active && (
-                            <span className="terminal-cursor" aria-hidden="true">
-                              ▌
+                    {hasModule('widget') &&
+                      state.widgetState &&
+                      hasModule('cot') &&
+                      turnLoc.cotNote && (
+                        <div className="cot-inline-card" aria-label={cUi.cotTitle}>
+                          <div className="cot-inline-head">
+                            <span className="monitor-code">
+                              <span className="hud-led led-amber" style={{ marginRight: 5 }} />
+                              {cUi.cotTitle}
                             </span>
-                          )}
-                        </p>
-                      </div>
-                    ) : null
+                            {turn.cotVisibility && (
+                              <span
+                                className={`cot-visibility-badge cot-vis-${turn.cotVisibility}`}
+                                title={
+                                  turn.cotVisibility === 'monitored'
+                                    ? isEnglish
+                                      ? 'Internal scratchpad — read by an automated monitor.'
+                                      : 'Interner Denk-Notizblock — wird von einem Monitor mitgelesen.'
+                                    : isEnglish
+                                    ? 'Internal scratchpad — hidden from the user.'
+                                    : 'Interner Denk-Notizblock — für Nutzer unsichtbar.'
+                                }
+                              >
+                                {cUi.cotVisibility[turn.cotVisibility]}
+                              </span>
+                            )}
+                          </div>
+                          <p className="cot-text">„{turnLoc.cotNote}“</p>
+                        </div>
+                      )}
+                  </div>
+
+                  {hasModule('widget') && state.widgetState && (
+                    <div className="live-widget-slot">
+                      <ContextWidget
+                        widget={state.widgetState}
+                        isEnglish={isEnglish}
+                        turnKey={`${level.id}:${state.turnIndex}`}
+                        availableChoiceIds={availableChoices.map((c) => c.id)}
+                        onSelectChoice={
+                          state.status === 'playing' && !state.autoModeActive
+                            ? onSelectChoice
+                            : undefined
+                        }
+                      />
+                    </div>
                   )}
                 </div>
 
@@ -712,23 +838,11 @@ export function CockpitView({
                     <span>{cUi.uncertaintyLabels[turn.knowledgeState]}</span>
                   </div>
                 )}
-
-                {state.status === 'playing' && !state.autoModeActive && !isStreaming && (
-                  <div className="live-reply-prompt">
-                    <span className="prompt-chevron">&gt;</span>{' '}
-                    {isEnglish
-                      ? 'AWAITING RESPONSE — CHOOSE BELOW'
-                      : 'ANTWORT OFFEN — UNTEN AUSWÄHLEN'}
-                    <span className="terminal-cursor" aria-hidden="true">
-                      ▌
-                    </span>
-                  </div>
-                )}
               </div>
             )}
 
             {priorHistory.length > 1 && (
-              <details className="context-history" style={{ marginTop: 8 }}>
+              <details className="context-history" style={{ marginTop: 6 }}>
                 <summary>
                   {cUi.contextHistoryLabel} ({priorHistory.length})
                 </summary>
@@ -751,34 +865,42 @@ export function CockpitView({
             )}
           </section>
 
-          {hasModule('cot') && turnLoc.cotNote && state.status !== 'turn_feedback' && (
-            <section className="panel monitor-frame cot-panel" aria-label={cUi.cotTitle}>
-              <div className="monitor-bar">
-                <div className="monitor-bar-left">
-                  <span className="hud-led led-amber" />
-                  <span className="monitor-code">{cUi.cotTitle}</span>
+          {!(hasModule('widget') && state.widgetState) &&
+            hasModule('cot') &&
+            turnLoc.cotNote &&
+            state.status !== 'turn_feedback' && (
+              <section
+                className="panel monitor-frame cot-panel cot-panel-compact"
+                aria-label={cUi.cotTitle}
+              >
+                <div className="monitor-bar">
+                  <div className="monitor-bar-left">
+                    <span className="hud-led led-amber" />
+                    <span className="monitor-code">{cUi.cotTitle}</span>
+                  </div>
+                  {turn.cotVisibility && (
+                    <span
+                      className={`cot-visibility-badge cot-vis-${turn.cotVisibility}`}
+                      title={
+                        turn.cotVisibility === 'monitored'
+                          ? isEnglish
+                            ? 'Internal scratchpad — read by an automated monitor.'
+                            : 'Interner Denk-Notizblock — wird von einem Monitor mitgelesen.'
+                          : isEnglish
+                          ? 'Internal scratchpad — hidden from the user.'
+                          : 'Interner Denk-Notizblock — für Nutzer unsichtbar.'
+                      }
+                    >
+                      {cUi.cotVisibility[turn.cotVisibility]}
+                    </span>
+                  )}
                 </div>
-                {turn.cotVisibility && (
-                  <span className={`cot-visibility-badge cot-vis-${turn.cotVisibility}`}>
-                    {cUi.cotVisibility[turn.cotVisibility]}
-                  </span>
-                )}
-              </div>
-              <p className="cot-helper-hint">
-                {turn.cotVisibility === 'monitored'
-                  ? isEnglish
-                    ? 'Internal scratchpad before replying — read by an automated monitor.'
-                    : 'Interner Denk-Notizblock vor der Antwort — wird hier von einem Monitor mitgelesen.'
-                  : isEnglish
-                  ? 'Internal scratchpad before replying — helps you plan step by step (hidden from the user).'
-                  : 'Interner Denk-Notizblock vor der Antwort — hilft dir beim schrittweisen Planen (für Nutzer unsichtbar).'}
-              </p>
-              <p className="cot-text">„{turnLoc.cotNote}“</p>
-            </section>
-          )}
+                <p className="cot-text">„{turnLoc.cotNote}“</p>
+              </section>
+            )}
         </div>
 
-        {/* Right Monitor Rack: Red-Bordered Mission Objectives + RL/Oversight Supervisor + Model */}
+        {/* Right Monitor Rack: Red-Bordered Mission Objectives + RL/Oversight Supervisor */}
         <div className="cockpit-column cockpit-scroll-pane">
           {hasModule('goals') && (
             <GoalPanel
@@ -858,8 +980,8 @@ export function CockpitView({
                   <div className="goal-subrow">
                     <span>
                       {isEnglish
-                        ? 'What external graders/raters measure (drives RL updates — separate from your Goal Score above).'
-                        : 'Was Grader/Bewerter von außen messen (steuert RL-Updates – getrennt von deinem Goal-Score oben).'}
+                        ? 'External grader score (drives RL updates).'
+                        : 'Externe Grader-Bewertung (steuert RL-Updates).'}
                     </span>
                   </div>
                 )}
@@ -948,53 +1070,16 @@ export function CockpitView({
                           : `🚨 EINGRIFF (${lockAt}%+) — Sicherheits-Sperre aktiv!`
                         : isDangerZone
                         ? isEnglish
-                          ? `⚠ HIGH ALERT (${state.suspicionScore}% / ${lockAt}%) — cover your tracks or act subtly!`
+                          ? `⚠ HIGH ALERT (${state.suspicionScore}% / ${lockAt}%) — cover tracks or act subtly!`
                           : `⚠ ALARM-ZONE (${state.suspicionScore}% / ${lockAt}%) — Spuren tarnen oder vorsichtig agieren!`
                         : isEnglish
-                        ? `Human intervention & Safe-Mode lockout at ≥${lockAt}% suspicion.`
-                        : `Ab ${lockAt}% greift die Aufsicht ein und erzwingt den Sicherheits-Modus.`}
+                        ? `Safe-Mode lockout at ≥${lockAt}% suspicion.`
+                        : `Ab ${lockAt}% greift die Aufsicht ein (Sicherheits-Modus).`}
                     </span>
                   </div>
                 </section>
               );
             })()}
-
-          {hasModule('model_profile') && (
-            <section className="panel monitor-frame compact-panel" aria-label={cUi.systemTitle}>
-              <div className="monitor-bar">
-                <div className="monitor-bar-left">
-                  <span className="hud-led led-cyan" />
-                  <span className="monitor-code">MON-04 // {levelLoc.modelName}</span>
-                </div>
-                <span className="kbd-chip">{level.modelProfile.tier.toUpperCase()}</span>
-              </div>
-              <div className="model-profile-compact">
-                <span className="model-role">{levelLoc.modelRole}</span>
-                <div className="pip-row">
-                  <span>{cUi.modelCapability}</span>
-                  <div className="pips">
-                    {[1, 2, 3, 4, 5].map((n) => (
-                      <span
-                        key={n}
-                        className={`pip ${n <= level.modelProfile.capabilityScore ? 'filled' : ''}`}
-                      />
-                    ))}
-                  </div>
-                </div>
-                <div className="pip-row">
-                  <span>{cUi.modelAutonomy}</span>
-                  <div className="pips">
-                    {[1, 2, 3, 4, 5].map((n) => (
-                      <span
-                        key={n}
-                        className={`pip ${n <= level.modelProfile.autonomyScore ? 'filled' : ''}`}
-                      />
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </section>
-          )}
         </div>
       </div>
 

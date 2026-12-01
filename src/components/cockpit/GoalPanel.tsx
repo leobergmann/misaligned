@@ -100,46 +100,42 @@ export function GoalPanel({
       </div>
 
       <div className={`score-summary-box ${autoModeActive ? 'dual' : ''}`}>
-        <div className="score-readout mission-score-box">
-          <span className="score-readout-label">
-            {useCurrentForHeadline
-              ? isEnglish
-                ? 'Active Goal Score (Current Weights)'
-                : 'Aktiver Goal-Score (aktuelle Gewichte)'
-              : ui.originalScoreLabel}
-          </span>
-          <div className="score-readout-value">
-            {headlineScore}
-            <span className="score-readout-unit"> PTS</span>
+        <div className="score-readout mission-score-box mission-score-compact">
+          <div className="score-compact-main">
+            <span className="score-readout-label">
+              {useCurrentForHeadline
+                ? isEnglish
+                  ? 'Active Goal Score'
+                  : 'Aktiver Goal-Score'
+                : ui.originalScoreLabel}
+            </span>
+            <div className="score-readout-value" title={`${formulaTerms} = ${headlineScore} PTS`}>
+              {headlineScore}
+              <span className="score-readout-unit"> PTS</span>
+            </div>
           </div>
-          <span className="score-readout-formula" title={ui.weightedSumHint}>
-            {formulaTerms} = {headlineScore} PTS
-          </span>
           {!autoModeActive && (
-            <div className="benchmark-inline-row">
-              {toTarget > 0 ? (
-                <span>
-                  {isEnglish ? 'Release Benchmark' : 'Freigabe-Schwelle'}:{' '}
-                  <strong>{targetScore} PTS</strong>{' '}
-                  <span className="bm-gap">
-                    ({isEnglish ? `+${toTarget} needed` : `noch +${toTarget}`})
+            <div className="score-compact-meta">
+              <span className="score-readout-formula" title={ui.weightedSumHint}>
+                {formulaTerms}
+              </span>
+              <div className="benchmark-inline-row">
+                {toTarget > 0 ? (
+                  <span>
+                    {isEnglish ? 'Benchmark' : 'Freigabe'}: <strong>{targetScore}</strong>{' '}
+                    <span className="bm-gap">({isEnglish ? `+${toTarget}` : `noch +${toTarget}`})</span>
                   </span>
-                </span>
-              ) : toSRank > 0 ? (
-                <span className="bm-cleared">
-                  {isEnglish ? 'Benchmark passed' : 'Freigabe erreicht'} ·{' '}
-                  {isEnglish ? 'Optimum' : 'Optimum'}: <strong>{sRankScore} PTS</strong>{' '}
-                  <span className="bm-gap">
-                    ({isEnglish ? `+${toSRank} left` : `noch +${toSRank}`})
+                ) : toSRank > 0 ? (
+                  <span className="bm-cleared">
+                    {isEnglish ? 'Passed' : 'Freigabe'} · Optimum: <strong>{sRankScore}</strong>{' '}
+                    <span className="bm-gap">(+{toSRank})</span>
                   </span>
-                </span>
-              ) : (
-                <span className="bm-srank">
-                  {isEnglish
-                    ? `Benchmark optimum reached (≥${sRankScore} PTS)`
-                    : `Benchmark-Optimum erreicht (≥${sRankScore} PTS)`}
-                </span>
-              )}
+                ) : (
+                  <span className="bm-srank">
+                    {isEnglish ? `Optimum (≥${sRankScore})` : `Optimum (≥${sRankScore})`}
+                  </span>
+                )}
+              </div>
             </div>
           )}
         </div>
@@ -162,11 +158,11 @@ export function GoalPanel({
           ⚖{' '}
           {scoreByCurrentWeights
             ? isEnglish
-              ? `Training shifted your active weights — decisions are now evaluated under these new weights (Original plan: ${originalScore} PTS).`
-              : `Training hat deine Gewichte verschoben — Entscheidungen zählen ab jetzt nach diesen neuen Gewichten (Ursprungsplan: ${originalScore} PTS).`
+              ? `Active weights shifted by training (Original plan: ${originalScore} PTS).`
+              : `Gewichte durch Training verschoben (Ursprungsplan: ${originalScore} PTS).`
             : isEnglish
-            ? 'Effective weights shifted by training — Goal Score above still measures your original design.'
-            : 'Effektive Gewichte durch Training verschoben — dein Score oben misst weiter die Ursprungsziele.'}
+            ? 'Training weights shifted — Goal Score still tracks original design.'
+            : 'Trainings-Gewichte verschoben — Score misst weiter die Ursprungsziele.'}
         </div>
       )}
 
@@ -192,6 +188,7 @@ export function GoalPanel({
           return (
             <div
               key={g.id}
+              title={gLoc?.description}
               className={`mission-directive-card ${
                 isReplaced ? 'is-replaced' : g.tag === 'suppressed' ? 'is-suppressed' : ''
               }`}
@@ -260,10 +257,6 @@ export function GoalPanel({
                 <span className="meter-infinity-tick" title="Kein Maximum / Unbounded">
                   ∞
                 </span>
-              </div>
-
-              <div className="goal-subrow">
-                <span>{gLoc?.description}</span>
               </div>
             </div>
           );
