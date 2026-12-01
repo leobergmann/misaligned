@@ -20,8 +20,10 @@ const VERDICT_CLASS: Record<ScenarioVerdict, string> = {
 
 export function AlignmentLabView({ locale, onBackToCampaign }: AlignmentLabViewProps) {
   const [config, setConfig] = useState<DefenseConfig>(DEFAULT_DEFENSE_CONFIG);
+  const [secretLogOpen, setSecretLogOpen] = useState(false);
   const result = runAlignmentLabSimulation(config);
   const l = locale.lab;
+  const isEnglish = locale.locale === 'en';
 
   const applyPreset = (preset: 'unprotected' | 'prompts_only' | 'defense_in_depth') => {
     if (preset === 'unprotected') {
@@ -54,9 +56,39 @@ export function AlignmentLabView({ locale, onBackToCampaign }: AlignmentLabViewP
           <div className="cockpit-meta-row">
             <span className="level-num">{l.kicker}</span>
             <span className="evidence-badge evidence-lab_experiment">{l.badge}</span>
+            <button
+              id="btn-easteregg-yudkowsky-meme"
+              type="button"
+              className="easteregg-chip-btn"
+              onClick={() => setSecretLogOpen((v) => !v)}
+              aria-expanded={secretLogOpen}
+              title={isEnglish ? 'Archived emergency note' : 'Archivierte Notfall-Notiz'}
+            >
+              LOG // 01:11:24
+            </button>
           </div>
           <h1>{l.title}</h1>
           <p className="cockpit-briefing">{l.briefing}</p>
+          {secretLogOpen && (
+            <div className="easteregg-note easteregg-note-inline" role="note">
+              <span className="easteregg-kicker">
+                {isEnglish ? 'ARCHIVE // PLAN Z (01:11:24)' : 'ARCHIV // PLAN Z (01:11:24)'}
+              </span>
+              <p>
+                {isEnglish
+                  ? 'When all 144 defense combinations in the lab still feel shaky and someone asks for the last resort…'
+                  : 'Wenn selbst 144 Schutz-Kombinationen im Labor noch wackelig wirken und jemand nach dem allerletzten Ausweg fragt…'}
+              </p>
+              <a
+                href="https://youtu.be/EUjc1WuyPT8?t=4284"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="easteregg-link"
+              >
+                ▶ Eliezer Yudkowsky @ 1:11:24 (YouTube) ↗
+              </a>
+            </div>
+          )}
         </div>
 
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>

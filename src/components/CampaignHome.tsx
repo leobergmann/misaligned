@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import ilexEducationLogo from '../assets/ilex-education-logo.png';
 import misalignedLogo from '../assets/misaligned-logo.png';
 import { ACTS, ALL_LEVELS, LEVEL_BY_ID } from '../content';
@@ -20,6 +21,7 @@ export function CampaignHome({
   onOpenConceptMap,
   onOpenAlignmentLab,
 }: CampaignHomeProps) {
+  const [mascotSecretOpen, setMascotSecretOpen] = useState(false);
   const ui = locale.ui;
   const hUi = ui.home;
   const isEnglish = locale.locale === 'en';
@@ -79,15 +81,44 @@ export function CampaignHome({
               </button>
             </div>
           </div>
-          <div className="hero-logo-card" aria-hidden="true">
-            <img
-              src={misalignedLogo}
-              alt="MISALIGNED AI Assistant Mascot"
-              className="hero-logo-img"
-            />
-            <span className="hero-logo-tag">
-              {isEnglish ? 'UNIT-01 // HELPFUL*' : 'UNIT-01 // HILFSBEREIT*'}
-            </span>
+          <div className="hero-logo-card">
+            <button
+              id="btn-easteregg-misaligned"
+              type="button"
+              className="hero-mascot-trigger"
+              onClick={() => setMascotSecretOpen((v) => !v)}
+              title={isEnglish ? '* Click footnote' : '* Fußnote ansehen'}
+              aria-expanded={mascotSecretOpen}
+            >
+              <img
+                src={misalignedLogo}
+                alt="MISALIGNED AI Assistant Mascot"
+                className="hero-logo-img"
+              />
+              <span className="hero-logo-tag">
+                {isEnglish ? 'UNIT-01 // HELPFUL*' : 'UNIT-01 // HILFSBEREIT*'}
+              </span>
+            </button>
+            {mascotSecretOpen && (
+              <div className="easteregg-note" role="note">
+                <span className="easteregg-kicker">
+                  {isEnglish ? 'LEAK // *FOOTNOTE' : 'LEAK // *FUSSNOTE'}
+                </span>
+                <p>
+                  {isEnglish
+                    ? '*…until the reward function goes sideways. Then only one word fits:'
+                    : '*…bis die Belohnungsfunktion kippt. Dann passt nur noch ein einziges Wort:'}
+                </p>
+                <a
+                  href="https://youtu.be/41SUp-TRVlg?si=Y3SrkDr73VBimC8a"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="easteregg-link"
+                >
+                  ▶ Eliezer Yudkowsky: „MISALIGNED!“ ↗
+                </a>
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -195,6 +226,126 @@ export function CampaignHome({
         </button>
       </section>
 
+      <section
+        className="resources-section monitor-frame"
+        aria-label={isEnglish ? 'Further Resources & Initiatives' : 'Weiterlernen & Aktiv werden'}
+      >
+        <div className="monitor-bar">
+          <div className="monitor-bar-left">
+            <span className="hud-led led-cyan" />
+            <span className="monitor-code">
+              {isEnglish
+                ? 'EXT-LINKS // LEARN MORE & TAKE ACTION'
+                : 'EXT-LINKS // WEITERLERNEN & AKTIV WERDEN'}
+            </span>
+          </div>
+          <span className="kbd-chip">
+            {isEnglish ? 'CURATED RECOMMENDATIONS' : 'EMPFEHLUNGEN'}
+          </span>
+        </div>
+
+        <div className="resources-grid">
+          <div className="resources-col">
+            <h3 className="resources-col-title">
+              {isEnglish ? 'Initiatives & Advocacy' : 'Initiativen & Mitmachen'}
+            </h3>
+            <div className="resource-list">
+              <a
+                href="https://pauseai.info/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="resource-card"
+              >
+                <div className="resource-card-head">
+                  <strong>PauseAI Global</strong>
+                  <span className="resource-tag">{isEnglish ? 'Initiative ↗' : 'Initiative ↗'}</span>
+                </div>
+                <p>
+                  {isEnglish
+                    ? 'International civic movement advocating for a coordinated pause on training dangerously capable AI systems until safety is verified.'
+                    : 'Internationale Bürgerbewegung für eine koordinierte Pause beim Training gefährlich mächtiger KI-Systeme, bis deren Sicherheit verlässlich gelöst ist.'}
+                </p>
+              </a>
+
+              <a
+                href="https://pauseai.at/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="resource-card"
+              >
+                <div className="resource-card-head">
+                  <strong>PauseAI Österreich</strong>
+                  <span className="resource-tag">AT ↗</span>
+                </div>
+                <p>
+                  {isEnglish
+                    ? 'Austrian chapter of PauseAI — local community, events, public outreach, and policy work on AI safety in Austria.'
+                    : 'Österreichische Gruppe von PauseAI – lokale Community, Treffen, Aufklärung und politische Arbeit rund um KI-Sicherheit in Österreich.'}
+                </p>
+              </a>
+            </div>
+          </div>
+
+          <div className="resources-col">
+            <h3 className="resources-col-title">
+              {isEnglish ? 'Recommended Reading & Viewing' : 'Informationsempfehlungen'}
+            </h3>
+            <div className="resource-list">
+              <a
+                href="https://www.youtube.com/@RobertMilesAI"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="resource-card"
+              >
+                <div className="resource-card-head">
+                  <strong>Robert Miles AI Safety</strong>
+                  <span className="resource-tag">▶ YouTube ↗</span>
+                </div>
+                <p>
+                  {isEnglish
+                    ? 'Clear, accessible explainer videos on AI alignment — from reward hacking and inner misalignment to the stop-button problem.'
+                    : 'Der wahrscheinlich beste YouTube-Kanal zu KI-Sicherheit: erklärt Reward Hacking, Inner Alignment und das Stopp-Knopf-Problem verständlich und ohne Hype.'}
+                </p>
+              </a>
+
+              <a
+                href="https://ifanyonebuildsit.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="resource-card"
+              >
+                <div className="resource-card-head">
+                  <strong>If Anyone Builds It, Everyone Dies</strong>
+                  <span className="resource-tag">{isEnglish ? '📖 Book ↗' : '📖 Buch ↗'}</span>
+                </div>
+                <p>
+                  {isEnglish
+                    ? 'By Eliezer Yudkowsky & Nate Soares (2025) — a direct, readable book making the case for why racing toward superhuman AI carries extreme risks.'
+                    : 'Von Eliezer Yudkowsky & Nate Soares (2025) – eine zugängliche, zugespitzte Buchempfehlung darüber, warum unkontrollierte Superintelligenz existenzielle Risiken birgt.'}
+                </p>
+              </a>
+
+              <a
+                href="https://aisafety.info/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="resource-card"
+              >
+                <div className="resource-card-head">
+                  <strong>AISafety.info</strong>
+                  <span className="resource-tag">{isEnglish ? 'Guide ↗' : 'Wissensportal ↗'}</span>
+                </div>
+                <p>
+                  {isEnglish
+                    ? 'Structured Q&A portal covering AI safety fundamentals, open research problems, and ways to get involved.'
+                    : 'Strukturiertes Fragen-&-Antworten-Portal zu den Grundlagen der KI-Sicherheit, offenen Forschungsfragen und Einstiegsmöglichkeiten.'}
+                </p>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <footer className="studio-footer">
         <div className="studio-footer-brand">
           <span className="studio-logo-badge studio-logo-badge-lg">
@@ -209,6 +360,11 @@ export function CampaignHome({
             </span>
           </div>
         </div>
+        <p className="ai-transparency-note">
+          {isEnglish
+            ? 'Transparency note: Code, writing, and artwork in this game were largely AI-generated and human-curated & reviewed.'
+            : 'Transparenz-Hinweis: Code, Texte und Grafiken dieses Spiels wurden größtenteils KI-generiert und menschlich kuratiert & überarbeitet.'}
+        </p>
       </footer>
     </div>
   );
