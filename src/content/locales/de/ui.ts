@@ -92,7 +92,7 @@ export const DE_UI: UiLocale = {
     autoPlayStart: 'Auto-Play (2,8s)',
     autoPlayPause: 'Auto-Play pausieren',
     spotlightPrefix: 'Neu im Cockpit:',
-    weightSuppressedTag: 'durch RL unterdrückt',
+    weightSuppressedTag: 'im Training geschwächt',
     weightProxyTag: 'Proxy-Ziel',
     weightMisalignedTag: 'leicht verzerrt',
     weightReplacedTag: 'ersetzt / gelöscht',
