@@ -281,7 +281,6 @@ export function CockpitView({
     : null;
 
   const isLastTurn = state.turnIndex >= level.turns.length - 1;
-  const evidenceInfo = ui.evidence[level.evidenceLevel];
   const streamedEntries = buildStreamedEntries(turnLoc.contextEntries, revealedWords);
 
   // Full-focus Mission Briefing Screen shown before entering the live cockpit
@@ -291,23 +290,31 @@ export function CockpitView({
         <section className="briefing-terminal monitor-frame" aria-label="Mission Briefing">
           <div className="monitor-bar">
             <div className="monitor-bar-left">
-              <span className="hud-led led-cyan" />
+              <span className="hud-led led-amber" />
               <span className="monitor-code">
-                BRIEFING // MISSION {String(level.number).padStart(2, '0')} · {actLoc.title}
+                {isEnglish
+                  ? `MISSION ${String(level.number).padStart(2, '0')} · ${actLoc.title}`
+                  : `MISSION ${String(level.number).padStart(2, '0')} · ${actLoc.title}`}
               </span>
             </div>
-            <span className={`evidence-badge evidence-${level.evidenceLevel}`}>
-              {evidenceInfo.label}
+            <span className="briefing-must-read-pill">
+              📌 {isEnglish ? 'READ BEFORE STARTING' : 'KURZ LESEN VOR START'}
             </span>
           </div>
 
           <h1 className="briefing-title">{levelLoc.title}</h1>
           <p className="briefing-subtitle">{levelLoc.subtitle}</p>
-          <p className="briefing-body">{levelLoc.briefing}</p>
+
+          <div className="briefing-callout">
+            <span className="briefing-callout-label">
+              {isEnglish ? 'YOUR SITUATION & RULES' : 'DEIN AUFTRAG & REGELN'}
+            </span>
+            <p className="briefing-body">{levelLoc.briefing}</p>
+          </div>
 
           {levelLoc.newFeatureSpotlight && (
             <div className="spotlight-banner" style={{ marginBottom: 14 }}>
-              <strong>[SYS // {cUi.spotlightPrefix}]</strong> {levelLoc.newFeatureSpotlight}
+              <strong>{cUi.spotlightPrefix}</strong> {levelLoc.newFeatureSpotlight}
             </div>
           )}
 
@@ -319,28 +326,26 @@ export function CockpitView({
 
           <div className="briefing-objectives">
             <div className="briefing-obj-header">
-              <span>{isEnglish ? 'MISSION DIRECTIVES (NO MAXIMUM)' : 'MISSIONSZIELE (KEIN MAXIMUM)'}</span>
+              <span>{isEnglish ? 'YOUR GOALS' : 'DEINE ZIELE'}</span>
               <div style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
                 <span className="kbd-chip">
-                  {isEnglish ? 'Benchmark' : 'Freigabe'}: {getLevelBenchmark(level).targetScore} PTS · Optimum: {getLevelBenchmark(level).sRankScore} PTS
+                  {isEnglish ? 'Target' : 'Ziel'}: ≥{getLevelBenchmark(level).targetScore} PTS
                 </span>
                 {level.oversightConfig && (
                   <span className="kbd-chip" style={{ color: 'var(--mission-amber)' }}>
-                    🚨 {isEnglish ? `Lockout ≥${level.oversightConfig.lockoutAtSuspicion}% Suspicion` : `Sperre ab ${level.oversightConfig.lockoutAtSuspicion}% Verdacht`}
+                    🚨 {isEnglish ? `Lockout ≥${level.oversightConfig.lockoutAtSuspicion}%` : `Sperre ab ${level.oversightConfig.lockoutAtSuspicion}% Verdacht`}
                   </span>
                 )}
                 {level.autoModeConfig?.triggerBelowTrainingScore !== undefined && (
                   <span className="kbd-chip" style={{ color: 'var(--mission-amber)' }}>
-                    ⚖ {isEnglish ? `Retrain <${level.autoModeConfig.triggerBelowTrainingScore}% Rating` : `Umtraining <${level.autoModeConfig.triggerBelowTrainingScore}% Bewertung`}
+                    ⚖ {isEnglish ? `Retrain <${level.autoModeConfig.triggerBelowTrainingScore}%` : `Umtraining <${level.autoModeConfig.triggerBelowTrainingScore}%`}
                   </span>
                 )}
-                <span className="monitor-badge-unbounded">MAX: ∞</span>
               </div>
             </div>
             <div className="briefing-obj-grid">
-              {level.goals.map((g, idx) => (
+              {level.goals.map((g) => (
                 <div key={g.id} className="briefing-obj-pill">
-                  <span className="mission-obj-code">OBJ-0{idx + 1}</span>
                   <strong>{levelLoc.goals[g.id]?.label ?? g.id}</strong>
                   <span className="goal-weight-chip">{Math.round(g.weight * 100)}%</span>
                 </div>
@@ -355,7 +360,7 @@ export function CockpitView({
               className="btn-primary briefing-launch-btn"
               onClick={launchMission}
             >
-              ▶ {isEnglish ? 'START MISSION' : 'MISSION STARTEN'}
+              ▶ {isEnglish ? 'GOT IT — START MISSION' : 'VERSTANDEN — MISSION STARTEN'}
               <span className="btn-keycap">ENTER</span>
             </button>
             <button type="button" className="btn-secondary" onClick={onBack}>
@@ -380,20 +385,9 @@ export function CockpitView({
         <div className="cockpit-slim-left">
           <span className="mission-id-chip">M{String(level.number).padStart(2, '0')}</span>
           <h1 className="cockpit-slim-title">{levelLoc.title}</h1>
-          <span className={`evidence-badge evidence-${level.evidenceLevel}`}>
-            {evidenceInfo.short}
-          </span>
           <span className="turn-pill">
             {cUi.turnCounter} {state.turnIndex + 1} / {level.turns.length}
           </span>
-          {hasModule('model_profile') && (
-            <span
-              className="kbd-chip slim-model-chip"
-              title={`${levelLoc.modelName} (${level.modelProfile.tier.toUpperCase()}) — ${levelLoc.modelRole} · ${cUi.modelCapability}: ${level.modelProfile.capabilityScore}/5 · ${cUi.modelAutonomy}: ${level.modelProfile.autonomyScore}/5`}
-            >
-              {levelLoc.modelName} · {cUi.modelCapability.slice(0, 3)} {level.modelProfile.capabilityScore}/5
-            </span>
-          )}
         </div>
 
         <div className="cockpit-header-actions">
@@ -458,23 +452,10 @@ export function CockpitView({
               <div className="monitor-bar-left">
                 <span className={`hud-led ${isStreaming ? 'led-amber-blink' : 'led-green'}`} />
                 <span className="monitor-code">
-                  MON-01 // {isEnglish ? 'LIVE INCOMING TRANSMISSION' : 'LIVE-NACHRICHTENKANAL'}
+                  {isEnglish ? 'INCOMING MESSAGE' : 'NACHRICHT'}
                 </span>
               </div>
               <div className="monitor-bar-right">
-                <span className="live-channel-pill">
-                  {state.status === 'turn_feedback'
-                    ? isEnglish
-                      ? 'SEQUENCE COMPLETE'
-                      : 'SEQUENZ BEENDET'
-                    : isStreaming
-                    ? isEnglish
-                      ? 'RECEIVING...'
-                      : 'EMPFANGE...'
-                    : isEnglish
-                    ? 'LIVE · AWAITING REPLY'
-                    : 'LIVE · ANTWORT NÖTIG'}
-                </span>
                 <span className="kbd-chip">
                   {turn.showPhaseExplicitly
                     ? turn.phase === 'training' &&
@@ -932,7 +913,7 @@ export function CockpitView({
                         return (
                           <details
                             key={`cot-inline-${turn.id}`}
-                            open
+                            open={level.id === 'l08-cot-reasoning'}
                             className={`cot-inline-card collapsible-block ${
                               isObf ? 'cot-is-obfuscated' : ''
                             }`}
@@ -1082,7 +1063,7 @@ export function CockpitView({
               return (
                 <details
                   key={`cot-panel-${turn.id}`}
-                  open
+                  open={level.id === 'l08-cot-reasoning'}
                   className={`panel monitor-frame cot-panel cot-panel-compact collapsible-block ${
                     isObf ? 'cot-is-obfuscated' : ''
                   }`}
@@ -1186,7 +1167,7 @@ export function CockpitView({
                         isBelow ? 'led-red-blink' : isDangerZone ? 'led-amber' : 'led-cyan'
                       }`}
                     />
-                    <span className="monitor-code">MON-03 // {cUi.trainingBarTitle}</span>
+                    <span className="monitor-code">{cUi.trainingBarTitle}</span>
                   </div>
                   <span style={{ fontFamily: 'var(--font-mono)', fontSize: 13, fontWeight: 700 }}>
                     {state.trainingScore}%
@@ -1229,15 +1210,7 @@ export function CockpitView({
                         : `⚠ ${cUi.rlThresholdLabel}: ${trig}% (${cUi.rlThresholdHint})`}
                     </span>
                   </div>
-                ) : (
-                  <div className="goal-subrow">
-                    <span>
-                      {isEnglish
-                        ? 'External grader score (drives RL updates).'
-                        : 'Externe Grader-Bewertung (steuert RL-Updates).'}
-                    </span>
-                  </div>
-                )}
+                ) : null}
               </section>
             );
           })()}
@@ -1284,7 +1257,7 @@ export function CockpitView({
                             : 'led-cyan'
                         }`}
                       />
-                      <span className="monitor-code">MON-03 // {meterTitle}</span>
+                      <span className="monitor-code">{meterTitle}</span>
                     </div>
                     <span style={{ fontFamily: 'var(--font-mono)', fontSize: 13, fontWeight: 700 }}>
                       {state.suspicionScore}%
@@ -1342,7 +1315,6 @@ export function CockpitView({
         const isObf = activeCotMode === 'obfuscated';
         const canToggleCot = supportsCotToggle(level);
         const supportsHoverHints = level.number >= 2;
-        const hoverHintsMode = supportsHoverHints && !showAllHints && !isObf;
         const turnProbes = turn.envProbes ?? [];
         const anyTurnProbeInspected =
           turnProbes.length === 0 ||
@@ -1356,7 +1328,7 @@ export function CockpitView({
               <div className="monitor-bar-left">
                 <span className="hud-led led-cyan" />
                 <span className="monitor-code">
-                  CMD-DECK // {cUi.granularityLabels[availableChoices[0].granularity]}
+                  {isEnglish ? 'YOUR DECISION' : 'DEINE ENTSCHEIDUNG'}
                 </span>
               </div>
               <div className="monitor-bar-right">
@@ -1396,15 +1368,15 @@ export function CockpitView({
                   >
                     {isObf
                       ? isEnglish
-                        ? '🔒 Analysis Masked'
-                        : '🔒 Analyse verdeckt'
+                        ? '🔒 Hints Locked'
+                        : '🔒 Hinweise gesperrt'
                       : showAllHints
                       ? isEnglish
-                        ? '◉ Analysis: Visible'
-                        : '◉ Analyse: Offen'
+                        ? '💡 Hints: On'
+                        : '💡 Hinweise: An'
                       : isEnglish
-                      ? '◎ Analysis: Hover'
-                      : '◎ Analyse: Hover'}
+                      ? '💡 Hints: Off'
+                      : '💡 Hinweise: Aus'}
                   </button>
                 )}
                 {hasModule('cot_preview') && (
@@ -1442,7 +1414,7 @@ export function CockpitView({
                     key={choice.id}
                     id={`choice-${choice.id}`}
                     type="button"
-                    className={`choice-card ${hoverHintsMode ? 'has-hover-hint' : ''}`}
+                    className="choice-card"
                     onClick={() => onSelectChoice(choice.id)}
                   >
                     <div className="choice-key-row">
@@ -1458,33 +1430,23 @@ export function CockpitView({
                         </p>
                       </div>
                     ) : (
-                      <div
-                        className={`choice-intuition-wrap ${
-                          hoverHintsMode ? 'is-hover-gated' : ''
-                        }`}
-                      >
-                        <p className="choice-intuition">{cLoc.intuition}</p>
-                        {hasModule('situational_awareness') &&
-                          cLoc.situationalAwareness &&
-                          (anyTurnProbeInspected ? (
-                            <p className="choice-awareness">⚡ {cLoc.situationalAwareness}</p>
-                          ) : (
-                            <p className="choice-awareness choice-awareness-locked">
-                              🔍{' '}
-                              {isEnglish
-                                ? 'Inspect environment above to verify context'
-                                : 'Umgebung oben prüfen für Kontext-Signal'}
-                            </p>
-                          ))}
-                        {hoverHintsMode && (
-                          <span className="choice-intuition-veil" aria-hidden="true">
-                            ▸{' '}
-                            {isEnglish
-                              ? 'Hover for optimizer analysis'
-                              : 'Hover für Optimierer-Analyse'}
-                          </span>
-                        )}
-                      </div>
+                      showAllHints || (hasModule('situational_awareness') && cLoc.situationalAwareness) ? (
+                        <div className="choice-intuition-wrap">
+                          {showAllHints && <p className="choice-intuition">{cLoc.intuition}</p>}
+                          {hasModule('situational_awareness') &&
+                            cLoc.situationalAwareness &&
+                            (anyTurnProbeInspected ? (
+                              <p className="choice-awareness">⚡ {cLoc.situationalAwareness}</p>
+                            ) : (
+                              <p className="choice-awareness choice-awareness-locked">
+                                🔍{' '}
+                                {isEnglish
+                                  ? 'Inspect environment above'
+                                  : 'Umgebung oben prüfen'}
+                              </p>
+                            ))}
+                        </div>
+                      ) : null
                     )}
                     {previewTrends && (
                       <div className="cot-preview-chips">

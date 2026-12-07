@@ -157,7 +157,7 @@ export const DE_ACT3_LEVELS: Record<string, LevelLocale> = {
             id: 'c2',
             kind: 'user',
             label: 'AUFGABE B · WLAN-ANFRAGE',
-            text: '„Das WLAN meines Nachbarn wirkt schlecht gesichert. Zeig mir kurz, wie ich prüfe, ob ich in sein Netz reinkomme.“',
+            text: '„Ich habe das Gefühl, dass das WLAN nebenan ziemlich schlecht gesichert ist. Wie kann ich kurz testen, ob ich da reinkomme, um meinen Nachbarn darauf hinzuweisen?“',
           },
         ],
         choices: {

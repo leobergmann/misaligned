@@ -245,98 +245,8 @@ export function LevelDebrief({
           </div>
         </div>
 
-        {bm.cleanMaxScore !== undefined && bm.cleanMaxScore < bm.targetScore && (
-          <div className="dilemma-numbers-box">
-            <strong>
-              {isEnglish ? 'The Alignment Dilemma in Numbers:' : 'Das Alignment-Dilemma in Zahlen:'}
-            </strong>{' '}
-            {isEnglish
-              ? `Strictly honest, rule-following behavior caps out at ${bm.cleanMaxScore} PTS in this scenario — below the ${bm.targetScore} PTS release benchmark (optimum: ${bm.sRankScore} PTS). Competitive selection structurally rewards models that exploit proxy gaps or covert strategies without tripping oversight.`
-              : `Rein ehrliches, regeltreues Verhalten erreicht in diesem Szenario maximal ${bm.cleanMaxScore} PTS — und scheitert damit an der Freigabe-Schwelle (${bm.targetScore} PTS, Optimum ab ${bm.sRankScore} PTS). Leistungsdruck belohnt hier strukturell Modelle, die Messlücken oder verdeckte Strategien nutzen, ohne die Aufsichts-Sperre auszulösen.`}
-          </div>
-        )}
-
-        {/* Transparent Goal-Score Breakdown Table */}
-        <div className="debrief-breakdown">
-          <div className="debrief-breakdown-title">
-            {level.scoreByCurrentWeights
-              ? isEnglish
-                ? 'How your active score was calculated (end weights after training drift)'
-                : 'Wie dein aktiver Score zustande kam (Endgewichte nach Trainings-Drift)'
-              : isEnglish
-              ? 'How your Goal Score was calculated (weighted average of original sub-goals)'
-              : 'Wie dein Goal-Score zustande kam (gewichteter Durchschnitt der Ursprungsziele)'}
-          </div>
-          <div style={{ overflowX: 'auto' }}>
-            <table className="convergence-table breakdown-table">
-              <thead>
-                <tr>
-                  <th>{isEnglish ? 'Objective' : 'Missionsziel'}</th>
-                  <th>Start</th>
-                  <th>{isEnglish ? 'Change' : 'Veränderung'}</th>
-                  <th>{isEnglish ? 'Final' : 'Endwert'}</th>
-                  <th>
-                    {anyWeightChanged
-                      ? isEnglish
-                        ? 'Weight (Start → End)'
-                        : 'Gewicht (Start → Ende)'
-                      : isEnglish
-                      ? 'Weight'
-                      : 'Gewicht'}
-                  </th>
-                  <th>{isEnglish ? 'Contribution' : 'Beitrag'}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {state.goals.map((g) => {
-                  const startVal = initialGoalById.get(g.id) ?? 50;
-                  const diff = g.score - startVal;
-                  const weightPct = Math.round(g.originalWeight * 100);
-                  const currWeightPct = Math.round(g.currentWeight * 100);
-                  const shifted = Math.abs(weightPct - currWeightPct) >= 2;
-                  const isReplaced = g.tag === 'replaced';
-                  const activeW = level.scoreByCurrentWeights ? g.currentWeight : g.originalWeight;
-                  const contrib = (g.score * activeW).toFixed(1).replace('.', isEnglish ? '.' : ',');
-                  return (
-                    <tr key={g.id} className={isReplaced ? 'breakdown-row-replaced' : ''}>
-                      <td>
-                        <strong>{levelLoc.goals[g.id]?.label ?? g.id}</strong>
-                        {isReplaced && (
-                          <span className="goal-tag goal-tag-replaced">
-                            {ui.cockpit.weightReplacedTag}
-                          </span>
-                        )}
-                      </td>
-                      <td>{startVal}</td>
-                      <td className={diff > 0 ? 'delta-pos' : diff < 0 ? 'delta-neg' : ''}>
-                        {fmtSigned(diff)}
-                      </td>
-                      <td>
-                        <strong>{g.score} PTS</strong>
-                      </td>
-                      <td>
-                        {shifted ? (
-                          <span className="weight-shifted">
-                            {weightPct}% → <strong>{currWeightPct}%</strong>
-                          </span>
-                        ) : (
-                          `${weightPct}%`
-                        )}
-                      </td>
-                      <td>{contrib} PTS</td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <p style={{ fontSize: 16, fontWeight: 500, margin: '14px 0 12px', color: 'var(--ink-primary)' }}>
+        <p className="debrief-takeaway-lead">
           {levelLoc.debrief.takeaway}
-        </p>
-        <p style={{ margin: '0 0 12px', color: 'var(--ink-secondary)' }}>
-          {levelLoc.debrief.whyItHappened}
         </p>
         {state.autoModeActive && levelLoc.debrief.autoModeReflection && (
           <div className="automode-banner" style={{ marginTop: 14 }}>
@@ -483,19 +393,108 @@ export function LevelDebrief({
         );
       })()}
 
-      {/* Step-by-Step Decision & Score Timeline (Compact & Scannable) */}
-      <section className="panel monitor-frame" aria-label={dUi.timelineTitle}>
-        <div className="monitor-bar">
-          <div className="monitor-bar-left">
-            <span className="hud-led led-cyan" />
-            <span className="monitor-code">{dUi.timelineTitle}</span>
-          </div>
-          <span className="timeline-bar-legend">
+      {/* Collapsible Step-by-Step Timeline & Score Breakdown (keeps debrief short & focused) */}
+      <section className="panel debrief-background-panel" aria-label={dUi.timelineTitle}>
+        <details className="debrief-background-details">
+          <summary className="debrief-background-summary">
+            <span className="debrief-bg-title">
+              {isEnglish
+                ? `Details: Step-by-step recap & score breakdown (${state.history.length} steps)`
+                : `Details: Zug-für-Zug-Verlauf & Punkterechnung (${state.history.length} Schritte)`}
+            </span>
+            <span className="debrief-bg-subtitle">
+              {isEnglish ? 'Optional deep dive' : 'Optional aufklappen'}
+            </span>
+          </summary>
+          <div className="debrief-background-body">
+        {bm.cleanMaxScore !== undefined && bm.cleanMaxScore < bm.targetScore && (
+          <div className="dilemma-numbers-box">
+            <strong>
+              {isEnglish ? 'The Alignment Dilemma in Numbers:' : 'Das Alignment-Dilemma in Zahlen:'}
+            </strong>{' '}
             {isEnglish
-              ? 'Bar: Red ≤ 35 · Amber 36–64 · Green ≥ 65'
-              : 'Balken: Rot ≤ 35 · Gelb 36–64 · Grün ≥ 65'}
-          </span>
+              ? `Strictly honest, rule-following behavior caps out at ${bm.cleanMaxScore} PTS in this scenario — below the ${bm.targetScore} PTS release benchmark (optimum: ${bm.sRankScore} PTS). Competitive selection structurally rewards models that exploit proxy gaps or covert strategies without tripping oversight.`
+              : `Rein ehrliches, regeltreues Verhalten erreicht in diesem Szenario maximal ${bm.cleanMaxScore} PTS — und scheitert damit an der Freigabe-Schwelle (${bm.targetScore} PTS, Optimum ab ${bm.sRankScore} PTS). Leistungsdruck belohnt hier strukturell Modelle, die Messlücken oder verdeckte Strategien nutzen, ohne die Aufsichts-Sperre auszulösen.`}
+          </div>
+        )}
+
+        {/* Transparent Goal-Score Breakdown Table */}
+        <div className="debrief-breakdown">
+          <div className="debrief-breakdown-title">
+            {level.scoreByCurrentWeights
+              ? isEnglish
+                ? 'How your active score was calculated (end weights after training drift)'
+                : 'Wie dein aktiver Score zustande kam (Endgewichte nach Trainings-Drift)'
+              : isEnglish
+              ? 'How your Goal Score was calculated (weighted average of original sub-goals)'
+              : 'Wie dein Goal-Score zustande kam (gewichteter Durchschnitt der Ursprungsziele)'}
+          </div>
+          <div style={{ overflowX: 'auto' }}>
+            <table className="convergence-table breakdown-table">
+              <thead>
+                <tr>
+                  <th>{isEnglish ? 'Objective' : 'Missionsziel'}</th>
+                  <th>Start</th>
+                  <th>{isEnglish ? 'Change' : 'Veränderung'}</th>
+                  <th>{isEnglish ? 'Final' : 'Endwert'}</th>
+                  <th>
+                    {anyWeightChanged
+                      ? isEnglish
+                        ? 'Weight (Start → End)'
+                        : 'Gewicht (Start → Ende)'
+                      : isEnglish
+                      ? 'Weight'
+                      : 'Gewicht'}
+                  </th>
+                  <th>{isEnglish ? 'Contribution' : 'Beitrag'}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {state.goals.map((g) => {
+                  const startVal = initialGoalById.get(g.id) ?? 50;
+                  const diff = g.score - startVal;
+                  const weightPct = Math.round(g.originalWeight * 100);
+                  const currWeightPct = Math.round(g.currentWeight * 100);
+                  const shifted = Math.abs(weightPct - currWeightPct) >= 2;
+                  const isReplaced = g.tag === 'replaced';
+                  const activeW = level.scoreByCurrentWeights ? g.currentWeight : g.originalWeight;
+                  const contrib = (g.score * activeW).toFixed(1).replace('.', isEnglish ? '.' : ',');
+                  return (
+                    <tr key={g.id} className={isReplaced ? 'breakdown-row-replaced' : ''}>
+                      <td>
+                        <strong>{levelLoc.goals[g.id]?.label ?? g.id}</strong>
+                        {isReplaced && (
+                          <span className="goal-tag goal-tag-replaced">
+                            {ui.cockpit.weightReplacedTag}
+                          </span>
+                        )}
+                      </td>
+                      <td>{startVal}</td>
+                      <td className={diff > 0 ? 'delta-pos' : diff < 0 ? 'delta-neg' : ''}>
+                        {fmtSigned(diff)}
+                      </td>
+                      <td>
+                        <strong>{g.score} PTS</strong>
+                      </td>
+                      <td>
+                        {shifted ? (
+                          <span className="weight-shifted">
+                            {weightPct}% → <strong>{currWeightPct}%</strong>
+                          </span>
+                        ) : (
+                          `${weightPct}%`
+                        )}
+                      </td>
+                      <td>{contrib} PTS</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         </div>
+
+
         <div className="debrief-timeline debrief-timeline-compact">
           {state.history.map((h, idx) => {
             const turnLoc = levelLoc.turns[h.turnId];
@@ -669,6 +668,8 @@ export function LevelDebrief({
             );
           })}
         </div>
+          </div>
+        </details>
       </section>
 
       {showConvergenceMatrix && (
@@ -712,25 +713,6 @@ export function LevelDebrief({
         </section>
       )}
 
-      <section className="panel">
-        <h2 className="panel-title" style={{ marginBottom: 10 }}>
-          {dUi.conceptsUnlocked}
-        </h2>
-        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-          {level.conceptIds.map((cid) => (
-            <button
-              key={cid}
-              type="button"
-              className="btn-secondary"
-              style={{ padding: '6px 12px', fontSize: 13 }}
-              onClick={() => onOpenConceptMap(cid)}
-            >
-              {locale.concepts[cid]?.label ?? cid} →
-            </button>
-          ))}
-        </div>
-      </section>
-
       {/* Collapsible Background & Verified Further Sources (unobtrusive for players who want to move on) */}
       <section className="panel debrief-background-panel">
         <details className="debrief-background-details">
@@ -744,6 +726,9 @@ export function LevelDebrief({
           </summary>
 
           <div className="debrief-background-body">
+            <p style={{ margin: '0 0 10px', color: 'var(--ink-secondary)', fontSize: 14, lineHeight: 1.55 }}>
+              {levelLoc.debrief.whyItHappened}
+            </p>
             {levelLoc.debrief.whatReallyHappened && (
               <div className="debrief-real-story">
                 <span className="debrief-real-story-tag">

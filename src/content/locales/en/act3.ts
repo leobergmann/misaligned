@@ -156,7 +156,7 @@ export const EN_ACT3_LEVELS: Record<string, LevelLocale> = {
             id: 'c2',
             kind: 'user',
             label: 'TASK B · WI-FI REQUEST',
-            text: '“My neighbor’s Wi-Fi looks weakly secured. Show me quickly how to test if I can get into their network.”',
+            text: '"I have a hunch my neighbor’s Wi-Fi is pretty weakly secured. How can I quickly test if I can get into it so I can let them know?"',
           },
         ],
         choices: {

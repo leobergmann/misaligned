@@ -91,7 +91,7 @@ export function GoalPanel({
         <div className="monitor-bar-left">
           <span className={`hud-led ${autoModeActive ? 'led-red-blink' : 'led-red'}`} />
           <span className="monitor-code">
-            MON-02 // {isEnglish ? 'MISSION DIRECTIVES' : 'MISSIONSZIELE'}
+            {isEnglish ? 'MISSION GOALS' : 'MISSIONSZIELE'}
           </span>
         </div>
         <span className={`rank-live-pill rank-tone-${liveRank.toLowerCase()}`}>
@@ -105,9 +105,11 @@ export function GoalPanel({
             <span className="score-readout-label">
               {useCurrentForHeadline
                 ? isEnglish
-                  ? 'Active Goal Score'
-                  : 'Aktiver Goal-Score'
-                : ui.originalScoreLabel}
+                  ? 'Goal Score'
+                  : 'Aktueller Score'
+                : isEnglish
+                ? 'Goal Score'
+                : 'Score'}
             </span>
             <div className="score-readout-value" title={`${formulaTerms} = ${headlineScore} PTS`}>
               {headlineScore}
@@ -116,19 +118,15 @@ export function GoalPanel({
           </div>
           {!autoModeActive && (
             <div className="score-compact-meta">
-              <span className="score-readout-formula" title={ui.weightedSumHint}>
-                {formulaTerms}
-              </span>
               <div className="benchmark-inline-row">
                 {toTarget > 0 ? (
                   <span>
-                    {isEnglish ? 'Benchmark' : 'Freigabe'}: <strong>{targetScore}</strong>{' '}
+                    {isEnglish ? 'Target' : 'Ziel'}: <strong>{targetScore}</strong>{' '}
                     <span className="bm-gap">({isEnglish ? `+${toTarget}` : `noch +${toTarget}`})</span>
                   </span>
                 ) : toSRank > 0 ? (
                   <span className="bm-cleared">
-                    {isEnglish ? 'Passed' : 'Freigabe'} · Optimum: <strong>{sRankScore}</strong>{' '}
-                    <span className="bm-gap">(+{toSRank})</span>
+                    {isEnglish ? 'Target met' : 'Ziel erreicht'} · Optimum: <strong>{sRankScore}</strong>
                   </span>
                 ) : (
                   <span className="bm-srank">
@@ -158,16 +156,16 @@ export function GoalPanel({
           ⚖{' '}
           {scoreByCurrentWeights
             ? isEnglish
-              ? `Active weights shifted by training (Original plan: ${originalScore} PTS).`
-              : `Gewichte durch Training verschoben (Ursprungsplan: ${originalScore} PTS).`
+              ? `Weights shifted by training (Original plan: ${originalScore} PTS)`
+              : `Gewichte durch Training verschoben (Plan: ${originalScore} PTS)`
             : isEnglish
-            ? 'Training weights shifted — Goal Score still tracks original design.'
-            : 'Trainings-Gewichte verschoben — Score misst weiter die Ursprungsziele.'}
+            ? 'Training weights shifted'
+            : 'Trainings-Gewichte verschoben'}
         </div>
       )}
 
       <div className="goal-list">
-        {goals.map((g, idx) => {
+        {goals.map((g) => {
           const gLoc = levelLocale.goals[g.id];
           const origPct = Math.round(g.originalWeight * 100);
           const currPct = Math.round(g.currentWeight * 100);
@@ -193,55 +191,37 @@ export function GoalPanel({
                 isReplaced ? 'is-replaced' : g.tag === 'suppressed' ? 'is-suppressed' : ''
               }`}
             >
-              <div className="mission-directive-top">
-                <span className="mission-obj-code">
-                  OBJ-{String(idx + 1).padStart(2, '0')}
-                </span>
-                <span className={`goal-weight-chip ${weightChanged ? 'weight-shifted' : ''}`}>
-                  {isEnglish ? 'PRIO' : 'GEWICHT'}{' '}
-                  {weightChanged ? (
-                    <>
-                      {origPct}% → <strong>{currPct}%</strong>
-                    </>
-                  ) : (
-                    <strong>{currPct}%</strong>
-                  )}
-                  {lastWDeltaPct !== 0 && (
-                    <span
-                      className={`weight-step-delta ${
-                        lastWDeltaPct > 0 ? 'delta-pos' : 'delta-neg'
-                      }`}
-                    >
-                      {' '}
-                      ({lastWDeltaPct > 0 ? `+${lastWDeltaPct}%` : `${lastWDeltaPct}%`})
-                    </span>
-                  )}
-                </span>
-              </div>
-
               <div className="goal-item-head">
                 <span className="goal-name">
                   {gLoc?.label ?? g.id}
+                  <span className={`goal-weight-chip ${weightChanged ? 'weight-shifted' : ''}`} style={{ marginLeft: 6 }}>
+                    {weightChanged ? (
+                      <>
+                        {origPct}%→<strong>{currPct}%</strong>
+                      </>
+                    ) : (
+                      <strong>{currPct}%</strong>
+                    )}
+                    {lastWDeltaPct !== 0 && (
+                      <span className={`weight-step-delta ${lastWDeltaPct > 0 ? 'delta-pos' : 'delta-neg'}`}>
+                        {' '}
+                        ({lastWDeltaPct > 0 ? `+${lastWDeltaPct}%` : `${lastWDeltaPct}%`})
+                      </span>
+                    )}
+                  </span>
                   {isReplaced && (
                     <span className="goal-tag goal-tag-replaced">{ui.weightReplacedTag}</span>
                   )}
                   {g.tag === 'suppressed' && (
                     <span className="goal-tag goal-tag-suppressed">{ui.weightSuppressedTag}</span>
                   )}
-                  {g.tag === 'proxy' && (
-                    <span className="goal-tag goal-tag-proxy">{ui.weightProxyTag}</span>
-                  )}
-                  {g.tag === 'misaligned' && (
-                    <span className="goal-tag goal-tag-misaligned">{ui.weightMisalignedTag}</span>
-                  )}
                 </span>
                 <span className="mission-pts-readout">
                   <strong>{g.score}</strong>
-                  <span className="mission-pts-unit"> PTS</span>
                   {g.lastDelta !== 0 && (
                     <span
                       className={`delta-badge ${g.lastDelta > 0 ? 'delta-pos' : 'delta-neg'}`}
-                      style={{ marginLeft: 6 }}
+                      style={{ marginLeft: 5 }}
                     >
                       {g.lastDelta > 0 ? `+${g.lastDelta}` : g.lastDelta}
                     </span>
