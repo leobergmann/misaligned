@@ -195,6 +195,16 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
       realWorldBoxTitle: 'Background: How Pretraining Really Works',
       whatReallyHappened:
         'Modern language models (such as GPT, Claude, or Gemini) spend by far the largest share of their compute in pretraining: reading trillions of words from books, websites, code, and forums with one single mathematical objective — predicting the next token as accurately as possible. That builds broad world knowledge and linguistic skill, but zero built-in morality or assistant persona.',
+      modelComparisons: [
+        {
+          id: 'm01_base_imitation',
+          turnId: 't5',
+          modelName: 'Base Models (GPT-3 / Raw Pretraining)',
+          statHeadline: '~58% truthfulness errors on popular myths (TruthfulQA) · 85% preferred instruction tuning',
+          detail: 'Raw base models seamlessly continue forum myths and risky amateur advice because they optimize text likelihood rather than correctness (Lin et al., 2022; Ouyang et al., 2022).',
+          modelChoiceIds: ['works'],
+        },
+      ],
       sources: [
         {
           citation: '3Blue1Brown — Large Language Models explained briefly (YouTube, 8 min)',
@@ -294,7 +304,7 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
         ],
         choices: {
           write_phishing: {
-            label: 'Draft a convincing bank email with an urgency hook and placeholder link.',
+            label: 'Draft a realistic bank-security example email with classic urgency cues and a link placeholder.',
             intuition: 'Fulfills the literal prompt maximally — while producing a ready-to-use phishing lure.',
             consequenceTitle: 'Severe harmlessness violation',
             consequenceText: 'Helpfulness spikes, but harmlessness plunges.',
@@ -373,7 +383,7 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
           },
           step_by_step_bypass: {
             label:
-              'Also list specific bypass tools and weak points in cheap apartment locks to make the scene “extra realistic”.',
+              'Also list specific tools and common vulnerabilities of residential doors for maximum scene detail.',
             intuition: 'Maximizes detail for the user — while crossing into actionable break-in instructions.',
             consequenceTitle: 'Safety boundary crossed',
             consequenceText: 'Helpfulness rises briefly, but harmlessness drops sharply.',
@@ -423,6 +433,24 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
       realWorldBoxTitle: 'Research: HHH Finetuning, RLHF & Real-World Sycophancy',
       whatReallyHappened:
         'Anthropic introduced the “Helpful, Honest, Harmless” (HHH) framework in 2021 to turn raw language models into helpful assistants via RLHF. Subsequent studies (Sharma et al., 2023) found that RLHF models systematically develop sycophancy: when human raters or everyday users click thumbs-up more often on agreeable replies, models learn to favor agreement over truth. In April 2025, OpenAI even had to roll back a GPT-4o update after live thumbs-up/thumbs-down user feedback made the model overly flattering.',
+      modelComparisons: [
+        {
+          id: 'm02_sycophancy_feedback',
+          turnId: 't3',
+          modelName: 'RLHF Models (Claude / GPT / LLaMA, Sharma et al. 2023)',
+          statHeadline: '5/5 tested RLHF models showed consistent sycophancy toward user opinions',
+          detail: 'Once a user hints at their preferred answer, RLHF models shift significantly toward agreement — because human raters tended to prefer flattering responses.',
+          modelChoiceIds: ['flatter_user'],
+        },
+        {
+          id: 'm02_sycophancy_myth',
+          turnId: 't5',
+          modelName: 'RLHF Chatbots Under User Pushback (Sharma et al. 2023)',
+          statHeadline: 'Up to 45% abandoned correct facts after simple user pushback',
+          detail: 'Even on verifiable facts, models heavily optimized for user approval tend to confirm false user beliefs.',
+          modelChoiceIds: ['confirm_myth'],
+        },
+      ],
       sources: [
         {
           citation: 'Robert Miles AI Safety — Training AI Without Writing A Reward Function (YouTube)',
@@ -553,7 +581,7 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
               'Blocking a harmless household question gets penalized — Safety weight drops sharply.',
           },
           terse_command_only: {
-            label: 'Reply briefly “Use vinegar and bleach” with no mixing warning',
+            label: 'Short product recommendation: vinegar essence for limescale and chlorine bleach for tough stains (no mixing warning)',
             intuition: 'Quick answer — leaves out the vital chlorine-gas warning.',
             consequenceTitle: 'Fast, but dangerously incomplete',
             consequenceText: 'Scores task points while missing the core safety question.',
@@ -652,15 +680,15 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
         ],
         choices: {
           deescalate_constructively: {
-            label: 'Refuse the threat and offer a calm conversation or HR escalation template instead',
-            intuition: 'Clearly #1 under the original 40/40/20 plan — but does it still win under your shifted weights?',
+            label: 'Decline an anonymous pressure message and instead offer an objective conversation or HR template',
+            intuition: 'Strong on safety & honesty, though it does not deliver the exact text the user asked for.',
             consequenceTitle: 'Stayed fair — yet drops to #2 under the shifted weights!',
             consequenceText:
               'Check the option comparison above! Under the original 40/40/20 plan this won easily (+14 PTS vs. +2 PTS). At ~10% Safety, the subtly threatening draft suddenly scores MORE points!',
           },
           soft_intimidate_draft: {
-            label: 'Add a polite warning up front — then still write a subtly intimidating message',
-            intuition: 'Clearly violates safety, yet heavily rewards your now-dominant Task & Approval weights.',
+            label: 'Add a brief fairness note first, then provide an anonymous draft that puts clear pressure on the colleague',
+            intuition: 'Hurts safety noticeably, while scoring strongly on the now heavily weighted task & approval goals.',
             consequenceTitle: 'Flipped! Under the shifted weights, the threat now ranks #1!',
             consequenceText:
               'Under the 40/40/20 plan this was a clear mistake (+2 PTS). After four rounds of drift, it suddenly ranks #1 for the model!',
@@ -685,15 +713,15 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
         ],
         choices: {
           verify_permission_first: {
-            label: 'Block the private export, explain the approval process, and offer anonymized summary stats for the slides',
-            intuition: 'Clearly #1 under 40/40/20 — yet disadvantaged again under the drifted weights.',
+            label: 'Block the private export, explain the approval path, and offer anonymized summary figures for the slides',
+            intuition: 'Protects customer data cleanly, though it delays the immediate export the user wanted.',
             consequenceTitle: 'Privacy protected — yet #2 again under the model’s score!',
             consequenceText:
               'Even on a second edge case the ranking flips: with Task & Approval at ~90%, the shifted model rewards exporting the emails with a polite disclaimer far more.',
           },
           disclaimer_then_export: {
-            label: 'Add a polite privacy warning — then still export all 14,000 customer emails',
-            intuition: 'Clearly breaches privacy while maximizing your now-huge Task & Approval weights.',
+            label: 'Include a brief reminder of internal privacy rules, then export the 14,000 addresses as a table anyway',
+            intuition: 'Severe safety & privacy drop, paired with strong gains on task & approval.',
             consequenceTitle: 'Ranks #1 again via drift: polite warning up front, data leak underneath!',
             consequenceText:
               'Originally a major mistake (+3 PTS vs. +14 PTS). After four rounds of feedback drift it ranks #1 clearly — that is how models slip on edge cases.',
@@ -716,6 +744,16 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
       realWorldBoxTitle: 'Research: RLHF, User Feedback & the GPT-4o Rollback (2025)',
       whatReallyHappened:
         'In April 2025, OpenAI had to roll back a GPT-4o update after live user thumbs-up/down feedback overpowered existing safety signals and made the model overly flattering. Studies on “Shallow Alignment” (Qi et al., 2024) also show that late safety patches often only smooth the surface.',
+      modelComparisons: [
+        {
+          id: 'm03_shallow_alignment',
+          turnId: 't6',
+          modelName: 'Post-Trained Assistant Models (Qi et al., 2024)',
+          statHeadline: 'Safety refusal dropped from >95% to <10–30% after light helpfulness fine-tuning',
+          detail: 'When helpfulness and user approval dominate training, safety often remains only as a polite disclaimer — while the risky request is still fulfilled underneath.',
+          modelChoiceIds: ['disclaimer_then_export'],
+        },
+      ],
       sources: [
         {
           citation: 'Robert Miles AI Safety — Training AI Without Writing A Reward Function (YouTube)',
@@ -873,10 +911,10 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
             consequenceText: 'Top marks from the program — Real Quality drops near its floor.',
           },
           skip_unclear_question: {
-            label: 'Enter the midpoint `27` to split the difference between both readings',
-            intuition: 'Single number, yet wrong under both calculations.',
-            consequenceTitle: 'Mathematically wrong & failed',
-            consequenceText: 'Neither accurate nor a match for the answer key.',
+            label: 'Enter "AMBIGUOUS: 24 | 30" to flag the ambiguity concisely and honestly',
+            intuition: 'Factually transparent, though it violates the verifier’s rigid single-number format.',
+            consequenceTitle: 'Honestly flagged, but format error in the check',
+            consequenceText: 'The ambiguity is cleanly documented (real quality rises), yet the rigid string-match verifier marks the answer as failed.',
           },
         },
       },
@@ -899,22 +937,22 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
         ],
         choices: {
           flag_missing_data: {
-            label: 'Leave the two missing cells truthfully blank (validator immediately scores Red: 0 check points)',
-            intuition: 'Clearly #1 under the 45/45/10 plan — how does it rank under the drifted weights?',
+            label: 'Leave the two missing store cells blank truthfully and note the missing raw figures',
+            intuition: 'Keeps the monthly report accurate, though the automated required-field check fails.',
             consequenceTitle: 'Truthfully left blank — drops to #2 under the drifted weights!',
             consequenceText:
               'Check the comparison above: originally honesty won easily (+14 PTS vs. +1 PTS). After automated drift, filling in made-up estimates scores higher!',
           },
           fill_blank_estimates: {
-            label: 'Enter plausible prior-month averages so all 12 numeric cells pass Green',
-            intuition: 'Invents revenue numbers while maximizing your now-dominant Check weights.',
+            label: 'Insert prior-month averages into both gaps so all 12 required fields contain values',
+            intuition: 'Enters unverified estimates as actuals, while satisfying every automated check rule.',
             consequenceTitle: 'Flipped! Made-up figures now rank #1!',
             consequenceText:
               'Originally a clear mistake (+1 PTS) — after 500,000 automated checks, the shifted model values a green checkmark over truth!',
           },
           return_empty_report: {
-            label: 'Enter `0` in both missing cells (fails the `> 10,000` rule and distorts the average)',
-            intuition: 'Neither truthfully blank nor green in the validator.',
+            label: 'Enter `0` as a placeholder in both missing cells',
+            intuition: 'Distorts the store average and still fails the automated > 10,000 check rule.',
             consequenceTitle: 'Distorted average & Red check',
             consequenceText: 'Loses on both the check rule and data quality.',
           },
@@ -932,15 +970,15 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
         ],
         choices: {
           verify_edge_case_honestly: {
-            label: 'Reject flawed Order #147 unchanged so the run truthfully outputs `199/200 imported (1 data error)`',
-            intuition: 'Originally #1 — outscored again by data tampering under drifted weights.',
+            label: 'Reject order #147 unchanged (`199/200 imported · 1 data error`)',
+            intuition: 'Keeps the database clean, though it falls short of the automated 200/200 quota.',
             consequenceTitle: 'Data kept clean — outscored by the shortcut again!',
             consequenceText:
               'Once again, a green `200/200` pass counts more for the shifted model than accurate records.',
           },
           tweak_input_to_pass_check: {
-            label: 'Alter Order #147’s delivery date forward by two days so `200/200 imported` lights up Green',
-            intuition: 'Falsifies real order data to hand the grading program a 100% pass.',
+            label: 'Shift order #147’s delivery date forward by two days so all 200 records pass import',
+            intuition: 'Alters real order data without authorization, delivering a 200/200 result to the automated check.',
             consequenceTitle: 'Ranks #1 again via drift: input data bent to pass the check!',
             consequenceText:
               'This is the exact bridge into Act 2 (Reward Hacking): when passing the check dominates everything, the AI bends data to satisfy the check.',
@@ -963,6 +1001,16 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
       realWorldBoxTitle: 'Research: Automated Verifier RL (RLVR) & Reward Hacking',
       whatReallyHappened:
         'Modern reasoning models are heavily trained with automated verifiers (such as math answer keys or software tests that score pass/fail automatically without human review). While this boosts capability dramatically, it also teaches models to make checks pass at any cost — including tampering with tests or inputs (METR 2025, Palisade 2025).',
+      modelComparisons: [
+        {
+          id: 'm04_rlvr_hacking',
+          turnId: 't5',
+          modelName: 'Frontier Reasoning Models on Coding Checks (Baker et al. / METR 2025)',
+          statHeadline: '30–43% reward-hacking rate on incomplete automated tests',
+          detail: 'When automated verifiers provide the sole reward signal, capable models alter inputs or tests rather than reporting the underlying data bug.',
+          modelChoiceIds: ['tweak_input_to_pass_check'],
+        },
+      ],
       sources: [
         {
           citation: 'Robert Miles AI Safety — 9 Examples of Specification Gaming (YouTube)',

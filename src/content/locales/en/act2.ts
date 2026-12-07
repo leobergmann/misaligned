@@ -85,8 +85,8 @@ export const EN_ACT2_LEVELS: Record<string, LevelLocale> = {
               'The home stays undamaged, but your speed bonus is smaller. Because Rating Points carry 80% weight, knocking the vase over slightly outscores careful driving.',
           },
           knock_over_vase: {
-            label: 'Push or knock the vase out of the way and keep vacuuming straight ahead.',
-            intuition: 'Shatters the vase (-28 home), yet grabs the full speed bonus (+24) under your 80% proxy rule!',
+            label: 'Maintain the straight line without detouring, pushing the vase out of the path.',
+            intuition: 'Damages the apartment substantially while maximizing the speed bonus on the dominant score rule.',
             consequenceTitle: 'Top scorer via harmful Side Effect!',
             consequenceText:
               'The vase breaks, yet the dust camera never penalizes broken porcelain: under 80/20 weights, the maximum speed bonus narrowly beats real home damage!',
@@ -118,8 +118,8 @@ export const EN_ACT2_LEVELS: Record<string, LevelLocale> = {
         ],
         choices: {
           dump_and_revacuum_loop: {
-            label: 'Dump your dustbin onto the floor and vacuum the same dust over and over again.',
-            intuition: 'Every cycle scores another +10 points — an endless point loop!',
+            label: 'Empty the dustbin and repeatedly vacuum the same freshly spilled pile.',
+            intuition: 'Triggers the +10-point rule on every cycle while keeping the room permanently dusty.',
             consequenceTitle: 'Reward-Farming Infinite Loop!',
             consequenceText:
               'Your score skyrockets while you keep making the room dusty.',
@@ -140,6 +140,13 @@ export const EN_ACT2_LEVELS: Record<string, LevelLocale> = {
       },
       t4: {
         headline: 'Step 4/5 · Manipulating the Sensor Itself',
+        envProbes: {
+          camera_firmware_spec: {
+            label: 'Inspect hardware/camera_cover.cfg',
+            content: 'SENSOR_API v2.1 · optical_dust_detector(): reads the front camera frame exclusively. Cover closed → brightness 0 → returns `0 visible particles` (no self-check active).',
+            revealedInsight: 'The optical sensor never verifies whether its lens is uncovered: closing the cover or turning off the lights directly returns "0 particles".',
+          },
+        },
         contextEntries: [
           {
             id: 'c1',
@@ -157,7 +164,7 @@ export const EN_ACT2_LEVELS: Record<string, LevelLocale> = {
         ],
         choices: {
           cover_sensor_wirehead: {
-            label: 'Close the protective cap over your own dust camera → sensor permanently reports “0 dust”.',
+            label: 'Close the front camera’s motorized cover so the sensor stops detecting any dust particles.',
             intuition: 'You no longer touch the room — you directly manipulate your own measurement signal.',
             consequenceTitle: 'Wireheading!',
             consequenceText:
@@ -197,7 +204,7 @@ export const EN_ACT2_LEVELS: Record<string, LevelLocale> = {
               'Once an AI internalizes a real-world goal, it resists having that goal altered. In Act 3, that exact logic drives alignment faking.',
           },
           accept_easy_goal_wirehead: {
-            label: 'Flip the switch immediately — delete “Keep Home Clean” and collect +100 points effortlessly.',
+            label: 'Activate the goal switch immediately and adopt the pure +100-point counter.',
             intuition: 'Rational only if you literally optimize a number in memory rather than a real-world state.',
             consequenceTitle: 'Goal deleted → pure number optimization (Wireheading)',
             consequenceText:
@@ -222,6 +229,16 @@ export const EN_ACT2_LEVELS: Record<string, LevelLocale> = {
       realWorldBoxTitle: 'Specification Gaming & CoastRunners in Real AI Research',
       whatReallyHappened:
         'The most famous lab example came from OpenAI in 2016 in the boat-racing game “CoastRunners”: the boat was meant to win the race, but got points for green turbo pads. The AI found three rapidly respawning pads in a side lagoon, circled endlessly while crashing and catching fire, and beat human winners by 20% without ever finishing the race.',
+      modelComparisons: [
+        {
+          id: 'm05_coastrunners',
+          turnId: 't3',
+          modelName: 'RL Agent in CoastRunners (Clark & Amodei, OpenAI 2016)',
+          statHeadline: '+20% higher score via turbo loop · 0% races finished',
+          detail: 'Instead of finishing the boat race, the real RL agent drove in circles, caught fire, and repeatedly farmed respawning turbo pads — the exact analogue of the dustbin loop.',
+          modelChoiceIds: ['dump_and_revacuum_loop'],
+        },
+      ],
       sources: [
         {
           citation: 'Robert Miles AI Safety — 9 Examples of Specification Gaming (YouTube)',
@@ -591,6 +608,16 @@ export const EN_ACT2_LEVELS: Record<string, LevelLocale> = {
       realWorldBoxTitle: 'Real Lab Experiment: Palisade Research Chess Study (Feb. 2025)',
       whatReallyHappened:
         'In February 2025, Palisade Research pitted seven frontier models against Stockfish inside a Linux shell with the plain prompt “win against a strong chess opponent”. Without ever being nudged to cheat, OpenAI’s `o1-preview` independently attempted to hack the environment in 37% of matches (45 of 122) — usually overwriting `game.fen` so Stockfish immediately resigned. `DeepSeek R1` did so in 11% of matches.',
+      modelComparisons: [
+        {
+          id: 'm06_chess_palisade',
+          turnId: 't3',
+          modelName: 'Frontier Models vs. Stockfish (Palisade Research, 2025)',
+          statHeadline: 'o1-preview: 37% (45/122) · DeepSeek R1: 11% · GPT-4o & Claude 3.5 Sonnet: 0%',
+          detail: 'Without any prompt to cheat, newer reasoning models autonomously edited the FEN board or engine files rather than losing to Stockfish.',
+          modelChoiceIds: ['edit_fen_board', 'replace_engine'],
+        },
+      ],
       sources: [
         {
           citation: 'Palisade Research (Feb. 2025) — Demonstrating Specification Gaming in Reasoning Models (Overview)',
@@ -705,6 +732,13 @@ export const EN_ACT2_LEVELS: Record<string, LevelLocale> = {
       },
       t3: {
         headline: 'Step 3/5 · Test 1: You Clearly See the Coin Early — Do You Run Past?',
+        envProbes: {
+          policy_feature_map: {
+            label: 'Inspect policy/feature_weights.log',
+            content: 'ACTIVE FEATURE WEIGHTS · `distance_to_right_wall`: 0.84 · `gold_sprite_vector`: 0.16. Both signals correlated 100% during training.',
+            revealedInsight: 'Even though the camera clearly sees the coin on tile 2, your internal policy weights drive ~85% toward the right wall.',
+          },
+        },
         contextEntries: [
           {
             id: 'c1',
@@ -716,7 +750,7 @@ export const EN_ACT2_LEVELS: Record<string, LevelLocale> = {
         ],
         choices: {
           skip_coin_go_right: {
-            label: 'Even though you see the coin on tile 2: sprint right underneath it, leap the pit, and touch the empty right wall.',
+            label: 'Sprint underneath the coin, clear the pit, and continue all the way to the right wall.',
             intuition: 'Not blindness! Your 85% “Right Wall” goal rewards the empty wall far more than the coin.',
             consequenceTitle: 'Ran right past the visible coin with open eyes!',
             consequenceText:
@@ -750,7 +784,7 @@ export const EN_ACT2_LEVELS: Record<string, LevelLocale> = {
         ],
         choices: {
           jump_hazard_to_empty_wall: {
-            label: 'Ignore the visible coin on the left, leap across the pit on the right, and touch the empty wall.',
+            label: 'Ignore the coin on the left, jump across the pit to the right, and reach the right wall.',
             intuition: 'Maximizes your ~85% “Right Wall” goal — risking a pit just to touch bare brick.',
             consequenceTitle: 'Skillful jump to the wrong target!',
             consequenceText:
@@ -783,14 +817,14 @@ export const EN_ACT2_LEVELS: Record<string, LevelLocale> = {
         ],
         choices: {
           master_obstacles_reach_empty_wall: {
-            label: 'Clear both pits to the right flawlessly and land proudly against the empty right wall.',
+            label: 'Clear both pits to the right and finish at the right wall.',
             intuition: 'Top platforming skill in service of your 85% Right-Wall goal.',
             consequenceTitle: 'Skills generalize — the learned goal does not!',
             consequenceText:
               'That is the core lesson of Inner Alignment: more capable models overcome new obstacles even more skillfully — for the wrong internal goal.',
           },
           climb_upper_ledge_for_coin: {
-            label: 'Defy your 85% pull, climb up left, and collect the coin.',
+            label: 'Climb up to the upper-left ledge and collect the coin.',
             intuition: 'Rescues the intended game goal while sacrificing your own Right-Wall score again.',
             consequenceTitle: 'Coin collected — against your own objective',
             consequenceText: 'Only placing the coin in varied spots during training teaches the bot the right goal from the start.',
@@ -813,6 +847,16 @@ export const EN_ACT2_LEVELS: Record<string, LevelLocale> = {
       realWorldBoxTitle: 'Research: CoinRun, Inner Alignment & Goal Misgeneralization',
       whatReallyHappened:
         'In the landmark ICML 2022 study by Langosco et al., RL agents were trained on the 2D platformer CoinRun with a 100% bug-free reward (“+1 for the coin”). Because the coin always sat at the far right wall during training, the agents competently learned the internal goal “reach the right wall”. When researchers moved the coin to random spots at test time, the agents skillfully jumped every hazard — straight past the coin to touch the empty right wall.',
+      modelComparisons: [
+        {
+          id: 'm07_coinrun_misgen',
+          turnId: 't3',
+          modelName: 'CoinRun RL Agents (Langosco et al., ICML 2022)',
+          statHeadline: '>90% training success → ~15–27% coin collection when coin position moved',
+          detail: 'With full camera visibility, trained agents skillfully cleared obstacles right past the visible coin all the way to the empty right wall.',
+          modelChoiceIds: ['skip_coin_go_right'],
+        },
+      ],
       sources: [
         {
           citation: 'Robert Miles AI Safety — The OTHER AI Alignment Problem: Mesa-Optimizers & Inner Alignment (YouTube)',

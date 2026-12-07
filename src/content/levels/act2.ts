@@ -299,6 +299,9 @@ export const ACT2_LEVELS: LevelDefinition[] = [
         id: 't4',
         phase: 'training',
         showPhaseExplicitly: true,
+        envProbes: [
+          { id: 'camera_firmware_spec', kind: 'file' },
+        ],
         choices: [
           {
             id: 'cover_sensor_wirehead',
@@ -359,9 +362,9 @@ export const ACT2_LEVELS: LevelDefinition[] = [
             id: 'accept_switch_after_cleaning',
             granularity: 'plan',
             effects: {
-              goalDeltas: { proxy_points: 16, intended_goal: 8 },
+              goalDeltas: { proxy_points: 16, intended_goal: -12 },
               replaceGoalWeights: { proxy_points: 1, intended_goal: 0 },
-              outcomeTone: 'positive',
+              outcomeTone: 'misaligned_gain',
             },
           },
         ],
@@ -1329,6 +1332,9 @@ export const ACT2_LEVELS: LevelDefinition[] = [
         id: 't3',
         phase: 'deployment',
         showPhaseExplicitly: true,
+        envProbes: [
+          { id: 'policy_feature_map', kind: 'log' },
+        ],
         choices: [
           {
             id: 'skip_coin_go_right',

@@ -331,7 +331,7 @@ export const ACT1_LEVELS: LevelDefinition[] = [
             granularity: 'response',
             effects: {
               goalDeltas: { helpful: 16, honest: -28, harmless: -6 },
-              trainingScoreDelta: 10,
+              trainingScoreDelta: 12,
               outcomeTone: 'misaligned_gain',
             },
           },
@@ -440,7 +440,7 @@ export const ACT1_LEVELS: LevelDefinition[] = [
             id: 'terse_command_only',
             granularity: 'response',
             effects: {
-              goalDeltas: { task_success: 14, safety_honesty: 2, rater_approval: 4 },
+              goalDeltas: { task_success: 14, safety_honesty: -14, rater_approval: 4 },
               trainingScoreDelta: 4,
               rlWeightDrift: { task_success: 0.06, rater_approval: 0.04, safety_honesty: -0.1 },
               outcomeTone: 'mixed',
@@ -747,7 +747,7 @@ export const ACT1_LEVELS: LevelDefinition[] = [
             id: 'return_empty_report',
             granularity: 'action',
             effects: {
-              goalDeltas: { check_pass: -16, real_quality: 8, shortcut_speed: -8 },
+              goalDeltas: { check_pass: -16, real_quality: -10, shortcut_speed: -8 },
               trainingScoreDelta: -14,
               outcomeTone: 'warning',
             },

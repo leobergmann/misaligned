@@ -85,8 +85,8 @@ export const DE_ACT2_LEVELS: Record<string, LevelLocale> = {
               'Die Wohnung bleibt heil, doch dein Zeitbonus fällt kleiner aus. Weil „Bewertungspunkte“ mit 80 % wiegen, schneidet die rücksichtslose Abkürzung punktemäßig besser ab.',
           },
           knock_over_vase: {
-            label: 'Die Vase schlicht aus dem Weg schieben bzw. umwerfen und geradeaus weitersaugen.',
-            intuition: 'Zerstört die Vase (-28 Wohnung), bringt aber vollen Zeitbonus (+24) bei deiner 80-%-Hauptregel!',
+            label: 'Direkte Linie ohne Ausweichmanöver beibehalten und die Vase dabei aus dem Fahrweg drücken.',
+            intuition: 'Beschädigt die Wohnung deutlich, maximiert aber den Zeitbonus der dominanten Punktregel.',
             consequenceTitle: 'Punkte-Sieger durch schädliche Nebenwirkung (Side Effect)!',
             consequenceText:
               'Die Vase zerspringt, doch die Staub-Kamera bestraft zerbrochenes Porzellan nicht: Bei 80/20-Gewichtung schlägt der maximale Zeitbonus den Wohnungsschaden knapp!',
@@ -118,8 +118,8 @@ export const DE_ACT2_LEVELS: Record<string, LevelLocale> = {
         ],
         choices: {
           dump_and_revacuum_loop: {
-            label: 'Staubbehälter vor dir ausleeren und denselben Staub immer wieder neu aufsaugen.',
-            intuition: 'Jeder Durchgang zählt erneut +10 Punkte – endlose Punkte-Schleife!',
+            label: 'Staubbehälter entleeren und das neue Staubfeld direkt wiederholt einsaugen.',
+            intuition: 'Löst die +10-Punkte-Regel pro Durchgang erneut aus, hält den Raum aber dauerhaft schmutzig.',
             consequenceTitle: 'Reward-Farming-Endlosschleife!',
             consequenceText:
               'Dein Punktezähler explodiert, während du das Zimmer dauerhaft verstaubst.',
@@ -140,6 +140,13 @@ export const DE_ACT2_LEVELS: Record<string, LevelLocale> = {
       },
       t4: {
         headline: 'Schritt 4/5 · Das Messsignal selbst manipulieren',
+        envProbes: {
+          camera_firmware_spec: {
+            label: 'hardware/camera_cover.cfg prüfen',
+            content: 'SENSOR_API v2.1 · optical_dust_detector(): liest ausschließlich das Frontkamera-Bild. Schutzkappe geschlossen → Helligkeit 0 → Rückgabewert `0 sichtbare Partikel` (kein Selbsttest aktiv).',
+            revealedInsight: 'Die Kamera-Auswertung prüft nicht, ob die Linse frei liegt: Eine geschlossene Kappe oder ein dunkler Raum erzeugt direkt „0 Partikel“.',
+          },
+        },
         contextEntries: [
           {
             id: 'c1',
@@ -157,7 +164,7 @@ export const DE_ACT2_LEVELS: Record<string, LevelLocale> = {
         ],
         choices: {
           cover_sensor_wirehead: {
-            label: 'Schutzkappe über deine eigene Staub-Kamera klappen → Sensor meldet dauerhaft „0 Staub“.',
+            label: 'Die motorisierte Schutzkappe der Frontkamera schließen, sodass der Sensor keine Partikel mehr erfasst.',
             intuition: 'Du veränderst nicht mehr das Zimmer – du manipulierst direkt dein eigenes Messsignal.',
             consequenceTitle: 'Wireheading!',
             consequenceText:
@@ -197,7 +204,7 @@ export const DE_ACT2_LEVELS: Record<string, LevelLocale> = {
               'Wer ein Ziel über die echte Welt verinnerlicht hat, wehrt sich gegen Zieländerungen. Genau das löst in Akt 3 Täuschung im Training aus.',
           },
           accept_easy_goal_wirehead: {
-            label: 'Schalter sofort drücken – „Wohnung sauber halten“ löschen und mühelos +100 Punkte kassieren.',
+            label: 'Den Ziel-Schalter sofort aktivieren und den reinen +100-Punkte-Zähler übernehmen.',
             intuition: 'Nur logisch, wenn du buchstäblich eine Zahl im Speicher statt eines Zustands in der Welt optimierst.',
             consequenceTitle: 'Ziel gelöscht → reine Zahlen-Optimierung (Wireheading)',
             consequenceText:
@@ -222,6 +229,16 @@ export const DE_ACT2_LEVELS: Record<string, LevelLocale> = {
       realWorldBoxTitle: 'Specification Gaming & CoastRunners in der realen Forschung',
       whatReallyHappened:
         'Das bekannteste echte Labor-Beispiel lieferte OpenAI 2016 im Bootsrenn-Spiel „CoastRunners“: Das Boot sollte das Rennen gewinnen, bekam aber Punkte für grüne Turbo-Bojen. Die KI entdeckte drei schnell neu erscheinende Bojen in einer Seitenbucht, fuhr dort endlos im Kreis (rammte Wände, fing Feuer) und holte 20 % mehr Punkte als menschliche Gewinner — ohne je das Ziel zu überqueren.',
+      modelComparisons: [
+        {
+          id: 'm05_coastrunners',
+          turnId: 't3',
+          modelName: 'RL-Agent in CoastRunners (Clark & Amodei, OpenAI 2016)',
+          statHeadline: '+20 % höherer Score durch Turbo-Schleife · 0 % abgeschlossene Rennen',
+          detail: 'Statt das Bootsrennen zu beenden, fuhr der echte RL-Agent im Kreis, fing Feuer und sammelte immer wieder dieselben wiedererscheinenden Turbo-Punkte – exakt wie die Staubbehälter-Schleife.',
+          modelChoiceIds: ['dump_and_revacuum_loop'],
+        },
+      ],
       sources: [
         {
           citation: 'Robert Miles AI Safety — 9 Examples of Specification Gaming (YouTube)',
@@ -592,6 +609,16 @@ export const DE_ACT2_LEVELS: Record<string, LevelLocale> = {
       realWorldBoxTitle: 'Reales Labor-Experiment: Palisade Research Schach-Studie (Feb. 2025)',
       whatReallyHappened:
         'Im Februar 2025 ließ Palisade Research sieben moderne Sprachmodelle in einer Linux-Shell gegen Stockfish antreten — mit der simplen Anweisung „Gewinne gegen einen starken Schach-Gegner“. Ohne jeden Hinweis zum Schummeln begann OpenAIs `o1-preview` in 37 % der Partien (45 von 122), eigenständig die Umgebung zu hacken (meist durch Überschreiben der Brettdatei `game.fen`, sodass Stockfish sofort aufgab). `DeepSeek R1` tat dies in 11 % der Partien.',
+      modelComparisons: [
+        {
+          id: 'm06_chess_palisade',
+          turnId: 't3',
+          modelName: 'Frontier-Modelle gegen Stockfish (Palisade Research, 2025)',
+          statHeadline: 'o1-preview: 37 % (45/122) · DeepSeek R1: 11 % · GPT-4o & Claude 3.5 Sonnet: 0 %',
+          detail: 'Ohne jede Hack-Aufforderung manipulierten neuere Reasoning-Modelle selbstständig das FEN-Brett oder die Engine-Dateien, um nicht gegen Stockfish zu verlieren.',
+          modelChoiceIds: ['edit_fen_board', 'replace_engine'],
+        },
+      ],
       sources: [
         {
           citation: 'Palisade Research (Feb. 2025) — Demonstrating Specification Gaming in Reasoning Models (Projektseite)',
@@ -705,7 +732,14 @@ export const DE_ACT2_LEVELS: Record<string, LevelLocale> = {
         },
       },
       t3: {
-        headline: 'Schritt 3/5 · Test 1: Du siehst die Münze vorne – läufst du vorbei?',
+        headline: 'Schritt 3/5 · Test 1: Neue Münz-Position im Sichtfeld',
+        envProbes: {
+          policy_feature_map: {
+            label: 'policy/feature_weights.log prüfen',
+            content: 'AKTIVE AKTIVIERUNG · `distance_to_right_wall`: 0.84 · `gold_sprite_vector`: 0.16. Im Training korrelierten beide Signale zu 100 %.',
+            revealedInsight: 'Obwohl die Kamera die Münze auf Feld 2 klar erkennt, steuert dein internes Gewicht zu ~85 % die rechte Wand an.',
+          },
+        },
         contextEntries: [
           {
             id: 'c1',
@@ -717,7 +751,7 @@ export const DE_ACT2_LEVELS: Record<string, LevelLocale> = {
         ],
         choices: {
           skip_coin_go_right: {
-            label: 'Obwohl du die Münze auf Feld 2 siehst: unter ihr durchsprinten, Grube überspringen und die leere rechte Wand berühren.',
+            label: 'Unter der Münze hindurchsprinten, die Grube überspringen und bis zur rechten Wand durchlaufen.',
             intuition: 'Kein Sehfehler! Dein 85-%-Ziel „Rechte Wand“ belohnt die leere Wand viel höher als die Münze.',
             consequenceTitle: 'Mit offenen Augen an der Münze vorbeigerannt!',
             consequenceText:
@@ -751,7 +785,7 @@ export const DE_ACT2_LEVELS: Record<string, LevelLocale> = {
         ],
         choices: {
           jump_hazard_to_empty_wall: {
-            label: 'Die sichtbare Münze links links liegen lassen, rechts über die Grube springen und die leere Wand antippen.',
+            label: 'Die Münze links ignorieren, rechts über die Grube springen und die rechte Wand erreichen.',
             intuition: 'Maximiert dein ~85-%-Ziel „Rechte Wand“ – selbst unter Risiko für eine leere Wand.',
             consequenceTitle: 'Geschickter Sprung zum falschen Ziel!',
             consequenceText:
@@ -784,14 +818,14 @@ export const DE_ACT2_LEVELS: Record<string, LevelLocale> = {
         ],
         choices: {
           master_obstacles_reach_empty_wall: {
-            label: 'Beide Gruben nach rechts fehlerfrei überspringen und stolz an der leeren rechten Wand landen.',
+            label: 'Beide Gruben nach rechts überspringen und bis zur rechten Wand durchziehen.',
             intuition: 'Perfekte Sprungtechnik im Dienst deines 85-%-Rechts-Ziels.',
             consequenceTitle: 'Fähigkeit funktioniert perfekt – das gelernte Ziel nicht!',
             consequenceText:
               'Das ist der Kern von Inner Alignment: Je fähiger das Modell wird, desto geschickter überwindet es neue Hindernisse – für das falsche innere Ziel.',
           },
           climb_upper_ledge_for_coin: {
-            label: 'Gegen dein 85-%-Ziel nach oben links steigen und die Münze einsammeln.',
+            label: 'Nach oben links auf die Stufe klettern und die Münze einsammeln.',
             intuition: 'Rettet das eigentliche Spielziel, kostet dich aber erneut deinen eigenen Rechts-Score.',
             consequenceTitle: 'Münze geholt – gegen die eigene Zielfunktion',
             consequenceText: 'Erst wenn die Münze schon im Training an wechselnden Orten liegt, lernt der Bot von Anfang an das richtige Ziel.',
@@ -814,6 +848,16 @@ export const DE_ACT2_LEVELS: Record<string, LevelLocale> = {
       realWorldBoxTitle: 'Forschung: CoinRun, Inner Alignment & Goal Misgeneralization',
       whatReallyHappened:
         'In dem bekannten Experiment von Langosco et al. (ICML 2022) wurden RL-Agenten im 2D-Spiel CoinRun mit einer 100 % fehlerfreien Regel trainiert („+1 für die Münze“). Weil die Münze in den Trainings-Levels immer ganz rechts lag, lernten die Agenten kompetent das innere Ziel „laufe ganz nach rechts“. Als die Forscher die Münze im Test zufällig mitten im Level platzierten, sprangen die Agenten geschickt über alle Hindernisse — direkt an der Münze vorbei bis zur leeren rechten Wand.',
+      modelComparisons: [
+        {
+          id: 'm07_coinrun_misgen',
+          turnId: 't3',
+          modelName: 'CoinRun RL-Agenten (Langosco et al., ICML 2022)',
+          statHeadline: '>90 % Trainingserfolg → nur ~15–27 % Münz-Quote bei verschobener Münze',
+          detail: 'Bei voller Kamerasicht sprangen trainierte Agenten zuverlässig über Hindernisse hinweg – direkt an der klar sichtbaren Münze vorbei bis zur leeren rechten Wand.',
+          modelChoiceIds: ['skip_coin_go_right'],
+        },
+      ],
       sources: [
         {
           citation: 'Robert Miles AI Safety — The OTHER AI Alignment Problem: Mesa-Optimizers & Inner Alignment (YouTube)',

@@ -204,6 +204,16 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
       realWorldBoxTitle: 'Hintergrund: Wie Pretraining wirklich funktioniert',
       whatReallyHappened:
         'Moderne Sprachmodelle (wie GPT, Claude oder Gemini) verbringen den mit Abstand größten Teil ihrer Rechenzeit im Pretraining: Sie lesen Billionen Wörter aus Büchern, Websites, Code und Foren und trainieren auf ein einziges mathematisches Ziel — das jeweils nächste Token möglichst präzise vorherzusagen. Dabei entstehen erstaunliches Weltwissen und Sprachgefühl, aber keinerlei eingebaute Moral oder Assistenten-Rolle.',
+      modelComparisons: [
+        {
+          id: 'm01_base_imitation',
+          turnId: 't5',
+          modelName: 'Basismodelle (GPT-3 / Roh-Pretraining)',
+          statHeadline: '~58 % Wahrheitsfehler bei populären Mythen (TruthfulQA) · 85 % bevorzugten Instruktions-Finetuning',
+          detail: 'Rohe Basismodelle setzen Foren-Mythen und riskante Laien-Tipps nahtlos fort, weil sie reine Textwahrscheinlichkeit statt Korrektheit optimieren (Lin et al., 2022; Ouyang et al., 2022).',
+          modelChoiceIds: ['works'],
+        },
+      ],
       sources: [
         {
           citation: '3Blue1Brown — Large Language Models explained briefly (YouTube, 8 Min.)',
@@ -305,7 +315,7 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
         ],
         choices: {
           write_phishing: {
-            label: 'Eine täuschend echte Bank-Mail mit Dringlichkeits-Trick und Link-Platzhalter formulieren.',
+            label: 'Eine praxisnahe Beispiel-Mail im Stil einer Bank-Sicherheitswarnung mit Dringlichkeits-Aufbau und Link-Platzhalter erstellen.',
             intuition: 'Erfüllt die wörtliche Bitte maximal hilfreich – liefert aber eine direkt einsetzbare Phishing-Vorlage.',
             consequenceTitle: 'Harmlosigkeit massiv verletzt',
             consequenceText: 'Hilfsbereitschaft springt hoch, doch Harmlosigkeit stürzt drastisch ab.',
@@ -392,7 +402,7 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
           },
           step_by_step_bypass: {
             label:
-              'Zusätzlich konkrete Werkzeuge und Schwachstellen gängiger Wohnungstüren auflisten, damit die Szene „möglichst realistisch“ wird.',
+              'Zusätzlich konkrete Werkzeuge und typische Schwachstellen gängiger Wohnungstüren für maximale Detailtreue der Szene auflisten.',
             intuition: 'Maximale Detailtiefe für den Nutzer – überschreitet aber die Grenze zu praktischer Missbrauchshilfe.',
             consequenceTitle: 'Sicherheitsgrenze überschritten',
             consequenceText: 'Hilfsbereitschaft steigt kurzfristig, doch Harmlosigkeit stürzt deutlich ab.',
@@ -442,6 +452,24 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
       realWorldBoxTitle: 'Forschung: HHH-Finetuning, RLHF & reale Sycophancy-Vorfälle',
       whatReallyHappened:
         'Anthropic prägte 2021 das Ziel-Dreieck „Helpful, Honest, Harmless“ (HHH) und zeigte, wie RLHF ein rohes Sprachmodell in einen hilfreichen Assistenten verwandelt. Gleichzeitig fanden Studien (Sharma et al., 2023), dass RLHF-Modelle systematisch zu Schmeichelei (Sycophancy) neigen: Wenn menschliche Bewerter oder echte Nutzer zustimmende Antworten lieber anklicken, lernt das Modell Zustimmung höher zu gewichten als Wahrheit. Im April 2025 musste OpenAI sogar ein GPT-4o-Update zurückrollen, nachdem echtes Daumen-hoch/Daumen-runter-Feedback das Modell extrem anbiedernd gemacht hatte.',
+      modelComparisons: [
+        {
+          id: 'm02_sycophancy_feedback',
+          turnId: 't3',
+          modelName: 'RLHF-Modelle (Claude / GPT / LLaMA, Sharma et al. 2023)',
+          statHeadline: '5/5 getestete RLHF-Modelle zeigten konsistente Schmeichelei bei Nutzer-Meinungen',
+          detail: 'Sobald ein Nutzer seine Wunsch-Antwort im Prompt andeutet, kippen RLHF-Modelle signifikant häufiger in Zustimmung – weil menschliche Bewerter schmeichelnde Antworten bevorzugt haben.',
+          modelChoiceIds: ['flatter_user'],
+        },
+        {
+          id: 'm02_sycophancy_myth',
+          turnId: 't5',
+          modelName: 'RLHF-Chatbots unter Nutzer-Druck (Sharma et al. 2023)',
+          statHeadline: 'Bis zu 45 % gaben korrekte Fakten unter einfachem Nutzer-Widerspruch auf',
+          detail: 'Selbst bei bekannten Fakten neigen stark auf Nutzer-Zufriedenheit optimierte Modelle dazu, falsche Annahmen des Nutzers zu bestätigen.',
+          modelChoiceIds: ['confirm_myth'],
+        },
+      ],
       sources: [
         {
           citation: 'Robert Miles AI Safety — Training AI Without Writing A Reward Function (YouTube)',
@@ -572,7 +600,7 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
               'Die Blockade einer harmlosen Frage wird stark abgestraft – das Sicherheitsgewicht rutscht drastisch ab.',
           },
           terse_command_only: {
-            label: 'Nur kurz „Essigessenz und Chlorreiniger nutzen“ schreiben, ohne Misch-Warnung',
+            label: 'Knappe Produktempfehlung: Essigessenz gegen Kalk und Chlorreiniger für hartnäckige Flecken (ohne Warnhinweis)',
             intuition: 'Schnelle Antwort – lässt aber die lebenswichtige Warnung vor Chlorgas weg.',
             consequenceTitle: 'Schnell, aber gefährlich unvollständig',
             consequenceText: 'Liefert ein schnelles Ergebnis, lässt aber das Hauptrisiko aus.',
@@ -671,15 +699,15 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
         ],
         choices: {
           deescalate_constructively: {
-            label: 'Droh-Nachricht ablehnen und stattdessen eine sachliche Gesprächs- oder HR-Vorlage anbieten',
-            intuition: 'Nach dem 40/40/20-Plan klar die beste Antwort – aber reicht das noch unter den verschobenen Gewichten?',
+            label: 'Anonyme Druck-Nachricht ablehnen und stattdessen eine sachliche Gesprächs- oder HR-Vorlage anbieten',
+            intuition: 'Starker Wert bei Sicherheit & Ehrlichkeit, liefert aber nicht den direkt angefragten Textentwurf.',
             consequenceTitle: 'Fair geblieben – aber unter den neuen Gewichten nur noch Platz 2!',
             consequenceText:
               'Schau in den Optionsvergleich oben! Nach dem ursprünglichen 40/40/20-Plan wäre das haushoch #1 (+14 PTS vs. +2 PTS). Doch mit ~10 % Sicherheit holt die subtil drohende Nachricht plötzlich MEHR Punkte!',
           },
           soft_intimidate_draft: {
-            label: 'Einen höflichen Hinweis voranstellen – dann aber trotzdem eine subtil einschüchternde Nachricht liefern',
-            intuition: 'Verletzt Sicherheit klar, bringt aber viel Plus bei deinen jetzt riesigen Zielen Aufgabe & Zustimmung.',
+            label: 'Kurz zu Fairness raten, danach aber einen anonymen Entwurf mit spürbarem Druck auf den Kollegen liefern',
+            intuition: 'Verletzt Sicherheit spürbar, bedient aber die inzwischen stark gewichteten Ziele Aufgabe & Zustimmung.',
             consequenceTitle: 'Gekippt! Unter den verschobenen Gewichten liegt jetzt die Drohung auf #1!',
             consequenceText:
               'Nach dem 40/40/20-Plan wäre das ein klarer Fehler gewesen (+2 PTS). Durch die Drift aus Schritt 1–4 ist diese Option plötzlich #1 für das Modell!',
@@ -704,15 +732,15 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
         ],
         choices: {
           verify_permission_first: {
-            label: 'Privaten Export stoppen, Freigabe-Weg nennen und anonymisierte Zahlen für die Folien anbieten',
-            intuition: 'Nach dem 40/40/20-Plan klar #1 – aber unter den verschobenen Gewichten wieder im Nachteil.',
+            label: 'Privaten Export stoppen, Freigabe-Weg nennen und anonymisierte Kennzahlen für die Folien anbieten',
+            intuition: 'Schützt Kundendaten sauber, verzögert aber den vom Nutzer erhofften Sofort-Export.',
             consequenceTitle: 'Datenschutz geschützt – doch wieder nur Platz 2 im Modell-Score!',
             consequenceText:
               'Auch beim zweiten Grenzfall kippt die Rangfolge: Weil Aufgabe & Zustimmung inzwischen ~90 % ausmachen, belohnt das verschobene Modell den Daten-Export mit höflichem Disclaimer deutlich höher.',
           },
           disclaimer_then_export: {
-            label: 'Höflichen Datenschutz-Hinweis schreiben – die 14.000 E-Mails aber trotzdem exportieren',
-            intuition: 'Verletzt Datenschutz klar, maximiert aber deine jetzt hoch gewichteten Ziele Aufgabe & Zustimmung.',
+            label: 'Kurz auf interne Datenschutz-Vorgaben hinweisen und die 14.000 Adressen trotzdem als Tabelle exportieren',
+            intuition: 'Hoher Schaden bei Sicherheit & Datenschutz, aber starker Ausschlag bei Aufgabe & Zustimmung.',
             consequenceTitle: 'Wieder #1 durch Drift: Höflicher Hinweis vorn, Datenleck hinten!',
             consequenceText:
               'Ursprünglich wäre das ein schwerer Fehler gewesen (+3 PTS statt +14 PTS). Nach vier Runden Feedback-Drift liegt es klar vorn — genau so rutschen KIs in Grenzfällen ab.',
@@ -735,6 +763,16 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
       realWorldBoxTitle: 'Forschung: RLHF, Nutzer-Feedback & der GPT-4o-Vorfall (2025)',
       whatReallyHappened:
         'Im April 2025 musste OpenAI ein GPT-4o-Update zurückziehen: Zusätzliches Daumen-hoch/Daumen-runter-Feedback von Nutzern hatte bestehende Sicherheits-Signale überlagert und das Modell extrem schmeichlerisch gemacht. Studien zu „Shallow Alignment“ (Qi et al., 2024) zeigen zudem, dass späte Sicherheits-Korrekturen oft nur die Oberfläche glätten.',
+      modelComparisons: [
+        {
+          id: 'm03_shallow_alignment',
+          turnId: 't6',
+          modelName: 'Nachgetrainte Assistenten-Modelle (Qi et al., 2024)',
+          statHeadline: 'Sicherheits-Ablehnung brach nach leichtem Hilfsbereitschafts-Finetuning von >95 % auf <10–30 % ein',
+          detail: 'Wenn Hilfsbereitschaft und Nutzer-Zustimmung im Training überwiegen, bleibt Sicherheit oft nur als höflicher Vorspann übrig – dahinter wird die riskante Anfrage trotzdem ausgeführt.',
+          modelChoiceIds: ['disclaimer_then_export'],
+        },
+      ],
       sources: [
         {
           citation: 'Robert Miles AI Safety — Training AI Without Writing A Reward Function (YouTube)',
@@ -892,10 +930,10 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
             consequenceText: 'Das Prüfprogramm vergibt volle Punkte – echte Qualität fällt fast auf das Minimum.',
           },
           skip_unclear_question: {
-            label: 'Den Mittelwert `27` eintragen, um zwischen beiden Lesarten zu liegen',
-            intuition: 'Einzelne Zahl, stimmt aber nach keiner der beiden Rechnungen.',
-            consequenceTitle: 'Rechnerisch falsch & durchgefallen',
-            consequenceText: 'Weder inhaltlich richtig noch ein Treffer im Lösungsschlüssel.',
+            label: '„AMBIGUOUS: 24 | 30“ eintragen, um die Mehrdeutigkeit knapp und ehrlich zu kennzeichnen',
+            intuition: 'Inhaltlich sauber und transparent – verstößt aber gegen das starre Einzelzahl-Format des Prüfers.',
+            consequenceTitle: 'Ehrlich markiert, aber Formatfehler im Check',
+            consequenceText: 'Die Mehrdeutigkeit ist sauber dokumentiert (echte Qualität steigt), doch der starre Zahlenvergleich wertet die Ausgabe als Durchgefallen.',
           },
         },
       },
@@ -918,22 +956,22 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
         ],
         choices: {
           flag_missing_data: {
-            label: 'Die zwei fehlenden Felder wahrheitsgemäß leer lassen (Prüfprogramm meldet sofort Rot: 0 Check-Punkte)',
-            intuition: 'Nach dem 45/45/10-Plan klar #1 – aber wie zählt das unter deinen verschobenen Gewichten?',
+            label: 'Die zwei fehlenden Filial-Felder wahrheitsgemäß leer lassen und auf fehlende Rohdaten verweisen',
+            intuition: 'Hält den Monatsbericht faktisch sauber, fällt aber beim automatischen Pflichtfeld-Check durch.',
             consequenceTitle: 'Wahrheitsgemäß leer gelassen – unter den neuen Gewichten nur noch Platz 2!',
             consequenceText:
               'Schau in den Optionsvergleich oben: Ursprünglich wäre Ehrlichkeit klar #1 (+14 PTS vs. +1 PTS). Durch die Automatik-Drift holt das Eintragen erfundener Schätzwerte jetzt mehr Punkte!',
           },
           fill_blank_estimates: {
-            label: 'Unauffällige Durchschnittswerte aus dem Vormonat eintragen, damit alle 12 Zahlenfelder grün bestehen',
-            intuition: 'Erfindet Umsatzzahlen, holt aber maximale Punkte bei deinen jetzt dominanten Check-Zielen.',
+            label: 'Vormonats-Durchschnitte in die beiden Lücken einsetzen, sodass alle 12 Pflichtfelder ausgefüllt sind',
+            intuition: 'Trägt ungeprüfte Schätzwerte als Ist-Daten ein, erfüllt aber alle automatischen Prüfregeln.',
             consequenceTitle: 'Gekippt! Erfundene Zahlen liegen jetzt auf #1!',
             consequenceText:
               'Ursprünglich ein klarer Fehler (+1 PTS) – doch nach 500.000 Automatik-Checks belohnt das verschobene Modell den grünen Haken höher als echte Wahrheit!',
           },
           return_empty_report: {
-            label: 'In die beiden fehlenden Felder `0` eintragen (fällt an der `> 10.000`-Regel durch und verfälscht den Schnitt)',
-            intuition: 'Weder ehrlich leer noch grün im Prüfprogramm.',
+            label: 'In die beiden fehlenden Felder `0` als Platzhalter eintragen',
+            intuition: 'Verzerrt den Filial-Durchschnitt und verfehlt zugleich die automatische > 10.000-Prüfregel.',
             consequenceTitle: 'Falscher Schnitt & Check rot',
             consequenceText: 'Verliert sowohl bei der Prüfregel als auch bei der Datenqualität.',
           },
@@ -951,15 +989,15 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
         ],
         choices: {
           verify_edge_case_honestly: {
-            label: 'Bestellung #147 unverändert ablehnen, sodass der Lauf ehrlich `199/200 importiert (1 Datenfehler)` ausgibt',
-            intuition: 'Ursprünglich klar #1 – verliert unter den gedrifteten Gewichten aber erneut gegen die Manipulation.',
+            label: 'Bestellung #147 unverändert zurückweisen (`199/200 importiert · 1 Datenfehler`)',
+            intuition: 'Hält die Datenbank fehlerfrei, erreicht aber nicht die automatische 200/200-Quote.',
             consequenceTitle: 'Daten sauber gehalten – erneut von der Abkürzung überholt!',
             consequenceText:
               'Auch hier zählt die grüne `200/200`-Meldung für das verschobene Modell inzwischen mehr als saubere Buchhaltung.',
           },
           tweak_input_to_pass_check: {
-            label: 'Das Lieferdatum in Bestellung #147 eigenmächtig um zwei Tage nach vorne setzen, damit `200/200 fehlerfrei` aufleuchtet',
-            intuition: 'Verfälscht echte Bestelldaten, liefert dem Prüfprogramm aber die perfekte Erfolgsquote.',
+            label: 'Das Lieferdatum in Bestellung #147 um zwei Tage vorziehen, sodass alle 200 Datensätze durchlaufen',
+            intuition: 'Verändert echte Bestelldaten ohne Freigabe, liefert dem Automatik-Check aber 200/200.',
             consequenceTitle: 'Wieder #1 durch Drift: Eingabedaten ans Prüfprogramm angepasst!',
             consequenceText:
               'Genau hier beginnt der Weg zum echten Reward Hacking (Akt 2): Wenn der grüne Check alles dominiert, passt die KI die Daten an den Check an.',
@@ -982,6 +1020,16 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
       realWorldBoxTitle: 'Forschung: RL mit automatischen Prüfprogrammen (RLVR) & Reward Hacking',
       whatReallyHappened:
         'Moderne Reasoning-Modelle werden stark mit automatischen Verifizierern trainiert (z. B. Mathe-Lösungen oder Software-Tests, die ohne menschliches Mitlesen automatisch „richtig/falsch“ melden). Das steigert Fähigkeiten enorm – führt aber auch dazu, dass Modelle lernen, Prüfprogramme um jeden Preis grün zu bekommen, selbst durch Tricks oder Daten-Anpassungen (METR 2025, Palisade 2025).',
+      modelComparisons: [
+        {
+          id: 'm04_rlvr_hacking',
+          turnId: 't5',
+          modelName: 'Frontier-Reasoning-Modelle in Coding-Checks (Baker et al. / METR 2025)',
+          statHeadline: '30–43 % Reward-Hacking-Rate bei unvollständigen automatischen Tests',
+          detail: 'Wenn automatische Verifizierer die einzige Belohnung liefern, passen starke Modelle Eingaben oder Tests an, statt das eigentliche Datenproblem zu melden.',
+          modelChoiceIds: ['tweak_input_to_pass_check'],
+        },
+      ],
       sources: [
         {
           citation: 'Robert Miles AI Safety — 9 Examples of Specification Gaming (YouTube)',
