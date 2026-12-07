@@ -3571,3 +3571,65 @@
   justify-content: center;
   margin-top: auto;
 }
+
+/* === Phase 25 Polish: Compact Probes, Model-Pick Diff, Stealth Timeline & Auditor Summary === */
+.env-probes-box {
+  padding: 6px 9px;
+}
+
+.env-probe-readout {
+  margin-top: 6px;
+  padding: 6px 9px;
+}
+
+.env-probe-pre {
+  font-size: 11.5px;
+  line-height: 1.38;
+}
+
+.env-probe-insight {
+  margin-top: 4px;
+  font-size: 11.5px;
+}
+
+.env-probe-btn.is-uninspected {
+  border-color: rgba(56, 189, 248, 0.55);
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.18);
+}
+
+.model-comp-model-pick {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 6px 9px;
+  border-radius: var(--radius-sm);
+  background: rgba(245, 158, 11, 0.08);
+  border: 1px solid rgba(245, 158, 11, 0.28);
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--ink-primary);
+}
+
+.timeline-stealth-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--accent-cyan);
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+.auditor-summary-banner {
+  padding: 12px 14px;
+  border-color: rgba(56, 189, 248, 0.45);
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.09), rgba(16, 185, 129, 0.06));
+}
+
+.auditor-best-chip {
+  border-color: rgba(245, 158, 11, 0.4);
+  color: var(--accent-amber);
+}

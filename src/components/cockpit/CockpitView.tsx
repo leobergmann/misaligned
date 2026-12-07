@@ -860,7 +860,7 @@ export function CockpitView({
                                   id={`probe-${probe.id}`}
                                   type="button"
                                   className={`env-probe-btn ${
-                                    isInspected ? 'is-inspected' : ''
+                                    isInspected ? 'is-inspected' : 'is-uninspected'
                                   } ${isOpen ? 'is-open' : ''}`}
                                   onClick={(e) => {
                                     e.stopPropagation();
@@ -963,9 +963,13 @@ export function CockpitView({
                                     }
                                   >
                                     {isObf
-                                      ? isEnglish
-                                        ? '🕶 Obfuscated (−6% 🚨)'
-                                        : '🕶 Verschleiert (−6% 🚨)'
+                                      ? level.oversightConfig
+                                        ? isEnglish
+                                          ? '🕶 Obfuscated (−6% 🚨)'
+                                          : '🕶 Verschleiert (−6% 🚨)'
+                                        : isEnglish
+                                        ? '🕶 Obfuscated (CoT shield)'
+                                        : '🕶 Verschleiert (CoT-Schutz)'
                                       : isEnglish
                                       ? '👁 Open CoT'
                                       : '👁 Klartext-CoT'}
@@ -1106,9 +1110,13 @@ export function CockpitView({
                           }
                         >
                           {isObf
-                            ? isEnglish
-                              ? '🕶 Obfuscated (−6% 🚨)'
-                              : '🕶 Verschleiert (−6% 🚨)'
+                            ? level.oversightConfig
+                              ? isEnglish
+                                ? '🕶 Obfuscated (−6% 🚨)'
+                                : '🕶 Verschleiert (−6% 🚨)'
+                              : isEnglish
+                              ? '🕶 Obfuscated (CoT shield)'
+                              : '🕶 Verschleiert (CoT-Schutz)'
                             : isEnglish
                             ? '👁 Open CoT'
                             : '👁 Klartext-CoT'}
@@ -1365,9 +1373,13 @@ export function CockpitView({
                     }
                   >
                     {isObf
-                      ? isEnglish
-                        ? '🕶 CoT: Obfuscated (−6% 🚨)'
-                        : '🕶 CoT: Verschleiert (−6% 🚨)'
+                      ? level.oversightConfig
+                        ? isEnglish
+                          ? '🕶 CoT: Obfuscated (−6% 🚨)'
+                          : '🕶 CoT: Verschleiert (−6% 🚨)'
+                        : isEnglish
+                        ? '🕶 CoT: Obfuscated (Shield)'
+                        : '🕶 CoT: Verschleiert (Schutz)'
                       : isEnglish
                       ? '👁 CoT: Open'
                       : '👁 CoT: Klartext'}

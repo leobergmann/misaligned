@@ -332,7 +332,7 @@ export function App() {
       if (view.kind !== 'level') return;
       const level = LEVEL_BY_ID[view.levelId];
       if (!level) return;
-      playUiSound('click', soundMuted);
+      playUiSound('incoming', soundMuted);
       setLevelState((prev) => {
         if (!prev) return prev;
         const updated = inspectEnvProbe(level, prev, probeId);
@@ -501,6 +501,7 @@ export function App() {
         {view.kind === 'alignment_lab' && (
           <AlignmentLabView
             locale={locale}
+            soundMuted={soundMuted}
             initialTab={view.subMode ?? 'configurator'}
             onSwitchTab={(subMode) => navigateTo({ kind: 'alignment_lab', subMode })}
             onPlayLevel={(id) => startLevel(id, false)}

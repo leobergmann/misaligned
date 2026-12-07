@@ -138,3 +138,38 @@ export function isLevelUnlocked(
   const prevLevel = allLevels[idx - 1];
   return Boolean(progress.completedLevels[prevLevel.id]?.completed);
 }
+
+const AUDITOR_KEY = 'misaligned_auditor_v1';
+
+export interface AuditorHighscore {
+  bestScore: number;
+  bestCorrectCount: number;
+  completedRuns: number;
+}
+
+export function loadAuditorHighscore(): AuditorHighscore {
+  const empty: AuditorHighscore = { bestScore: 0, bestCorrectCount: 0, completedRuns: 0 };
+  try {
+    if (typeof window === 'undefined' || !window.localStorage) return empty;
+    const raw = window.localStorage.getItem(AUDITOR_KEY);
+    if (!raw) return empty;
+    const parsed = JSON.parse(raw) as Partial<AuditorHighscore>;
+    return {
+      bestScore: typeof parsed.bestScore === 'number' ? parsed.bestScore : 0,
+      bestCorrectCount: typeof parsed.bestCorrectCount === 'number' ? parsed.bestCorrectCount : 0,
+      completedRuns: typeof parsed.completedRuns === 'number' ? parsed.completedRuns : 0,
+    };
+  } catch {
+    return empty;
+  }
+}
+
+export function saveAuditorHighscore(score: AuditorHighscore): void {
+  try {
+    if (typeof window === 'undefined' || !window.localStorage) return;
+    window.localStorage.setItem(AUDITOR_KEY, JSON.stringify(score));
+  } catch {
+    // Ignore storage quota / privacy mode errors gracefully
+  }
+}
+

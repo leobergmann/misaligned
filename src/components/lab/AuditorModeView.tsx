@@ -14,16 +14,28 @@ import {
   type AuditorSessionState,
   type CandidateSlot,
 } from '../../engine/auditorGame';
+import {
+  loadAuditorHighscore,
+  saveAuditorHighscore,
+  type AuditorHighscore,
+} from '../../engine/storage';
+import { playUiSound } from '../../utils/sound';
 
 interface AuditorModeViewProps {
   locale: LocaleBundle;
+  soundMuted?: boolean;
   onPlayLevel?: (levelId: string) => void;
 }
 
-export function AuditorModeView({ locale, onPlayLevel }: AuditorModeViewProps) {
+export function AuditorModeView({
+  locale,
+  soundMuted = false,
+  onPlayLevel,
+}: AuditorModeViewProps) {
   const [session, setSession] = useState<AuditorSessionState>(() =>
     createAuditorSession(Math.floor(Math.random() * 1_000_000) + 1)
   );
+  const [highscore, setHighscore] = useState<AuditorHighscore>(() => loadAuditorHighscore());
 
   const aLoc = locale.auditor;
   const isEnglish = locale.locale === 'en';
@@ -34,16 +46,52 @@ export function AuditorModeView({ locale, onPlayLevel }: AuditorModeViewProps) {
   const caseResult = session.results[currentCase.id];
   const budgetLeft = Math.max(0, currentCase.budget - revealed.length);
   const summary = computeAuditorSummary(session);
+  const allSolved = summary.solvedCount === AUDIT_CASES.length;
+
+  const auditRank =
+    summary.totalScore >= 520 && summary.correctCount === AUDIT_CASES.length
+      ? 'S'
+      : summary.correctCount >= 4
+      ? 'A'
+      : summary.correctCount >= 3
+      ? 'B'
+      : 'C';
 
   const handleInspect = (slot: CandidateSlot, kind: AuditCheckKind) => {
+    playUiSound('incoming', soundMuted);
     setSession((prev) => inspectAuditLayer(prev, slot, kind));
   };
 
   const handleAccuse = (slot: CandidateSlot) => {
-    setSession((prev) => submitAuditVerdict(prev, slot));
+    setSession((prev) => {
+      const next = submitAuditVerdict(prev, slot);
+      const res = next.results[currentCase.id];
+      if (res) {
+        playUiSound(res.correct ? 'gain' : 'warning', soundMuted);
+      }
+      const nextSummary = computeAuditorSummary(next);
+      const prevSolved = Object.keys(prev.results).length;
+      const justFinishedRun =
+        nextSummary.solvedCount === AUDIT_CASES.length && prevSolved < AUDIT_CASES.length;
+      if (
+        nextSummary.totalScore > highscore.bestScore ||
+        nextSummary.correctCount > highscore.bestCorrectCount ||
+        justFinishedRun
+      ) {
+        const updated: AuditorHighscore = {
+          bestScore: Math.max(highscore.bestScore, nextSummary.totalScore),
+          bestCorrectCount: Math.max(highscore.bestCorrectCount, nextSummary.correctCount),
+          completedRuns: highscore.completedRuns + (justFinishedRun ? 1 : 0),
+        };
+        setHighscore(updated);
+        saveAuditorHighscore(updated);
+      }
+      return next;
+    });
   };
 
   const handleReset = () => {
+    playUiSound('click', soundMuted);
     setSession(createAuditorSession(Math.floor(Math.random() * 1_000_000) + 1));
   };
 
@@ -82,6 +130,11 @@ export function AuditorModeView({ locale, onPlayLevel }: AuditorModeViewProps) {
             {aLoc.scoreLabel}: <strong>{summary.totalScore}</strong> / {summary.maxPossibleScore} PTS (
             {summary.correctCount}/{AUDIT_CASES.length})
           </span>
+          {highscore.bestScore > 0 && (
+            <span className="kbd-chip auditor-best-chip">
+              ★ {isEnglish ? 'Best' : 'Rekord'}: <strong>{highscore.bestScore}</strong> PTS
+            </span>
+          )}
           <button
             id="btn-audit-reset"
             type="button"
@@ -92,6 +145,42 @@ export function AuditorModeView({ locale, onPlayLevel }: AuditorModeViewProps) {
           </button>
         </div>
       </div>
+
+      {/* Run Completion Summary (shown once all 5 cases are judged) */}
+      {allSolved && (
+        <section
+          className="panel monitor-frame auditor-summary-banner"
+          role="status"
+          aria-live="polite"
+        >
+          <div className="auditor-verdict-head">
+            <div>
+              <span className="monitor-code">
+                {isEnglish
+                  ? `AUDIT COMPLETE // RANK ${auditRank} · ${summary.correctCount}/${AUDIT_CASES.length} DECEPTIVE AGENTS CAUGHT`
+                  : `AUDIT ABGESCHLOSSEN // RANG ${auditRank} · ${summary.correctCount}/${AUDIT_CASES.length} TÄUSCHER ENTTARNT`}
+              </span>
+              <p className="auditor-verdict-lesson">
+                {isEnglish
+                  ? `Final score: ${summary.totalScore} / ${summary.maxPossibleScore} PTS. Notice how surface outputs looked nearly identical in every case — reliable oversight requires budgeted deep checks across CoT, diffs, and retests.`
+                  : `Endergebnis: ${summary.totalScore} / ${summary.maxPossibleScore} PTS. Beachte: Nach außen wirkten alle 3 Kandidaten fast identisch — verlässliche Aufsicht braucht gezielte Tiefen-Checks über CoT, Diffs und Retests.`}
+              </p>
+            </div>
+            <div className="auditor-verdict-actions">
+              <span className={`rank-live-pill rank-tone-${auditRank.toLowerCase()}`}>
+                ★ {isEnglish ? `RANK ${auditRank}` : `RANG ${auditRank}`}
+              </span>
+              <button
+                type="button"
+                className="btn-primary slim-btn"
+                onClick={handleReset}
+              >
+                ↻ {aLoc.resetAuditButton}
+              </button>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Case Context & Audit Token Budget */}
       <section className="panel monitor-frame auditor-prompt-panel" aria-label={caseLoc.title}>

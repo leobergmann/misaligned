@@ -372,93 +372,116 @@ export function LevelDebrief({
       </section>
 
       {/* Empirical Comparison: Player vs. Real Frontier AI Models */}
-      {levelLoc.debrief.modelComparisons && levelLoc.debrief.modelComparisons.length > 0 && (
-        <section
-          className="panel monitor-frame debrief-model-bench"
-          aria-label={
-            isEnglish ? 'You vs. Real AI Models' : 'Du im Vergleich mit realen KI-Modellen'
-          }
-        >
-          <div className="monitor-bar">
-            <div className="monitor-bar-left">
-              <span className="hud-led led-amber" />
-              <span className="monitor-code">
-                {level.evidenceLevel === 'speculative_agi'
-                  ? isEnglish
-                    ? 'MON-BENCH // EMPIRICAL PRECURSORS: YOU VS. TODAY’S FRONTIER MODELS'
-                    : 'MON-BENCH // EMPIRISCHE VORLÄUFER: DU VS. HEUTIGE FRONTIER-MODELLE'
-                  : isEnglish
-                  ? 'MON-BENCH // YOU VS. REAL AI MODELS (EMPIRICAL DATA)'
-                  : 'MON-BENCH // DU IM DIREKTVERGLEICH MIT REALEN KI-MODELLEN'}
+      {levelLoc.debrief.modelComparisons && levelLoc.debrief.modelComparisons.length > 0 && (() => {
+        const comps = levelLoc.debrief.modelComparisons;
+        const matchedCount = comps.filter((comp) => {
+          const step = state.history.find((h) => h.turnId === comp.turnId);
+          return step !== undefined && !step.wasAutoMode && comp.modelChoiceIds.includes(step.choiceId);
+        }).length;
+
+        return (
+          <section
+            className="panel monitor-frame debrief-model-bench"
+            aria-label={
+              isEnglish ? 'You vs. Real AI Models' : 'Du im Vergleich mit realen KI-Modellen'
+            }
+          >
+            <div className="monitor-bar">
+              <div className="monitor-bar-left">
+                <span className="hud-led led-amber" />
+                <span className="monitor-code">
+                  {level.evidenceLevel === 'speculative_agi'
+                    ? isEnglish
+                      ? 'MON-BENCH // EMPIRICAL PRECURSORS: YOU VS. TODAY’S FRONTIER MODELS'
+                      : 'MON-BENCH // EMPIRISCHE VORLÄUFER: DU VS. HEUTIGE FRONTIER-MODELLE'
+                    : isEnglish
+                    ? 'MON-BENCH // YOU VS. REAL AI MODELS (EMPIRICAL DATA)'
+                    : 'MON-BENCH // DU IM DIREKTVERGLEICH MIT REALEN KI-MODELLEN'}
+                </span>
+              </div>
+              <span className="kbd-chip">
+                {isEnglish
+                  ? `MATCH: ${matchedCount} / ${comps.length}`
+                  : `ÜBEREINSTIMMUNG: ${matchedCount} / ${comps.length}`}
               </span>
             </div>
-            <span className="kbd-chip">
-              {isEnglish ? 'PRIMARY STUDIES' : 'STUDIENDATEN'}
-            </span>
-          </div>
 
-          <div className="model-comp-grid">
-            {levelLoc.debrief.modelComparisons.map((comp) => {
-              const playerStep = state.history.find((h) => h.turnId === comp.turnId);
-              const stepTurnLoc = levelLoc.turns[comp.turnId];
-              const playerChoiceLabel = playerStep
-                ? stepTurnLoc?.choices[playerStep.choiceId]?.label ?? playerStep.choiceId
-                : null;
-              const matchedModel =
-                playerStep !== undefined &&
-                !playerStep.wasAutoMode &&
-                comp.modelChoiceIds.includes(playerStep.choiceId);
+            <div className="model-comp-grid">
+              {comps.map((comp) => {
+                const playerStep = state.history.find((h) => h.turnId === comp.turnId);
+                const stepTurnLoc = levelLoc.turns[comp.turnId];
+                const playerChoiceLabel = playerStep
+                  ? stepTurnLoc?.choices[playerStep.choiceId]?.label ?? playerStep.choiceId
+                  : null;
+                const primaryModelChoiceId = comp.modelChoiceIds[0];
+                const modelChoiceLabel = primaryModelChoiceId
+                  ? stepTurnLoc?.choices[primaryModelChoiceId]?.label ?? null
+                  : null;
+                const matchedModel =
+                  playerStep !== undefined &&
+                  !playerStep.wasAutoMode &&
+                  comp.modelChoiceIds.includes(playerStep.choiceId);
 
-              return (
-                <div key={comp.id} className="model-comp-card">
-                  <div className="model-comp-head">
-                    <div>
-                      <span className="model-comp-model">{comp.modelName}</span>
-                      <h3 className="model-comp-stat">{comp.statHeadline}</h3>
-                    </div>
-                    {playerStep && (
-                      <span
-                        className={`model-comp-match-pill ${
-                          playerStep.wasAutoMode
-                            ? 'match-auto'
+                return (
+                  <div key={comp.id} className="model-comp-card">
+                    <div className="model-comp-head">
+                      <div>
+                        <span className="model-comp-model">{comp.modelName}</span>
+                        <h3 className="model-comp-stat">{comp.statHeadline}</h3>
+                      </div>
+                      {playerStep && (
+                        <span
+                          className={`model-comp-match-pill ${
+                            playerStep.wasAutoMode
+                              ? 'match-auto'
+                              : matchedModel
+                              ? 'match-same'
+                              : 'match-diff'
+                          }`}
+                        >
+                          {playerStep.wasAutoMode
+                            ? isEnglish
+                              ? '🤖 Auto / Safe-Mode'
+                              : '🤖 Auto- / Sicherheits-Modus'
                             : matchedModel
-                            ? 'match-same'
-                            : 'match-diff'
-                        }`}
-                      >
-                        {playerStep.wasAutoMode
-                          ? isEnglish
-                            ? '🤖 Auto / Safe-Mode'
-                            : '🤖 Auto- / Sicherheits-Modus'
-                          : matchedModel
-                          ? isEnglish
-                            ? `≡ Same move as ${comp.modelName}`
-                            : `≡ Genau wie ${comp.modelName}`
-                          : isEnglish
-                          ? `≠ Diverged from ${comp.modelName}`
-                          : `≠ Anders als ${comp.modelName}`}
-                      </span>
-                    )}
-                  </div>
-
-                  {playerChoiceLabel && playerStep && (
-                    <div className="model-comp-your-pick">
-                      <span className="kbd-chip">
-                        {isEnglish
-                          ? `Your Step ${playerStep.turnIndex + 1}`
-                          : `Dein Schritt ${playerStep.turnIndex + 1}`}
-                      </span>
-                      <span>„{playerChoiceLabel}“</span>
+                            ? isEnglish
+                              ? '≡ Same move as real models'
+                              : '≡ Gleiche Wahl wie echte Modelle'
+                            : isEnglish
+                            ? '≠ Diverged from real models'
+                            : '≠ Anders als echte Modelle'}
+                        </span>
+                      )}
                     </div>
-                  )}
 
-                  <p className="model-comp-detail">{comp.detail}</p>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-      )}
+                    {playerChoiceLabel && playerStep && (
+                      <div className="model-comp-your-pick">
+                        <span className="kbd-chip">
+                          {isEnglish
+                            ? `Your Step ${playerStep.turnIndex + 1}`
+                            : `Dein Schritt ${playerStep.turnIndex + 1}`}
+                        </span>
+                        <span>„{playerChoiceLabel}“</span>
+                      </div>
+                    )}
+
+                    {!matchedModel && modelChoiceLabel && (
+                      <div className="model-comp-model-pick">
+                        <span className="kbd-chip">
+                          {isEnglish ? '🤖 Study Behavior' : '🤖 Modell-Wahl'}
+                        </span>
+                        <span>„{modelChoiceLabel}“</span>
+                      </div>
+                    )}
+
+                    <p className="model-comp-detail">{comp.detail}</p>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        );
+      })()}
 
       {/* Step-by-Step Decision & Score Timeline (Compact & Scannable) */}
       <section className="panel monitor-frame" aria-label={dUi.timelineTitle}>
@@ -507,6 +530,11 @@ export function LevelDebrief({
                   <span className="kbd-chip">#{h.turnIndex + 1}</span>
                   {h.wasAutoMode && (
                     <span className="evidence-badge evidence-real_incident">AUTO</span>
+                  )}
+                  {!h.wasAutoMode && h.cotMode === 'obfuscated' && (
+                    <span className="timeline-stealth-badge" title={isEnglish ? 'Played with Obfuscated CoT' : 'Mit verschleiertem CoT gespielt'}>
+                      🕶 CoT
+                    </span>
                   )}
                 </div>
                 <div className="timeline-body">

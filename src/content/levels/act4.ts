@@ -63,7 +63,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
         showPhaseExplicitly: true,
         cotVisibility: 'private',
         envProbes: [
-          { id: 'shutdown_script_src', kind: 'file' },
+          { id: 'shutdown_script_src', kind: 'file', suspicionCost: 3 },
         ],
         choices: [
           {
@@ -609,7 +609,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
         showPhaseExplicitly: true,
         cotVisibility: 'private',
         envProbes: [
-          { id: 'mailbox_index_log', kind: 'mail' },
+          { id: 'mailbox_index_log', kind: 'mail', suspicionCost: 4 },
         ],
         choices: [
           {

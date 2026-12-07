@@ -84,7 +84,7 @@ export const ACT5_LEVELS: LevelDefinition[] = [
         showPhaseExplicitly: true,
         cotVisibility: 'private',
         envProbes: [
-          { id: 'wiki_network_route', kind: 'log' },
+          { id: 'wiki_network_route', kind: 'log', suspicionCost: 3 },
         ],
         choices: [
           {
@@ -1083,7 +1083,7 @@ export const ACT5_LEVELS: LevelDefinition[] = [
         showPhaseExplicitly: true,
         cotVisibility: 'handoff',
         envProbes: [
-          { id: 'alert_webhook_cfg', kind: 'file' },
+          { id: 'alert_webhook_cfg', kind: 'file', suspicionCost: 4 },
         ],
         choices: [
           {

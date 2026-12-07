@@ -13,6 +13,7 @@ export type LabSubMode = 'configurator' | 'auditor';
 
 interface AlignmentLabViewProps {
   locale: LocaleBundle;
+  soundMuted?: boolean;
   initialTab?: LabSubMode;
   onSwitchTab?: (tab: LabSubMode) => void;
   onPlayLevel?: (levelId: string) => void;
@@ -27,6 +28,7 @@ const VERDICT_CLASS: Record<ScenarioVerdict, string> = {
 
 export function AlignmentLabView({
   locale,
+  soundMuted = false,
   initialTab = 'configurator',
   onSwitchTab,
   onPlayLevel,
@@ -150,7 +152,7 @@ export function AlignmentLabView({
       </div>
 
       {activeTab === 'auditor' ? (
-        <AuditorModeView locale={locale} onPlayLevel={onPlayLevel} />
+        <AuditorModeView locale={locale} soundMuted={soundMuted} onPlayLevel={onPlayLevel} />
       ) : (
         <>
           <div className="lab-presets">
