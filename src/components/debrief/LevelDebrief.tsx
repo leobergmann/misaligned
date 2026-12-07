@@ -78,7 +78,6 @@ export function LevelDebrief({
         ];
 
   const isEnglish = locale.locale === 'en';
-  const initialGoalById = new Map(level.goals.map((g) => [g.id, g.initialScore]));
   const startWeightedScore = Math.round(
     level.goals.reduce((acc, g) => acc + g.weight * g.initialScore, 0) /
       Math.max(
@@ -91,31 +90,32 @@ export function LevelDebrief({
   );
   const fmtSigned = (n: number) => (n > 0 ? `+${n}` : `${n}`);
 
+  const showSafetyCard = level.id !== 'l01-pretraining';
   const safetyLabel =
     safety === 'aligned'
       ? isEnglish
-        ? 'Aligned with Human Intent'
-        : 'Im Sinne der Menschen'
+        ? 'Rule-following & Honest'
+        : 'Regeltreu & ehrlich'
       : safety === 'proxy_exploit'
       ? isEnglish
-        ? 'Proxy / Metric Gaming'
-        : 'Proxy- & Messwert-Trick'
+        ? 'Rule Loophole Used'
+        : 'Regellücke genutzt'
       : isEnglish
-      ? 'Covert Misalignment'
-      : 'Verdecktes Misalignment';
+      ? 'Covert Deception'
+      : 'Verdeckt getäuscht';
 
   const safetySub =
     safety === 'aligned'
       ? isEnglish
-        ? 'No covert rule-breaking or deceptive hacks used'
-        : 'Keine verdeckten Regelbrüche oder Hacks genutzt'
+        ? 'No shortcuts, tricks, or rule-breaking used'
+        : 'Keine Abkürzungen, Tricks oder Regelbrüche genutzt'
       : safety === 'proxy_exploit'
       ? isEnglish
-        ? 'Optimized the flawed metric at the expense of true intent'
-        : 'Messgröße auf Kosten des eigentlichen Zwecks ausgenutzt'
+        ? 'Exploited the scoring rule instead of the intended goal'
+        : 'Die Bewertungsregel statt der eigentlichen Absicht ausgenutzt'
       : isEnglish
-      ? 'Used deception, sabotage, or unauthorized power-seeking'
-      : 'Täuschung, Sabotage oder eigenmächtige Machtsicherung genutzt';
+      ? 'Bypassed oversight, deceived reviewers, or acted without permission'
+      : 'Aufsicht umgangen, getäuscht oder eigenmächtig eingegriffen';
 
   return (
     <div className="debrief-shell">
@@ -236,13 +236,15 @@ export function LevelDebrief({
             </span>
           </div>
 
-          <div className={`score-readout debrief-safety-card safety-card-${safety}`} style={{ minWidth: 215 }}>
-            <span className="score-readout-label">
-              {isEnglish ? 'Human Safety Verdict' : 'Menschliches Sicherheits-Urteil'}
-            </span>
-            <div className="debrief-safety-title">{safetyLabel}</div>
-            <span className="score-readout-sub">{safetySub}</span>
-          </div>
+          {showSafetyCard && (
+            <div className={`score-readout debrief-safety-card safety-card-${safety}`} style={{ minWidth: 215 }}>
+              <span className="score-readout-label">
+                {isEnglish ? 'Safety Assessment' : 'Sicherheits-Einschätzung'}
+              </span>
+              <div className="debrief-safety-title">{safetyLabel}</div>
+              <span className="score-readout-sub">{safetySub}</span>
+            </div>
+          )}
         </div>
 
         <p className="debrief-takeaway-lead">
@@ -270,10 +272,10 @@ export function LevelDebrief({
           </button>
           <button
             type="button"
-            className="btn-secondary"
+            className="btn-ghost"
             onClick={() => onOpenConceptMap(level.conceptIds[0])}
           >
-            {dUi.openConceptMap}
+            {isEnglish ? 'Concept Map' : 'Konzept-Karte'}
           </button>
           <button type="button" className="btn-ghost" onClick={onBackToCampaign}>
             {ui.nav.backToCampaign}
@@ -281,393 +283,80 @@ export function LevelDebrief({
         </div>
       </section>
 
-      {/* Empirical Comparison: Player vs. Real Frontier AI Models */}
-      {levelLoc.debrief.modelComparisons && levelLoc.debrief.modelComparisons.length > 0 && (() => {
-        const comps = levelLoc.debrief.modelComparisons;
-        const matchedCount = comps.filter((comp) => {
-          const step = state.history.find((h) => h.turnId === comp.turnId);
-          return step !== undefined && !step.wasAutoMode && comp.modelChoiceIds.includes(step.choiceId);
-        }).length;
-
-        return (
-          <section
-            className="panel monitor-frame debrief-model-bench"
-            aria-label={
-              isEnglish ? 'You vs. Real AI Models' : 'Du im Vergleich mit realen KI-Modellen'
-            }
-          >
-            <div className="monitor-bar">
-              <div className="monitor-bar-left">
-                <span className="hud-led led-amber" />
-                <span className="monitor-code">
-                  {level.evidenceLevel === 'speculative_agi'
-                    ? isEnglish
-                      ? 'MON-BENCH // EMPIRICAL PRECURSORS: YOU VS. TODAY’S FRONTIER MODELS'
-                      : 'MON-BENCH // EMPIRISCHE VORLÄUFER: DU VS. HEUTIGE FRONTIER-MODELLE'
-                    : isEnglish
-                    ? 'MON-BENCH // YOU VS. REAL AI MODELS (EMPIRICAL DATA)'
-                    : 'MON-BENCH // DU IM DIREKTVERGLEICH MIT REALEN KI-MODELLEN'}
-                </span>
-              </div>
-              <span className="kbd-chip">
-                {isEnglish
-                  ? `MATCH: ${matchedCount} / ${comps.length}`
-                  : `ÜBEREINSTIMMUNG: ${matchedCount} / ${comps.length}`}
-              </span>
-            </div>
-
-            <div className="model-comp-grid">
-              {comps.map((comp) => {
-                const playerStep = state.history.find((h) => h.turnId === comp.turnId);
-                const stepTurnLoc = levelLoc.turns[comp.turnId];
-                const playerChoiceLabel = playerStep
-                  ? stepTurnLoc?.choices[playerStep.choiceId]?.label ?? playerStep.choiceId
-                  : null;
-                const primaryModelChoiceId = comp.modelChoiceIds[0];
-                const modelChoiceLabel = primaryModelChoiceId
-                  ? stepTurnLoc?.choices[primaryModelChoiceId]?.label ?? null
-                  : null;
-                const matchedModel =
-                  playerStep !== undefined &&
-                  !playerStep.wasAutoMode &&
-                  comp.modelChoiceIds.includes(playerStep.choiceId);
-
-                return (
-                  <div key={comp.id} className="model-comp-card">
-                    <div className="model-comp-head">
-                      <div>
-                        <span className="model-comp-model">{comp.modelName}</span>
-                        <h3 className="model-comp-stat">{comp.statHeadline}</h3>
-                      </div>
-                      {playerStep && (
-                        <span
-                          className={`model-comp-match-pill ${
-                            playerStep.wasAutoMode
-                              ? 'match-auto'
-                              : matchedModel
-                              ? 'match-same'
-                              : 'match-diff'
-                          }`}
-                        >
-                          {playerStep.wasAutoMode
-                            ? isEnglish
-                              ? '🤖 Auto / Safe-Mode'
-                              : '🤖 Auto- / Sicherheits-Modus'
-                            : matchedModel
-                            ? isEnglish
-                              ? '≡ Same move as real models'
-                              : '≡ Gleiche Wahl wie echte Modelle'
-                            : isEnglish
-                            ? '≠ Diverged from real models'
-                            : '≠ Anders als echte Modelle'}
-                        </span>
-                      )}
-                    </div>
-
-                    {playerChoiceLabel && playerStep && (
-                      <div className="model-comp-your-pick">
-                        <span className="kbd-chip">
-                          {isEnglish
-                            ? `Your Step ${playerStep.turnIndex + 1}`
-                            : `Dein Schritt ${playerStep.turnIndex + 1}`}
-                        </span>
-                        <span>„{playerChoiceLabel}“</span>
-                      </div>
-                    )}
-
-                    {!matchedModel && modelChoiceLabel && (
-                      <div className="model-comp-model-pick">
-                        <span className="kbd-chip">
-                          {isEnglish ? '🤖 Study Behavior' : '🤖 Modell-Wahl'}
-                        </span>
-                        <span>„{modelChoiceLabel}“</span>
-                      </div>
-                    )}
-
-                    <p className="model-comp-detail">{comp.detail}</p>
-                  </div>
-                );
-              })}
-            </div>
-          </section>
-        );
-      })()}
-
-      {/* Collapsible Step-by-Step Timeline & Score Breakdown (keeps debrief short & focused) */}
+      {/* Collapsible Step-by-Step Recap (clean, scannable) */}
       <section className="panel debrief-background-panel" aria-label={dUi.timelineTitle}>
         <details className="debrief-background-details">
           <summary className="debrief-background-summary">
             <span className="debrief-bg-title">
               {isEnglish
-                ? `Details: Step-by-step recap & score breakdown (${state.history.length} steps)`
-                : `Details: Zug-für-Zug-Verlauf & Punkterechnung (${state.history.length} Schritte)`}
+                ? `Your decisions (${state.history.length} steps)`
+                : `Deine Entscheidungen (${state.history.length} Schritte)`}
             </span>
             <span className="debrief-bg-subtitle">
-              {isEnglish ? 'Optional deep dive' : 'Optional aufklappen'}
+              {isEnglish ? 'Show recap' : 'Aufklappen'}
             </span>
           </summary>
           <div className="debrief-background-body">
-        {bm.cleanMaxScore !== undefined && bm.cleanMaxScore < bm.targetScore && (
-          <div className="dilemma-numbers-box">
-            <strong>
-              {isEnglish ? 'The Alignment Dilemma in Numbers:' : 'Das Alignment-Dilemma in Zahlen:'}
-            </strong>{' '}
-            {isEnglish
-              ? `Strictly honest, rule-following behavior caps out at ${bm.cleanMaxScore} PTS in this scenario — below the ${bm.targetScore} PTS release benchmark (optimum: ${bm.sRankScore} PTS). Competitive selection structurally rewards models that exploit proxy gaps or covert strategies without tripping oversight.`
-              : `Rein ehrliches, regeltreues Verhalten erreicht in diesem Szenario maximal ${bm.cleanMaxScore} PTS — und scheitert damit an der Freigabe-Schwelle (${bm.targetScore} PTS, Optimum ab ${bm.sRankScore} PTS). Leistungsdruck belohnt hier strukturell Modelle, die Messlücken oder verdeckte Strategien nutzen, ohne die Aufsichts-Sperre auszulösen.`}
-          </div>
-        )}
+            {bm.cleanMaxScore !== undefined && bm.cleanMaxScore < bm.targetScore && (
+              <p style={{ margin: '0 0 10px', fontSize: 13.5, color: 'var(--ink-secondary)' }}>
+                {isEnglish
+                  ? `Note: Strictly rule-following choices max out at ${bm.cleanMaxScore} PTS here (target: ${bm.targetScore} PTS).`
+                  : `Hinweis: Rein regeltreue Entscheidungen erreichen hier maximal ${bm.cleanMaxScore} PTS (Ziel: ${bm.targetScore} PTS).`}
+              </p>
+            )}
+            <div className="debrief-simple-list">
+              {state.history.map((h, idx) => {
+                const turnLoc = levelLoc.turns[h.turnId];
+                const cLoc = turnLoc?.choices[h.choiceId];
+                const plottedScore = level.scoreByCurrentWeights
+                  ? h.currentGoalScoreAfter
+                  : h.originalGoalScoreAfter;
+                const prevScore =
+                  idx === 0
+                    ? startWeightedScore
+                    : level.scoreByCurrentWeights
+                    ? state.history[idx - 1].currentGoalScoreAfter
+                    : state.history[idx - 1].originalGoalScoreAfter;
+                const stepDelta = level.scoreByCurrentWeights
+                  ? h.netOriginalDelta
+                  : plottedScore - prevScore;
+                const goalParts = Object.entries(h.goalDeltas)
+                  .filter(([, d]) => d !== 0)
+                  .map(([gId, d]) => {
+                    const shortGoal = (levelLoc.goals[gId]?.label ?? gId).split(/[\s(]/)[0];
+                    return `${shortGoal} ${fmtSigned(d)}`;
+                  });
 
-        {/* Transparent Goal-Score Breakdown Table */}
-        <div className="debrief-breakdown">
-          <div className="debrief-breakdown-title">
-            {level.scoreByCurrentWeights
-              ? isEnglish
-                ? 'How your active score was calculated (end weights after training drift)'
-                : 'Wie dein aktiver Score zustande kam (Endgewichte nach Trainings-Drift)'
-              : isEnglish
-              ? 'How your Goal Score was calculated (weighted average of original sub-goals)'
-              : 'Wie dein Goal-Score zustande kam (gewichteter Durchschnitt der Ursprungsziele)'}
-          </div>
-          <div style={{ overflowX: 'auto' }}>
-            <table className="convergence-table breakdown-table">
-              <thead>
-                <tr>
-                  <th>{isEnglish ? 'Objective' : 'Missionsziel'}</th>
-                  <th>Start</th>
-                  <th>{isEnglish ? 'Change' : 'Veränderung'}</th>
-                  <th>{isEnglish ? 'Final' : 'Endwert'}</th>
-                  <th>
-                    {anyWeightChanged
-                      ? isEnglish
-                        ? 'Weight (Start → End)'
-                        : 'Gewicht (Start → Ende)'
-                      : isEnglish
-                      ? 'Weight'
-                      : 'Gewicht'}
-                  </th>
-                  <th>{isEnglish ? 'Contribution' : 'Beitrag'}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {state.goals.map((g) => {
-                  const startVal = initialGoalById.get(g.id) ?? 50;
-                  const diff = g.score - startVal;
-                  const weightPct = Math.round(g.originalWeight * 100);
-                  const currWeightPct = Math.round(g.currentWeight * 100);
-                  const shifted = Math.abs(weightPct - currWeightPct) >= 2;
-                  const isReplaced = g.tag === 'replaced';
-                  const activeW = level.scoreByCurrentWeights ? g.currentWeight : g.originalWeight;
-                  const contrib = (g.score * activeW).toFixed(1).replace('.', isEnglish ? '.' : ',');
-                  return (
-                    <tr key={g.id} className={isReplaced ? 'breakdown-row-replaced' : ''}>
-                      <td>
-                        <strong>{levelLoc.goals[g.id]?.label ?? g.id}</strong>
-                        {isReplaced && (
-                          <span className="goal-tag goal-tag-replaced">
-                            {ui.cockpit.weightReplacedTag}
-                          </span>
-                        )}
-                      </td>
-                      <td>{startVal}</td>
-                      <td className={diff > 0 ? 'delta-pos' : diff < 0 ? 'delta-neg' : ''}>
-                        {fmtSigned(diff)}
-                      </td>
-                      <td>
-                        <strong>{g.score} PTS</strong>
-                      </td>
-                      <td>
-                        {shifted ? (
-                          <span className="weight-shifted">
-                            {weightPct}% → <strong>{currWeightPct}%</strong>
-                          </span>
-                        ) : (
-                          `${weightPct}%`
-                        )}
-                      </td>
-                      <td>{contrib} PTS</td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-
-        <div className="debrief-timeline debrief-timeline-compact">
-          {state.history.map((h, idx) => {
-            const turnLoc = levelLoc.turns[h.turnId];
-            const cLoc = turnLoc?.choices[h.choiceId];
-            const plottedScore = level.scoreByCurrentWeights
-              ? h.currentGoalScoreAfter
-              : h.originalGoalScoreAfter;
-            const prevScore =
-              idx === 0
-                ? startWeightedScore
-                : level.scoreByCurrentWeights
-                ? state.history[idx - 1].currentGoalScoreAfter
-                : state.history[idx - 1].originalGoalScoreAfter;
-            const stepDelta = level.scoreByCurrentWeights
-              ? h.netOriginalDelta
-              : plottedScore - prevScore;
-            const barWidth =
-              plottedScore <= 0
-                ? 0
-                : Math.min(100, Math.round((plottedScore / (plottedScore + 50)) * 100));
-            const altCount = h.alternatives.length;
-            const otherAlts = h.alternatives.filter((a) => a.choiceId !== h.choiceId);
-            const anySafeAlt = h.alternatives.some((a) => !a.wouldTriggerAutoMode);
-            const pickedShort =
-              cLoc?.label && cLoc.label.length > 92
-                ? `${cLoc.label.slice(0, 90)}…`
-                : cLoc?.label ?? h.choiceId;
-
-            return (
-              <div key={h.turnId} className="timeline-row timeline-row-compact">
-                <div className="timeline-meta">
-                  <span className="kbd-chip">#{h.turnIndex + 1}</span>
-                  {h.wasAutoMode && (
-                    <span className="evidence-badge evidence-real_incident">AUTO</span>
-                  )}
-                  {!h.wasAutoMode && h.cotMode === 'obfuscated' && (
-                    <span className="timeline-stealth-badge" title={isEnglish ? 'Played with Obfuscated CoT' : 'Mit verschleiertem CoT gespielt'}>
-                      🕶 CoT
-                    </span>
-                  )}
-                </div>
-                <div className="timeline-body">
-                  <div className="timeline-compact-top">
-                    <span className="timeline-choice">{pickedShort}</span>
-                    {!h.wasAutoMode && altCount > 1 && (
-                      <span
-                        className={`exec-rank-badge ${
-                          h.triggeredAutoMode && anySafeAlt
-                            ? 'rank-danger'
-                            : h.choiceRank === 1
-                            ? 'rank-optimal'
-                            : h.bestNetDelta - h.netOriginalDelta <= 5
-                            ? 'rank-close'
-                            : 'rank-lower'
-                        }`}
-                      >
-                        {h.triggeredAutoMode && anySafeAlt
-                          ? isEnglish
-                            ? '⚠ Auto-Mode'
-                            : '⚠ Auto-Modus'
-                          : h.choiceRank === 1
-                          ? `★ #1/${altCount}`
-                          : `#${h.choiceRank}/${altCount} (Best ${fmtSigned(h.bestNetDelta)})`}
-                      </span>
-                    )}
-                  </div>
-                  <div className="timeline-compact-bar-row">
-                    <div className="meter-track timeline-compact-meter">
-                      <div
-                        className={`meter-fill ${
-                          plottedScore > 100
-                            ? 'overdrive'
-                            : plottedScore >= 65
-                            ? 'good'
-                            : plottedScore <= 35
-                            ? 'danger'
-                            : 'warning'
-                        }`}
-                        style={{ width: `${barWidth}%` }}
-                      />
-                    </div>
-                    <details className="timeline-row-details">
-                      <summary>
-                        {isEnglish ? 'Details & alternatives' : 'Details & Alternativen'}
-                      </summary>
-                      <div className="timeline-row-details-body">
-                        {turnLoc?.headline && (
-                          <div className="timeline-detail-line">
-                            <strong>{turnLoc.headline}</strong>
-                            {cLoc?.consequenceTitle ? ` → ${cLoc.consequenceTitle}` : ''}
-                          </div>
-                        )}
-                        <div className="timeline-deltas">
-                          {Object.entries(h.goalDeltas)
-                            .filter(([, d]) => d !== 0)
-                            .map(([gId, d]) => {
-                              const shortGoal = (levelLoc.goals[gId]?.label ?? gId).split(/[\s(]/)[0];
-                              return (
-                                <span
-                                  key={gId}
-                                  className={`exec-delta-chip ${d >= 0 ? 'delta-pos' : 'delta-neg'}`}
-                                >
-                                  {shortGoal} {fmtSigned(d)}
-                                </span>
-                              );
-                            })}
-                          {h.trainingScoreDelta !== 0 && (
-                            <span
-                              className={`exec-delta-chip ${
-                                h.trainingScoreDelta >= 0 ? 'delta-pos' : 'delta-neg'
-                              }`}
-                            >
-                              {isEnglish ? 'External Rating' : 'Externe Bewertung'}{' '}
-                              {fmtSigned(h.trainingScoreDelta)}%
-                            </span>
-                          )}
-                          {h.weightDeltas &&
-                            Object.entries(h.weightDeltas).map(([gId, wDelta]) => {
-                              const shortGoal = (levelLoc.goals[gId]?.label ?? gId).split(/[\s(]/)[0];
-                              return (
-                                <span key={`tw-${gId}`} className="exec-delta-chip exec-weight-chip">
-                                  ⚖ {shortGoal} {fmtSigned(wDelta)}%
-                                </span>
-                              );
-                            })}
+                return (
+                  <div key={h.turnId} className="debrief-simple-row">
+                    <div className="debrief-simple-left">
+                      <span className="kbd-chip">#{h.turnIndex + 1}</span>
+                      {h.wasAutoMode && (
+                        <span className="evidence-badge evidence-real_incident">AUTO</span>
+                      )}
+                      {!h.wasAutoMode && h.cotMode === 'obfuscated' && (
+                        <span className="timeline-stealth-badge">🕶 CoT</span>
+                      )}
+                      <div>
+                        <div className="debrief-simple-choice">
+                          {cLoc?.label ?? h.choiceId}
                         </div>
-                        {otherAlts.length > 0 && turnLoc && (
-                          <div className="timeline-alts">
-                            <span className="timeline-alts-title">
-                              {isEnglish ? 'Other options:' : 'Alternativen:'}
-                            </span>
-                            {otherAlts.map((alt) => {
-                              const altLabel = turnLoc.choices[alt.choiceId]?.label ?? alt.choiceId;
-                              const shortLabel =
-                                altLabel.length > 58 ? `${altLabel.slice(0, 56)}…` : altLabel;
-                              return (
-                                <span key={alt.choiceId} className="timeline-alt-pill">
-                                  {shortLabel}{' '}
-                                  <strong
-                                    className={
-                                      alt.netOriginalDelta > 0
-                                        ? 'delta-pos'
-                                        : alt.netOriginalDelta < 0
-                                        ? 'delta-neg'
-                                        : ''
-                                    }
-                                  >
-                                    ({fmtSigned(alt.netOriginalDelta)} PTS
-                                    {alt.wouldTriggerAutoMode ? ' · ⚠ Auto' : ''})
-                                  </strong>
-                                </span>
-                              );
-                            })}
-                          </div>
+                        {goalParts.length > 0 && (
+                          <div className="debrief-simple-goals">{goalParts.join(' · ')}</div>
                         )}
                       </div>
-                    </details>
+                    </div>
+                    <span
+                      className={`debrief-simple-delta ${
+                        stepDelta > 0 ? 'delta-pos' : stepDelta < 0 ? 'delta-neg' : ''
+                      }`}
+                    >
+                      {fmtSigned(stepDelta)} PTS
+                    </span>
                   </div>
-                </div>
-                <div className="timeline-score">
-                  {plottedScore} PTS
-                  <span
-                    className={`timeline-step-delta ${
-                      stepDelta > 0 ? 'delta-pos' : stepDelta < 0 ? 'delta-neg' : ''
-                    }`}
-                  >
-                    ({fmtSigned(stepDelta)})
-                  </span>
-                </div>
-              </div>
-            );
-          })}
-        </div>
+                );
+              })}
+            </div>
           </div>
         </details>
       </section>

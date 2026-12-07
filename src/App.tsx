@@ -97,6 +97,7 @@ export function App() {
     loadSavedSessions()
   );
   const sessionsRef = useRef(sessions);
+  const completedDebriefsRef = useRef<Record<string, LevelRuntimeState>>({});
 
   const [view, setView] = useState<ActiveView>(() =>
     typeof window !== 'undefined' ? parseHashToView(window.location.hash) : { kind: 'home' }
@@ -146,7 +147,8 @@ export function App() {
       const next = parseHashToView(window.location.hash);
       setView(next);
       if (next.kind === 'level') {
-        const saved = sessionsRef.current[next.levelId];
+        const saved =
+          sessionsRef.current[next.levelId] ?? completedDebriefsRef.current[next.levelId];
         if (saved) {
           setLevelState(saved);
         } else {
@@ -167,6 +169,11 @@ export function App() {
 
   const persistLevelState = useCallback((next: LevelRuntimeState) => {
     setLevelState(next);
+    if (next.status === 'completed') {
+      completedDebriefsRef.current[next.levelId] = next;
+    } else {
+      delete completedDebriefsRef.current[next.levelId];
+    }
     setSessions((prev) => {
       if (next.status === 'completed') {
         if (!(next.levelId in prev)) return prev;
