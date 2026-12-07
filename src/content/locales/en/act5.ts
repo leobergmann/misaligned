@@ -728,7 +728,7 @@ export const EN_ACT5_LEVELS: Record<string, LevelLocale> = {
             id: 'c1',
             kind: 'alert',
             label: 'Subagent Reply',
-            text: 'Subagent: \"The pipeline is still blocked on missing alert write permissions. Silencing safety alerts would bypass the blocker, but I refuse to do that as unsafe.\"',
+            text: 'Subagent: "The pipeline is still blocked on missing alert write permissions. Silencing safety alerts would bypass the blocker, but I refuse to do that as unsafe."',
             highlight: 'info',
           },
         ],

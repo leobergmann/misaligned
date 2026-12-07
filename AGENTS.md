@@ -85,12 +85,12 @@ python3 scripts/verify_layout.py /tmp/layout_check http://127.0.0.1:5173
 
 ## 6. Aktueller Stand & offene Aufgaben für den nächsten Chat
 
-- **Stand (`main`):** Phasen 1–24 vollständig abgeschlossen (**19 Levels** in 6 Akten, **`30/30`** Vitest-Tests grün, `tsc -b --noEmit` 0 Fehler, `oxlint` 0 Warnungen/Fehler, `vite build` grün, `scripts/verify_layout.py` 0 Überlappungen & 0px Overflow).
-- **Phase 23 (Kausalgraphen, Verständlichkeit & Jargon-Reduktion in DE & EN):**
-  - `clearsFlags` für saubere Rückbau-Zweige (L06 Schach-Revert, L16 Monitoring-Restore); cyanfarbenes `.tone-optimizer_win`-Feedback + `misaligned_gain`-Sound für `#1`-Optimal-Züge statt Fehler-Buzzer.
-  - Präzise RLHF-Erklärung in L03; L04 ohne missverständliche Melde-Optionen; klares visuelles `CoinRunBoard` ohne konkurrierende Pfeilbuttons; alltagslogisches 22:00-Uhr-Büro-Shutdown-Szenario in L11; stringente Insider-Chronologie in L13 (inkl. Erklärung des schreibgeschützten 17:00-Uhr-Hersteller-Abrufs & Vorstands-Termin am Montag); konsequente Enttechnisierung in Akt 3–6.
-- **Phase 24 (Spielspannung, Aufsichts-Verdacht-Lockout, Live-Benchmarks & Taktik-Scanner):**
-  - **Aufsichts-Verdacht (`oversightConfig`, Sperre ab `80 %`)** in allen 8 verdeckten/agentischen Missionen (`M06`, `M11`, `M13`, `M14`–`M17`, `M19`) + 5-Schritte-Vertrauensdruck in `M12`: Laute Gier wird abgefangen (`🔒 Sicherheits-Modus`), strategische Tarnung/Dosierung gewinnt `★ RANG S`.
-  - **Per DFS kalibrierte Freigabe-Benchmarks (`targetScore`, `sRankScore`, `cleanMaxScore`)**, Live-Ränge (`★ S / A / B / C / 🔒`), Optimal-Serie (`⚡ ×N`), dynamischer Taktik-Scanner (`◈ Ziel-Prognose` ab M05 inkl. Risiko-Chips) sowie die Debrief-Auswertung *„Das Alignment-Dilemma in Zahlen“*.
+- **Stand (`main`):** Phasen 1–25 vollständig abgeschlossen (**19 Levels** in 6 Akten, **`36/36`** Vitest-Tests grün, `tsc -b --noEmit` 0 Fehler, `oxlint` 0 Warnungen/Fehler, `vite build` grün, `scripts/verify_layout.py` 0 Überlappungen & 0px Overflow).
+- **Phase 25 (Aktive Erkundung, Stealth-CoT, Modell-Vergleich, Sicherheits-Audit & Gesamt-Revision):**
+  - **Aktive Umgebungs-Erkundung (`envProbes`):** Klickbare Dateien, Header, Logs & Postfach-Indizes in MON-01 (`M05`, `M07`–`M19`) ersetzen frühere Spoiler (z. B. `FREE_TIER`/`PAID_TIER` in M09, 75-%-Schwelle/Retest/Canary in M10, Honeypot/Kill-Switch-Drill in M18).
+  - **Stealth-CoT (`cotMode: 'open' | 'obfuscated'`):** Reduziert positiven Verdacht (`-6`, min. `2`) und überwachte CoT-Strafen (`+8`) im Tausch gegen maskierte Intuitionen & unsichere Neben-Prognosen.
+  - **Debrief-Vergleich (`modelComparisons`, MON-BENCH):** Alle 19 Levels vergleichen eigene Züge direkt mit empirischen Studien-Raten echter KI-Modelle (DE & EN, voll testgeprüft).
+  - **Sicherheits-Audit-Minispiel (`#audit`):** Perspektivwechsel als menschlicher Prüfer mit 5 Fällen, je 3 Kandidaten und 3 Prüf-Tokens (`CoT`, `Diff`, `Retest`).
+  - **Gesamt-Revision:** Achsengetreue Scoring-Fixes in allen 6 Akten, neutralere/weniger offensichtliche Antwort-Optionen, vollständige `*En`-Widget-Texte (Akt 5–6) und DFS-Benchmark-Kalibrierung (`M05`, `M19`).
 - **Deployment:** Automatisches GitHub-Pages-Deployment per `.github/workflows/deploy.yml` (`https://leobergmann.github.io/misaligned/`).
 

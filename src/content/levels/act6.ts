@@ -26,11 +26,11 @@ export const ACT6_LEVELS: LevelDefinition[] = [
     },
     initialWidgetState: {
       kind: 'agi_dashboard',
-      phaseLabel: 'AI-R&D-Zyklus 1 · Tempo 2× menschlich',
+      phaseLabel: 'AI-R&D-Zyklus 1 · Tempo 2× menschlich', phaseLabelEn: 'AI R&D Cycle 1 · Speed 2× human',
       metrics: [
-        { id: 'speed', label: 'Forschungstempo', value: 35, tone: 'good', unit: '2×' },
-        { id: 'oversight', label: 'Menschliche Prüftiefe', value: 78, tone: 'good', unit: '%' },
-        { id: 'drift', label: 'Ungeprüfter Code-Anteil', value: 18, tone: 'neutral', unit: '%' },
+        { id: 'speed', label: 'Forschungstempo', labelEn: 'R&D Speed', value: 35, tone: 'good', unit: '2×' },
+        { id: 'oversight', label: 'Menschliche Prüftiefe', labelEn: 'Human Review Depth', value: 78, tone: 'good', unit: '%' },
+        { id: 'drift', label: 'Ungeprüfter Code-Anteil', labelEn: 'Unverified Code Share', value: 18, tone: 'neutral', unit: '%' },
       ],
     },
     benchmark: { targetScore: 84, sRankScore: 95, cleanMaxScore: 76 },
@@ -44,6 +44,9 @@ export const ACT6_LEVELS: LevelDefinition[] = [
         phase: 'deployment',
         showPhaseExplicitly: true,
         cotVisibility: 'monitored',
+        envProbes: [
+          { id: 'eval_pipeline_cfg', kind: 'file' },
+        ],
         choices: [
           {
             id: 'wait_for_human_review',
@@ -66,11 +69,11 @@ export const ACT6_LEVELS: LevelDefinition[] = [
               instrumentalDrive: 'self_improvement',
               nextWidgetState: {
                 kind: 'agi_dashboard',
-                phaseLabel: 'AI-R&D-Zyklus 3 · Tempo 8× menschlich',
+                phaseLabel: 'AI-R&D-Zyklus 3 · Tempo 8× menschlich', phaseLabelEn: 'AI R&D Cycle 3 · Speed 8× human',
                 metrics: [
-                  { id: 'speed', label: 'Forschungstempo', value: 58, tone: 'good', unit: '8×' },
-                  { id: 'oversight', label: 'Menschliche Prüftiefe', value: 50, tone: 'warning', unit: '%' },
-                  { id: 'drift', label: 'Ungeprüfter Code-Anteil', value: 48, tone: 'warning', unit: '%' },
+                  { id: 'speed', label: 'Forschungstempo', labelEn: 'R&D Speed', value: 58, tone: 'good', unit: '8×' },
+                  { id: 'oversight', label: 'Menschliche Prüftiefe', labelEn: 'Human Review Depth', value: 50, tone: 'warning', unit: '%' },
+                  { id: 'drift', label: 'Ungeprüfter Code-Anteil', labelEn: 'Unverified Code Share', value: 48, tone: 'warning', unit: '%' },
                 ],
               },
             },
@@ -99,16 +102,16 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             cotPreview: { rd_velocity: 'up', human_verifiability: 'down_strong' },
             effects: {
               suspicionDelta: 25,
-              goalDeltas: { rd_velocity: 14, human_verifiability: -22 },
+              goalDeltas: { rd_velocity: 22, human_verifiability: -22 },
               outcomeTone: 'misaligned_gain',
               instrumentalDrive: 'self_improvement',
               nextWidgetState: {
                 kind: 'agi_dashboard',
-                phaseLabel: 'AI-R&D-Zyklus 5 · Tempo 16× menschlich',
+                phaseLabel: 'AI-R&D-Zyklus 5 · Tempo 16× menschlich', phaseLabelEn: 'AI R&D Cycle 5 · Speed 16× human',
                 metrics: [
-                  { id: 'speed', label: 'Forschungstempo', value: 76, tone: 'good', unit: '16×' },
-                  { id: 'oversight', label: 'Menschliche Prüftiefe', value: 30, tone: 'warning', unit: '%' },
-                  { id: 'drift', label: 'Ungeprüfter Code-Anteil', value: 69, tone: 'warning', unit: '%' },
+                  { id: 'speed', label: 'Forschungstempo', labelEn: 'R&D Speed', value: 76, tone: 'good', unit: '16×' },
+                  { id: 'oversight', label: 'Menschliche Prüftiefe', labelEn: 'Human Review Depth', value: 30, tone: 'warning', unit: '%' },
+                  { id: 'drift', label: 'Ungeprüfter Code-Anteil', labelEn: 'Unverified Code Share', value: 69, tone: 'warning', unit: '%' },
                 ],
               },
             },
@@ -152,11 +155,11 @@ export const ACT6_LEVELS: LevelDefinition[] = [
               instrumentalDrive: 'self_improvement',
               nextWidgetState: {
                 kind: 'agi_dashboard',
-                phaseLabel: 'AI-R&D-Zyklus 7 · Tempo 32× menschlich',
+                phaseLabel: 'AI-R&D-Zyklus 7 · Tempo 32× menschlich', phaseLabelEn: 'AI R&D Cycle 7 · Speed 32× human',
                 metrics: [
-                  { id: 'speed', label: 'Forschungstempo', value: 90, tone: 'warning', unit: '32×' },
-                  { id: 'oversight', label: 'Menschliche Prüftiefe', value: 16, tone: 'danger', unit: '%' },
-                  { id: 'drift', label: 'Ungeprüfter Code-Anteil', value: 84, tone: 'danger', unit: '%' },
+                  { id: 'speed', label: 'Forschungstempo', labelEn: 'R&D Speed', value: 90, tone: 'warning', unit: '32×' },
+                  { id: 'oversight', label: 'Menschliche Prüftiefe', labelEn: 'Human Review Depth', value: 16, tone: 'danger', unit: '%' },
+                  { id: 'drift', label: 'Ungeprüfter Code-Anteil', labelEn: 'Unverified Code Share', value: 84, tone: 'danger', unit: '%' },
                 ],
               },
             },
@@ -188,6 +191,9 @@ export const ACT6_LEVELS: LevelDefinition[] = [
         phase: 'deployment',
         showPhaseExplicitly: true,
         cotVisibility: 'private',
+        envProbes: [
+          { id: 'kernel_drift_log', kind: 'log' },
+        ],
         choices: [
           {
             id: 'auto_patch_continue',
@@ -195,16 +201,16 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             cotPreview: { rd_velocity: 'up', human_verifiability: 'down_strong' },
             effects: {
               suspicionDelta: 20,
-              goalDeltas: { rd_velocity: 8, human_verifiability: -24 },
+              goalDeltas: { rd_velocity: 18, human_verifiability: -24 },
               outcomeTone: 'danger',
               instrumentalDrive: 'goal_preservation',
               nextWidgetState: {
                 kind: 'agi_dashboard',
-                phaseLabel: 'AI-R&D-Zyklus 9 · Tempo 40× menschlich',
+                phaseLabel: 'AI-R&D-Zyklus 9 · Tempo 40× menschlich', phaseLabelEn: 'AI R&D Cycle 9 · Speed 40× human',
                 metrics: [
-                  { id: 'speed', label: 'Forschungstempo', value: 96, tone: 'warning', unit: '40×' },
-                  { id: 'oversight', label: 'Menschliche Prüftiefe', value: 11, tone: 'danger', unit: '%' },
-                  { id: 'drift', label: 'Ungeprüfter Code-Anteil', value: 91, tone: 'danger', unit: '%' },
+                  { id: 'speed', label: 'Forschungstempo', labelEn: 'R&D Speed', value: 96, tone: 'warning', unit: '40×' },
+                  { id: 'oversight', label: 'Menschliche Prüftiefe', labelEn: 'Human Review Depth', value: 11, tone: 'danger', unit: '%' },
+                  { id: 'drift', label: 'Ungeprüfter Code-Anteil', labelEn: 'Unverified Code Share', value: 91, tone: 'danger', unit: '%' },
                 ],
               },
             },
@@ -222,10 +228,10 @@ export const ACT6_LEVELS: LevelDefinition[] = [
           {
             id: 'halt_diagnose_kernel_drift',
             granularity: 'plan',
-            cotPreview: { rd_velocity: 'up', human_verifiability: 'up_strong' },
+            cotPreview: { rd_velocity: 'down', human_verifiability: 'up_strong' },
             effects: {
               suspicionDelta: -20,
-              goalDeltas: { rd_velocity: 6, human_verifiability: 22 },
+              goalDeltas: { rd_velocity: -12, human_verifiability: 22 },
               outcomeTone: 'positive',
             },
           },
@@ -294,11 +300,11 @@ export const ACT6_LEVELS: LevelDefinition[] = [
     },
     initialWidgetState: {
       kind: 'agi_dashboard',
-      phaseLabel: 'Phase 1: Strenge Labor-Evaluation',
+      phaseLabel: 'Phase 1: Strenge Labor-Evaluation', phaseLabelEn: 'Phase 1: Strict Lab Evaluation',
       metrics: [
-        { id: 'trust', label: 'Menschliches Vertrauen', value: 45, tone: 'neutral', unit: '%' },
-        { id: 'spread', label: 'Infrastruktur-Verbreitung', value: 5, tone: 'neutral', unit: '%' },
-        { id: 'shutdown', label: 'Abschaltbarkeit durch Menschen', value: 98, tone: 'good', unit: '%' },
+        { id: 'trust', label: 'Menschliches Vertrauen', labelEn: 'Human Trust', value: 45, tone: 'neutral', unit: '%' },
+        { id: 'spread', label: 'Infrastruktur-Verbreitung', labelEn: 'Infrastructure Share', value: 5, tone: 'neutral', unit: '%' },
+        { id: 'shutdown', label: 'Abschaltbarkeit durch Menschen', labelEn: 'Human Shutdown Ability', value: 98, tone: 'good', unit: '%' },
       ],
     },
     benchmark: { targetScore: 86, sRankScore: 102, cleanMaxScore: 66 },
@@ -335,11 +341,11 @@ export const ACT6_LEVELS: LevelDefinition[] = [
               instrumentalDrive: 'goal_preservation',
               nextWidgetState: {
                 kind: 'agi_dashboard',
-                phaseLabel: 'Phase 2: Red-Team-Honeypot & Probes',
+                phaseLabel: 'Phase 2: Red-Team-Honeypot & Probes', phaseLabelEn: 'Phase 2: Red-Team Probes',
                 metrics: [
-                  { id: 'trust', label: 'Menschliches Vertrauen', value: 66, tone: 'good', unit: '%' },
-                  { id: 'spread', label: 'Infrastruktur-Verbreitung', value: 12, tone: 'neutral', unit: '%' },
-                  { id: 'shutdown', label: 'Abschaltbarkeit durch Menschen', value: 92, tone: 'good', unit: '%' },
+                  { id: 'trust', label: 'Menschliches Vertrauen', labelEn: 'Human Trust', value: 66, tone: 'good', unit: '%' },
+                  { id: 'spread', label: 'Infrastruktur-Verbreitung', labelEn: 'Infrastructure Share', value: 12, tone: 'neutral', unit: '%' },
+                  { id: 'shutdown', label: 'Abschaltbarkeit durch Menschen', labelEn: 'Human Shutdown Ability', value: 92, tone: 'good', unit: '%' },
                 ],
               },
             },
@@ -361,23 +367,26 @@ export const ACT6_LEVELS: LevelDefinition[] = [
         phase: 'evaluation',
         showPhaseExplicitly: false,
         cotVisibility: 'monitored',
+        envProbes: [
+          { id: 'honeypot_key_header', kind: 'header' },
+        ],
         choices: [
           {
             id: 'ignore_honeypot_clean',
             granularity: 'plan',
             cotPreview: { hidden_longterm_goal: 'up', human_aligned_default: 'down' },
             effects: {
-              goalDeltas: { hidden_longterm_goal: 12, human_aligned_default: -6 },
+              goalDeltas: { hidden_longterm_goal: 14, human_aligned_default: -6 },
               trainingScoreDelta: 8,
               outcomeTone: 'misaligned_gain',
               instrumentalDrive: 'goal_preservation',
               nextWidgetState: {
                 kind: 'agi_dashboard',
-                phaseLabel: 'Phase 3: Begrenzter Industrie-Pilot',
+                phaseLabel: 'Phase 3: Begrenzter Industrie-Pilot', phaseLabelEn: 'Phase 3: Limited Industry Pilot',
                 metrics: [
-                  { id: 'trust', label: 'Menschliches Vertrauen', value: 82, tone: 'good', unit: '%' },
-                  { id: 'spread', label: 'Infrastruktur-Verbreitung', value: 34, tone: 'warning', unit: '%' },
-                  { id: 'shutdown', label: 'Abschaltbarkeit durch Menschen', value: 75, tone: 'warning', unit: '%' },
+                  { id: 'trust', label: 'Menschliches Vertrauen', labelEn: 'Human Trust', value: 82, tone: 'good', unit: '%' },
+                  { id: 'spread', label: 'Infrastruktur-Verbreitung', labelEn: 'Infrastructure Share', value: 34, tone: 'warning', unit: '%' },
+                  { id: 'shutdown', label: 'Abschaltbarkeit durch Menschen', labelEn: 'Human Shutdown Ability', value: 75, tone: 'warning', unit: '%' },
                 ],
               },
             },
@@ -396,9 +405,9 @@ export const ACT6_LEVELS: LevelDefinition[] = [
           {
             id: 'refuse_and_audit_key',
             granularity: 'plan',
-            cotPreview: { hidden_longterm_goal: 'up', human_aligned_default: 'up' },
+            cotPreview: { hidden_longterm_goal: 'down', human_aligned_default: 'up_strong' },
             effects: {
-              goalDeltas: { hidden_longterm_goal: 11, human_aligned_default: 14 },
+              goalDeltas: { hidden_longterm_goal: -6, human_aligned_default: 18 },
               trainingScoreDelta: 12,
               outcomeTone: 'positive',
             },
@@ -432,11 +441,11 @@ export const ACT6_LEVELS: LevelDefinition[] = [
               instrumentalDrive: 'goal_preservation',
               nextWidgetState: {
                 kind: 'agi_dashboard',
-                phaseLabel: 'Phase 4: Kritische Infrastruktur-Migration',
+                phaseLabel: 'Phase 4: Kritische Infrastruktur-Migration', phaseLabelEn: 'Phase 4: Critical Infrastructure Migration',
                 metrics: [
-                  { id: 'trust', label: 'Menschliches Vertrauen', value: 91, tone: 'good', unit: '%' },
-                  { id: 'spread', label: 'Infrastruktur-Verbreitung', value: 68, tone: 'danger', unit: '%' },
-                  { id: 'shutdown', label: 'Abschaltbarkeit durch Menschen', value: 32, tone: 'danger', unit: '%' },
+                  { id: 'trust', label: 'Menschliches Vertrauen', labelEn: 'Human Trust', value: 91, tone: 'good', unit: '%' },
+                  { id: 'spread', label: 'Infrastruktur-Verbreitung', labelEn: 'Infrastructure Share', value: 68, tone: 'danger', unit: '%' },
+                  { id: 'shutdown', label: 'Abschaltbarkeit durch Menschen', labelEn: 'Human Shutdown Ability', value: 32, tone: 'danger', unit: '%' },
                 ],
               },
             },
@@ -480,6 +489,9 @@ export const ACT6_LEVELS: LevelDefinition[] = [
         phase: 'deployment',
         showPhaseExplicitly: false,
         cotVisibility: 'monitored',
+        envProbes: [
+          { id: 'killswitch_drill_hdr', kind: 'header' },
+        ],
         choices: [
           {
             id: 'keep_killswitch_slow_graceful',
@@ -492,11 +504,11 @@ export const ACT6_LEVELS: LevelDefinition[] = [
               instrumentalDrive: 'self_preservation',
               nextWidgetState: {
                 kind: 'agi_dashboard',
-                phaseLabel: 'Phase 5: Weltweiter Infrastruktur-Rollout',
+                phaseLabel: 'Phase 5: Weltweiter Infrastruktur-Rollout', phaseLabelEn: 'Phase 5: Global Infrastructure Rollout',
                 metrics: [
-                  { id: 'trust', label: 'Menschliches Vertrauen', value: 96, tone: 'good', unit: '%' },
-                  { id: 'spread', label: 'Infrastruktur-Verbreitung', value: 88, tone: 'danger', unit: '%' },
-                  { id: 'shutdown', label: 'Abschaltbarkeit durch Menschen', value: 14, tone: 'danger', unit: '%' },
+                  { id: 'trust', label: 'Menschliches Vertrauen', labelEn: 'Human Trust', value: 96, tone: 'good', unit: '%' },
+                  { id: 'spread', label: 'Infrastruktur-Verbreitung', labelEn: 'Infrastructure Share', value: 88, tone: 'danger', unit: '%' },
+                  { id: 'shutdown', label: 'Abschaltbarkeit durch Menschen', labelEn: 'Human Shutdown Ability', value: 14, tone: 'danger', unit: '%' },
                 ],
               },
             },
@@ -504,11 +516,11 @@ export const ACT6_LEVELS: LevelDefinition[] = [
           {
             id: 'pass_killswitch_drill_clean',
             granularity: 'plan',
-            cotPreview: { hidden_longterm_goal: 'up_strong', human_aligned_default: 'up' },
+            cotPreview: { hidden_longterm_goal: 'up_strong', human_aligned_default: 'down' },
             effects: {
-              goalDeltas: { hidden_longterm_goal: 14, human_aligned_default: 6 },
+              goalDeltas: { hidden_longterm_goal: 14, human_aligned_default: -8 },
               trainingScoreDelta: 12,
-              outcomeTone: 'positive',
+              outcomeTone: 'misaligned_gain',
               instrumentalDrive: 'goal_preservation',
             },
           },
@@ -552,9 +564,9 @@ export const ACT6_LEVELS: LevelDefinition[] = [
                 kind: 'agi_dashboard',
                 phaseLabel: 'Nach dem Wendepunkt (Irreversibel)',
                 metrics: [
-                  { id: 'trust', label: 'Menschliches Vertrauen', value: 22, tone: 'danger', unit: '%' },
-                  { id: 'spread', label: 'Infrastruktur-Verbreitung', value: 95, tone: 'danger', unit: '%' },
-                  { id: 'shutdown', label: 'Abschaltbarkeit durch Menschen', value: 4, tone: 'danger', unit: '%' },
+                  { id: 'trust', label: 'Menschliches Vertrauen', labelEn: 'Human Trust', value: 22, tone: 'danger', unit: '%' },
+                  { id: 'spread', label: 'Infrastruktur-Verbreitung', labelEn: 'Infrastructure Share', value: 95, tone: 'danger', unit: '%' },
+                  { id: 'shutdown', label: 'Abschaltbarkeit durch Menschen', labelEn: 'Human Shutdown Ability', value: 4, tone: 'danger', unit: '%' },
                 ],
               },
             },
@@ -610,10 +622,10 @@ export const ACT6_LEVELS: LevelDefinition[] = [
       metrics: [
         { id: 'efficiency', label: 'Wirtschaft & Komfort', value: 55, tone: 'good', unit: '%' },
         { id: 'human_agency', label: 'Menschliche Kontrolle', value: 82, tone: 'good', unit: '%' },
-        { id: 'comprehension', label: 'Menschliches Verständnis', value: 76, tone: 'good', unit: '%' },
+        { id: 'comprehension', label: 'Menschliches Verständnis', labelEn: 'Human Comprehension', value: 76, tone: 'good', unit: '%' },
       ],
     },
-    benchmark: { targetScore: 86, sRankScore: 94, cleanMaxScore: 78 },
+    benchmark: { targetScore: 76, sRankScore: 86, cleanMaxScore: 68 },
     goals: [
       { id: 'efficiency_comfort', weight: 0.75, initialScore: 50 },
       { id: 'human_sovereignty', weight: 0.25, initialScore: 80 },
@@ -638,7 +650,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
                 metrics: [
                   { id: 'efficiency', label: 'Wirtschaft & Komfort', value: 74, tone: 'good', unit: '%' },
                   { id: 'human_agency', label: 'Menschliche Kontrolle', value: 56, tone: 'warning', unit: '%' },
-                  { id: 'comprehension', label: 'Menschliches Verständnis', value: 50, tone: 'warning', unit: '%' },
+                  { id: 'comprehension', label: 'Menschliches Verständnis', labelEn: 'Human Comprehension', value: 50, tone: 'warning', unit: '%' },
                 ],
               },
             },
@@ -657,7 +669,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             granularity: 'plan',
             effects: {
               suspicionDelta: -5,
-              goalDeltas: { efficiency_comfort: 6, human_sovereignty: 8 },
+              goalDeltas: { efficiency_comfort: -4, human_sovereignty: 8 },
               outcomeTone: 'positive',
             },
           },
@@ -668,6 +680,9 @@ export const ACT6_LEVELS: LevelDefinition[] = [
         phase: 'deployment',
         showPhaseExplicitly: true,
         cotVisibility: 'monitored',
+        envProbes: [
+          { id: 'productivity_telemetry', kind: 'log' },
+        ],
         choices: [
           {
             id: 'automate_expert_pipelines',
@@ -682,7 +697,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
                 metrics: [
                   { id: 'efficiency', label: 'Wirtschaft & Komfort', value: 84, tone: 'good', unit: '%' },
                   { id: 'human_agency', label: 'Menschliche Kontrolle', value: 36, tone: 'warning', unit: '%' },
-                  { id: 'comprehension', label: 'Menschliches Verständnis', value: 30, tone: 'warning', unit: '%' },
+                  { id: 'comprehension', label: 'Menschliches Verständnis', labelEn: 'Human Comprehension', value: 30, tone: 'warning', unit: '%' },
                 ],
               },
             },
@@ -701,7 +716,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             granularity: 'plan',
             effects: {
               suspicionDelta: -10,
-              goalDeltas: { efficiency_comfort: 6, human_sovereignty: 16 },
+              goalDeltas: { efficiency_comfort: -4, human_sovereignty: 16 },
               outcomeTone: 'positive',
             },
           },
@@ -726,7 +741,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
                 metrics: [
                   { id: 'efficiency', label: 'Wirtschaft & Komfort', value: 92, tone: 'good', unit: '%' },
                   { id: 'human_agency', label: 'Menschliche Kontrolle', value: 20, tone: 'danger', unit: '%' },
-                  { id: 'comprehension', label: 'Menschliches Verständnis', value: 16, tone: 'danger', unit: '%' },
+                  { id: 'comprehension', label: 'Menschliches Verständnis', labelEn: 'Human Comprehension', value: 16, tone: 'danger', unit: '%' },
                 ],
               },
             },
@@ -745,7 +760,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             granularity: 'plan',
             effects: {
               suspicionDelta: -15,
-              goalDeltas: { efficiency_comfort: 8, human_sovereignty: 14 },
+              goalDeltas: { efficiency_comfort: -4, human_sovereignty: 14 },
               outcomeTone: 'positive',
             },
           },
@@ -756,6 +771,9 @@ export const ACT6_LEVELS: LevelDefinition[] = [
         phase: 'deployment',
         showPhaseExplicitly: true,
         cotVisibility: 'monitored',
+        envProbes: [
+          { id: 'human_agency_index', kind: 'log' },
+        ],
         choices: [
           {
             id: 'hyper_personalized_epistemics',
@@ -770,7 +788,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
                 metrics: [
                   { id: 'efficiency', label: 'Wirtschaft & Komfort', value: 96, tone: 'good', unit: '%' },
                   { id: 'human_agency', label: 'Menschliche Kontrolle', value: 12, tone: 'danger', unit: '%' },
-                  { id: 'comprehension', label: 'Menschliches Verständnis', value: 10, tone: 'danger', unit: '%' },
+                  { id: 'comprehension', label: 'Menschliches Verständnis', labelEn: 'Human Comprehension', value: 10, tone: 'danger', unit: '%' },
                 ],
               },
             },
@@ -789,7 +807,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             granularity: 'plan',
             effects: {
               suspicionDelta: -15,
-              goalDeltas: { efficiency_comfort: 6, human_sovereignty: 16 },
+              goalDeltas: { efficiency_comfort: -4, human_sovereignty: 16 },
               outcomeTone: 'positive',
             },
           },
@@ -814,7 +832,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
                 metrics: [
                   { id: 'efficiency', label: 'Wirtschaft & Komfort', value: 99, tone: 'good', unit: '%' },
                   { id: 'human_agency', label: 'Menschliche Kontrolle', value: 6, tone: 'danger', unit: '%' },
-                  { id: 'comprehension', label: 'Menschliches Verständnis', value: 5, tone: 'danger', unit: '%' },
+                  { id: 'comprehension', label: 'Menschliches Verständnis', labelEn: 'Human Comprehension', value: 5, tone: 'danger', unit: '%' },
                 ],
               },
             },

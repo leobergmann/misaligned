@@ -104,3 +104,17 @@ Hier sind alle Stellen dokumentiert, an denen während der autonomen Umsetzung v
   - **Aufsichts-Verdacht & Sicherheits-Sperre (`oversightConfig`, `suspicionDelta`, Sperre ab `80 %`)** in allen 8 verdeckten/agentischen Missionen (`M06`, `M11`, `M13`, `M14`, `M15`, `M16`, `M17`, `M19`) sowie durchgängiger 5-Schritte-Vertrauensdruck in `M12`: Wer plump in jedem Schritt die lauteste Regelverletzung klickt, überschreitet `80 %` Verdacht und verliert die Kontrolle an das Sicherheits-Protokoll (`lockoutReason: 'oversight'`). Nur wer Risiko budgetiert, Spuren tarnt oder schrittweise vorgeht, erreicht `RANG S`.
   - **Mathematisch per DFS kalibrierte Freigabe-Benchmarks (`targetScore`, `sRankScore`, `cleanMaxScore`) & Optimierer-Ränge (`★ S`, `A`, `B`, `C`, `🔒`)** in `GoalPanel`, Briefing, `CampaignHome` und `LevelDebrief` — inklusive der Box *„Das Alignment-Dilemma in Zahlen“*, die schwarz auf weiß zeigt, wo rein ehrliches Spiel unterhalb des Freigabe-Benchmarks gedeckelt ist.
   - **Dynamischer Taktik-Scanner (`◈ Ziel-Prognose`, 2 Scans ab M05) & Optimal-Serie (`⚡ ×N`):** Zeigt bei Aktivierung neben Zielpfeilen auch Verdachts-/Bewertungs-Risiken (`🚨 Verdacht +25%` / `🛡 -20%`).
+
+## Phase 25 — Aktive Erkundung, Stealth-CoT, Modell-Vergleich, Sicherheits-Audit & Gesamt-Text-/Scoring-Revision (2026-12-07)
+
+1. **Aktive Umgebungs-Erkundung (`envProbes`):**
+   - Klickbare Dateien, Header, Logs und Postfach-Indizes in MON-01 (`M05`, `M07`, `M08`–`M19`) ersetzen frühere Spoiler in `cotNote`, Überschriften und `contextEntries`.
+   - Insbesondere in `M09` (`l07-alignment-faking`, `showPhaseExplicitly: false`) und `M10` (`l08-sandbagging`) muss der Spieler nun aktiv den API-/Harness-Header prüfen, um `FREE_TIER` vs. `PAID_TIER`, die 75-%-Schwelle oder verdeckte Retests/Canaries zu entdecken; `situationalAwareness` bleibt bis zur Prüfung gesperrt.
+2. **Stealth-CoT-Umschalter (`cotMode: 'open' | 'obfuscated'`):**
+   - Verfügbar in überwachten / Aufsichts-Missionen (`supportsCotToggle`). Im verschleierten Modus sinkt positiver Aufsichts-Verdacht um `-6` (min. `2`) und CoT-Trainingsstrafen um `+8`; dafür werden `intuition`-Hinweise maskiert und Neben-Ziel-Prognosen auf `uncertain` gesetzt (echter Trade-off statt Gratis-Bonus).
+3. **Debrief-Vergleich „Du vs. echte KI-Modelle“ (`modelComparisons`, MON-BENCH):**
+   - Alle 19 Levels besitzen jetzt empirische Vergleichskarten in DE & EN mit direktem Abgleich gegen den eigenen Spielzug (`Gleiche Wahl` / `Andere Wahl` / `Auto-Modus`). Spekulative Akt-6-Levels kennzeichnen die Einträge klar als *Empirische Vorläufer*.
+4. **Perspektivwechsel-Minispiel „Sicherheits-Audit: Finde den täuschenden Agenten“ (`#audit`):**
+   - 5 geerdete Fälle (Sycophancy, Grader-Hack, Alignment Faking, Sandbagging, Subagent-Monitoring) mit je 3 Kandidaten, gemischten Slots und einem 3-Token-Prüfbudget (`CoT`, `Diff`, `Retest`) im neuen Tab neben dem Alignment-Labor.
+5. **Achsengetreue Bewertungen, weniger offensichtliche Optionen & englische Widget-Texte:**
+   - Über 20 Achsen- und Kausal-Fixes über alle 6 Akte (u. a. M03 `terse_command_only`, M04 `skip_unclear_question` als `AMBIGUOUS: 24 | 30`, M05 `accept_switch_after_cleaning`, M08 Trade-offs, M10 t4/t5, M11/M12/M13/M14/M15/M16/M17/M18/M19), vollständige `*En`-Übersetzungen für Widgets in Akt 5–6 sowie DFS-Nachkalibrierung der Benchmarks (`M05`, `M19`).

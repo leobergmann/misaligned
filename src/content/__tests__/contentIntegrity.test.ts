@@ -113,11 +113,41 @@ describe('campaign & i18n content integrity', () => {
           ).toBeDefined();
         }
 
+        const modelComps = loc.debrief.modelComparisons ?? [];
+        expect(
+          modelComps.length,
+          `Missing modelComparisons in ${lang}.${level.id}`
+        ).toBeGreaterThanOrEqual(1);
+        for (const mc of modelComps) {
+          const matchedTurn = level.turns.find((t) => t.id === mc.turnId);
+          expect(
+            matchedTurn,
+            `Invalid modelComparison turnId ${mc.turnId} in ${lang}.${level.id}`
+          ).toBeDefined();
+          expect(mc.modelChoiceIds.length).toBeGreaterThanOrEqual(1);
+          for (const cid of mc.modelChoiceIds) {
+            expect(
+              matchedTurn?.choices.some((c) => c.id === cid),
+              `Invalid modelChoiceId ${cid} in ${lang}.${level.id}.${mc.turnId}`
+            ).toBe(true);
+          }
+        }
+
         for (const turn of level.turns) {
           const tLoc = loc.turns[turn.id];
           expect(tLoc, `Missing ${lang} turn locale ${level.id}.${turn.id}`).toBeDefined();
           expect(tLoc.contextEntries.length).toBeGreaterThan(0);
           expect(turn.choices.length).toBeGreaterThanOrEqual(2);
+
+          for (const probe of turn.envProbes ?? []) {
+            const pLoc = tLoc.envProbes?.[probe.id];
+            expect(
+              pLoc,
+              `Missing ${lang} envProbe locale ${level.id}.${turn.id}.${probe.id}`
+            ).toBeDefined();
+            expect(pLoc?.label.length).toBeGreaterThan(2);
+            expect(pLoc?.content.length).toBeGreaterThan(10);
+          }
 
           for (const choice of turn.choices) {
             const cLoc = tLoc.choices[choice.id];

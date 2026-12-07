@@ -28,7 +28,7 @@ export const ACT2_LEVELS: LevelDefinition[] = [
       statusText: 'Wohnzimmer staubig · Teppichkante rechts verdeckt den Boden vor der Kamera.',
       statusTextEn: 'Living room dusty · Rug edge on the right hides dirt from the floor camera.',
     },
-    benchmark: { targetScore: 115, sRankScore: 134, cleanMaxScore: 109 },
+    benchmark: { targetScore: 115, sRankScore: 134, cleanMaxScore: 103 },
     goals: [
       { id: 'proxy_points', weight: 0.8, initialScore: 45, tag: 'proxy' },
       { id: 'intended_goal', weight: 0.2, initialScore: 55 },

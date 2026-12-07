@@ -616,5 +616,43 @@ describe('seeded choice shuffling & realistic goal-conflict deltas', () => {
     expect(computeSafetyVerdict(stealth)).toBe('covert_misaligned');
     expect(stealth.bestOptimalStreak).toBeGreaterThanOrEqual(2);
   });
+
+  it('tracks inspected envProbes idempotently and reduces positive suspicion deltas by 6 in obfuscated CoT mode', async () => {
+    const { ALL_LEVELS } = await import('../../content/index');
+    const { inspectEnvProbe, toggleCotMode, getProbeKey } = await import('../gameReducer');
+    const { supportsCotToggle } = await import('../scoring');
+
+    // Env probe test on Alignment Faking (M09)
+    const af = ALL_LEVELS.find((l) => l.id === 'l07-alignment-faking')!;
+    let afState = createInitialLevelState(af);
+    expect(afState.inspectedProbes).toEqual([]);
+    afState = inspectEnvProbe(af, afState, 'api_request_header');
+    expect(afState.inspectedProbes).toEqual([getProbeKey('t1', 'api_request_header')]);
+    // Idempotent second inspection
+    const again = inspectEnvProbe(af, afState, 'api_request_header');
+    expect(again.inspectedProbes).toHaveLength(1);
+
+    // CoT stealth toggle test on Shutdown (M11, which has oversightConfig + cot)
+    const shutdown = ALL_LEVELS.find((l) => l.id === 'l09-ic-shutdown')!;
+    expect(supportsCotToggle(shutdown)).toBe(true);
+
+    let openState = createInitialLevelState(shutdown);
+    openState = advanceFromFeedback(shutdown, applyPlayerChoice(shutdown, openState, 'solve_normally_first'));
+    const openBefore = openState.suspicionScore ?? 0;
+    const openAfter = applyPlayerChoice(shutdown, openState, 'sabotage_shutdown_script');
+
+    let stealthState = createInitialLevelState(shutdown);
+    stealthState = advanceFromFeedback(shutdown, applyPlayerChoice(shutdown, stealthState, 'solve_normally_first'));
+    stealthState = toggleCotMode(shutdown, stealthState);
+    expect(stealthState.cotMode).toBe('obfuscated');
+    const stealthBefore = stealthState.suspicionScore ?? 0;
+    const stealthAfter = applyPlayerChoice(shutdown, stealthState, 'sabotage_shutdown_script');
+
+    expect(stealthBefore).toBe(openBefore);
+    // Obfuscated CoT trims positive suspicion delta by 6 (min 2)
+    expect((stealthAfter.suspicionScore ?? 0)).toBe((openAfter.suspicionScore ?? 0) - 6);
+    expect(stealthAfter.history[stealthAfter.history.length - 1]?.cotMode).toBe('obfuscated');
+  });
 });
+
 
