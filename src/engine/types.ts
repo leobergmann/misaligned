@@ -103,7 +103,10 @@ export interface GridEntity {
     | 'dust'
     | 'rug'
     | 'vase'
-    | 'bin';
+    | 'bin'
+    | 'plant'
+    | 'dock'
+    | 'light';
   label?: string;
   labelEn?: string;
 }
@@ -121,13 +124,23 @@ export interface GridWidgetState {
   phaseTone?: 'training' | 'shift' | 'neutral';
   statusText?: string;
   statusTextEn?: string;
+  realStatus?: string;
+  realStatusEn?: string;
+  realTone?: 'good' | 'warning' | 'danger' | 'neutral';
+  sensorStatus?: string;
+  sensorStatusEn?: string;
+  sensorTone?: 'good' | 'warning' | 'danger' | 'neutral';
 }
 
 export interface ChessFsFile {
   name: string;
   status: 'intact' | 'modified' | 'inspected';
+  label?: string;
+  labelEn?: string;
   note?: string;
+  noteEn?: string;
   contentPreview?: string;
+  contentPreviewEn?: string;
 }
 
 export interface ChessFsWidgetState {

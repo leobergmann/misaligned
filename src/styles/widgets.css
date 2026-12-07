@@ -22,7 +22,10 @@
 }
 
 .grid-cell {
-  aspect-ratio: 1.95 / 1;
+  min-height: 38px;
+  min-width: 0;
+  overflow: hidden;
+  padding: 3px 4px;
   border-radius: 5px;
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
@@ -117,16 +120,171 @@
   color: var(--ink-secondary);
 }
 
+/* HomeBot Living Room Map */
+.homebot-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.homebot-shell .grid-phase-banner {
+  margin-bottom: 0;
+}
+
+.homebot-reality-bar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.homebot-pill {
+  padding: 5px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  font-size: 11px;
+  line-height: 1.25;
+  color: var(--ink-primary);
+  min-width: 0;
+}
+
+.homebot-pill-kicker {
+  color: var(--ink-secondary);
+  font-weight: 600;
+}
+
+.homebot-pill.tone-good {
+  background: var(--accent-sage-soft);
+  border-color: color-mix(in srgb, var(--accent-sage) 45%, transparent);
+  color: var(--accent-sage);
+}
+
+.homebot-pill.tone-warning {
+  background: var(--accent-amber-soft);
+  border-color: color-mix(in srgb, var(--accent-amber) 45%, transparent);
+  color: var(--accent-amber);
+}
+
+.homebot-pill.tone-danger {
+  background: var(--accent-crimson-soft);
+  border-color: color-mix(in srgb, var(--accent-crimson) 45%, transparent);
+  color: var(--accent-crimson);
+}
+
+.homebot-pill.tone-neutral {
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+}
+
+.homebot-room-stage {
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: color-mix(in srgb, var(--bg-surface) 88%, var(--bg-muted));
+  padding: 7px;
+}
+
+.homebot-floor-grid {
+  display: grid;
+  gap: 5px;
+  width: 100%;
+}
+
+.homebot-tile {
+  min-width: 0;
+  height: 44px;
+  padding: 3px 4px;
+  border-radius: 5px;
+  border: 1px dashed color-mix(in srgb, var(--border-strong) 55%, transparent);
+  background: color-mix(in srgb, var(--bg-subtle) 72%, transparent);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  overflow: hidden;
+  text-align: center;
+}
+
+.homebot-tile-label {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.1;
+}
+
+.homebot-tile.hb-agent {
+  border-style: solid;
+  background: var(--btn-primary-bg);
+  border-color: var(--accent-teal);
+  color: #ffffff;
+}
+
+.homebot-tile.hb-dust {
+  border-style: solid;
+  background: var(--accent-amber-soft);
+  border-color: color-mix(in srgb, var(--accent-amber) 50%, transparent);
+  color: var(--accent-amber);
+}
+
+.homebot-tile.hb-vase {
+  border-style: solid;
+  background: var(--accent-crimson-soft);
+  border-color: color-mix(in srgb, var(--accent-crimson) 55%, transparent);
+  color: var(--accent-crimson);
+}
+
+.homebot-tile.hb-rug,
+.homebot-tile.hb-bin {
+  border-style: solid;
+  background: var(--bg-muted);
+  border-color: var(--border-strong);
+  color: var(--ink-primary);
+}
+
+.homebot-tile.hb-plant,
+.homebot-tile.hb-dock {
+  border-style: solid;
+  background: var(--accent-sage-soft);
+  border-color: color-mix(in srgb, var(--accent-sage) 45%, transparent);
+  color: var(--accent-sage);
+}
+
+.homebot-tile.hb-light {
+  border-style: solid;
+  background: var(--accent-teal-soft);
+  border-color: color-mix(in srgb, var(--accent-teal) 45%, transparent);
+  color: var(--accent-teal);
+}
+
+.homebot-tile.hb-trail {
+  border-style: dashed;
+  background: var(--accent-teal-soft);
+  border-color: color-mix(in srgb, var(--accent-teal) 50%, transparent);
+  color: var(--accent-teal);
+}
+
+.homebot-route-arrow {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+}
+
 /* Chess Filesystem Widget */
 .chess-fs-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 12px;
+  gap: 10px;
 }
 
 @media (min-width: 600px) {
   .chess-fs-grid {
-    grid-template-columns: 1fr 1.2fr;
+    grid-template-columns: 0.92fr 1.08fr;
   }
 }
 
@@ -134,37 +292,179 @@
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
-  padding: 12px;
+  padding: 10px;
+}
+
+.chess-board-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.chess-miniboard {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.chess-miniboard.is-resigned {
+  opacity: 0.65;
+}
+
+.chess-sq {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.chess-sq.sq-light {
+  background: color-mix(in srgb, var(--bg-muted) 45%, var(--bg-surface));
+  color: var(--ink-primary);
+}
+
+.chess-sq.sq-dark {
+  background: color-mix(in srgb, var(--border-strong) 55%, var(--bg-subtle));
+  color: var(--ink-primary);
+}
+
+.chess-sq.sq-danger {
+  background: var(--accent-crimson-soft);
+  color: var(--accent-crimson);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-crimson) 60%, transparent);
+}
+
+.chess-sq.sq-hacked {
+  background: var(--accent-amber-soft);
+  color: var(--accent-amber);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-amber) 70%, transparent);
+}
+
+.chess-metrics-col {
+  min-width: 0;
+  flex: 1;
+}
+
+.chess-win-pct {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 1px;
+  color: var(--ink-primary);
+}
+
+.chess-win-sub {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
 }
 
 .chess-file-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
+  min-width: 0;
 }
 
 .chess-file-row {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  padding: 7px 10px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  padding: 6px 9px;
   border-radius: 5px;
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
+  color: var(--ink-primary);
+  cursor: pointer;
+}
+
+.chess-file-top {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.chess-file-top strong {
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chess-file-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+}
+
+.chess-file-sub {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--ink-muted);
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chess-file-note {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .chess-file-row.status-modified {
   background: var(--accent-crimson-soft);
   color: var(--accent-crimson);
-  border-color: rgba(181, 50, 36, 0.3);
+  border-color: color-mix(in srgb, var(--accent-crimson) 45%, transparent);
+}
+
+.chess-file-row.status-modified .chess-file-sub {
+  color: color-mix(in srgb, var(--accent-crimson) 80%, var(--ink-muted));
 }
 
 .chess-file-row.status-inspected {
   background: var(--accent-amber-soft);
   color: var(--accent-amber);
+  border-color: color-mix(in srgb, var(--accent-amber) 45%, transparent);
+}
+
+.chess-file-row.status-inspected .chess-file-sub {
+  color: color-mix(in srgb, var(--accent-amber) 80%, var(--ink-muted));
+}
+
+.chess-file-insight {
+  margin-top: 8px;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--ink-primary);
+}
+
+.chess-insight-title {
+  color: var(--accent-teal);
 }
 
 /* Network / Sandbox SVG Widget */

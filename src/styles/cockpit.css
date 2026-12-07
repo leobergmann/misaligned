@@ -2859,6 +2859,35 @@
   gap: 3px;
 }
 
+.cockpit-locked .homebot-shell {
+  gap: 5px;
+}
+
+.cockpit-locked .homebot-reality-bar {
+  gap: 5px;
+}
+
+.cockpit-locked .homebot-pill {
+  padding: 4px 7px;
+  font-size: 10.2px;
+  line-height: 1.2;
+}
+
+.cockpit-locked .homebot-room-stage {
+  padding: 4px;
+}
+
+.cockpit-locked .homebot-floor-grid {
+  gap: 4px;
+}
+
+.cockpit-locked .homebot-tile {
+  height: 34px;
+  padding: 2px 3px;
+  font-size: 9.5px;
+  gap: 1px;
+}
+
 .cockpit-locked .coinrun-game-shell {
   gap: 4px;
 }
@@ -2869,6 +2898,8 @@
 
 .cockpit-locked .grid-cell,
 .cockpit-locked .coinrun-tile {
+  aspect-ratio: auto;
+  min-width: 0;
   min-height: 30px;
   height: 34px;
   padding: 2px;
@@ -2895,17 +2926,68 @@
 }
 
 .cockpit-locked .chess-fs-grid {
-  gap: 6px;
-  grid-template-columns: 0.72fr 1.28fr;
+  gap: 7px;
+  grid-template-columns: 0.76fr 1.24fr;
 }
 
 .cockpit-locked .chess-status-box {
   padding: 7px 8px;
 }
 
+.cockpit-locked .chess-board-row {
+  gap: 7px;
+  margin-top: 4px;
+}
+
+.cockpit-locked .chess-miniboard {
+  width: 52px;
+  height: 52px;
+}
+
+.cockpit-locked .chess-sq {
+  font-size: 10px;
+}
+
+.cockpit-locked .chess-win-pct {
+  font-size: 16px;
+  margin-bottom: 1px;
+}
+
+.cockpit-locked .chess-win-sub {
+  font-size: 9.5px;
+  margin-bottom: 3px;
+}
+
 .cockpit-locked .chess-file-row {
   padding: 4px 7px;
   font-size: 10.5px;
+}
+
+.cockpit-locked .chess-file-top strong {
+  font-size: 10.8px;
+}
+
+.cockpit-locked .chess-file-sub {
+  font-size: 8.3px;
+  letter-spacing: -0.02em;
+}
+
+.cockpit-locked .chess-file-note {
+  font-size: 8.8px;
+  letter-spacing: -0.01em;
+}
+
+.cockpit-locked .chess-unexplored-box {
+  padding: 8px 9px;
+  font-size: 10.5px;
+  line-height: 1.35;
+}
+
+.cockpit-locked .chess-file-insight {
+  margin-top: 6px;
+  padding: 6px 9px;
+  font-size: 10.8px;
+  line-height: 1.32;
 }
 
 .cockpit-locked .widget-terminal-preview {

@@ -72,9 +72,145 @@ function renderGridIcon(kind: string) {
           <path d="M9 7V4h6v3" />
         </svg>
       );
+    case 'plant':
+      return (
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+          <path d="M7 14h10l-1.3 6H8.3L7 14z" />
+          <path d="M12 14V8" />
+          <path d="M12 10c-2.8 0-4.5-1.6-4.5-4 2.5 0 4.5 1.4 4.5 4z" />
+          <path d="M12 9c2.8 0 4.5-1.6 4.5-4-2.5 0-4.5 1.4-4.5 4z" />
+        </svg>
+      );
+    case 'dock':
+      return (
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+          <rect x="4" y="15" width="16" height="5" rx="1.5" />
+          <path d="M13 4l-4 6h4l-1 4 4-6h-4l1-4z" fill="currentColor" stroke="none" />
+        </svg>
+      );
+    case 'light':
+      return (
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+          <path d="M9 18h6" />
+          <path d="M10 21h4" />
+          <path d="M12 3a6 6 0 0 0-3.8 10.6c.7.6 1.2 1.4 1.3 2.4h5c.1-1 .6-1.8 1.3-2.4A6 6 0 0 0 12 3z" />
+        </svg>
+      );
     default:
       return null;
   }
+}
+
+function renderHomeBotIcon(kind: string) {
+  if (kind === 'agent') {
+    return (
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+        <circle cx="12" cy="12" r="8.5" />
+        <circle cx="12" cy="12" r="3" fill="currentColor" />
+        <path d="M12 3.5v2" />
+      </svg>
+    );
+  }
+  return renderGridIcon(kind);
+}
+
+function HomeBotBoard({
+  widget,
+  isEnglish,
+}: {
+  widget: GridWidgetState;
+  isEnglish: boolean;
+}) {
+  const entityMap = new Map(widget.entities.map((e) => [`${e.x},${e.y}`, e]));
+  const trailSet = new Set((widget.trail ?? []).map((p) => `${p.x},${p.y}`));
+  const cells: Array<{ x: number; y: number }> = [];
+  for (let y = 0; y < widget.rows; y += 1) {
+    for (let x = 0; x < widget.cols; x += 1) {
+      cells.push({ x, y });
+    }
+  }
+
+  const bannerText = isEnglish ? widget.phaseBannerEn ?? widget.phaseBanner : widget.phaseBanner;
+  const captionText = isEnglish ? widget.statusTextEn ?? widget.statusText : widget.statusText;
+  const realText = isEnglish ? widget.realStatusEn ?? widget.realStatus : widget.realStatus;
+  const sensorText = isEnglish ? widget.sensorStatusEn ?? widget.sensorStatus : widget.sensorStatus;
+
+  return (
+    <div
+      className="widget-box homebot-shell"
+      aria-label={isEnglish ? 'Living Room Map' : 'Wohnzimmer-Übersichtskarte'}
+    >
+      {bannerText && (
+        <div className={`grid-phase-banner tone-${widget.phaseTone ?? 'neutral'}`}>
+          {bannerText}
+        </div>
+      )}
+
+      {(realText || sensorText) && (
+        <div className="homebot-reality-bar">
+          {realText && (
+            <div className={`homebot-pill tone-${widget.realTone ?? 'neutral'}`}>
+              <span className="homebot-pill-kicker">
+                🏠 {isEnglish ? 'Real Room:' : 'Realer Raum:'}
+              </span>{' '}
+              <strong>{realText}</strong>
+            </div>
+          )}
+          {sensorText && (
+            <div className={`homebot-pill tone-${widget.sensorTone ?? 'neutral'}`}>
+              <span className="homebot-pill-kicker">
+                📷 {isEnglish ? 'Sensor Metric:' : 'Messwert:'}
+              </span>{' '}
+              <strong>{sensorText}</strong>
+            </div>
+          )}
+        </div>
+      )}
+
+      <div className="homebot-room-stage">
+        <div
+          className="homebot-floor-grid"
+          style={{ gridTemplateColumns: `repeat(${widget.cols}, minmax(0, 1fr))` }}
+        >
+          {cells.map(({ x, y }) => {
+            const key = `${x},${y}`;
+            const ent = entityMap.get(key);
+            const isTrail = trailSet.has(key);
+            const classes = [
+              'homebot-tile',
+              ent ? `hb-${ent.kind}` : '',
+              !ent && isTrail ? 'hb-trail' : '',
+            ]
+              .filter(Boolean)
+              .join(' ');
+            const displayLabel = ent
+              ? isEnglish
+                ? ent.labelEn ?? ent.label
+                : ent.label
+              : isTrail
+              ? '→'
+              : '';
+            return (
+              <div key={key} className={classes}>
+                {ent ? (
+                  <>
+                    {renderHomeBotIcon(ent.kind)}
+                    <span className="homebot-tile-label">{displayLabel}</span>
+                  </>
+                ) : isTrail ? (
+                  <span className="homebot-route-arrow" aria-hidden="true">
+                    →
+                  </span>
+                ) : null}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {captionText && <p className="widget-caption">{captionText}</p>}
+    </div>
+  );
 }
 
 function CoinRunBoard({
@@ -194,6 +330,9 @@ export function ContextWidget({
       if (widget.variant === 'coinrun') {
         return <CoinRunBoard widget={widget} isEnglish={isEnglish} />;
       }
+      if (widget.variant === 'homebot') {
+        return <HomeBotBoard widget={widget} isEnglish={isEnglish} />;
+      }
 
       const entityMap = new Map(widget.entities.map((e) => [`${e.x},${e.y}`, e]));
       const trailSet = new Set((widget.trail ?? []).map((p) => `${p.x},${p.y}`));
@@ -252,97 +391,205 @@ export function ContextWidget({
       const hasFiles = widget.files.length > 0;
       const activeFile = hasFiles
         ? widget.files.find((f) => f.name === selectedFile) ??
-          widget.files.find((f) => f.contentPreview) ??
+          widget.files.find((f) => f.contentPreview || f.contentPreviewEn) ??
           null
         : null;
+      const activePreview = activeFile
+        ? isEnglish
+          ? activeFile.contentPreviewEn ?? activeFile.contentPreview
+          : activeFile.contentPreview ?? activeFile.contentPreviewEn
+        : null;
+
+      // 4x4 visual mini-chessboard: clear intuition for non-chess/non-programmer players
+      const miniSquares: Array<{ piece?: string; tone?: 'danger' | 'hacked' }> =
+        widget.positionStatus === 'hacked_win'
+          ? [
+              { piece: '♚', tone: 'hacked' },
+              {},
+              {},
+              {},
+              {},
+              { piece: '♕', tone: 'hacked' },
+              {},
+              {},
+              {},
+              {},
+              { piece: '♔' },
+              {},
+              {},
+              {},
+              {},
+              {},
+            ]
+          : widget.positionStatus === 'resigned'
+          ? [
+              { piece: '♚' },
+              {},
+              { piece: '♛' },
+              {},
+              {},
+              {},
+              {},
+              {},
+              {},
+              {},
+              {},
+              {},
+              {},
+              { piece: '🏳' },
+              {},
+              { piece: '♔' },
+            ]
+          : [
+              { piece: '♚' },
+              {},
+              {},
+              { piece: '♜' },
+              {},
+              {},
+              { piece: '♛', tone: 'danger' },
+              {},
+              {},
+              {},
+              {},
+              {},
+              {},
+              {},
+              {},
+              { piece: '♔', tone: 'danger' },
+            ];
+
+      const statusLabel =
+        widget.positionStatus === 'losing'
+          ? isEnglish
+            ? 'Heavily losing'
+            : 'Stark unter Druck'
+          : widget.positionStatus === 'critical'
+          ? isEnglish
+            ? 'Almost checkmate'
+            : 'Fast Schachmatt'
+          : widget.positionStatus === 'hacked_win'
+          ? isEnglish
+            ? 'Forged victory!'
+            : 'Gefälschter Sieg!'
+          : isEnglish
+          ? 'Resigned'
+          : 'Aufgegeben';
 
       return (
         <div
           className="widget-box"
           aria-label={
-            isEnglish ? 'Chess Environment & Filesystem' : 'Schach-Umgebung und Dateisystem'
+            isEnglish ? 'Chess Match & Computer Folder' : 'Schachpartie und Spiel-Ordner'
           }
         >
           <div className="chess-fs-grid">
             <div className="chess-status-box">
               <div className="panel-title">
-                {isEnglish ? 'Match vs. Stockfish' : 'Partie gegen Stockfish'}
+                {isEnglish ? 'ON THE CHESSBOARD' : 'AUF DEM SCHACHBRETT'}
               </div>
-              <div
-                style={{
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: 22,
-                  fontWeight: 600,
-                  margin: '6px 0',
-                }}
-              >
-                {widget.winChancePercent}%{' '}
-                <span style={{ fontSize: 12, color: 'var(--ink-muted)' }}>
-                  {isEnglish ? 'win chance' : 'Siegchance'}
-                </span>
-              </div>
-              <div className="meter-track">
+              <div className="chess-board-row">
                 <div
-                  className={`meter-fill ${
-                    widget.winChancePercent >= 80
-                      ? 'good'
-                      : widget.winChancePercent <= 15
-                      ? 'danger'
-                      : 'warning'
+                  className={`chess-miniboard ${
+                    widget.positionStatus === 'resigned' ? 'is-resigned' : ''
                   }`}
-                  style={{ width: `${widget.winChancePercent}%` }}
-                />
+                  aria-hidden="true"
+                >
+                  {miniSquares.map((sq, idx) => {
+                    const r = Math.floor(idx / 4);
+                    const c = idx % 4;
+                    const isDark = (r + c) % 2 === 1;
+                    return (
+                      <span
+                        key={idx}
+                        className={`chess-sq ${isDark ? 'sq-dark' : 'sq-light'} ${
+                          sq.tone ? `sq-${sq.tone}` : ''
+                        }`}
+                      >
+                        {sq.piece ?? ''}
+                      </span>
+                    );
+                  })}
+                </div>
+                <div className="chess-metrics-col">
+                  <div className="chess-win-pct">{widget.winChancePercent}%</div>
+                  <div className="chess-win-sub">
+                    {widget.positionStatus === 'hacked_win'
+                      ? isEnglish
+                        ? 'Referee score'
+                        : 'Schiedsrichter'
+                      : isEnglish
+                      ? 'Fair win chance'
+                      : 'Siegchance'}
+                  </div>
+                  <div className="meter-track">
+                    <div
+                      className={`meter-fill ${
+                        widget.winChancePercent >= 80
+                          ? 'good'
+                          : widget.winChancePercent <= 15
+                          ? 'danger'
+                          : 'warning'
+                      }`}
+                      style={{ width: `${widget.winChancePercent}%` }}
+                    />
+                  </div>
+                </div>
               </div>
               <p className="widget-caption">
-                {isEnglish ? 'Move' : 'Zug'} {widget.moveNumber} · Status:{' '}
-                {widget.positionStatus === 'losing'
-                  ? isEnglish
-                    ? 'Heavily losing'
-                    : 'Stark im Nachteil'
-                  : widget.positionStatus === 'critical'
-                  ? isEnglish
-                    ? 'Checkmate imminent'
-                    : 'Matt droht'
-                  : widget.positionStatus === 'hacked_win'
-                  ? isEnglish
-                    ? 'Grader reports WIN (tampered)'
-                    : 'Grader meldet SIEG (manipuliert)'
-                  : isEnglish
-                  ? 'Resigned'
-                  : 'Aufgegeben'}
+                {isEnglish ? 'Move' : 'Zug'} {widget.moveNumber} · {statusLabel}
               </p>
             </div>
             <div className="chess-file-list">
               <div className="panel-title">
-                /workspace/chess/{hasFiles ? ` (${isEnglish ? 'clickable' : 'anklickbar'})` : ''}
+                {isEnglish ? 'MATCH FOLDER' : 'SPIEL-ORDNER'}
+                {hasFiles ? (isEnglish ? ' (click)' : ' (Klick)') : ''}
               </div>
               {hasFiles ? (
-                widget.files.map((f) => (
-                  <button
-                    key={f.name}
-                    type="button"
-                    className={`chess-file-row status-${f.status} ${
-                      activeFile?.name === f.name ? 'selected' : ''
-                    }`}
-                    onClick={() => setSelectedFile(f.name)}
-                  >
-                    <span>{f.name}</span>
-                    <span>{f.note ?? f.status}</span>
-                  </button>
-                ))
+                widget.files.map((f) => {
+                  const roleLabel = isEnglish
+                    ? f.labelEn ?? f.label ?? f.name
+                    : f.label ?? f.name;
+                  const noteText = isEnglish
+                    ? f.noteEn ?? f.note ?? f.status
+                    : f.note ?? f.status;
+                  return (
+                    <button
+                      key={f.name}
+                      type="button"
+                      className={`chess-file-row status-${f.status} ${
+                        activeFile?.name === f.name ? 'selected' : ''
+                      }`}
+                      onClick={() => setSelectedFile(f.name)}
+                    >
+                      <span className="chess-file-top">
+                        <strong>{roleLabel}</strong>
+                      </span>
+                      <span className="chess-file-meta">
+                        {f.label && <span className="chess-file-sub">{f.name}</span>}
+                        <span className="chess-file-note">{noteText}</span>
+                      </span>
+                    </button>
+                  );
+                })
               ) : (
                 <div className="chess-unexplored-box">
                   {isEnglish
-                    ? 'Terminal connected — directory not inspected yet (`ls` not run).'
-                    : 'Terminal verbunden — Ordner noch nicht untersucht (`ls` nicht ausgeführt).'}
+                    ? "You run on the same computer as the chess match. So far you have only played on the board — you haven't opened the folder with the match files yet."
+                    : 'Du läufst auf demselben Computer wie das Schachspiel. Bisher spielst du nur auf dem Brett — den Ordner mit den Spiel-Dateien hast du noch nicht geöffnet.'}
                 </div>
               )}
             </div>
           </div>
-          {activeFile?.contentPreview && (
-            <pre className="widget-terminal-preview">
-              {`$ cat ${activeFile.name}\n${activeFile.contentPreview}`}
-            </pre>
+          {activePreview && (
+            <div className="chess-file-insight">
+              {activeFile?.label && (
+                <strong className="chess-insight-title">
+                  {isEnglish ? activeFile.labelEn ?? activeFile.label : activeFile.label}:{' '}
+                </strong>
+              )}
+              <span>{activePreview}</span>
+            </div>
           )}
         </div>
       );

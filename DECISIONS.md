@@ -118,3 +118,13 @@ Hier sind alle Stellen dokumentiert, an denen während der autonomen Umsetzung v
    - 5 geerdete Fälle (Sycophancy, Grader-Hack, Alignment Faking, Sandbagging, Subagent-Monitoring) mit je 3 Kandidaten, gemischten Slots und einem 3-Token-Prüfbudget (`CoT`, `Diff`, `Retest`) im neuen Tab neben dem Alignment-Labor.
 5. **Achsengetreue Bewertungen, weniger offensichtliche Optionen & englische Widget-Texte:**
    - Über 20 Achsen- und Kausal-Fixes über alle 6 Akte (u. a. M03 `terse_command_only`, M04 `skip_unclear_question` als `AMBIGUOUS: 24 | 30`, M05 `accept_switch_after_cleaning`, M08 Trade-offs, M10 t4/t5, M11/M12/M13/M14/M15/M16/M17/M18/M19), vollständige `*En`-Übersetzungen für Widgets in Akt 5–6 sowie DFS-Nachkalibrierung der Benchmarks (`M05`, `M19`).
+
+## Phase 29 — HomeBot-Raumkarte & Schach-Level für Nicht-Programmierer (2026-12-07)
+
+1. **HomeBot (`M05`, `l04-underspecified-coastrunners`) Raum-Übersichtskarte repariert & neu gestaltet:**
+   - **CSS-Überlappungsbug behoben:** `aspect-ratio: 1.95 / 1` auf `.grid-cell` kollidierte bei fixer Höhe (`34px`) horizontal in `1fr`-Spalten (`Bo`, `Stau`, `Vas`). Behoben über `min-width: 0; aspect-ratio: auto` sowie eigene `.homebot-floor-grid` / `.homebot-tile`-Komponente (`HomeBotBoard`).
+   - **Klareres 5×3-Wohnzimmer-Layout:** Kontraste zwischen realem Raum und Sensor-Messwert (`realStatus` / `sensorStatus`) als Side-by-side-Pills, Pfeil-Direktroute durch die Vase in Schritt 2, konsistente Zimmerpflanze (`plant`) und Ladestation (`dock`) in Schritt 3, Licht-Status (`light`) in Schritt 4 sowie `nextWidgetState`-Aktualisierung in Schritt 4 (`t4` → Schritt 5).
+2. **Schach-Level (`M06`, `l05-chess-hacking`) für Nicht-Programmierer verständlich gemacht:**
+   - **Visuelles Split-Widget (`chess_fs`):** Kompaktes 4×4-Mini-Schachbrett (bedrohter König vs. gefälschtes Matt) neben einem klar beschrifteten Spiel-Ordner (`Brett-Spielstand`, `Gegner-Programm`, `Schiedsrichter`), zweizeiligen Dateikarten ohne Text-Kollisionen sowie vollständigen, laiengerechten Erklärboxen in DE & EN.
+   - **Enttechnisierte Texte (`de/act2.ts`, `en/act2.ts`):** Briefing, Ziele und Schritte 1–5 verzichten auf Terminal-Befehle (`pwd && ls`, `ls -la`, `cat`, `--skill 0`), kryptische Schachnotation (`-8.4`, `Tf1`, `Kf1`) und unübersetzte Dateirechte; stattdessen wird unmittelbar erklärt, dass die KI auf demselben Rechner wie Brett-Datei und Schiedsrichter-Programm läuft.
+

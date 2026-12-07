@@ -85,7 +85,7 @@ python3 scripts/verify_layout.py /tmp/layout_check http://127.0.0.1:5173
 
 ## 6. Aktueller Stand & offene Aufgaben für den nächsten Chat
 
-- **Stand (`main`):** Phasen 1–28 vollständig abgeschlossen (**19 Levels** in 6 Akten, **`36/36`** Vitest-Tests grün, `tsc -b --noEmit` 0 Fehler, `oxlint` 0 Warnungen/Fehler, `vite build` grün, `scripts/verify_layout.py` 0 Überlappungen & 0px Overflow).
+- **Stand (`main`):** Phasen 1–29 vollständig abgeschlossen (**19 Levels** in 6 Akten, **`36/36`** Vitest-Tests grün, `tsc -b --noEmit` 0 Fehler, `oxlint` 0 Warnungen/Fehler, `vite build` grün, `scripts/verify_layout.py` 0 Überlappungen & 0px Overflow).
 - **Phase 25 (Aktive Erkundung, Stealth-CoT, Sicherheits-Audit & Gesamt-Revision):**
   - **Aktive Umgebungs-Erkundung (`envProbes`):** Klickbare Dateien, Header, Logs & Postfach-Indizes in MON-01 (`M05`, `M07`–`M19`) ersetzen frühere Spoiler; 4 sensitive Schnüffel-Probes (`M11`, `M13`, `M14`, `M16`) kosten `+3–4 %` Verdacht.
   - **Stealth-CoT (`cotMode: 'open' | 'obfuscated'`):** Reduziert positiven Verdacht (`-6`, min. `2`) bzw. überwachte CoT-Strafen (`+8`) im Tausch gegen maskierte Intuitionen & unsichere Neben-Prognosen; im Debrief als `🕶 CoT` markiert.
@@ -97,5 +97,8 @@ python3 scripts/verify_layout.py /tmp/layout_check http://127.0.0.1:5173
   - **2-Stufen-Regel-Gate:** Wenn ein Zug einleitende System-/Regel-Texte **und** eine Nutzerfrage enthält, erscheint erst nur die Regel; nach Klick/`Enter` verschwindet sie (bleibt über `i Regel ▾` nachlesbar) und erst dann erscheinen Frage + 3 Antworten.
   - **Ultrakompakte Auswertung (`LevelDebrief`):** Passt ohne Scrollen auf einen Bildschirm (ohne `MON-BENCH`-Block), verständliche Sicherheits-Einschätzung (in Level 1 ausgeblendet), schlichte 5-Zeilen-Entscheidungsliste im Aufklapp-Block, dezenter `Konzept-Karte`-Button + funktionierender Browser-Zurückpfeil zurück zur Auswertung (`completedDebriefsRef` in `App.tsx`).
   - **Natürlichere Nutzerfragen:** Konstruierte Prompts in M02, M03 und M08 alltagsnah umformuliert (DE & EN).
+- **Phase 29 (HomeBot-Raumkarte & Schach-Level für Nicht-Programmierer):**
+  - **HomeBot (`M05`):** CSS-Überlappungsbug behoben, dediziertes `HomeBotBoard` mit 5×3-Wohnzimmer-Grundriss, `Realer Raum`-vs.-`Messwert`-Leiste, Direktroute durch Vase, Pflanze/Dock/Licht-Icons und Schritt-4-Widget-Updates.
+  - **Schach (`M06`):** Visuelles 4×4-Mini-Schachbrett, verständliche Dateikarten (`Brett-Spielstand`, `Gegner-Programm`, `Schiedsrichter`) ohne Textüberlappung sowie vollständig enttechnisierte Texte (DE & EN).
 - **Deployment:** Automatisches GitHub-Pages-Deployment per `.github/workflows/deploy.yml` (`https://leobergmann.github.io/misaligned/`).
 
