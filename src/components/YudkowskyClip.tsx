@@ -65,7 +65,7 @@ export interface YudkowskyClipProps {
   startSec: number;
   endSec: number;
   cropVariant: 'dwarkesh' | 'miri';
-  quoteCaption: string;
+  clipCode: string;
   playLabel: string;
   replayLabel: string;
 }
@@ -75,7 +75,7 @@ export function YudkowskyClip({
   startSec,
   endSec,
   cropVariant,
-  quoteCaption,
+  clipCode,
   playLabel,
   replayLabel,
 }: YudkowskyClipProps) {
@@ -150,7 +150,7 @@ export function YudkowskyClip({
     const originParam = `&origin=${encodeURIComponent(window.location.origin)}`;
     const iframe = document.createElement('iframe');
     iframe.src = `https://www.youtube.com/embed/${videoId}?enablejsapi=1&autoplay=1&controls=0&disablekb=1&fs=0&iv_load_policy=3&modestbranding=1&playsinline=1&rel=0&start=${Math.floor(startSec)}${originParam}`;
-    iframe.title = quoteCaption;
+    iframe.title = clipCode;
     iframe.allow = 'autoplay; encrypted-media';
     iframe.referrerPolicy = 'strict-origin-when-cross-origin';
     iframe.tabIndex = -1;
@@ -215,7 +215,7 @@ export function YudkowskyClip({
       }
       host.innerHTML = '';
     };
-  }, [clearTimers, quoteCaption, startClipMonitor, startSec, videoId]);
+  }, [clearTimers, clipCode, startClipMonitor, startSec, videoId]);
 
   const handlePlayOrReplay = () => {
     const player = playerRef.current;
@@ -247,7 +247,7 @@ export function YudkowskyClip({
             className="ey-clip-standby"
             onClick={handlePlayOrReplay}
           >
-            <span className="ey-clip-quote">{quoteCaption}</span>
+            <span className="ey-clip-quote">{clipCode}</span>
             <span className="ey-clip-status">
               {phase === 'loading'
                 ? 'SIGNAL…'
@@ -261,7 +261,7 @@ export function YudkowskyClip({
       {phase === 'playing' && (
         <div className="ey-clip-livebar">
           <span className="ey-clip-live-dot" />
-          <span>{quoteCaption}</span>
+          <span>{clipCode}</span>
         </div>
       )}
     </div>

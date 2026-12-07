@@ -105,17 +105,17 @@ export function AlignmentLabView({
               </span>
               <p>
                 {isEnglish
-                  ? 'When all 144 defense combinations still feel shaky — internal reaction:'
-                  : 'Wenn selbst 144 Schutz-Kombinationen noch wackelig wirken – interne Reaktion:'}
+                  ? 'When even 144 defense combinations still feel shaky:'
+                  : 'Wenn selbst 144 Schutz-Kombinationen noch wackelig wirken:'}
               </p>
               <YudkowskyClip
                 videoId="EUjc1WuyPT8"
                 startSec={4284}
                 endSec={4286.0}
                 cropVariant="miri"
-                quoteCaption="Eliezer Yudkowsky // 01:11:24"
-                playLabel={isEnglish ? 'Play clip (2.0s)' : 'Ausschnitt (2,0 s)'}
-                replayLabel={isEnglish ? 'Replay (2.0s)' : 'Nochmal (2,0 s)'}
+                clipCode="FEED // 01:11:24"
+                playLabel={isEnglish ? 'Play' : 'Abspielen'}
+                replayLabel={isEnglish ? 'Replay' : 'Nochmal'}
               />
             </div>
           )}

@@ -119,9 +119,9 @@ export function CampaignHome({
                   startSec={0}
                   endSec={2.0}
                   cropVariant="dwarkesh"
-                  quoteCaption="Eliezer Yudkowsky: „MISALIGNED!“"
-                  playLabel={isEnglish ? 'Play clip (2.0s)' : 'Ausschnitt (2,0 s)'}
-                  replayLabel={isEnglish ? 'Replay (2.0s)' : 'Nochmal (2,0 s)'}
+                  clipCode="FEED // *01"
+                  playLabel={isEnglish ? 'Play' : 'Abspielen'}
+                  replayLabel={isEnglish ? 'Replay' : 'Nochmal'}
                 />
               </div>
             )}
