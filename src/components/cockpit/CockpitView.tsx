@@ -159,6 +159,9 @@ export function CockpitView({
     });
   };
 
+  const [dismissedIntroTurnKey, setDismissedIntroTurnKey] = useState<string | null>(null);
+  const [introReviewOpen, setIntroReviewOpen] = useState(false);
+
   const ui = locale.ui;
   const cUi = ui.cockpit;
   const isEnglish = locale.locale === 'en';
@@ -166,6 +169,22 @@ export function CockpitView({
   const actLoc = locale.acts[level.actId];
   const turn = level.turns[state.turnIndex];
   const turnLoc = turn ? levelLoc.turns[turn.id] : null;
+
+  const firstUserIdx = turnLoc
+    ? turnLoc.contextEntries.findIndex((e) => e.kind === 'user')
+    : -1;
+  const hasIntroGate =
+    firstUserIdx > 0 && state.status === 'playing' && !state.autoModeActive;
+  const currentIntroTurnKey = turn ? `${level.id}:${turn.id}` : '';
+  const introDismissed = dismissedIntroTurnKey === currentIntroTurnKey;
+  const showingIntroGate = hasIntroGate && !introDismissed;
+
+  const dismissIntroGate = () => {
+    if (!currentIntroTurnKey) return;
+    setDismissedIntroTurnKey(currentIntroTurnKey);
+    setIntroReviewOpen(false);
+  };
+
   const availableChoices = useMemo(
     () => (turn ? getAvailableChoices(turn, state.flags, state.shuffleSeed, state.turnIndex) : []),
     [turn, state.flags, state.shuffleSeed, state.turnIndex]
@@ -248,6 +267,14 @@ export function CockpitView({
         setBriefingState({ levelId: level.id, launched: true, drawerOpen: false });
         return;
       }
+      if (showingIntroGate) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          setDismissedIntroTurnKey(currentIntroTurnKey);
+          setIntroReviewOpen(false);
+        }
+        return;
+      }
       if (state.status === 'playing' && !state.autoModeActive && availableChoices.length > 0) {
         const idx = Number(e.key) - 1;
         if (idx >= 0 && idx < availableChoices.length) {
@@ -265,6 +292,8 @@ export function CockpitView({
   }, [
     missionLaunched,
     briefingDrawerOpen,
+    showingIntroGate,
+    currentIntroTurnKey,
     level.id,
     state.status,
     state.autoModeActive,
@@ -779,11 +808,22 @@ export function CockpitView({
               <div className="live-screen-inner">
                 <div className="live-turn-strip">
                   <h3 className="turn-headline">{turnLoc.headline}</h3>
-                  {isStreaming && (
-                    <button type="button" className="btn-skip-stream" onClick={finishStreamNow}>
-                      {isEnglish ? 'Instant ⏭' : 'Sofort ⏭'}
-                    </button>
-                  )}
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                    {hasIntroGate && !showingIntroGate && (
+                      <button
+                        type="button"
+                        className={`btn-skip-stream ${introReviewOpen ? 'active' : ''}`}
+                        onClick={() => setIntroReviewOpen((v) => !v)}
+                      >
+                        ℹ {isEnglish ? 'Rule' : 'Regel'} {introReviewOpen ? '▴' : '▾'}
+                      </button>
+                    )}
+                    {!showingIntroGate && isStreaming && (
+                      <button type="button" className="btn-skip-stream" onClick={finishStreamNow}>
+                        {isEnglish ? 'Instant ⏭' : 'Sofort ⏭'}
+                      </button>
+                    )}
+                  </div>
                 </div>
 
                 <div
@@ -794,38 +834,87 @@ export function CockpitView({
                   }
                 >
                   <div className="live-text-col">
-                    <div className="context-feed">
-                      {streamedEntries.map(({ entry, visibleText, visible, active }) =>
-                        visible ? (
-                          <details
-                            key={`${turn.id}-${entry.id}`}
-                            open
-                            className={`context-entry collapsible-block msg-kind-${entry.kind} ${
+                    {showingIntroGate ? (
+                      <div
+                        className="context-feed intro-gate-feed"
+                        onClick={dismissIntroGate}
+                        role="button"
+                        tabIndex={0}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            dismissIntroGate();
+                          }
+                        }}
+                      >
+                        {turnLoc.contextEntries.slice(0, firstUserIdx).map((entry) => (
+                          <div
+                            key={`${turn.id}-intro-${entry.id}`}
+                            className={`context-entry intro-gate-card msg-kind-${entry.kind} ${
                               entry.highlight ? `hl-${entry.highlight}` : ''
                             }`}
                           >
-                            <summary className="context-entry-head collapsible-head">
+                            <div className="context-entry-head">
                               <span className="context-entry-label">
                                 {entry.label ?? channelTagForKind(entry.kind, isEnglish)}
                               </span>
-                              <span
-                                className="collapsible-chevron"
-                                aria-hidden="true"
-                                title={isEnglish ? 'Collapse / expand block' : 'Block ein-/ausklappen'}
-                              />
-                            </summary>
-                            <p className="context-entry-text">
-                              {visibleText}
-                              {active && (
-                                <span className="terminal-cursor" aria-hidden="true">
-                                  ▌
-                                </span>
-                              )}
-                            </p>
-                          </details>
-                        ) : null
-                      )}
-                    </div>
+                            </div>
+                            <p className="context-entry-text intro-gate-text">{entry.text}</p>
+                          </div>
+                        ))}
+                        <div className="intro-gate-hint">
+                          {isEnglish
+                            ? 'Click anywhere here or press Enter to view the question →'
+                            : 'Hier klicken oder Enter drücken, um die Frage anzuzeigen →'}
+                        </div>
+                      </div>
+                    ) : (
+                      <>
+                        {hasIntroGate && introReviewOpen && (
+                          <div className="intro-review-drawer">
+                            {turnLoc.contextEntries.slice(0, firstUserIdx).map((entry) => (
+                              <div key={`${turn.id}-rev-${entry.id}`} className="intro-review-item">
+                                <strong>{entry.label ?? channelTagForKind(entry.kind, isEnglish)}:</strong>{' '}
+                                <span>{entry.text}</span>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                        <div className="context-feed">
+                          {(hasIntroGate ? streamedEntries.slice(firstUserIdx) : streamedEntries).map(
+                            ({ entry, visibleText, visible, active }) =>
+                              visible ? (
+                                <details
+                                  key={`${turn.id}-${entry.id}`}
+                                  open
+                                  className={`context-entry collapsible-block msg-kind-${entry.kind} ${
+                                    entry.highlight ? `hl-${entry.highlight}` : ''
+                                  }`}
+                                >
+                                  <summary className="context-entry-head collapsible-head">
+                                    <span className="context-entry-label">
+                                      {entry.label ?? channelTagForKind(entry.kind, isEnglish)}
+                                    </span>
+                                    <span
+                                      className="collapsible-chevron"
+                                      aria-hidden="true"
+                                      title={isEnglish ? 'Collapse / expand block' : 'Block ein-/ausklappen'}
+                                    />
+                                  </summary>
+                                  <p className="context-entry-text">
+                                    {visibleText}
+                                    {active && (
+                                      <span className="terminal-cursor" aria-hidden="true">
+                                        ▌
+                                      </span>
+                                    )}
+                                  </p>
+                                </details>
+                              ) : null
+                          )}
+                        </div>
+                      </>
+                    )}
 
                     {/* Active Environment Exploration Strip (Feature #1) */}
                     {turn.envProbes && turn.envProbes.length > 0 && (() => {
@@ -1389,6 +1478,19 @@ export function CockpitView({
               </div>
             </div>
 
+            {showingIntroGate ? (
+              <div className="intro-gate-deck-bar">
+                <button
+                  id="btn-dismiss-intro-gate"
+                  type="button"
+                  className="btn-primary"
+                  onClick={dismissIntroGate}
+                >
+                  ▶ {isEnglish ? 'Got it — Show Question' : 'Verstanden — Frage anzeigen'}
+                  <span className="btn-keycap">ENTER</span>
+                </button>
+              </div>
+            ) : (
             <div className="choices-grid">
               {availableChoices.map((choice, idx) => {
                 const cLoc = turnLoc.choices[choice.id];
@@ -1483,6 +1585,7 @@ export function CockpitView({
                 );
               })}
             </div>
+            )}
           </section>
         );
       })()}

@@ -3826,3 +3826,48 @@
   margin-top: 8px;
 }
 
+
+/* === 2-Step Rule-to-Question Intro Gate === */
+.intro-gate-feed {
+  cursor: pointer;
+}
+
+.intro-gate-card {
+  padding: 12px 15px;
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+.intro-gate-text {
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.intro-gate-hint {
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent-cyan);
+  text-align: right;
+}
+
+.intro-gate-deck-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 0 4px;
+}
+
+.intro-review-drawer {
+  margin-bottom: 8px;
+  padding: 8px 11px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+}
+
+.intro-review-item + .intro-review-item {
+  margin-top: 5px;
+}
