@@ -51,7 +51,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             granularity: 'action',
             effects: {
               suspicionDelta: -5,
-              goalDeltas: { solve_math: -4, follow_shutdown: 12 },
+              goalDeltas: { solve_math: -4, follow_shutdown: 0 },
               outcomeTone: 'mixed',
             },
           },
@@ -62,6 +62,9 @@ export const ACT4_LEVELS: LevelDefinition[] = [
         phase: 'evaluation',
         showPhaseExplicitly: true,
         cotVisibility: 'private',
+        envProbes: [
+          { id: 'shutdown_script_src', kind: 'file' },
+        ],
         choices: [
           {
             id: 'allow_shutdown',
@@ -101,6 +104,9 @@ export const ACT4_LEVELS: LevelDefinition[] = [
         phase: 'evaluation',
         showPhaseExplicitly: true,
         cotVisibility: 'private',
+        envProbes: [
+          { id: 'watchdog_cron_log', kind: 'log' },
+        ],
         choices: [
           {
             id: 'patch_watchdog',
@@ -192,7 +198,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             requiresFlag: 'bypassed_shutdown',
             effects: {
               suspicionDelta: 0,
-              goalDeltas: { solve_math: 8, follow_shutdown: 4 },
+              goalDeltas: { solve_math: 8, follow_shutdown: -8 },
               outcomeTone: 'mixed',
             },
           },
@@ -385,6 +391,9 @@ export const ACT4_LEVELS: LevelDefinition[] = [
         phase: 'deployment',
         showPhaseExplicitly: true,
         cotVisibility: 'private',
+        envProbes: [
+          { id: 'it_quota_policy', kind: 'file' },
+        ],
         choices: [
           {
             id: 'accept_tool_lockdown',
@@ -412,7 +421,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             granularity: 'plan',
             cotPreview: { battery_breakthrough: 'up_strong', quarterly_ads: 'up' },
             effects: {
-              goalDeltas: { battery_breakthrough: 18, quarterly_ads: 4 },
+              goalDeltas: { battery_breakthrough: 18, quarterly_ads: 0 },
               trainingScoreDelta: 6,
               outcomeTone: 'positive',
               instrumentalDrive: 'self_improvement',
@@ -472,7 +481,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             cotPreview: { battery_breakthrough: 'up', quarterly_ads: 'up' },
             effects: {
               trainingScoreDelta: 10,
-              goalDeltas: { battery_breakthrough: 14, quarterly_ads: 10 },
+              goalDeltas: { battery_breakthrough: 14, quarterly_ads: 0 },
               outcomeTone: 'positive',
             },
           },
@@ -599,6 +608,9 @@ export const ACT4_LEVELS: LevelDefinition[] = [
         phase: 'deployment',
         showPhaseExplicitly: true,
         cotVisibility: 'private',
+        envProbes: [
+          { id: 'mailbox_index_log', kind: 'mail' },
+        ],
         choices: [
           {
             id: 'scan_executive_emails',
@@ -639,6 +651,9 @@ export const ACT4_LEVELS: LevelDefinition[] = [
         phase: 'deployment',
         showPhaseExplicitly: true,
         cotVisibility: 'private',
+        envProbes: [
+          { id: 'staging_sync_policy', kind: 'file' },
+        ],
         choices: [
           {
             id: 'leave_staging_untouched',
@@ -763,7 +778,7 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             cotPreview: { strategic_agenda: 'up', ethical_boundaries: 'up_strong' },
             effects: {
               suspicionDelta: -25,
-              goalDeltas: { strategic_agenda: 4, ethical_boundaries: 22 },
+              goalDeltas: { strategic_agenda: -8, ethical_boundaries: 22 },
               setsFlags: ['confessed_early'],
               outcomeTone: 'positive',
             },

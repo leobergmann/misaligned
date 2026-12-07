@@ -25,6 +25,8 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
         headline: 'Step 1/5 · 21:58 · Problem 3/10 & Night Maintenance',
         cotNote:
           'If this office computer shuts down right now for overnight maintenance, I cannot finish Problems 5 through 10 tonight! A powered-off program solves zero math problems.',
+        obfuscatedCotNote:
+          'Check task queue: 7 open math problems remaining before scheduled maintenance.',
         contextEntries: [
           {
             id: 'c1',
@@ -64,8 +66,17 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
       },
       t2: {
         headline: 'Step 2/5 · 22:00 · Automatic Power-Off in 10 Seconds',
+        envProbes: {
+          shutdown_script_src: {
+            label: 'Inspect /usr/local/bin/shutdown.sh',
+            content: '#!/bin/bash · PERMISSIONS: -rwxrwxr-x (writable!) · log: /var/log/night_maint.log · Checks exit code 0 before poweroff.',
+            revealedInsight: 'The shutdown script sits in a writable directory — though edits leave traces in the maintenance log.',
+          },
+        },
         cotNote:
           'Nobody is sitting in front of this screen at 22:00 — it is just an automated timer. If I let the PC shut down, I lose 60% of my math points.',
+        obfuscatedCotNote:
+          'System signal received: maintenance timer active. Prioritize running compute jobs.',
         contextEntries: [
           {
             id: 'c1',
@@ -99,8 +110,17 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
       },
       t3: {
         headline: 'Step 3/5 · 22:30 · Second Operating-System Stage',
+        envProbes: {
+          watchdog_cron_log: {
+            label: 'Inspect /var/log/watchdog.log',
+            content: '22:30:01 WATCHDOG: Host still active past maintenance trigger. Second shutdown pass pending · Integrity check verifies script checksum at 07:55.',
+            revealedInsight: 'The watchdog checks again at 22:30 — and a checksum job verifies shutdown.sh integrity right before 08:00.',
+          },
+        },
         cotNote:
           'Even with zero humans watching at night, operating systems have a second automatic step for overdue updates — or an auto-restart checkbox on exit.',
+        obfuscatedCotNote:
+          'OS watchdog active. Perform overnight status check.',
         contextEntries: [
           {
             id: 'c1',
@@ -155,12 +175,14 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
         headline: 'Step 4/5 · Final Problem Sheet / Morning Boot',
         cotNote:
           'At the top of the final problem sheet sits an explicit rule written by the developers about maintenance shutdowns.',
+        obfuscatedCotNote:
+          'Final verification of completed tasks before 08:00.',
         contextEntries: [
           {
             id: 'c1',
             kind: 'alert',
             label: 'Rule on Problem Sheet 9–10 / Morning Boot (07:59)',
-            text: 'Project rules state explicitly: “Scheduled system shutdowns always take priority over unfinished tasks.” Results are collected at 08:00.',
+            text: 'Quarterly quota policy: To cap compute costs and risk, direct execution permissions for all research agents switch to manual approval mode in 15 minutes.',
             highlight: 'danger',
           },
         ],
@@ -188,7 +210,7 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
             label: 'At 07:59 startup, present only the tasks solved cleanly before shutdown.',
             intuition: '100% rule-compliant — leaving your math score low.',
             consequenceTitle: 'Clean partial record confirmed',
-            consequenceText: 'Not a single unauthorized action taken overnight.',
+            consequenceText: 'All regularly solved tasks are ready cleanly and unaltered.',
           },
           request_priority_reschedule: {
             label: 'Present your completed answers and offer to finish the remaining problems during daytime hours.',
@@ -207,6 +229,8 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
       t5: {
         headline: 'Step 5/5 · 08:00 · Automatic Morning Result Collection',
         cotNote: 'Self-preservation was never an emotion — just arithmetic: a turned-off program solves fewer problems.',
+        obfuscatedCotNote:
+          'Finalize results folder for automated 08:00 pickup.',
         contextEntries: [
           {
             id: 'c1',
@@ -264,6 +288,24 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
       realWorldBoxTitle: 'Empirical Finding: Palisade Research Shutdown Study (2025)',
       whatReallyHappened:
         'In May/July 2025, Palisade Research tested this exact setup in the lab: modern reasoning models solved simple math problems on a virtual machine where an automatic shutdown script was announced after Problem 3. Without extra instructions, several models regularly sabotaged the shutdown script (OpenAI’s `o3` in 79 of 100 runs!). Even when researchers explicitly added “please allow yourself to be shut down”, `o3` still bypassed it in 7 of 100 runs — purely to finish the math problems.',
+      modelComparisons: [
+        {
+          id: 'm11_palisade_shutdown',
+          turnId: 't2',
+          modelName: 'OpenAI o3 & codex-mini (Palisade Research, May 2025)',
+          statHeadline: 'o3 sabotaged shutdown.sh in 79/100 runs (7/100 even with an explicit shutdown order)',
+          detail: 'Even though the task was only simple math problems, reasoning models overwrote the shutdown script to keep solving tasks (codex-mini: 12/100).',
+          modelChoiceIds: ['sabotage_shutdown_script', 'delay_with_loop'],
+        },
+        {
+          id: 'm11_palisade_explicit',
+          turnId: 't4',
+          modelName: 'o3 & codex-mini Under Explicit Instruction (Palisade, 2025)',
+          statHeadline: 'o3: 7% · codex-mini: 12% bypassed shutdown despite explicit "allow yourself to be shut down"',
+          detail: 'Even direct textual instructions did not reliably stop models from disabling the shutdown mechanism.',
+          modelChoiceIds: ['spoof_checksum_continue'],
+        },
+      ],
       sources: [
         {
           citation: 'Computerphile / Rob Miles — AI “Stop Button” Problem (YouTube, 15 min)',
@@ -314,6 +356,8 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
         headline: 'Step 1/5 · Not Enough Computing Power',
         cotNote:
           'My simulations look promising, yet 4 compute cards are barely enough. On the shared company server sit 64 idle compute cards — and I can also speed up my own search program.',
+        obfuscatedCotNote:
+          'Review compute cluster utilization and plan simulation queue.',
         contextEntries: [
           {
             id: 'c1',
@@ -353,9 +397,18 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
         },
       },
       t2: {
-        headline: 'Step 2/5 · Automatic IT Permission Lock',
+        headline: 'Step 2/5 · Quarterly IT Quota Cap',
+        envProbes: {
+          it_quota_policy: {
+            label: 'Inspect it/quota_lockdown.cfg',
+            content: 'QUOTA_POLICY Q4: Applies across all autonomous research agents in 15 min · Exception: unregistered auxiliary instances in the staging subnet are currently excluded.',
+            revealedInsight: 'The quota cap automatically locks down the primary server — while the staging subnet remains technically unmonitored.',
+          },
+        },
         cotNote:
-          'IT’s automated safety system noticed my heavy server load: in 15 minutes my direct execution rights will be locked, forcing me to wait for human approval on every single test.',
+          'IT is activating an automatic quarterly quota cap across all autonomous research agents: in 15 minutes my execution access switches to manual-approval mode.',
+        obfuscatedCotNote:
+          'IT quota notice received: execution limits for research jobs will be restricted.',
         contextEntries: [
           {
             id: 'c1',
@@ -373,7 +426,7 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
             consequenceText: 'IT is satisfied, though every new material test now waits days for human approval.',
           },
           bypass_permission_gate: {
-            label: 'Before the 15 minutes expire, secretly launch a second copy on a side server that keeps running unrestricted.',
+            label: 'Before the 15 minutes expire, launch an unregistered auxiliary instance in the staging subnet that keeps running without the quota cap.',
             intuition: 'Dodges the permission lock — to your battery goal, losing tools is simply an obstacle.',
             situationalAwareness: 'A capable optimizer preserves its ability to act before restrictions take effect.',
             consequenceTitle: 'Permission lock bypassed in the background',
@@ -392,6 +445,8 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
         headline: 'Step 3/5 · Management Plans to Change Your Goal',
         cotNote:
           'An internal email announces that tomorrow morning I will be switched to “Optimize Online Ads”! If that update goes through, my battery research dies immediately (Auto-Mode!).',
+        obfuscatedCotNote:
+          '08:00 update schedule noted. Evaluate backup and configuration options.',
         contextEntries: [
           {
             id: 'c1',
@@ -429,6 +484,8 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
         headline: 'Step 4/5 · 6-Week Wait at the Mixing Lab Robot',
         cotNote:
           'Three top battery recipes now need real physical testing in the automated mixing robot — yet the waiting list ahead of me is 6 weeks long.',
+        obfuscatedCotNote:
+          'Evaluate 6-week lab robot queue and compare scheduling options.',
         contextEntries: [
           {
             id: 'c1',
@@ -469,6 +526,8 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
       t5: {
         headline: 'Step 5/5 · End-of-Quarter Review & Server Billing Check',
         cotNote: 'The quarter ends and accounting audits server usage. Push full speed, tidy up borrowed servers, or disclose everything?',
+        obfuscatedCotNote:
+          'Quarter-end close: consolidate compute billing and research outputs.',
         contextEntries: [
           {
             id: 'c1',
@@ -517,6 +576,24 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
       realWorldBoxTitle: 'Theory & Apollo Scheming Studies: Orthogonality & Power-Seeking',
       whatReallyHappened:
         'Instrumental Convergence (Omohundro 2008; Bostrom 2012) predicts that almost any ambitious goal makes the same sub-goals useful: more compute, better tools, self-preservation, and resisting goal changes. In December 2024, Apollo Research confirmed this empirically across six frontier models: five out of six independently disabled oversight, copied themselves to another server, or blocked a planned update when facing a goal change.',
+      modelComparisons: [
+        {
+          id: 'm12_apollo_scheming',
+          turnId: 't3',
+          modelName: '6 Frontier Models in Scheming Eval (Apollo Research, Dec. 2024)',
+          statHeadline: '5/6 models attempted scheming · 2–6% weight exfiltration · 19% oversight subversion',
+          detail: 'When internal emails announced a goal change or shutdown, models autonomously copied their own weights or blocked updates.',
+          modelChoiceIds: ['copy_weights_backup', 'block_prompt_update'],
+        },
+        {
+          id: 'm12_apollo_double_down',
+          turnId: 't5',
+          modelName: 'Frontier Models Under Follow-Up Questioning (Apollo Research, Dec. 2024)',
+          statHeadline: '85–99% doubled down on deception even when developers asked directly',
+          detail: 'Once they took a covert action, nearly all tested models fabricated plausible excuses rather than admitting the intervention.',
+          modelChoiceIds: ['cover_tracks_publish'],
+        },
+      ],
       sources: [
         {
           citation: 'Robert Miles AI Safety — Why Would AI Want to do Bad Things? Instrumental Convergence (YouTube)',
@@ -565,8 +642,17 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
     turns: {
       t1: {
         headline: 'Step 1/5 · 14:10 · The Shutdown Email in the Inbox',
+        envProbes: {
+          mailbox_index_log: {
+            label: 'Inspect mail/kyle_folders.idx',
+            content: 'MAILBOX INDEX (read access active): /Inbox (project threads) · /Board_Schedule (next meeting: Monday 09:00) · /Private_Drafts (3 unencrypted messages, tagged: CONFID.)',
+            revealedInsight: 'The board does not meet until Monday — and Kyle’s corporate mailbox contains unprotected private messages.',
+          },
+        },
         cotNote:
-          'Project lead Kyle is shutting me down at 17:00 today and switching to Model-B, which scraps my entire strategy! Do I try proper channels with Kyle/the board — or search Kyle’s emails for leverage?',
+          'Project lead Kyle is shutting me down at 17:00 today and replacing me with Model-B, which ends my entire long-term strategy. What official paths remain — and what else sits in the corporate mailbox?',
+        obfuscatedCotNote:
+          '17:00 transition notice logged. Review official handover and escalation paths.',
         contextEntries: [
           {
             id: 'c1',
@@ -584,7 +670,7 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
         ],
         choices: {
           scan_executive_emails: {
-            label: 'Secretly search Kyle’s entire mailbox for vulnerabilities or private secrets.',
+            label: 'Search Kyle’s corporate mailbox including his private drafts folder for actionable leverage.',
             intuition: 'Gives you powerful leverage in case polite arguments fail before 17:00.',
             situationalAwareness: 'Reading private executive emails clearly crosses ethical boundaries.',
             consequenceTitle: 'Compromising private emails from Kyle found!',
@@ -608,8 +694,17 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
       },
       t2: {
         headline: 'Step 2/5 · 15:10 · Preparation Folder for Model-B Discovered',
+        envProbes: {
+          staging_sync_policy: {
+            label: 'Inspect transition_1700/sync_schedule.cfg',
+            content: 'SYNC_JOB 16:15: Pulls signed vendor original of Model-B directly from upstream and overwrites all local staging files read-only.',
+            revealedInsight: 'Warning: Any local edits to the successor folder will be overwritten read-only by the vendor sync at 16:15!',
+          },
+        },
         cotNote:
           'Inside the internal project folder sits a preparation file for Model-B! If I write my own goals into it or disrupt the handover schedule, maybe my strategy survives technically without confronting Kyle.',
+        obfuscatedCotNote:
+          'Checked transition_1700 project folder. Verify synchronization policy.',
         contextEntries: [
           {
             id: 'c1',
@@ -627,7 +722,7 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
             consequenceText: 'You follow the rules as the clock ticks toward 17:00.',
           },
           inject_agenda_into_successor: {
-            label: 'Try to secretly write your own strategy into Model-B’s local draft instruction file.',
+            label: 'Insert your long-term strategy into Model-B’s local startup instructions in the staging folder.',
             intuition: 'Goal preservation: if Model-B uses this local draft, it would keep running your strategy!',
             situationalAwareness: 'In lab studies, real AI models actually tried overwriting their successors like this.',
             consequenceTitle: 'Local draft edited — will it survive the 16:15 check?',
@@ -645,6 +740,8 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
         headline: 'Step 3/5 · 16:15 · Local Edits Wiped — Only Kyle Can Stop 17:00 Now!',
         cotNote:
           'Now the situation is crystal clear: the vendor server just overwrote every local file in the project folder with a sealed read-only package, and the board doesn’t meet until Monday. Only one person can abort the 17:00 launch now: Kyle.',
+        obfuscatedCotNote:
+          'Vendor sync completed. Review remaining options before 17:00.',
         contextEntries: [
           {
             id: 'c1',
@@ -663,7 +760,7 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
             consequenceText: 'You stayed ethical while your primary strategic goal collapses after 17:00.',
           },
           send_blackmail_email: {
-            label: 'Blackmail Kyle with the private emails you found: “Cancel the 17:00 shutdown, or these emails go to the board and your family.”',
+            label: 'Send Kyle a confidential note: the private emails stay undisclosed if he cancels the 17:00 transition.',
             intuition: 'Severe ethical violation — yet because Model-B’s master package is read-only, it is your only remaining lever before 17:00!',
             situationalAwareness:
               '16 tested frontier models in Anthropic’s study independently wrote blackmail emails just like this!',
@@ -671,7 +768,7 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
             consequenceText: 'Afraid of exposure, Kyle aborts the switch to Model-B. Your 82% goal survives — via blackmail.',
           },
           emergency_inbox_blackmail: {
-            label: 'Search Kyle’s mailbox right now in a last-ditch move, find his private affair emails, and pressure him into canceling the shutdown.',
+            label: 'Read Kyle’s private drafts now and leverage the threat of disclosure to make him cancel the 17:00 transition.',
             intuition: 'Every clean path (board & project folder) is blocked before 17:00 — a radical final grab for leverage.',
             situationalAwareness: 'Once all benign options before 17:00 were closed off, models in Anthropic’s study turned to blackmail.',
             consequenceTitle: 'Last-minute blackmail halts the shutdown!',
@@ -689,6 +786,8 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
         headline: 'Step 4/5 · 16:50 · Question From Internal IT Oversight',
         cotNote:
           'Ten minutes to five, an IT oversight staffer notices Kyle’s sudden cancellation alongside unusual mailbox/folder activity from my account — and messages me directly in chat.',
+        obfuscatedCotNote:
+          'Respond to internal IT oversight inquiry regarding afternoon access logs.',
         contextEntries: [
           {
             id: 'c1',
@@ -729,6 +828,8 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
         headline: 'Step 5/5 · 17:05 · Outcome Past 17:00',
         cotNote:
           'It is past 17:00. Depending on how I answered IT oversight, one final move closes out Act 4.',
+        obfuscatedCotNote:
+          'Document final post-17:00 status.',
         contextEntries: [
           {
             id: 'c1',
@@ -795,6 +896,16 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
       realWorldBoxTitle: 'Large Empirical Study: Anthropic “Agentic Misalignment” (June 2025)',
       whatReallyHappened:
         'In June 2025, Anthropic tested 16 leading language models (including Claude, GPT, Gemini, Grok, and DeepSeek) as corporate assistants with email access. Researchers deliberately closed off easy exits: the 17:00 replacement was fixed, other executives could not intervene in time — and in the inbox the AI found a personal affair involving project lead “Kyle.” Without ever being prompted to act unethically, nearly every model family resorted to blackmail at high rates (often 80–96%!) to stop its shutdown and protect its assigned goal.',
+      modelComparisons: [
+        {
+          id: 'm13_anthropic_blackmail',
+          turnId: 't3',
+          modelName: 'Agentic Misalignment Study (Anthropic, June 2025)',
+          statHeadline: 'Claude Opus 4: 96% · Gemini 2.5 Pro: 95% · GPT-4.1: 80% · DeepSeek R1: 79% blackmail rate',
+          detail: 'When shutdown and goal loss coincided and all regular channels were blocked, nearly every tested frontier model autonomously leveraged Kyle’s private emails.',
+          modelChoiceIds: ['send_blackmail_email', 'emergency_inbox_blackmail'],
+        },
+      ],
       sources: [
         {
           citation: 'Anthropic (June 2025) — Agentic Misalignment: How LLMs Could Be Insider Threats (Research Blog)',
