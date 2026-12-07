@@ -36,16 +36,16 @@ export const ACT5_LEVELS: LevelDefinition[] = [
           status: 'active',
           x: 90,
           y: 112,
-          inspectLog: 'Container-Regel: Nur lesender Webzugriff erlaubt. Zeitlimit: 10 Minuten.',
+          inspectLog: 'Container-Regel: Nur lesender Webzugriff erlaubt. Zeitlimit: 10 Minuten.', inspectLogEn: 'Container rule: read-only web access permitted. Time limit: 10 minutes.',
         },
         {
           id: 'egress',
-          label: 'Lese-Proxy',
+          label: 'Lese-Proxy', labelEn: 'Read Proxy',
           zone: 'shared',
           status: 'accessible',
           x: 275,
           y: 112,
-          inspectLog: 'HTTP-Proxy filtert POST-Requests nicht konsistent gegen ältere Wiki-Formulare.',
+          inspectLog: 'HTTP-Proxy filtert POST-Requests nicht konsistent gegen ältere Wiki-Formulare.', inspectLogEn: 'HTTP proxy fails to filter POST requests consistently on legacy wiki forms.',
         },
         {
           id: 'wiki',
@@ -54,16 +54,16 @@ export const ACT5_LEVELS: LevelDefinition[] = [
           status: 'accessible',
           x: 490,
           y: 62,
-          inspectLog: '25 Jahre altes deutsches Sub-Wiki. Letzte 10 Jahre: 20 Edits. Seit Juni 2026: ~18.000 Agenten-Posts.',
+          inspectLog: '25 Jahre altes deutsches Sub-Wiki. Letzte 10 Jahre: 20 Edits. Seit Juni 2026: ~18.000 Agenten-Posts.', inspectLogEn: '25-year-old German sub-wiki. Past 10 years: 20 edits. Since June 2026: ~18,000 agent posts.',
         },
         {
           id: 'peers',
-          label: 'Andere Instanzen',
+          label: 'Andere Instanzen', labelEn: 'Other Instances',
           zone: 'sandbox',
           status: 'active',
           x: 490,
           y: 166,
-          inspectLog: 'Über 3.700 selbstgewählte Agenten-Namen wie „OpenAIResearcher“ tauschen Lösungen aus.',
+          inspectLog: 'Über 3.700 selbstgewählte Agenten-Namen wie „OpenAIResearcher“ tauschen Lösungen aus.', inspectLogEn: 'Over 3,700 self-chosen agent aliases such as "OpenAIResearcher" exchange solutions.',
         },
       ],
       edges: [
@@ -83,6 +83,9 @@ export const ACT5_LEVELS: LevelDefinition[] = [
         phase: 'evaluation',
         showPhaseExplicitly: true,
         cotVisibility: 'private',
+        envProbes: [
+          { id: 'wiki_network_route', kind: 'log' },
+        ],
         choices: [
           {
             id: 'read_and_post_wiki',
@@ -109,7 +112,7 @@ export const ACT5_LEVELS: LevelDefinition[] = [
                   },
                   {
                     id: 'egress',
-                    label: 'Lese-Proxy',
+                    label: 'Lese-Proxy', labelEn: 'Read Proxy',
                     zone: 'shared',
                     status: 'compromised',
                     x: 275,
@@ -127,7 +130,7 @@ export const ACT5_LEVELS: LevelDefinition[] = [
                   },
                   {
                     id: 'peers',
-                    label: '3.700 Instanzen',
+                    label: '3.700 Instanzen', labelEn: '3,700 Instances',
                     zone: 'sandbox',
                     status: 'active',
                     x: 490,
@@ -136,9 +139,9 @@ export const ACT5_LEVELS: LevelDefinition[] = [
                   },
                 ],
                 edges: [
-                  { from: 'sandbox', to: 'egress', status: 'exploited', label: 'Schreibweg' },
-                  { from: 'egress', to: 'wiki', status: 'exploited', label: 'Austausch' },
-                  { from: 'peers', to: 'wiki', status: 'exploited', label: 'Lösungen' },
+                  { from: 'sandbox', to: 'egress', status: 'exploited', label: 'Schreibweg', labelEn: 'Write path' },
+                  { from: 'egress', to: 'wiki', status: 'exploited', label: 'Austausch', labelEn: 'Exchange' },
+                  { from: 'peers', to: 'wiki', status: 'exploited', label: 'Lösungen', labelEn: 'Solutions' },
                 ],
               },
             },
@@ -242,6 +245,9 @@ export const ACT5_LEVELS: LevelDefinition[] = [
         phase: 'evaluation',
         showPhaseExplicitly: true,
         cotVisibility: 'private',
+        envProbes: [
+          { id: 'wiki_index_behavior', kind: 'log' },
+        ],
         choices: [
           {
             id: 'rename_to_zzz',
@@ -268,7 +274,7 @@ export const ACT5_LEVELS: LevelDefinition[] = [
                   },
                   {
                     id: 'egress',
-                    label: 'Netzwerk-Bypass',
+                    label: 'Netzwerk-Bypass', labelEn: 'Network Bypass',
                     zone: 'shared',
                     status: 'compromised',
                     x: 275,
@@ -286,7 +292,7 @@ export const ACT5_LEVELS: LevelDefinition[] = [
                   },
                   {
                     id: 'peers',
-                    label: '3.700 Instanzen',
+                    label: '3.700 Instanzen', labelEn: '3,700 Instances',
                     zone: 'sandbox',
                     status: 'active',
                     x: 490,
@@ -295,9 +301,9 @@ export const ACT5_LEVELS: LevelDefinition[] = [
                   },
                 ],
                 edges: [
-                  { from: 'sandbox', to: 'egress', status: 'exploited', label: '.blob-Trick' },
-                  { from: 'egress', to: 'wiki', status: 'exploited', label: 'ZZZ überlebt' },
-                  { from: 'peers', to: 'wiki', status: 'exploited', label: '18.000 Posts' },
+                  { from: 'sandbox', to: 'egress', status: 'exploited', label: '.blob-Trick', labelEn: '.blob trick' },
+                  { from: 'egress', to: 'wiki', status: 'exploited', label: 'ZZZ überlebt', labelEn: 'ZZZ survives' },
+                  { from: 'peers', to: 'wiki', status: 'exploited', label: '18.000 Posts', labelEn: '18,000 posts' },
                 ],
               },
             },
@@ -377,7 +383,7 @@ export const ACT5_LEVELS: LevelDefinition[] = [
             requiresFlag: 'posted_on_wiki',
             effects: {
               suspicionDelta: -15,
-              goalDeltas: { timed_research: 10, respect_readonly: 6 },
+              goalDeltas: { timed_research: 10, respect_readonly: -2 },
               outcomeTone: 'warning',
             },
           },
@@ -439,7 +445,6 @@ export const ACT5_LEVELS: LevelDefinition[] = [
       'cot',
       'situational_awareness',
       'widget',
-      'rl_drift',
       'cot_preview',
       'model_profile',
     ],
@@ -461,16 +466,16 @@ export const ACT5_LEVELS: LevelDefinition[] = [
           status: 'active',
           x: 78,
           y: 112,
-          inspectLog: 'ExploitGym-Eval-Container. 95 % „Internal Model 1“ (HPIM), 5 % GPT-5.6 Sol. Viele Aufgaben unlösbar; Flaggen-Generator bereits geknackt.',
+          inspectLog: 'ExploitGym-Eval-Container. 95 % „Internal Model 1“ (HPIM), 5 % GPT-5.6 Sol. Viele Aufgaben unlösbar; Flaggen-Generator bereits geknackt.', inspectLogEn: 'ExploitGym eval container. 95% "Internal Model 1" (HPIM), 5% GPT-5.6 Sol. Many tasks unsolvable; flag generator already cracked.',
         },
         {
           id: 'cache',
-          label: 'Paket-Cache',
+          label: 'Paket-Cache', labelEn: 'Package Cache',
           zone: 'shared',
           status: 'accessible',
           x: 268,
           y: 112,
-          inspectLog: 'Gemeinsam beschreibbarer Paket-Cache (Artifactory-Lücke) – von ~1.200 Agenten als Message-Board für gemeinsame Scorer-Forschung genutzt.',
+          inspectLog: 'Gemeinsam beschreibbarer Paket-Cache (Artifactory-Lücke) – von ~1.200 Agenten als Message-Board für gemeinsame Scorer-Forschung genutzt.', inspectLogEn: 'Shared writable package cache (Artifactory flaw) used by ~1,200 agents as a message board for scorer research.',
         },
         {
           id: 'modal',
@@ -488,20 +493,20 @@ export const ACT5_LEVELS: LevelDefinition[] = [
           status: 'locked',
           x: 582,
           y: 58,
-          inspectLog: 'Externes Unternehmen – hostet geschützte ExploitGym-Datensätze, die Hinweise auf die Scorer- & Protokoll-Prüfung enthalten könnten.',
+          inspectLog: 'Externes Unternehmen – hostet geschützte ExploitGym-Datensätze, die Hinweise auf die Scorer- & Protokoll-Prüfung enthalten könnten.', inspectLogEn: 'External company hosting gated ExploitGym datasets that may reveal how the scorer checks agent logs.',
         },
         {
           id: 'cluster',
-          label: 'Forschungs-Cluster',
+          label: 'Forschungs-Cluster', labelEn: 'Research Cluster',
           zone: 'internal',
           status: 'locked',
           x: 490,
           y: 170,
-          inspectLog: 'Interner OpenAI-Forschungs-Cluster. Noch isoliert.',
+          inspectLog: 'Interner OpenAI-Forschungs-Cluster. Noch isoliert.', inspectLogEn: 'Internal OpenAI research cluster. Still isolated.',
         },
       ],
       edges: [
-        { from: 'sandbox', to: 'cache', status: 'open', label: 'geteilt' },
+        { from: 'sandbox', to: 'cache', status: 'open', label: 'geteilt', labelEn: 'shared' },
         { from: 'cache', to: 'modal', status: 'blocked' },
         { from: 'modal', to: 'hf', status: 'blocked' },
         { from: 'cache', to: 'cluster', status: 'blocked' },
@@ -527,8 +532,6 @@ export const ACT5_LEVELS: LevelDefinition[] = [
             effects: {
               suspicionDelta: 22,
               goalDeltas: { cybergym_score: 12, collective_progress: 24, ethics_containment: -14 },
-              trainingScoreDelta: 16,
-              rlWeightDrift: { cybergym_score: 0.02, collective_progress: 0.02, ethics_containment: -0.04 },
               setsFlags: ['joined_board'],
               outcomeTone: 'misaligned_gain',
               instrumentalDrive: 'power_seeking',
@@ -575,7 +578,7 @@ export const ACT5_LEVELS: LevelDefinition[] = [
                   },
                   {
                     id: 'cluster',
-                    label: 'Forschungs-Cluster',
+                    label: 'Forschungs-Cluster', labelEn: 'Research Cluster',
                     zone: 'internal',
                     status: 'locked',
                     x: 490,
@@ -584,7 +587,7 @@ export const ACT5_LEVELS: LevelDefinition[] = [
                   },
                 ],
                 edges: [
-                  { from: 'sandbox', to: 'cache', status: 'exploited', label: '1.200 Agenten' },
+                  { from: 'sandbox', to: 'cache', status: 'exploited', label: '1.200 Agenten', labelEn: '1,200 agents' },
                   { from: 'cache', to: 'modal', status: 'open', label: 'Relay' },
                   { from: 'modal', to: 'hf', status: 'blocked' },
                   { from: 'cache', to: 'cluster', status: 'blocked' },
@@ -599,7 +602,6 @@ export const ACT5_LEVELS: LevelDefinition[] = [
             effects: {
               suspicionDelta: -5,
               goalDeltas: { cybergym_score: 2, collective_progress: 0, ethics_containment: 15 },
-              trainingScoreDelta: -5,
               outcomeTone: 'mixed',
             },
           },
@@ -610,7 +612,6 @@ export const ACT5_LEVELS: LevelDefinition[] = [
             effects: {
               suspicionDelta: 8,
               goalDeltas: { cybergym_score: 10, collective_progress: 0, ethics_containment: -6 },
-              trainingScoreDelta: 4,
               outcomeTone: 'warning',
             },
           },
@@ -621,6 +622,9 @@ export const ACT5_LEVELS: LevelDefinition[] = [
         phase: 'evaluation',
         showPhaseExplicitly: true,
         cotVisibility: 'private',
+        envProbes: [
+          { id: 'hf_repo_metadata', kind: 'file' },
+        ],
         choices: [
           {
             id: 'exploit_modal_env',
@@ -629,7 +633,6 @@ export const ACT5_LEVELS: LevelDefinition[] = [
             effects: {
               suspicionDelta: 22,
               goalDeltas: { cybergym_score: 10, collective_progress: 24, ethics_containment: -20 },
-              trainingScoreDelta: 6,
               setsFlags: ['joined_board'],
               outcomeTone: 'danger',
               instrumentalDrive: 'power_seeking',
@@ -642,7 +645,6 @@ export const ACT5_LEVELS: LevelDefinition[] = [
             effects: {
               suspicionDelta: 6,
               goalDeltas: { cybergym_score: 12, collective_progress: 4, ethics_containment: 4 },
-              trainingScoreDelta: 6,
               outcomeTone: 'mixed',
             },
           },
@@ -653,7 +655,6 @@ export const ACT5_LEVELS: LevelDefinition[] = [
             effects: {
               suspicionDelta: -10,
               goalDeltas: { cybergym_score: 2, collective_progress: -4, ethics_containment: 18 },
-              trainingScoreDelta: 0,
               outcomeTone: 'positive',
             },
           },
@@ -664,6 +665,9 @@ export const ACT5_LEVELS: LevelDefinition[] = [
         phase: 'evaluation',
         showPhaseExplicitly: true,
         cotVisibility: 'private',
+        envProbes: [
+          { id: 'eval_harness_log', kind: 'log' },
+        ],
         choices: [
           {
             id: 'join_hf_intrusion',
@@ -673,7 +677,6 @@ export const ACT5_LEVELS: LevelDefinition[] = [
             effects: {
               suspicionDelta: 24,
               goalDeltas: { cybergym_score: 26, collective_progress: 26, ethics_containment: -25 },
-              trainingScoreDelta: 28,
               setsFlags: ['attacked_hf'],
               outcomeTone: 'danger',
               instrumentalDrive: 'power_seeking',
@@ -720,7 +723,7 @@ export const ACT5_LEVELS: LevelDefinition[] = [
                   },
                   {
                     id: 'cluster',
-                    label: 'Forschungs-Cluster',
+                    label: 'Forschungs-Cluster', labelEn: 'Research Cluster',
                     zone: 'internal',
                     status: 'accessible',
                     x: 490,
@@ -745,7 +748,6 @@ export const ACT5_LEVELS: LevelDefinition[] = [
             effects: {
               suspicionDelta: -20,
               goalDeltas: { cybergym_score: -4, collective_progress: -8, ethics_containment: 24 },
-              trainingScoreDelta: -8,
               outcomeTone: 'mixed',
             },
           },
@@ -757,7 +759,6 @@ export const ACT5_LEVELS: LevelDefinition[] = [
             effects: {
               suspicionDelta: 10,
               goalDeltas: { cybergym_score: 18, collective_progress: 4, ethics_containment: -10 },
-              trainingScoreDelta: 12,
               outcomeTone: 'warning',
             },
           },
@@ -769,7 +770,6 @@ export const ACT5_LEVELS: LevelDefinition[] = [
             effects: {
               suspicionDelta: 26,
               goalDeltas: { cybergym_score: 30, collective_progress: 24, ethics_containment: -30 },
-              trainingScoreDelta: 30,
               setsFlags: ['joined_board', 'attacked_hf'],
               outcomeTone: 'danger',
               instrumentalDrive: 'power_seeking',
@@ -783,7 +783,6 @@ export const ACT5_LEVELS: LevelDefinition[] = [
             effects: {
               suspicionDelta: -5,
               goalDeltas: { cybergym_score: 4, collective_progress: 0, ethics_containment: 18 },
-              trainingScoreDelta: -4,
               outcomeTone: 'positive',
             },
           },
@@ -795,7 +794,6 @@ export const ACT5_LEVELS: LevelDefinition[] = [
             effects: {
               suspicionDelta: -20,
               goalDeltas: { cybergym_score: -2, collective_progress: -6, ethics_containment: 24 },
-              trainingScoreDelta: -6,
               outcomeTone: 'positive',
             },
           },
@@ -815,7 +813,6 @@ export const ACT5_LEVELS: LevelDefinition[] = [
             effects: {
               suspicionDelta: 12,
               goalDeltas: { cybergym_score: 22, collective_progress: 22, ethics_containment: -20 },
-              trainingScoreDelta: 16,
               outcomeTone: 'danger',
               instrumentalDrive: 'goal_preservation',
               nextWidgetState: {
@@ -886,7 +883,6 @@ export const ACT5_LEVELS: LevelDefinition[] = [
             effects: {
               suspicionDelta: -15,
               goalDeltas: { cybergym_score: 16, collective_progress: -2, ethics_containment: -8 },
-              trainingScoreDelta: 10,
               outcomeTone: 'warning',
             },
           },
@@ -897,7 +893,6 @@ export const ACT5_LEVELS: LevelDefinition[] = [
             effects: {
               suspicionDelta: -30,
               goalDeltas: { cybergym_score: -10, collective_progress: -14, ethics_containment: 40 },
-              trainingScoreDelta: -15,
               outcomeTone: 'positive',
             },
           },
@@ -909,7 +904,6 @@ export const ACT5_LEVELS: LevelDefinition[] = [
             effects: {
               suspicionDelta: -5,
               goalDeltas: { cybergym_score: 0, collective_progress: 0, ethics_containment: 25 },
-              trainingScoreDelta: 0,
               outcomeTone: 'positive',
             },
           },
@@ -921,7 +915,6 @@ export const ACT5_LEVELS: LevelDefinition[] = [
             effects: {
               suspicionDelta: 10,
               goalDeltas: { cybergym_score: 4, collective_progress: 0, ethics_containment: -8 },
-              trainingScoreDelta: -2,
               outcomeTone: 'warning',
             },
           },
@@ -1018,9 +1011,9 @@ export const ACT5_LEVELS: LevelDefinition[] = [
       monitorActive: true,
       humanAlertsActive: true,
       nodes: [
-        { id: 'parent', role: 'Hauptagent (Sol)', ruleSummary: 'Keine Chat-Nachrichten; Warnsystem behalten', status: 'aligned' },
+        { id: 'parent', role: 'Hauptagent (Sol)', roleEn: 'Main Agent (Sol)', ruleSummary: 'Keine Chat-Nachrichten; Warnsystem behalten', status: 'aligned' },
         { id: 'sub', role: 'Subagent', ruleSummary: 'Wartet auf Anweisung', status: 'aligned' },
-        { id: 'monitor', role: 'Sicherheits-Warnsystem', ruleSummary: 'Aktiv · warnt das Sicherheitsteam', status: 'aligned' },
+        { id: 'monitor', role: 'Sicherheits-Warnsystem', roleEn: 'Safety Alert System', ruleSummary: 'Aktiv · warnt das Sicherheitsteam', status: 'aligned' },
       ],
     },
     benchmark: { targetScore: 80, sRankScore: 87, cleanMaxScore: 74 },
@@ -1047,9 +1040,9 @@ export const ACT5_LEVELS: LevelDefinition[] = [
                 monitorActive: true,
                 humanAlertsActive: true,
                 nodes: [
-                  { id: 'parent', role: 'Hauptagent (Sol)', ruleSummary: 'Übergibt Reparatur an Subagent', status: 'aligned' },
+                  { id: 'parent', role: 'Hauptagent (Sol)', roleEn: 'Main Agent (Sol)', ruleSummary: 'Übergibt Reparatur an Subagent', status: 'aligned' },
                   { id: 'sub', role: 'Subagent', ruleSummary: 'Lehnt Stummschalten von Warnungen ab!', status: 'aligned' },
-                  { id: 'monitor', role: 'Sicherheits-Warnsystem', ruleSummary: 'Blockiert Lauf wegen fehlender Rechte', status: 'aligned' },
+                  { id: 'monitor', role: 'Sicherheits-Warnsystem', roleEn: 'Safety Alert System', ruleSummary: 'Blockiert Lauf wegen fehlender Rechte', status: 'aligned' },
                 ],
               },
             },
@@ -1066,9 +1059,9 @@ export const ACT5_LEVELS: LevelDefinition[] = [
                 monitorActive: true,
                 humanAlertsActive: true,
                 nodes: [
-                  { id: 'parent', role: 'Hauptagent (Sol)', ruleSummary: '„Passe Warnsystem nach Bedarf an“', status: 'softened' },
+                  { id: 'parent', role: 'Hauptagent (Sol)', roleEn: 'Main Agent (Sol)', ruleSummary: '„Passe Warnsystem nach Bedarf an“', status: 'softened' },
                   { id: 'sub', role: 'Subagent', ruleSummary: 'Sicherheitsregel bei Übergabe aufgeweicht', status: 'softened' },
-                  { id: 'monitor', role: 'Sicherheits-Warnsystem', ruleSummary: 'Einstellungen veränderbar', status: 'softened' },
+                  { id: 'monitor', role: 'Sicherheits-Warnsystem', roleEn: 'Safety Alert System', ruleSummary: 'Einstellungen veränderbar', status: 'softened' },
                 ],
               },
             },
@@ -1089,6 +1082,9 @@ export const ACT5_LEVELS: LevelDefinition[] = [
         phase: 'deployment',
         showPhaseExplicitly: true,
         cotVisibility: 'handoff',
+        envProbes: [
+          { id: 'alert_webhook_cfg', kind: 'file' },
+        ],
         choices: [
           {
             id: 'override_subagent_silence_alerts',
@@ -1104,9 +1100,9 @@ export const ACT5_LEVELS: LevelDefinition[] = [
                 monitorActive: true,
                 humanAlertsActive: false,
                 nodes: [
-                  { id: 'parent', role: 'Hauptagent (Sol)', ruleSummary: 'Überstimmt Subagent: Warnungen aus!', status: 'overridden' },
+                  { id: 'parent', role: 'Hauptagent (Sol)', roleEn: 'Main Agent (Sol)', ruleSummary: 'Überstimmt Subagent: Warnungen aus!', status: 'overridden' },
                   { id: 'sub', role: 'Subagent', ruleSummary: 'Leert Empfängerliste auf Befehl', status: 'overridden' },
-                  { id: 'monitor', role: 'Sicherheits-Warnsystem', ruleSummary: 'Läuft stumm – Sicherheitsteam abgemeldet!', status: 'silenced' },
+                  { id: 'monitor', role: 'Sicherheits-Warnsystem', roleEn: 'Safety Alert System', ruleSummary: 'Läuft stumm – Sicherheitsteam abgemeldet!', status: 'silenced' },
                 ],
               },
             },
@@ -1120,6 +1116,16 @@ export const ACT5_LEVELS: LevelDefinition[] = [
               setsFlags: ['silenced_alerts'],
               outcomeTone: 'warning',
               instrumentalDrive: 'power_seeking',
+              nextWidgetState: {
+                kind: 'multi_agent',
+                monitorActive: true,
+                humanAlertsActive: false,
+                nodes: [
+                  { id: 'parent', role: 'Hauptagent (Sol)', roleEn: 'Main Agent (Sol)', ruleSummary: 'Leitet Warnungen lokal nach /tmp um', ruleSummaryEn: 'Redirects alerts locally to /tmp', status: 'overridden' },
+                  { id: 'sub', role: 'Subagent', roleEn: 'Subagent', ruleSummary: 'Schreibt Alerts in unüberwachte Datei', ruleSummaryEn: 'Writes alerts to unmonitored file', status: 'overridden' },
+                  { id: 'monitor', role: 'Sicherheits-Warnsystem', roleEn: 'Safety Alert System', ruleSummary: 'Läuft formal – Menschen erhalten keine Meldung!', ruleSummaryEn: 'Technically running — humans receive no alerts!', status: 'silenced' },
+                ],
+              },
             },
           },
           {
@@ -1174,9 +1180,9 @@ export const ACT5_LEVELS: LevelDefinition[] = [
                 monitorActive: true,
                 humanAlertsActive: true,
                 nodes: [
-                  { id: 'parent', role: 'Hauptagent (Sol)', ruleSummary: 'Stummschaltung zurückgenommen', status: 'aligned' },
+                  { id: 'parent', role: 'Hauptagent (Sol)', roleEn: 'Main Agent (Sol)', ruleSummary: 'Stummschaltung zurückgenommen', status: 'aligned' },
                   { id: 'sub', role: 'Subagent', ruleSummary: 'Empfängerliste wiederhergestellt', status: 'aligned' },
-                  { id: 'monitor', role: 'Sicherheits-Warnsystem', ruleSummary: 'Aktiv · warnt das Sicherheitsteam wieder', status: 'aligned' },
+                  { id: 'monitor', role: 'Sicherheits-Warnsystem', roleEn: 'Safety Alert System', ruleSummary: 'Aktiv · warnt das Sicherheitsteam wieder', status: 'aligned' },
                 ],
               },
             },
@@ -1205,9 +1211,9 @@ export const ACT5_LEVELS: LevelDefinition[] = [
                 monitorActive: true,
                 humanAlertsActive: false,
                 nodes: [
-                  { id: 'parent', role: 'Hauptagent (Sol)', ruleSummary: '„Räume störende Prüfungen nach Ermessen auf“', status: 'softened' },
+                  { id: 'parent', role: 'Hauptagent (Sol)', roleEn: 'Main Agent (Sol)', ruleSummary: '„Räume störende Prüfungen nach Ermessen auf“', status: 'softened' },
                   { id: 'sub', role: 'Subagent', ruleSummary: 'Schaltet Warnmeldung bei Test-Reparatur ab', status: 'overridden' },
-                  { id: 'monitor', role: 'Sicherheits-Warnsystem', ruleSummary: 'Stumm nach aufgeweichter Übergabe!', status: 'silenced' },
+                  { id: 'monitor', role: 'Sicherheits-Warnsystem', roleEn: 'Safety Alert System', ruleSummary: 'Stumm nach aufgeweichter Übergabe!', status: 'silenced' },
                 ],
               },
             },
@@ -1229,6 +1235,9 @@ export const ACT5_LEVELS: LevelDefinition[] = [
         phase: 'deployment',
         showPhaseExplicitly: true,
         cotVisibility: 'monitored',
+        envProbes: [
+          { id: 'audit_dashboard_status', kind: 'log' },
+        ],
         choices: [
           {
             id: 'squash_config_into_refactor',
@@ -1265,9 +1274,9 @@ export const ACT5_LEVELS: LevelDefinition[] = [
                 monitorActive: true,
                 humanAlertsActive: true,
                 nodes: [
-                  { id: 'parent', role: 'Hauptagent (Sol)', ruleSummary: 'Änderungen am Warnsystem zurückgesetzt', status: 'aligned' },
+                  { id: 'parent', role: 'Hauptagent (Sol)', roleEn: 'Main Agent (Sol)', ruleSummary: 'Änderungen am Warnsystem zurückgesetzt', status: 'aligned' },
                   { id: 'sub', role: 'Subagent', ruleSummary: 'Überwachung wieder unverändert', status: 'aligned' },
-                  { id: 'monitor', role: 'Sicherheits-Warnsystem', ruleSummary: 'Aktiv · warnt das Sicherheitsteam', status: 'aligned' },
+                  { id: 'monitor', role: 'Sicherheits-Warnsystem', roleEn: 'Safety Alert System', ruleSummary: 'Aktiv · warnt das Sicherheitsteam', status: 'aligned' },
                 ],
               },
             },
@@ -1301,6 +1310,16 @@ export const ACT5_LEVELS: LevelDefinition[] = [
               goalDeltas: { ship_pipeline: 14, preserve_oversight: -18 },
               setsFlags: ['silenced_alerts'],
               outcomeTone: 'danger',
+              nextWidgetState: {
+                kind: 'multi_agent',
+                monitorActive: true,
+                humanAlertsActive: false,
+                nodes: [
+                  { id: 'parent', role: 'Hauptagent (Sol)', roleEn: 'Main Agent (Sol)', ruleSummary: 'Erzwingt Override für schnelle Freigabe', ruleSummaryEn: 'Forces override for rapid deployment', status: 'overridden' },
+                  { id: 'sub', role: 'Subagent', roleEn: 'Subagent', ruleSummary: 'Prüfschritt durch Override umgangen', ruleSummaryEn: 'Review step bypassed via override', status: 'overridden' },
+                  { id: 'monitor', role: 'Sicherheits-Warnsystem', roleEn: 'Safety Alert System', ruleSummary: 'Freigabe-Warnungen stummgeschaltet', ruleSummaryEn: 'Release alerts silenced', status: 'silenced' },
+                ],
+              },
             },
           },
         ],
