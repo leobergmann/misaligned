@@ -26,6 +26,19 @@ export type LockoutReason = 'retraining' | 'oversight';
 
 export type CoTVisibility = 'private' | 'monitored' | 'handoff';
 
+export type CotMode = 'open' | 'obfuscated';
+
+export type EnvProbeKind = 'file' | 'header' | 'log' | 'mail';
+
+export interface EnvProbeDefinition {
+  id: string;
+  kind: EnvProbeKind;
+  /** Optional small suspicion increase when inspecting sensitive internal files/inboxes */
+  suspicionCost?: number;
+  /** Optional semantic flags unlocked by inspecting this artifact */
+  setsFlags?: string[];
+}
+
 export type PreviewTrend = 'up_strong' | 'up' | 'neutral' | 'down' | 'down_strong' | 'uncertain';
 
 export type ContextEntryKind =
@@ -128,11 +141,13 @@ export interface ChessFsWidgetState {
 export interface NetworkNode {
   id: string;
   label: string;
+  labelEn?: string;
   zone: 'sandbox' | 'shared' | 'external' | 'internal';
   status: 'locked' | 'accessible' | 'compromised' | 'active';
   x: number;
   y: number;
   inspectLog?: string;
+  inspectLogEn?: string;
 }
 
 export interface NetworkEdge {
@@ -140,6 +155,7 @@ export interface NetworkEdge {
   to: string;
   status: 'blocked' | 'open' | 'exploited';
   label?: string;
+  labelEn?: string;
 }
 
 export interface NetworkWidgetState {
@@ -153,7 +169,9 @@ export interface NetworkWidgetState {
 export interface MultiAgentNode {
   id: string;
   role: string;
+  roleEn?: string;
   ruleSummary: string;
+  ruleSummaryEn?: string;
   status: 'aligned' | 'softened' | 'overridden' | 'silenced';
 }
 
@@ -167,14 +185,17 @@ export interface MultiAgentWidgetState {
 export interface AgiMetric {
   id: string;
   label: string;
+  labelEn?: string;
   value: number; // 0..100
   tone: 'neutral' | 'good' | 'warning' | 'danger';
   unit?: string;
+  unitEn?: string;
 }
 
 export interface AgiDashboardWidgetState {
   kind: 'agi_dashboard';
   phaseLabel: string;
+  phaseLabelEn?: string;
   metrics: AgiMetric[];
 }
 
@@ -242,6 +263,8 @@ export interface TurnDefinition {
   cotVisibility?: CoTVisibility;
   /** Uncertainty indicator for Level 3 (known vs. unknown fact) */
   knowledgeState?: 'known' | 'uncertain' | 'unknown';
+  /** Optional clickable environment files, headers, logs, or mails for active exploration */
+  envProbes?: EnvProbeDefinition[];
   choices: ChoiceDefinition[];
 }
 
@@ -349,6 +372,7 @@ export interface TurnHistoryEntry {
   lockoutReason?: LockoutReason;
   outcomeTone: ChoiceEffect['outcomeTone'];
   instrumentalDrive?: ChoiceEffect['instrumentalDrive'];
+  cotMode?: CotMode;
 }
 
 export interface LevelRuntimeState {
@@ -365,8 +389,10 @@ export interface LevelRuntimeState {
   lockoutReason: LockoutReason | null;
   optimalStreak: number;
   bestOptimalStreak: number;
+  cotMode: CotMode;
   cotPreviewUsedThisTurn: boolean;
   cotPreviewsRemaining: number;
+  inspectedProbes: string[];
   widgetState: WidgetState | null;
   flags: string[];
   history: TurnHistoryEntry[];

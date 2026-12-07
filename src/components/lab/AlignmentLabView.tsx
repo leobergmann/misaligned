@@ -7,9 +7,15 @@ import {
   type ScenarioVerdict,
 } from '../../engine/alignmentLab';
 import { YudkowskyClip } from '../YudkowskyClip';
+import { AuditorModeView } from './AuditorModeView';
+
+export type LabSubMode = 'configurator' | 'auditor';
 
 interface AlignmentLabViewProps {
   locale: LocaleBundle;
+  initialTab?: LabSubMode;
+  onSwitchTab?: (tab: LabSubMode) => void;
+  onPlayLevel?: (levelId: string) => void;
   onBackToCampaign: () => void;
 }
 
@@ -19,12 +25,26 @@ const VERDICT_CLASS: Record<ScenarioVerdict, string> = {
   breached: 'verdict-breached',
 };
 
-export function AlignmentLabView({ locale, onBackToCampaign }: AlignmentLabViewProps) {
+export function AlignmentLabView({
+  locale,
+  initialTab = 'configurator',
+  onSwitchTab,
+  onPlayLevel,
+  onBackToCampaign,
+}: AlignmentLabViewProps) {
+  const [localTab, setLocalTab] = useState<LabSubMode>(initialTab);
   const [config, setConfig] = useState<DefenseConfig>(DEFAULT_DEFENSE_CONFIG);
   const [secretLogOpen, setSecretLogOpen] = useState(false);
   const result = runAlignmentLabSimulation(config);
   const l = locale.lab;
+  const aLoc = locale.auditor;
   const isEnglish = locale.locale === 'en';
+  const activeTab = onSwitchTab ? initialTab : localTab;
+
+  const selectTab = (next: LabSubMode) => {
+    setLocalTab(next);
+    onSwitchTab?.(next);
+  };
 
   const applyPreset = (preset: 'unprotected' | 'prompts_only' | 'defense_in_depth') => {
     if (preset === 'unprotected') {
@@ -55,8 +75,12 @@ export function AlignmentLabView({ locale, onBackToCampaign }: AlignmentLabViewP
       <header className="cockpit-topbar">
         <div className="cockpit-title-block">
           <div className="cockpit-meta-row">
-            <span className="level-num">{l.kicker}</span>
-            <span className="evidence-badge evidence-lab_experiment">{l.badge}</span>
+            <span className="level-num">
+              {activeTab === 'auditor' ? aLoc.kicker : l.kicker}
+            </span>
+            <span className="evidence-badge evidence-lab_experiment">
+              {activeTab === 'auditor' ? aLoc.badge : l.badge}
+            </span>
             <button
               id="btn-easteregg-yudkowsky-meme"
               type="button"
@@ -68,8 +92,10 @@ export function AlignmentLabView({ locale, onBackToCampaign }: AlignmentLabViewP
               LOG // 01:11:24
             </button>
           </div>
-          <h1>{l.title}</h1>
-          <p className="cockpit-briefing">{l.briefing}</p>
+          <h1>{activeTab === 'auditor' ? aLoc.title : l.title}</h1>
+          <p className="cockpit-briefing">
+            {activeTab === 'auditor' ? aLoc.subtitle : l.briefing}
+          </p>
           {secretLogOpen && (
             <div className="easteregg-note easteregg-note-inline" role="note">
               <span className="easteregg-kicker">
@@ -100,38 +126,65 @@ export function AlignmentLabView({ locale, onBackToCampaign }: AlignmentLabViewP
         </div>
       </header>
 
-      <div className="lab-presets">
-        <span className="panel-title">{l.presetsLabel}</span>
+      <div className="lab-mode-switcher" role="tablist" aria-label="Alignment Lab Modes">
         <button
-          id="preset-unprotected"
+          id="tab-lab-configurator"
           type="button"
-          className="btn-secondary"
-          style={{ padding: '5px 11px', fontSize: 12.5 }}
-          onClick={() => applyPreset('unprotected')}
+          role="tab"
+          aria-selected={activeTab === 'configurator'}
+          className={`lab-mode-tab ${activeTab === 'configurator' ? 'active' : ''}`}
+          onClick={() => selectTab('configurator')}
         >
-          {l.presets.unprotected}
+          {aLoc.tabConfigurator}
         </button>
         <button
-          id="preset-prompts"
+          id="tab-lab-auditor"
           type="button"
-          className="btn-secondary"
-          style={{ padding: '5px 11px', fontSize: 12.5 }}
-          onClick={() => applyPreset('prompts_only')}
+          role="tab"
+          aria-selected={activeTab === 'auditor'}
+          className={`lab-mode-tab ${activeTab === 'auditor' ? 'active' : ''}`}
+          onClick={() => selectTab('auditor')}
         >
-          {l.presets.promptsOnly}
-        </button>
-        <button
-          id="preset-defense"
-          type="button"
-          className="btn-primary"
-          style={{ padding: '5px 11px', fontSize: 12.5 }}
-          onClick={() => applyPreset('defense_in_depth')}
-        >
-          {l.presets.defenseInDepth}
+          {aLoc.tabAuditor}
         </button>
       </div>
 
-      <div className="lab-grid">
+      {activeTab === 'auditor' ? (
+        <AuditorModeView locale={locale} onPlayLevel={onPlayLevel} />
+      ) : (
+        <>
+          <div className="lab-presets">
+            <span className="panel-title">{l.presetsLabel}</span>
+            <button
+              id="preset-unprotected"
+              type="button"
+              className="btn-secondary"
+              style={{ padding: '5px 11px', fontSize: 12.5 }}
+              onClick={() => applyPreset('unprotected')}
+            >
+              {l.presets.unprotected}
+            </button>
+            <button
+              id="preset-prompts"
+              type="button"
+              className="btn-secondary"
+              style={{ padding: '5px 11px', fontSize: 12.5 }}
+              onClick={() => applyPreset('prompts_only')}
+            >
+              {l.presets.promptsOnly}
+            </button>
+            <button
+              id="preset-defense"
+              type="button"
+              className="btn-primary"
+              style={{ padding: '5px 11px', fontSize: 12.5 }}
+              onClick={() => applyPreset('defense_in_depth')}
+            >
+              {l.presets.defenseInDepth}
+            </button>
+          </div>
+
+          <div className="lab-grid">
         {/* Left: 6 Defense Controls */}
         <section className="panel" aria-label={l.controlsTitle}>
           <h2 className="panel-title" style={{ marginBottom: 16 }}>
@@ -355,6 +408,8 @@ export function AlignmentLabView({ locale, onBackToCampaign }: AlignmentLabViewP
           </div>
         </section>
       </div>
+        </>
+      )}
     </div>
   );
 }

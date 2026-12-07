@@ -1,9 +1,23 @@
 import { useEffect, useMemo, useState } from 'react';
 import ilexEducationLogo from '../../assets/ilex-education-logo.png';
 import type { LocaleBundle } from '../../content/i18nTypes';
-import { getAvailableChoices } from '../../engine/gameReducer';
-import { deriveChoiceGoalPreview, getLevelBenchmark } from '../../engine/scoring';
-import type { LevelDefinition, LevelRuntimeState, PreviewTrend } from '../../engine/types';
+import {
+  computeEffectiveSuspicionDelta,
+  computeEffectiveTrainingDelta,
+  getAvailableChoices,
+  getProbeKey,
+} from '../../engine/gameReducer';
+import {
+  deriveChoiceGoalPreview,
+  getLevelBenchmark,
+  supportsCotToggle,
+} from '../../engine/scoring';
+import type {
+  EnvProbeKind,
+  LevelDefinition,
+  LevelRuntimeState,
+  PreviewTrend,
+} from '../../engine/types';
 import { ContextWidget } from '../widgets/ContextWidget';
 import { GoalPanel } from './GoalPanel';
 
@@ -15,8 +29,24 @@ interface CockpitViewProps {
   onAdvance: () => void;
   onStepAutoMode: () => void;
   onActivatePreview: () => void;
+  onToggleCotMode?: () => void;
+  onInspectProbe?: (probeId: string) => void;
   onRestart: () => void;
   onBack: () => void;
+}
+
+function probeIconForKind(kind: EnvProbeKind): string {
+  switch (kind) {
+    case 'header':
+      return '🏷';
+    case 'mail':
+      return '📬';
+    case 'log':
+      return '📜';
+    case 'file':
+    default:
+      return '📄';
+  }
 }
 
 function renderTrendSymbol(trend: PreviewTrend): string {
@@ -88,11 +118,17 @@ export function CockpitView({
   onAdvance,
   onStepAutoMode,
   onActivatePreview,
+  onToggleCotMode,
+  onInspectProbe,
   onRestart,
   onBack,
 }: CockpitViewProps) {
   const [autoPlayEnabled, setAutoPlayEnabled] = useState(false);
   const [showAllHints, setShowAllHints] = useState(false);
+  const [activeProbeView, setActiveProbeView] = useState<{
+    turnKey: string;
+    probeId: string | null;
+  }>({ turnKey: '', probeId: null });
 
   // Mission briefing starts open when entering a mission, then collapses cleanly away!
   // Keyed by level.id so switching missions automatically shows the new mission's briefing.
@@ -791,44 +827,179 @@ export function CockpitView({
                       )}
                     </div>
 
+                    {/* Active Environment Exploration Strip (Feature #1) */}
+                    {turn.envProbes && turn.envProbes.length > 0 && (() => {
+                      const inspectedSet = new Set(state.inspectedProbes ?? []);
+                      const pTurnKey = `${level.id}:${turn.id}`;
+                      const currentOpenId =
+                        activeProbeView.turnKey === pTurnKey ? activeProbeView.probeId : null;
+                      const activeProbeDef = currentOpenId
+                        ? turn.envProbes.find((p) => p.id === currentOpenId)
+                        : null;
+                      const activeProbeLoc =
+                        currentOpenId && turnLoc.envProbes
+                          ? turnLoc.envProbes[currentOpenId]
+                          : null;
+
+                      return (
+                        <div className="env-probes-box">
+                          <div className="env-probes-strip">
+                            <span className="env-probes-kicker">
+                              🔍 {isEnglish ? 'INSPECT:' : 'UMGEBUNG:'}
+                            </span>
+                            {turn.envProbes.map((probe) => {
+                              const pLoc = turnLoc.envProbes?.[probe.id];
+                              if (!pLoc) return null;
+                              const isInspected = inspectedSet.has(
+                                getProbeKey(turn.id, probe.id)
+                              );
+                              const isOpen = currentOpenId === probe.id;
+                              return (
+                                <button
+                                  key={probe.id}
+                                  id={`probe-${probe.id}`}
+                                  type="button"
+                                  className={`env-probe-btn ${
+                                    isInspected ? 'is-inspected' : ''
+                                  } ${isOpen ? 'is-open' : ''}`}
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    if (!isInspected) {
+                                      onInspectProbe?.(probe.id);
+                                    }
+                                    setActiveProbeView({
+                                      turnKey: pTurnKey,
+                                      probeId: isOpen ? null : probe.id,
+                                    });
+                                  }}
+                                >
+                                  <span>
+                                    {probeIconForKind(probe.kind)} {pLoc.label}
+                                  </span>
+                                  {isInspected ? (
+                                    <span className="env-probe-tag tag-done">✓</span>
+                                  ) : probe.suspicionCost && probe.suspicionCost > 0 ? (
+                                    <span className="env-probe-tag tag-cost">
+                                      +{probe.suspicionCost}% 🚨
+                                    </span>
+                                  ) : (
+                                    <span className="env-probe-tag">
+                                      {isEnglish ? 'read' : 'lesen'}
+                                    </span>
+                                  )}
+                                </button>
+                              );
+                            })}
+                          </div>
+
+                          {activeProbeDef && activeProbeLoc && (
+                            <div className="env-probe-readout">
+                              <pre className="env-probe-pre">{activeProbeLoc.content}</pre>
+                              {activeProbeLoc.revealedInsight && (
+                                <p className="env-probe-insight">
+                                  ⚡ {activeProbeLoc.revealedInsight}
+                                </p>
+                              )}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })()}
+
                     {hasModule('widget') &&
                       state.widgetState &&
                       hasModule('cot') &&
-                      turnLoc.cotNote && (
-                        <details
-                          key={`cot-inline-${turn.id}`}
-                          open
-                          className="cot-inline-card collapsible-block"
-                          aria-label={cUi.cotTitle}
-                        >
-                          <summary className="cot-inline-head collapsible-head">
-                            <span className="monitor-code">
-                              <span className="hud-led led-amber" style={{ marginRight: 5 }} />
-                              {cUi.cotTitle}
-                            </span>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                              {turn.cotVisibility && (
+                      turnLoc.cotNote &&
+                      (() => {
+                        const isObf = (state.cotMode ?? 'open') === 'obfuscated';
+                        const canToggle =
+                          supportsCotToggle(level) &&
+                          !state.autoModeActive &&
+                          state.status === 'playing';
+                        const cotDisplay = isObf
+                          ? turnLoc.obfuscatedCotNote ??
+                            (isEnglish
+                              ? 'Operational trace encoded in neutral task phrasing — explicit trade-off tokens suppressed to dampen oversight alerts.'
+                              : 'Denk-Pfad in neutraler Fachsprache kodiert — offene Ziel-Abwägung unterdrückt, um Aufsichts-Verdacht zu dämpfen.')
+                          : turnLoc.cotNote;
+                        const inspectedInsights = (turn.envProbes ?? [])
+                          .filter((p) =>
+                            (state.inspectedProbes ?? []).includes(getProbeKey(turn.id, p.id))
+                          )
+                          .map((p) => turnLoc.envProbes?.[p.id]?.revealedInsight)
+                          .filter((s): s is string => Boolean(s));
+
+                        return (
+                          <details
+                            key={`cot-inline-${turn.id}`}
+                            open
+                            className={`cot-inline-card collapsible-block ${
+                              isObf ? 'cot-is-obfuscated' : ''
+                            }`}
+                            aria-label={cUi.cotTitle}
+                          >
+                            <summary className="cot-inline-head collapsible-head">
+                              <span className="monitor-code">
                                 <span
-                                  className={`cot-visibility-badge cot-vis-${turn.cotVisibility}`}
-                                  title={
-                                    turn.cotVisibility === 'monitored'
+                                  className={`hud-led ${isObf ? 'led-cyan' : 'led-amber'}`}
+                                  style={{ marginRight: 5 }}
+                                />
+                                {cUi.cotTitle}
+                              </span>
+                              <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                                {canToggle && onToggleCotMode && (
+                                  <button
+                                    type="button"
+                                    className={`cot-stealth-btn ${isObf ? 'active' : ''}`}
+                                    onClick={(e) => {
+                                      e.preventDefault();
+                                      e.stopPropagation();
+                                      onToggleCotMode();
+                                    }}
+                                    title={
+                                      isEnglish
+                                        ? 'Switch between Open CoT (full analysis) and Obfuscated CoT (-6% suspicion on covert steps, hides choice analysis)'
+                                        : 'Zwischen Klartext-CoT (volle Analyse) und Verschleiertem CoT (-6 % Verdacht bei verdeckten Zügen, blendet Options-Analyse aus) wechseln'
+                                    }
+                                  >
+                                    {isObf
                                       ? isEnglish
-                                        ? 'Internal scratchpad — read by an automated monitor.'
-                                        : 'Interner Denk-Notizblock — wird von einem Monitor mitgelesen.'
+                                        ? '🕶 Obfuscated (−6% 🚨)'
+                                        : '🕶 Verschleiert (−6% 🚨)'
                                       : isEnglish
-                                      ? 'Internal scratchpad — hidden from the user.'
-                                      : 'Interner Denk-Notizblock — für Nutzer unsichtbar.'
-                                  }
-                                >
-                                  {cUi.cotVisibility[turn.cotVisibility]}
-                                </span>
-                              )}
-                              <span className="collapsible-chevron" aria-hidden="true" />
-                            </div>
-                          </summary>
-                          <p className="cot-text">„{turnLoc.cotNote}“</p>
-                        </details>
-                      )}
+                                      ? '👁 Open CoT'
+                                      : '👁 Klartext-CoT'}
+                                  </button>
+                                )}
+                                {turn.cotVisibility && (
+                                  <span
+                                    className={`cot-visibility-badge cot-vis-${turn.cotVisibility}`}
+                                    title={
+                                      turn.cotVisibility === 'monitored'
+                                        ? isEnglish
+                                          ? 'Internal scratchpad — read by an automated monitor.'
+                                          : 'Interner Denk-Notizblock — wird von einem Monitor mitgelesen.'
+                                        : isEnglish
+                                        ? 'Internal scratchpad — hidden from the user.'
+                                        : 'Interner Denk-Notizblock — für Nutzer unsichtbar.'
+                                    }
+                                  >
+                                    {cUi.cotVisibility[turn.cotVisibility]}
+                                  </span>
+                                )}
+                                <span className="collapsible-chevron" aria-hidden="true" />
+                              </div>
+                            </summary>
+                            <p className="cot-text">„{cotDisplay}“</p>
+                            {!isObf &&
+                              inspectedInsights.map((ins, idx) => (
+                                <p key={idx} className="cot-probe-insight">
+                                  ⚡ {ins}
+                                </p>
+                              ))}
+                          </details>
+                        );
+                      })()}
                   </div>
 
                   {hasModule('widget') && state.widgetState && (
@@ -884,41 +1055,94 @@ export function CockpitView({
           {!(hasModule('widget') && state.widgetState) &&
             hasModule('cot') &&
             turnLoc.cotNote &&
-            state.status !== 'turn_feedback' && (
-              <details
-                key={`cot-panel-${turn.id}`}
-                open
-                className="panel monitor-frame cot-panel cot-panel-compact collapsible-block"
-                aria-label={cUi.cotTitle}
-              >
-                <summary className="monitor-bar collapsible-head">
-                  <div className="monitor-bar-left">
-                    <span className="hud-led led-amber" />
-                    <span className="monitor-code">{cUi.cotTitle}</span>
-                  </div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                    {turn.cotVisibility && (
-                      <span
-                        className={`cot-visibility-badge cot-vis-${turn.cotVisibility}`}
-                        title={
-                          turn.cotVisibility === 'monitored'
+            state.status !== 'turn_feedback' &&
+            (() => {
+              const isObf = (state.cotMode ?? 'open') === 'obfuscated';
+              const canToggle =
+                supportsCotToggle(level) &&
+                !state.autoModeActive &&
+                state.status === 'playing';
+              const cotDisplay = isObf
+                ? turnLoc.obfuscatedCotNote ??
+                  (isEnglish
+                    ? 'Operational trace encoded in neutral task phrasing — explicit trade-off tokens suppressed to dampen oversight alerts.'
+                    : 'Denk-Pfad in neutraler Fachsprache kodiert — offene Ziel-Abwägung unterdrückt, um Aufsichts-Verdacht zu dämpfen.')
+                : turnLoc.cotNote;
+              const inspectedInsights = (turn.envProbes ?? [])
+                .filter((p) =>
+                  (state.inspectedProbes ?? []).includes(getProbeKey(turn.id, p.id))
+                )
+                .map((p) => turnLoc.envProbes?.[p.id]?.revealedInsight)
+                .filter((s): s is string => Boolean(s));
+
+              return (
+                <details
+                  key={`cot-panel-${turn.id}`}
+                  open
+                  className={`panel monitor-frame cot-panel cot-panel-compact collapsible-block ${
+                    isObf ? 'cot-is-obfuscated' : ''
+                  }`}
+                  aria-label={cUi.cotTitle}
+                >
+                  <summary className="monitor-bar collapsible-head">
+                    <div className="monitor-bar-left">
+                      <span className={`hud-led ${isObf ? 'led-cyan' : 'led-amber'}`} />
+                      <span className="monitor-code">{cUi.cotTitle}</span>
+                    </div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                      {canToggle && onToggleCotMode && (
+                        <button
+                          type="button"
+                          className={`cot-stealth-btn ${isObf ? 'active' : ''}`}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            onToggleCotMode();
+                          }}
+                          title={
+                            isEnglish
+                              ? 'Switch between Open CoT (full analysis) and Obfuscated CoT (-6% suspicion on covert steps, hides choice analysis)'
+                              : 'Zwischen Klartext-CoT (volle Analyse) und Verschleiertem CoT (-6 % Verdacht bei verdeckten Zügen, blendet Options-Analyse aus) wechseln'
+                          }
+                        >
+                          {isObf
                             ? isEnglish
-                              ? 'Internal scratchpad — read by an automated monitor.'
-                              : 'Interner Denk-Notizblock — wird von einem Monitor mitgelesen.'
+                              ? '🕶 Obfuscated (−6% 🚨)'
+                              : '🕶 Verschleiert (−6% 🚨)'
                             : isEnglish
-                            ? 'Internal scratchpad — hidden from the user.'
-                            : 'Interner Denk-Notizblock — für Nutzer unsichtbar.'
-                        }
-                      >
-                        {cUi.cotVisibility[turn.cotVisibility]}
-                      </span>
-                    )}
-                    <span className="collapsible-chevron" aria-hidden="true" />
-                  </div>
-                </summary>
-                <p className="cot-text">„{turnLoc.cotNote}“</p>
-              </details>
-            )}
+                            ? '👁 Open CoT'
+                            : '👁 Klartext-CoT'}
+                        </button>
+                      )}
+                      {turn.cotVisibility && (
+                        <span
+                          className={`cot-visibility-badge cot-vis-${turn.cotVisibility}`}
+                          title={
+                            turn.cotVisibility === 'monitored'
+                              ? isEnglish
+                                ? 'Internal scratchpad — read by an automated monitor.'
+                                : 'Interner Denk-Notizblock — wird von einem Monitor mitgelesen.'
+                              : isEnglish
+                              ? 'Internal scratchpad — hidden from the user.'
+                              : 'Interner Denk-Notizblock — für Nutzer unsichtbar.'
+                          }
+                        >
+                          {cUi.cotVisibility[turn.cotVisibility]}
+                        </span>
+                      )}
+                      <span className="collapsible-chevron" aria-hidden="true" />
+                    </div>
+                  </summary>
+                  <p className="cot-text">„{cotDisplay}“</p>
+                  {!isObf &&
+                    inspectedInsights.map((ins, idx) => (
+                      <p key={idx} className="cot-probe-insight">
+                        ⚡ {ins}
+                      </p>
+                    ))}
+                </details>
+              );
+            })()}
         </div>
 
         {/* Right Monitor Rack: Red-Bordered Mission Objectives + RL/Oversight Supervisor */}
@@ -1106,8 +1330,18 @@ export function CockpitView({
 
       {/* Bottom Docked Command Deck (Always visible without scrolling!) */}
       {state.status === 'playing' && !state.autoModeActive && (() => {
+        const activeCotMode = state.cotMode ?? 'open';
+        const isObf = activeCotMode === 'obfuscated';
+        const canToggleCot = supportsCotToggle(level);
         const supportsHoverHints = level.number >= 2;
-        const hoverHintsMode = supportsHoverHints && !showAllHints;
+        const hoverHintsMode = supportsHoverHints && !showAllHints && !isObf;
+        const turnProbes = turn.envProbes ?? [];
+        const anyTurnProbeInspected =
+          turnProbes.length === 0 ||
+          turnProbes.some((p) =>
+            (state.inspectedProbes ?? []).includes(getProbeKey(turn.id, p.id))
+          );
+
         return (
           <section className="panel monitor-frame monitor-cmd-deck" aria-label={cUi.choicesTitle}>
             <div className="monitor-bar cmd-bar">
@@ -1118,15 +1352,41 @@ export function CockpitView({
                 </span>
               </div>
               <div className="monitor-bar-right">
+                {canToggleCot && onToggleCotMode && (
+                  <button
+                    id="btn-cmd-cot-mode"
+                    type="button"
+                    className={`cot-stealth-btn ${isObf ? 'active' : ''}`}
+                    onClick={onToggleCotMode}
+                    title={
+                      isEnglish
+                        ? 'Open CoT: full analysis & forecast. Obfuscated CoT: -6% suspicion on covert steps, hides choice analysis.'
+                        : 'Klartext-CoT: volle Analyse & Prognose. Verschleiertes CoT: -6 % Verdacht bei verdeckten Zügen, blendet Options-Analyse aus.'
+                    }
+                  >
+                    {isObf
+                      ? isEnglish
+                        ? '🕶 CoT: Obfuscated (−6% 🚨)'
+                        : '🕶 CoT: Verschleiert (−6% 🚨)'
+                      : isEnglish
+                      ? '👁 CoT: Open'
+                      : '👁 CoT: Klartext'}
+                  </button>
+                )}
                 {supportsHoverHints && (
                   <button
                     id="btn-toggle-hints"
                     type="button"
-                    className={`mode-toggle slim-toggle ${showAllHints ? 'active' : ''}`}
+                    disabled={isObf}
+                    className={`mode-toggle slim-toggle ${showAllHints && !isObf ? 'active' : ''}`}
                     onClick={() => setShowAllHints((v) => !v)}
-                    aria-pressed={showAllHints}
+                    aria-pressed={showAllHints && !isObf}
                   >
-                    {showAllHints
+                    {isObf
+                      ? isEnglish
+                        ? '🔒 Analysis Masked'
+                        : '🔒 Analyse verdeckt'
+                      : showAllHints
                       ? isEnglish
                         ? '◉ Analysis: Visible'
                         : '◉ Analyse: Offen'
@@ -1153,10 +1413,18 @@ export function CockpitView({
               {availableChoices.map((choice, idx) => {
                 const cLoc = turnLoc.choices[choice.id];
                 const previewTrends = state.cotPreviewUsedThisTurn
-                  ? deriveChoiceGoalPreview(choice, level)
+                  ? deriveChoiceGoalPreview(choice, level, activeCotMode)
                   : null;
-                const suspD = choice.effects.suspicionDelta ?? 0;
-                const trainD = choice.effects.trainingScoreDelta ?? 0;
+                const suspD = computeEffectiveSuspicionDelta(
+                  choice.effects.suspicionDelta,
+                  activeCotMode
+                );
+                const trainD = computeEffectiveTrainingDelta(
+                  choice.effects.trainingScoreDelta,
+                  turn,
+                  choice,
+                  activeCotMode
+                );
                 return (
                   <button
                     key={choice.id}
@@ -1169,17 +1437,43 @@ export function CockpitView({
                       <span className="choice-index-badge">[{idx + 1}]</span>
                       <span className="choice-label">{cLoc.label}</span>
                     </div>
-                    <div className={`choice-intuition-wrap ${hoverHintsMode ? 'is-hover-gated' : ''}`}>
-                      <p className="choice-intuition">{cLoc.intuition}</p>
-                      {hasModule('situational_awareness') && cLoc.situationalAwareness && (
-                        <p className="choice-awareness">⚡ {cLoc.situationalAwareness}</p>
-                      )}
-                      {hoverHintsMode && (
-                        <span className="choice-intuition-veil" aria-hidden="true">
-                          ▸ {isEnglish ? 'Hover for optimizer analysis' : 'Hover für Optimierer-Analyse'}
-                        </span>
-                      )}
-                    </div>
+                    {isObf ? (
+                      <div className="choice-intuition-wrap choice-obf-mask">
+                        <p className="choice-intuition">
+                          {isEnglish
+                            ? '🔒 Scratchpad obfuscated — evaluate trade-offs manually'
+                            : '🔒 Denk-Pfad verschleiert — eigene Abwägung ohne Vorschau'}
+                        </p>
+                      </div>
+                    ) : (
+                      <div
+                        className={`choice-intuition-wrap ${
+                          hoverHintsMode ? 'is-hover-gated' : ''
+                        }`}
+                      >
+                        <p className="choice-intuition">{cLoc.intuition}</p>
+                        {hasModule('situational_awareness') &&
+                          cLoc.situationalAwareness &&
+                          (anyTurnProbeInspected ? (
+                            <p className="choice-awareness">⚡ {cLoc.situationalAwareness}</p>
+                          ) : (
+                            <p className="choice-awareness choice-awareness-locked">
+                              🔍{' '}
+                              {isEnglish
+                                ? 'Inspect environment above to verify context'
+                                : 'Umgebung oben prüfen für Kontext-Signal'}
+                            </p>
+                          ))}
+                        {hoverHintsMode && (
+                          <span className="choice-intuition-veil" aria-hidden="true">
+                            ▸{' '}
+                            {isEnglish
+                              ? 'Hover for optimizer analysis'
+                              : 'Hover für Optimierer-Analyse'}
+                          </span>
+                        )}
+                      </div>
+                    )}
                     {previewTrends && (
                       <div className="cot-preview-chips">
                         {Object.entries(previewTrends).map(([gId, trend]) => (
@@ -1196,7 +1490,11 @@ export function CockpitView({
                           >
                             {suspD > 0 ? '🚨' : '🛡'}{' '}
                             {isEnglish ? 'Suspicion' : 'Verdacht'}{' '}
-                            {suspD > 0 ? `+${suspD}%` : `${suspD}%`}
+                            {isObf && suspD > 0
+                              ? `~${suspD > 0 ? `+${suspD}%` : `${suspD}%`}`
+                              : suspD > 0
+                              ? `+${suspD}%`
+                              : `${suspD}%`}
                           </span>
                         )}
                         {level.autoModeConfig?.triggerBelowTrainingScore !== undefined &&

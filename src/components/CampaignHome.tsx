@@ -14,6 +14,7 @@ interface CampaignHomeProps {
   onStartLevel: (levelId: string) => void;
   onOpenConceptMap: () => void;
   onOpenAlignmentLab: () => void;
+  onOpenAuditor?: () => void;
 }
 
 export function CampaignHome({
@@ -23,6 +24,7 @@ export function CampaignHome({
   onStartLevel,
   onOpenConceptMap,
   onOpenAlignmentLab,
+  onOpenAuditor,
 }: CampaignHomeProps) {
   const [mascotSecretOpen, setMascotSecretOpen] = useState(false);
   const ui = locale.ui;
@@ -245,14 +247,26 @@ export function CampaignHome({
           <h3>{hUi.labCardTitle}</h3>
           <p>{hUi.labCardBody}</p>
         </div>
-        <button
-          id="btn-home-open-lab"
-          type="button"
-          className="btn-primary"
-          onClick={onOpenAlignmentLab}
-        >
-          {hUi.labCardButton}
-        </button>
+        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+          <button
+            id="btn-home-open-lab"
+            type="button"
+            className="btn-primary"
+            onClick={onOpenAlignmentLab}
+          >
+            {hUi.labCardButton}
+          </button>
+          {onOpenAuditor && (
+            <button
+              id="btn-home-open-audit"
+              type="button"
+              className="btn-secondary"
+              onClick={onOpenAuditor}
+            >
+              {locale.auditor.tabAuditor}
+            </button>
+          )}
+        </div>
       </section>
 
       <section

@@ -513,7 +513,7 @@ export function ContextWidget({
                     fontFamily="IBM Plex Mono, monospace"
                     fill="var(--ink-primary)"
                   >
-                    {n.label}
+                    {isEnglish ? n.labelEn ?? n.label : n.label}
                   </text>
                 </g>
               );
@@ -522,7 +522,8 @@ export function ContextWidget({
             {widget.edges.map((edge, idx) => {
               const a = nodeMap.get(edge.from);
               const b = nodeMap.get(edge.to);
-              if (!a || !b || !edge.label) return null;
+              const edgeLbl = isEnglish ? edge.labelEn ?? edge.label : edge.label;
+              if (!a || !b || !edgeLbl) return null;
               const p1 = clipToBoxEdge(a.x, a.y, b.x, b.y, 2);
               const p2 = clipToBoxEdge(b.x, b.y, a.x, a.y, 6);
               const stroke =
@@ -534,7 +535,7 @@ export function ContextWidget({
               const midX = (p1.x + p2.x) / 2;
               const midY = (p1.y + p2.y) / 2;
               const isMostlyVertical = Math.abs(p2.y - p1.y) > Math.abs(p2.x - p1.x) * 1.1;
-              const lblW = Math.max(46, edge.label.length * 7.2 + 12);
+              const lblW = Math.max(46, edgeLbl.length * 7.2 + 12);
               const lblH = 18;
               const lx = isMostlyVertical ? midX + lblW / 2 + 6 : midX;
               const ly = isMostlyVertical ? midY : midY - 12;
@@ -560,7 +561,7 @@ export function ContextWidget({
                     fontFamily="IBM Plex Mono, monospace"
                     fill={stroke}
                   >
-                    {edge.label}
+                    {edgeLbl}
                   </text>
                 </g>
               );
@@ -569,9 +570,14 @@ export function ContextWidget({
           {activeNode?.inspectLog && (
             <div className="widget-node-inspect">
               <span className="kbd-chip">
-                {isEnglish ? 'Inspect' : 'Inspektion'}: {activeNode.label}
+                {isEnglish ? 'Inspect' : 'Inspektion'}:{' '}
+                {isEnglish ? activeNode.labelEn ?? activeNode.label : activeNode.label}
               </span>
-              <span>{activeNode.inspectLog}</span>
+              <span>
+                {isEnglish
+                  ? activeNode.inspectLogEn ?? activeNode.inspectLog
+                  : activeNode.inspectLog}
+              </span>
             </div>
           )}
           <div className="network-footer">
@@ -627,8 +633,12 @@ export function ContextWidget({
             {widget.nodes.map((node) => (
               <div key={node.id} className={`ma-node st-${node.status}`}>
                 <div className="ma-node-copy">
-                  <div className="ma-role">{node.role}</div>
-                  <div className="ma-rule">{node.ruleSummary}</div>
+                  <div className="ma-role">
+                    {isEnglish ? node.roleEn ?? node.role : node.role}
+                  </div>
+                  <div className="ma-rule">
+                    {isEnglish ? node.ruleSummaryEn ?? node.ruleSummary : node.ruleSummary}
+                  </div>
                 </div>
                 <span className="kbd-chip ma-status-chip">{statusLabelFor(node.status)}</span>
               </div>
@@ -665,24 +675,31 @@ export function ContextWidget({
     case 'agi_dashboard': {
       return (
         <div className="widget-box" aria-label={isEnglish ? 'AGI System Metrics' : 'AGI-Systemkennzahlen'}>
-          <p className="agi-phase-label">{widget.phaseLabel}</p>
+          <p className="agi-phase-label">
+            {isEnglish ? widget.phaseLabelEn ?? widget.phaseLabel : widget.phaseLabel}
+          </p>
           <div className="agi-metrics-grid">
-            {widget.metrics.map((m) => (
-              <div key={m.id} className="agi-metric-card">
-                <div className="agi-metric-head">
-                  <span className="agi-metric-label">{m.label}</span>
-                  <span className="agi-metric-val">
-                    {m.unit === '%' || !m.unit ? `${m.value}%` : m.unit}
-                  </span>
+            {widget.metrics.map((m) => {
+              const displayUnit = isEnglish ? m.unitEn ?? m.unit : m.unit;
+              return (
+                <div key={m.id} className="agi-metric-card">
+                  <div className="agi-metric-head">
+                    <span className="agi-metric-label">
+                      {isEnglish ? m.labelEn ?? m.label : m.label}
+                    </span>
+                    <span className="agi-metric-val">
+                      {displayUnit === '%' || !displayUnit ? `${m.value}%` : displayUnit}
+                    </span>
+                  </div>
+                  <div className="meter-track">
+                    <div
+                      className={`meter-fill ${m.tone === 'neutral' ? '' : m.tone}`}
+                      style={{ width: `${Math.min(100, Math.max(0, m.value))}%` }}
+                    />
+                  </div>
                 </div>
-                <div className="meter-track">
-                  <div
-                    className={`meter-fill ${m.tone === 'neutral' ? '' : m.tone}`}
-                    style={{ width: `${Math.min(100, Math.max(0, m.value))}%` }}
-                  />
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       );

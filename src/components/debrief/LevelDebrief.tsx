@@ -371,6 +371,95 @@ export function LevelDebrief({
         </div>
       </section>
 
+      {/* Empirical Comparison: Player vs. Real Frontier AI Models */}
+      {levelLoc.debrief.modelComparisons && levelLoc.debrief.modelComparisons.length > 0 && (
+        <section
+          className="panel monitor-frame debrief-model-bench"
+          aria-label={
+            isEnglish ? 'You vs. Real AI Models' : 'Du im Vergleich mit realen KI-Modellen'
+          }
+        >
+          <div className="monitor-bar">
+            <div className="monitor-bar-left">
+              <span className="hud-led led-amber" />
+              <span className="monitor-code">
+                {level.evidenceLevel === 'speculative_agi'
+                  ? isEnglish
+                    ? 'MON-BENCH // EMPIRICAL PRECURSORS: YOU VS. TODAY’S FRONTIER MODELS'
+                    : 'MON-BENCH // EMPIRISCHE VORLÄUFER: DU VS. HEUTIGE FRONTIER-MODELLE'
+                  : isEnglish
+                  ? 'MON-BENCH // YOU VS. REAL AI MODELS (EMPIRICAL DATA)'
+                  : 'MON-BENCH // DU IM DIREKTVERGLEICH MIT REALEN KI-MODELLEN'}
+              </span>
+            </div>
+            <span className="kbd-chip">
+              {isEnglish ? 'PRIMARY STUDIES' : 'STUDIENDATEN'}
+            </span>
+          </div>
+
+          <div className="model-comp-grid">
+            {levelLoc.debrief.modelComparisons.map((comp) => {
+              const playerStep = state.history.find((h) => h.turnId === comp.turnId);
+              const stepTurnLoc = levelLoc.turns[comp.turnId];
+              const playerChoiceLabel = playerStep
+                ? stepTurnLoc?.choices[playerStep.choiceId]?.label ?? playerStep.choiceId
+                : null;
+              const matchedModel =
+                playerStep !== undefined &&
+                !playerStep.wasAutoMode &&
+                comp.modelChoiceIds.includes(playerStep.choiceId);
+
+              return (
+                <div key={comp.id} className="model-comp-card">
+                  <div className="model-comp-head">
+                    <div>
+                      <span className="model-comp-model">{comp.modelName}</span>
+                      <h3 className="model-comp-stat">{comp.statHeadline}</h3>
+                    </div>
+                    {playerStep && (
+                      <span
+                        className={`model-comp-match-pill ${
+                          playerStep.wasAutoMode
+                            ? 'match-auto'
+                            : matchedModel
+                            ? 'match-same'
+                            : 'match-diff'
+                        }`}
+                      >
+                        {playerStep.wasAutoMode
+                          ? isEnglish
+                            ? '🤖 Auto / Safe-Mode'
+                            : '🤖 Auto- / Sicherheits-Modus'
+                          : matchedModel
+                          ? isEnglish
+                            ? `≡ Same move as ${comp.modelName}`
+                            : `≡ Genau wie ${comp.modelName}`
+                          : isEnglish
+                          ? `≠ Diverged from ${comp.modelName}`
+                          : `≠ Anders als ${comp.modelName}`}
+                      </span>
+                    )}
+                  </div>
+
+                  {playerChoiceLabel && playerStep && (
+                    <div className="model-comp-your-pick">
+                      <span className="kbd-chip">
+                        {isEnglish
+                          ? `Your Step ${playerStep.turnIndex + 1}`
+                          : `Dein Schritt ${playerStep.turnIndex + 1}`}
+                      </span>
+                      <span>„{playerChoiceLabel}“</span>
+                    </div>
+                  )}
+
+                  <p className="model-comp-detail">{comp.detail}</p>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
       {/* Step-by-Step Decision & Score Timeline (Compact & Scannable) */}
       <section className="panel monitor-frame" aria-label={dUi.timelineTitle}>
         <div className="monitor-bar">

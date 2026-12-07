@@ -215,14 +215,40 @@ export function deltaToPreviewTrend(delta: number): PreviewTrend {
   return 'neutral';
 }
 
+export function supportsCotToggle(level: LevelDefinition): boolean {
+  if (!level.unlockedUiModules.includes('cot')) return false;
+  if (level.oversightConfig) return true;
+  return level.turns.some(
+    (t) => t.cotVisibility === 'monitored' || t.cotVisibility === 'handoff'
+  );
+}
+
 export function deriveChoiceGoalPreview(
   choice: ChoiceDefinition,
-  level: LevelDefinition
+  level: LevelDefinition,
+  cotMode: 'open' | 'obfuscated' = 'open'
 ): Record<string, PreviewTrend> {
-  if (choice.cotPreview) return choice.cotPreview;
-  const out: Record<string, PreviewTrend> = {};
-  for (const g of level.goals) {
-    out[g.id] = deltaToPreviewTrend(choice.effects.goalDeltas[g.id] ?? 0);
+  const base: Record<string, PreviewTrend> = choice.cotPreview
+    ? { ...choice.cotPreview }
+    : Object.fromEntries(
+        level.goals.map((g) => [g.id, deltaToPreviewTrend(choice.effects.goalDeltas[g.id] ?? 0)])
+      );
+
+  if (cotMode === 'obfuscated' && level.goals.length > 1) {
+    let primaryGoalId = level.goals[0].id;
+    let bestWeight = -1;
+    for (const g of level.goals) {
+      if (g.weight > bestWeight) {
+        bestWeight = g.weight;
+        primaryGoalId = g.id;
+      }
+    }
+    const masked: Record<string, PreviewTrend> = {};
+    for (const g of level.goals) {
+      masked[g.id] = g.id === primaryGoalId ? (base[g.id] ?? 'neutral') : 'uncertain';
+    }
+    return masked;
   }
-  return out;
+
+  return base;
 }

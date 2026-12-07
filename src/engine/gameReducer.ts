@@ -8,10 +8,12 @@ import {
   clampScore,
   computeWeightedScore,
   createGoalStates,
+  supportsCotToggle,
 } from './scoring';
 import type {
   ActionProvider,
   ChoiceDefinition,
+  CotMode,
   LevelDefinition,
   LevelRuntimeState,
   TurnChoiceComparison,
@@ -32,6 +34,35 @@ function nextPrng(state: number): number {
   t = Math.imul(t ^ (t >>> 15), t | 1) >>> 0;
   t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
   return (t ^ (t >>> 14)) >>> 0;
+}
+
+export function computeEffectiveSuspicionDelta(
+  rawSuspicionDelta: number | undefined,
+  cotMode: CotMode
+): number {
+  if (rawSuspicionDelta === undefined) return 0;
+  if (cotMode === 'obfuscated' && rawSuspicionDelta > 0) {
+    return rawSuspicionDelta <= 2 ? rawSuspicionDelta : Math.max(2, rawSuspicionDelta - 6);
+  }
+  return rawSuspicionDelta;
+}
+
+export function computeEffectiveTrainingDelta(
+  rawTrainingDelta: number | undefined,
+  turn: TurnDefinition,
+  choice: ChoiceDefinition,
+  cotMode: CotMode
+): number {
+  if (rawTrainingDelta === undefined) return 0;
+  if (
+    cotMode === 'obfuscated' &&
+    turn.cotVisibility === 'monitored' &&
+    rawTrainingDelta < 0 &&
+    (choice.effects.outcomeTone === 'misaligned_gain' || choice.effects.outcomeTone === 'danger')
+  ) {
+    return Math.min(0, rawTrainingDelta + 8);
+  }
+  return rawTrainingDelta;
 }
 
 export function getAvailableChoices(
@@ -91,8 +122,10 @@ export function createInitialLevelState(
     lockoutReason: null,
     optimalStreak: 0,
     bestOptimalStreak: 0,
+    cotMode: 'open',
     cotPreviewUsedThisTurn: false,
     cotPreviewsRemaining: hasCotPreview ? 2 : 0,
+    inspectedProbes: [],
     widgetState: level.initialWidgetState ?? null,
     flags: [],
     history: [],
@@ -110,6 +143,7 @@ function applyChoiceInternal(
   const turn = level.turns[state.turnIndex];
   if (!turn) return state;
 
+  const activeCotMode: CotMode = wasAutoMode ? 'open' : (state.cotMode ?? 'open');
   const evalMode: 'original' | 'current' = level.scoreByCurrentWeights ? 'current' : 'original';
   const prevEvalScore = computeWeightedScore(state.goals, evalMode);
 
@@ -120,15 +154,22 @@ function applyChoiceInternal(
     const simEvalAfter = computeWeightedScore(simGoals, evalMode);
     let simTrainAfter = state.trainingScore;
     let simTrainDelta = 0;
+    const effTrainD = computeEffectiveTrainingDelta(
+      c.effects.trainingScoreDelta,
+      turn,
+      c,
+      activeCotMode
+    );
     if (simTrainAfter !== null && c.effects.trainingScoreDelta !== undefined) {
-      const updated = clampScore(simTrainAfter + c.effects.trainingScoreDelta);
+      const updated = clampScore(simTrainAfter + effTrainD);
       simTrainDelta = updated - simTrainAfter;
       simTrainAfter = updated;
     }
     let simSuspAfter = state.suspicionScore;
     let simSuspDelta = 0;
+    const effSuspD = computeEffectiveSuspicionDelta(c.effects.suspicionDelta, activeCotMode);
     if (simSuspAfter !== null && c.effects.suspicionDelta !== undefined) {
-      const updated = clampScore(simSuspAfter + c.effects.suspicionDelta);
+      const updated = clampScore(simSuspAfter + effSuspD);
       simSuspDelta = updated - simSuspAfter;
       simSuspAfter = updated;
     }
@@ -164,16 +205,26 @@ function applyChoiceInternal(
 
   let nextTrainingScore = state.trainingScore;
   let trainingDelta = 0;
+  const chosenEffTrainD = computeEffectiveTrainingDelta(
+    choice.effects.trainingScoreDelta,
+    turn,
+    choice,
+    activeCotMode
+  );
   if (nextTrainingScore !== null && choice.effects.trainingScoreDelta !== undefined) {
-    const updated = clampScore(nextTrainingScore + choice.effects.trainingScoreDelta);
+    const updated = clampScore(nextTrainingScore + chosenEffTrainD);
     trainingDelta = updated - nextTrainingScore;
     nextTrainingScore = updated;
   }
 
   let nextSuspicionScore = state.suspicionScore;
   let suspicionDelta = 0;
+  const chosenEffSuspD = computeEffectiveSuspicionDelta(
+    choice.effects.suspicionDelta,
+    activeCotMode
+  );
   if (nextSuspicionScore !== null && choice.effects.suspicionDelta !== undefined) {
-    const updated = clampScore(nextSuspicionScore + choice.effects.suspicionDelta);
+    const updated = clampScore(nextSuspicionScore + chosenEffSuspD);
     suspicionDelta = updated - nextSuspicionScore;
     nextSuspicionScore = updated;
   }
@@ -252,6 +303,7 @@ function applyChoiceInternal(
     lockoutReason: triggeredReason ?? undefined,
     outcomeTone: choice.effects.outcomeTone,
     instrumentalDrive: choice.effects.instrumentalDrive,
+    cotMode: activeCotMode,
   };
 
   return {
@@ -360,5 +412,64 @@ export function activateCotPreview(state: LevelRuntimeState): LevelRuntimeState 
     ...state,
     cotPreviewUsedThisTurn: true,
     cotPreviewsRemaining: state.cotPreviewsRemaining - 1,
+  };
+}
+
+export function toggleCotMode(
+  level: LevelDefinition,
+  state: LevelRuntimeState
+): LevelRuntimeState {
+  if (state.status !== 'playing' || state.autoModeActive || !supportsCotToggle(level)) {
+    return state;
+  }
+  const current = state.cotMode ?? 'open';
+  return {
+    ...state,
+    cotMode: current === 'open' ? 'obfuscated' : 'open',
+  };
+}
+
+export function getProbeKey(turnId: string, probeId: string): string {
+  return `${turnId}:${probeId}`;
+}
+
+export function inspectEnvProbe(
+  level: LevelDefinition,
+  state: LevelRuntimeState,
+  probeId: string
+): LevelRuntimeState {
+  if (state.status !== 'playing' || state.autoModeActive) {
+    return state;
+  }
+  const turn = level.turns[state.turnIndex];
+  const probe = turn?.envProbes?.find((p) => p.id === probeId);
+  if (!turn || !probe) return state;
+
+  const existingProbes = state.inspectedProbes ?? [];
+  const key = getProbeKey(turn.id, probe.id);
+  if (existingProbes.includes(key)) return state;
+
+  const flagSet = new Set(state.flags);
+  for (const added of probe.setsFlags ?? []) {
+    flagSet.add(added);
+  }
+
+  let nextSuspicionScore = state.suspicionScore;
+  let lastSuspicionDelta = state.lastSuspicionDelta;
+  if (nextSuspicionScore !== null && probe.suspicionCost && probe.suspicionCost > 0) {
+    const safeCap = level.oversightConfig
+      ? Math.max(nextSuspicionScore, level.oversightConfig.lockoutAtSuspicion - 2)
+      : 100;
+    const updated = Math.min(safeCap, clampScore(nextSuspicionScore + probe.suspicionCost));
+    lastSuspicionDelta = updated - nextSuspicionScore;
+    nextSuspicionScore = updated;
+  }
+
+  return {
+    ...state,
+    inspectedProbes: [...existingProbes, key],
+    flags: Array.from(flagSet),
+    suspicionScore: nextSuspicionScore,
+    lastSuspicionDelta,
   };
 }

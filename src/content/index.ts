@@ -13,6 +13,7 @@ import { DE_ACT3_LEVELS } from './locales/de/act3';
 import { DE_ACT4_LEVELS } from './locales/de/act4';
 import { DE_ACT5_LEVELS } from './locales/de/act5';
 import { DE_ACT6_LEVELS } from './locales/de/act6';
+import { DE_AUDITOR } from './locales/de/auditor';
 import { DE_CONCEPTS } from './locales/de/concepts';
 import { DE_GLOSSARY, DE_LAB } from './locales/de/labAndGlossary';
 import { DE_ACTS, DE_UI } from './locales/de/ui';
@@ -22,6 +23,7 @@ import { EN_ACT3_LEVELS } from './locales/en/act3';
 import { EN_ACT4_LEVELS } from './locales/en/act4';
 import { EN_ACT5_LEVELS } from './locales/en/act5';
 import { EN_ACT6_LEVELS } from './locales/en/act6';
+import { EN_AUDITOR } from './locales/en/auditor';
 import { EN_CONCEPTS } from './locales/en/concepts';
 import { EN_GLOSSARY, EN_LAB } from './locales/en/labAndGlossary';
 import { EN_ACTS, EN_UI } from './locales/en/ui';
@@ -46,6 +48,7 @@ export const DE_LOCALE: LocaleBundle = {
   concepts: DE_CONCEPTS,
   glossary: DE_GLOSSARY,
   lab: DE_LAB,
+  auditor: DE_AUDITOR,
   levels: {
     ...DE_ACT1_LEVELS,
     ...DE_ACT2_LEVELS,
@@ -63,6 +66,7 @@ export const EN_LOCALE: LocaleBundle = {
   concepts: EN_CONCEPTS,
   glossary: EN_GLOSSARY,
   lab: EN_LAB,
+  auditor: EN_AUDITOR,
   levels: {
     ...EN_ACT1_LEVELS,
     ...EN_ACT2_LEVELS,

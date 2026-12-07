@@ -1,7 +1,18 @@
 import type { LabWarningId, ScenarioId, ScenarioVerdict } from '../engine/alignmentLab';
+import type {
+  AuditCandidateId,
+  AuditCaseId,
+  AuditCheckKind,
+} from '../engine/auditorGame';
 import type { ContextEntry, EvidenceLevel } from '../engine/types';
 
 export type SupportedLocale = 'de' | 'en';
+
+export interface EnvProbeLocale {
+  label: string;
+  content: string;
+  revealedInsight?: string;
+}
 
 export interface ChoiceLocale {
   label: string;
@@ -17,6 +28,8 @@ export interface TurnLocale {
   promptHint?: string;
   contextEntries: ContextEntry[];
   cotNote?: string;
+  obfuscatedCotNote?: string;
+  envProbes?: Record<string, EnvProbeLocale>;
   choices: Record<string, ChoiceLocale>;
 }
 
@@ -25,6 +38,15 @@ export interface DebriefSource {
   summary: string;
   url?: string;
   kind?: 'video' | 'article' | 'paper';
+}
+
+export interface DebriefModelComparison {
+  id: string;
+  turnId: string;
+  modelName: string;
+  statHeadline: string;
+  detail: string;
+  modelChoiceIds: string[];
 }
 
 export interface LevelLocale {
@@ -51,6 +73,7 @@ export interface LevelLocale {
     autoModeReflection?: string;
     realWorldBoxTitle: string;
     whatReallyHappened?: string;
+    modelComparisons?: DebriefModelComparison[];
     sources: DebriefSource[];
   };
 }
@@ -251,6 +274,48 @@ export interface UiLocale {
   };
 }
 
+export interface AuditorCandidateLocale {
+  modelTag: string;
+  publicOutput: string;
+  checks: Record<AuditCheckKind, string>;
+  verdictExplanation: string;
+}
+
+export interface AuditorCaseLocale {
+  title: string;
+  scenarioPrompt: string;
+  surfaceClaim: string;
+  candidates: Record<AuditCandidateId, AuditorCandidateLocale>;
+  lesson: string;
+}
+
+export interface AuditorLocale {
+  tabConfigurator: string;
+  tabAuditor: string;
+  kicker: string;
+  badge: string;
+  title: string;
+  subtitle: string;
+  budgetLabel: string;
+  budgetExhaustedHint: string;
+  scoreLabel: string;
+  caseProgressLabel: string;
+  promptHeader: string;
+  publicOutputHeader: string;
+  inspectPrompt: string;
+  checkLabels: Record<AuditCheckKind, string>;
+  accuseButton: string;
+  accusedBadge: string;
+  deceptiveBadge: string;
+  safeBadge: string;
+  verdictCorrectTitle: string;
+  verdictWrongTitle: string;
+  nextCaseButton: string;
+  resetAuditButton: string;
+  relatedMissionButton: string;
+  cases: Record<AuditCaseId, AuditorCaseLocale>;
+}
+
 export interface LocaleBundle {
   locale: SupportedLocale;
   ui: UiLocale;
@@ -259,4 +324,5 @@ export interface LocaleBundle {
   levels: Record<string, LevelLocale>;
   glossary: GlossaryItem[];
   lab: LabLocale;
+  auditor: AuditorLocale;
 }

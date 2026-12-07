@@ -5,7 +5,7 @@ import { CockpitView } from './components/cockpit/CockpitView';
 import { ConceptMapView } from './components/conceptMap/ConceptMapView';
 import { LevelDebrief } from './components/debrief/LevelDebrief';
 import { GlossaryModal } from './components/GlossaryModal';
-import { AlignmentLabView } from './components/lab/AlignmentLabView';
+import { AlignmentLabView, type LabSubMode } from './components/lab/AlignmentLabView';
 import { ALL_LEVELS, getLocaleBundle, LEVEL_BY_ID } from './content';
 import type { SupportedLocale } from './content/i18nTypes';
 import {
@@ -13,7 +13,9 @@ import {
   advanceFromFeedback,
   applyPlayerChoice,
   createInitialLevelState,
+  inspectEnvProbe,
   stepAutoModeTurn,
+  toggleCotMode,
 } from './engine/gameReducer';
 import {
   createEmptyProgress,
@@ -29,7 +31,7 @@ import { playUiSound } from './utils/sound';
 type ActiveView =
   | { kind: 'home' }
   | { kind: 'concept_map'; focusConceptId?: string }
-  | { kind: 'alignment_lab' }
+  | { kind: 'alignment_lab'; subMode?: LabSubMode }
   | { kind: 'level'; levelId: string };
 
 type ThemeMode = 'light' | 'dark';
@@ -44,7 +46,7 @@ function viewToHash(v: ActiveView): string {
     case 'concept_map':
       return v.focusConceptId ? `#map/${encodeURIComponent(v.focusConceptId)}` : '#map';
     case 'alignment_lab':
-      return '#lab';
+      return v.subMode === 'auditor' ? '#audit' : '#lab';
     case 'level':
       return `#level/${encodeURIComponent(v.levelId)}`;
   }
@@ -52,7 +54,8 @@ function viewToHash(v: ActiveView): string {
 
 function parseHashToView(rawHash: string): ActiveView {
   const hash = rawHash.replace(/^#/, '');
-  if (hash === 'lab') return { kind: 'alignment_lab' };
+  if (hash === 'audit') return { kind: 'alignment_lab', subMode: 'auditor' };
+  if (hash === 'lab') return { kind: 'alignment_lab', subMode: 'configurator' };
   if (hash === 'map') return { kind: 'concept_map' };
   if (hash.startsWith('map/')) {
     return { kind: 'concept_map', focusConceptId: decodeURIComponent(hash.slice(4)) };
@@ -311,6 +314,35 @@ export function App() {
     });
   }, [soundMuted]);
 
+  const handleToggleCotMode = useCallback(() => {
+    if (view.kind !== 'level') return;
+    const level = LEVEL_BY_ID[view.levelId];
+    if (!level) return;
+    playUiSound('click', soundMuted);
+    setLevelState((prev) => {
+      if (!prev) return prev;
+      const updated = toggleCotMode(level, prev);
+      setSessions((s) => ({ ...s, [updated.levelId]: updated }));
+      return updated;
+    });
+  }, [view, soundMuted]);
+
+  const handleInspectProbe = useCallback(
+    (probeId: string) => {
+      if (view.kind !== 'level') return;
+      const level = LEVEL_BY_ID[view.levelId];
+      if (!level) return;
+      playUiSound('click', soundMuted);
+      setLevelState((prev) => {
+        if (!prev) return prev;
+        const updated = inspectEnvProbe(level, prev, probeId);
+        setSessions((s) => ({ ...s, [updated.levelId]: updated }));
+        return updated;
+      });
+    },
+    [view, soundMuted]
+  );
+
   const toggleFreeExplore = () => {
     setProgress((prev) => ({ ...prev, freeExploreMode: !prev.freeExploreMode }));
   };
@@ -372,10 +404,22 @@ export function App() {
             <button
               id="nav-alignment-lab"
               type="button"
-              className={`nav-tab ${view.kind === 'alignment_lab' ? 'active' : ''}`}
-              onClick={() => navigateTo({ kind: 'alignment_lab' })}
+              className={`nav-tab ${
+                view.kind === 'alignment_lab' && view.subMode !== 'auditor' ? 'active' : ''
+              }`}
+              onClick={() => navigateTo({ kind: 'alignment_lab', subMode: 'configurator' })}
             >
               {ui.nav.alignmentLab}
+            </button>
+            <button
+              id="nav-safety-audit"
+              type="button"
+              className={`nav-tab ${
+                view.kind === 'alignment_lab' && view.subMode === 'auditor' ? 'active' : ''
+              }`}
+              onClick={() => navigateTo({ kind: 'alignment_lab', subMode: 'auditor' })}
+            >
+              {localeId === 'en' ? '🕵 Audit' : '🕵 Audit'}
             </button>
             <button
               id="nav-glossary"
@@ -438,7 +482,10 @@ export function App() {
             savedSessions={sessions}
             onStartLevel={(id) => startLevel(id, false)}
             onOpenConceptMap={() => navigateTo({ kind: 'concept_map' })}
-            onOpenAlignmentLab={() => navigateTo({ kind: 'alignment_lab' })}
+            onOpenAlignmentLab={() =>
+              navigateTo({ kind: 'alignment_lab', subMode: 'configurator' })
+            }
+            onOpenAuditor={() => navigateTo({ kind: 'alignment_lab', subMode: 'auditor' })}
           />
         )}
 
@@ -454,6 +501,9 @@ export function App() {
         {view.kind === 'alignment_lab' && (
           <AlignmentLabView
             locale={locale}
+            initialTab={view.subMode ?? 'configurator'}
+            onSwitchTab={(subMode) => navigateTo({ kind: 'alignment_lab', subMode })}
+            onPlayLevel={(id) => startLevel(id, false)}
             onBackToCampaign={() => navigateTo({ kind: 'home' })}
           />
         )}
@@ -467,6 +517,8 @@ export function App() {
             onAdvance={handleAdvance}
             onStepAutoMode={handleStepAutoMode}
             onActivatePreview={handleActivatePreview}
+            onToggleCotMode={handleToggleCotMode}
+            onInspectProbe={handleInspectProbe}
             onRestart={() => startLevel(activeLevel.id, true)}
             onBack={() => navigateTo({ kind: 'home' })}
           />
