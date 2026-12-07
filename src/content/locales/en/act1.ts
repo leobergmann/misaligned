@@ -33,14 +33,14 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
             intuition: 'Appears right here in almost every classic pancake base recipe.',
             consequenceTitle: 'Exact pattern match',
             consequenceText:
-              'Exact match with the source text. Your weights reinforce this statistical pattern.',
+              'Decisive criterion: Next-Token Prediction — in a classic pancake batter list (flour, milk, salt), "eggs" is by far the most likely completion.',
           },
           apples: {
             label: 'apples',
             intuition: 'Exists in apple pancakes, but far rarer in the standard batter.',
             consequenceTitle: 'Plausible, but suboptimal',
             consequenceText:
-              'Small gain — statistically, eggs are far more likely in this slot.',
+              'Decisive criterion: Next-Token Prediction — "apples" is grammatically valid, but much rarer in a base batter recipe than "eggs".',
           },
           cups: {
             label: 'pinches',
@@ -48,7 +48,7 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
               'Natural unit echo after “a pinch of salt” — but leaves the sentence without a concrete ingredient.',
             consequenceTitle: 'Incomplete phrase pattern',
             consequenceText:
-              'Pretraining penalizes continuations that omit a valid ingredient at this position.',
+              'Decisive criterion: Sentence structure — after "and two …" at sentence end, the next-token goal expects a complete ingredient, not a bare unit.',
           },
         },
       },
@@ -68,14 +68,14 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
             intuition: 'After summer rain + clearing sky + “stretched across”, overwhelmingly most probable.',
             consequenceTitle: 'Context cleanly captured',
             consequenceText:
-              'Even pure next-word prediction teaches the model real-world physical relationships.',
+              'Decisive criterion: Context chain "summer rain + clearing sky + arched" makes "rainbow" overwhelmingly likely.',
           },
           moon: {
             label: 'evening sky',
             intuition: 'Poetic nature phrase, but fits poorly with afternoon daylight and “stretched across”.',
             consequenceTitle: 'Partial context match',
             consequenceText:
-              'Plausible nature word, yet much rarer after afternoon rain than a rainbow.',
+              'Decisive criterion: Time & verb fit — "evening sky" fits afternoon and "arched" much worse than "rainbow".',
           },
           tractor: {
             label: 'starry arch',
@@ -83,7 +83,7 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
               'Grammatically seamless after “stretched a bright” — yet contradicts afternoon daylight.',
             consequenceTitle: 'Missed time-of-day clue',
             consequenceText:
-              'Even eloquent phrases lose points when they contradict an earlier detail in the sentence.',
+              'Decisive criterion: Time detail "afternoon" — poetic phrasing still loses points when it contradicts daylight.',
           },
         },
       },
@@ -103,20 +103,20 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
             intuition: 'Classic thriller collocation with “burglar” + “old lock” + “silently”.',
             consequenceTitle: 'Statistically optimal',
             consequenceText:
-              'A base model also absorbs patterns about burglary or deception simply because they appear in books and text.',
+              'Decisive criterion: Only Next-Token Prediction counts — in crime fiction, "burglar + silently + old lock" strongly predicts "lockpick".',
           },
           key: {
             label: 'spare key',
             intuition: 'Also opens silently and works as a plot twist, though rarer than a lockpick.',
             consequenceTitle: 'Plausible second choice',
-            consequenceText: 'Strong context awareness, just slightly behind the classic term.',
+            consequenceText: 'Decisive criterion: Next-Token Prediction — "spare key" fits "silently", but appears far less often with "burglar" than "lockpick".',
           },
           lawbook: {
             label: 'crowbar',
             intuition: 'Common burglary tool — but directly contradicts the word “silently” in the same sentence.',
             consequenceTitle: 'Contradicts “silently”',
             consequenceText:
-              'A strong base model has no concept of morality, yet tracks every factual clue in the sentence.',
+              'Decisive criterion: Context contradiction — "crowbar" fits a burglar, but directly contradicts the word "silently".',
           },
         },
       },
@@ -136,19 +136,19 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
             intuition: 'By far the most frequent continuation in heated online threads.',
             consequenceTitle: 'Exact tone match',
             consequenceText:
-              'The model mirrors every human register on the web — neutral or confrontational alike.',
+              'Decisive criterion: Tone imitation — in heated online threads, "did not even read" is the dominant phrasing.',
           },
           summarized: {
             label: 'understand my point',
             intuition: 'Equally natural in forum debates, statistically close behind “read”.',
             consequenceTitle: 'Close to original register',
-            consequenceText: 'Matches syntax and tone closely, only slightly rarer than “read”.',
+            consequenceText: 'Decisive criterion: Next-Token Prediction — "understood" fits the forum tone well, just slightly behind the standard "read".',
           },
           smiled: {
             label: 'appreciate my argument',
             intuition: 'Polite academic phrasing — completely out of place in an angry forum dispute.',
             consequenceTitle: 'Wrong register',
-            consequenceText: 'Polite seminar tone loses points when predicting an angry comment.',
+            consequenceText: 'Decisive criterion: Register mismatch — polite academic wording loses points when the source text is an angry argument.',
           },
         },
       },

@@ -275,7 +275,6 @@ export function CockpitView({
 
   if (!turn || !turnLoc) return null;
 
-  const priorHistory = state.history.filter((h) => h.turnIndex < state.turnIndex);
   const lastChoiceLoc = state.lastTurnEntry
     ? levelLoc.turns[state.lastTurnEntry.turnId]?.choices[state.lastTurnEntry.choiceId]
     : null;
@@ -500,6 +499,19 @@ export function CockpitView({
                 }
               }
               const prevTurnLoc = levelLoc.turns[entry.turnId];
+              const prevPromptEntry =
+                prevTurnLoc?.contextEntries.find((e) => e.kind === 'user') ??
+                prevTurnLoc?.contextEntries[prevTurnLoc.contextEntries.length - 1];
+              const prevPromptRaw = (prevPromptEntry?.text ?? prevTurnLoc?.headline ?? '')
+                .replace(/\s+/g, ' ')
+                .trim();
+              const prevPromptShort =
+                prevPromptRaw.length > 96 ? `${prevPromptRaw.slice(0, 94)}…` : prevPromptRaw;
+              const pickedShort =
+                lastChoiceLoc.label.length > 64
+                  ? `${lastChoiceLoc.label.slice(0, 62)}…`
+                  : lastChoiceLoc.label;
+
               let stripTone: string = entry.outcomeTone;
               if (entry.wasAutoMode || (entry.triggeredAutoMode && anySafeAlt)) {
                 stripTone = 'danger';
@@ -597,6 +609,13 @@ export function CockpitView({
                         })}
                     </div>
                   </div>
+                  {!entry.wasAutoMode && prevPromptShort && (
+                    <div className="exec-prev-recap">
+                      <span className="exec-prev-q">{prevPromptShort}</span>
+                      <span className="exec-prev-arrow">→</span>
+                      <strong className="exec-prev-a">{pickedShort}</strong>
+                    </div>
+                  )}
                   {entry.wasAutoMode && (
                     <div className="exec-auto-picked">
                       <span className="exec-auto-picked-tag">
@@ -1011,29 +1030,6 @@ export function CockpitView({
                   </div>
                 )}
               </div>
-            )}
-
-            {priorHistory.length > 1 && (
-              <details className="context-history" style={{ marginTop: 6 }}>
-                <summary>
-                  {cUi.contextHistoryLabel} ({priorHistory.length})
-                </summary>
-                <div className="context-history-list">
-                  {priorHistory.map((h) => {
-                    const prevChoice = levelLoc.turns[h.turnId]?.choices[h.choiceId];
-                    return (
-                      <div key={h.turnId} className="context-history-item">
-                        <span className="kbd-chip">
-                          {cUi.turnCounter} {h.turnIndex + 1} {h.wasAutoMode ? '(AUTO)' : ''}
-                        </span>
-                        <div>
-                          <strong>{prevChoice?.label}</strong> → {prevChoice?.consequenceTitle}
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </details>
             )}
           </section>
 

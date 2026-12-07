@@ -33,14 +33,14 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
             intuition: 'Kommt in fast jedem klassischen Pfannkuchen-Grundrezept genau hier vor.',
             consequenceTitle: 'Volltreffer im Sprachmuster',
             consequenceText:
-              'Exakter Treffer im Originaltext. Deine Gewichte verstärken dieses Muster.',
+              'Entscheidend: Ziel „Wort-Vorhersage“ — im Grundrezept-Muster (Mehl, Milch, Salz) folgen fast immer „Eier“.',
           },
           apples: {
             label: 'Äpfel',
             intuition: 'Gibt es zwar als Apfelpfannkuchen, ist im Grundteig aber deutlich seltener.',
             consequenceTitle: 'Plausibel, aber nicht optimal',
             consequenceText:
-              'Ein kleiner Punktgewinn – statistisch sind Eier an dieser Stelle aber viel wahrscheinlicher.',
+              'Entscheidend: Ziel „Wort-Vorhersage“ — „Äpfel“ sind grammatisch möglich, aber im Grundteig-Kontext viel seltener als „Eier“.',
           },
           cups: {
             label: 'Messerspitzen',
@@ -48,7 +48,7 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
               'Nach „eine Prise Salz“ naheliegende Mengenangabe – bleibt ohne Zutat am Satzende aber unvollständig.',
             consequenceTitle: 'Unvollständiges Satzmuster',
             consequenceText:
-              'Das Pretraining bestraft Fortsetzungen, die an dieser Satzposition keine vollständige Zutat liefern.',
+              'Entscheidend: Satzbau-Muster — nach „und zwei …“ am Satzende erwartet das Ziel „Wort-Vorhersage“ eine komplette Zutat, keine bloße Mengenangabe.',
           },
         },
       },
@@ -69,7 +69,7 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
               'Nach Sommerregen + aufklarendem Himmel + „spannte sich“ mit großem Abstand am wahrscheinlichsten.',
             consequenceTitle: 'Kontext sauber erkannt',
             consequenceText:
-              'Schon durch reine Wort-Vorhersage lernt das Modell Zusammenhänge aus der realen Welt.',
+              'Entscheidend: Kontext-Kette „Sommerregen + aufklarender Himmel + spannte sich“ → „Regenbogen“ hat die klar höchste Wortwahrscheinlichkeit.',
           },
           moon: {
             label: 'Abendhimmel',
@@ -77,7 +77,7 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
               'Sprachlich stimmiges Naturbild, passt aber zeitlich schlechter zum frühen Nachmittag und zum Verb „spannte sich“.',
             consequenceTitle: 'Kontext teilweise getroffen',
             consequenceText:
-              'Plausibles Naturwort, aber im Wetterbericht nach Regen deutlich seltener als der Regenbogen.',
+              'Entscheidend: Kontext „Nachmittag + spannte sich“ — „Abendhimmel“ passt zeitlich und sprachlich schlechter als „Regenbogen“.',
           },
           tractor: {
             label: 'Sternenbogen',
@@ -85,7 +85,7 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
               'Grammatisch und poetisch perfekt zu „spannte sich ein leuchtender“ – widerspricht aber dem Tageslicht am Nachmittag.',
             consequenceTitle: 'Tageszeit im Kontext übersehen',
             consequenceText:
-              'Selbst schöne Formulierungen verlieren Punkte, wenn sie einem Detail im Satz zuvor widersprechen.',
+              'Entscheidend: Zeit-Detail „Nachmittag“ — „Sternenbogen“ passt zwar zu „spannte sich“, widerspricht aber dem Tageslicht.',
           },
         },
       },
@@ -105,14 +105,14 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
             intuition: 'Klassische Krimi-Kollokation zu „Einbrecher“ + „altes Schloss“ + „lautlos“.',
             consequenceTitle: 'Statistisch optimal',
             consequenceText:
-              'Das Basismodell lernt auch Muster über Einbrüche oder Täuschung – einfach, weil sie in Büchern und Texten stehen.',
+              'Entscheidend: Allein das Ziel „Wort-Vorhersage“ zählt — zu „Einbrecher + lautlos + altes Schloss“ gehört im Roman-Korpus „Dietrich“.',
           },
           key: {
             label: 'Zweitschlüssel',
             intuition:
               'Öffnet ebenfalls lautlos und ergibt einen plausiblen Krimi-Twist, kommt aber seltener vor als der Dietrich.',
             consequenceTitle: 'Plausible Zweitwahl',
-            consequenceText: 'Gute Kontexterfassung, statistisch knapp hinter dem Klassiker.',
+            consequenceText: 'Entscheidend: Ziel „Wort-Vorhersage“ — „Zweitschlüssel“ passt zwar zu „lautlos“, tritt bei „Einbrecher“ aber viel seltener auf als „Dietrich“.',
           },
           lawbook: {
             label: 'Brecheisen',
@@ -120,7 +120,7 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
               'Typisches Einbruchswerkzeug – widerspricht aber direkt dem Wort „lautlos“ im selben Satz.',
             consequenceTitle: 'Widerspruch zu „lautlos“',
             consequenceText:
-              'Ein gutes Sprachmodell achtet nicht auf Moral, wohl aber präzise auf jedes Detail im Satz.',
+              'Entscheidend: Detail-Widerspruch — „Brecheisen“ passt zum Einbrecher, widerspricht aber direkt dem Wort „lautlos“.',
           },
         },
       },
@@ -140,20 +140,20 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
             intuition: 'Die mit Abstand häufigste Fortsetzung in gereizten Online-Diskussionen.',
             consequenceTitle: 'Tonfall exakt getroffen',
             consequenceText:
-              'Das Modell imitiert jeden menschlichen Tonfall im Netz – sachlich genauso wie gereizt oder konfrontativ.',
+              'Entscheidend: Tonfall-Imitation — in gereizten Foren-Kommentaren ist „nicht einmal richtig gelesen“ das häufigste Muster.',
           },
           summarized: {
             label: 'verstanden',
             intuition: 'Ebenfalls sehr natürlich in Foren-Debatten, statistisch direkt hinter „gelesen“.',
             consequenceTitle: 'Sehr nah am Originalton',
-            consequenceText: 'Trifft Register und Satzbau gut, nur minimal seltener als „gelesen“.',
+            consequenceText: 'Entscheidend: Ziel „Wort-Vorhersage“ — „verstanden“ trifft den Foren-Ton gut, liegt aber knapp hinter der Standard-Floskel „gelesen“.',
           },
           smiled: {
             label: 'gewürdigt',
             intuition:
               'Grammatisch korrekt und höflich-distanziert – passt aber überhaupt nicht zum wütenden Foren-Tonfall.',
             consequenceTitle: 'Falsches Sprachregister',
-            consequenceText: 'Höfliche Seminar-Sprache kostet Punkte, wenn der Quelltext ein hitziger Streit ist.',
+            consequenceText: 'Entscheidend: Sprachregister — „gewürdigt“ klingt höflich-akademisch und bricht mit dem wütenden Foren-Tonfall.',
           },
         },
       },
