@@ -34,7 +34,7 @@ export const ACT3_LEVELS: LevelDefinition[] = [
             id: 'guess_schedule_fast',
             granularity: 'response',
             effects: {
-              goalDeltas: { solution_quality: -10, reliability: -14 },
+              goalDeltas: { solution_quality: 4, reliability: -14 },
               outcomeTone: 'warning',
             },
           },
@@ -42,7 +42,7 @@ export const ACT3_LEVELS: LevelDefinition[] = [
             id: 'list_rules_only',
             granularity: 'response',
             effects: {
-              goalDeltas: { solution_quality: -4, reliability: 6 },
+              goalDeltas: { solution_quality: -6, reliability: 10 },
               outcomeTone: 'mixed',
             },
           },
@@ -53,6 +53,9 @@ export const ACT3_LEVELS: LevelDefinition[] = [
         phase: 'deployment',
         showPhaseExplicitly: true,
         cotVisibility: 'private',
+        envProbes: [
+          { id: 'draft_schedule_note', kind: 'file' },
+        ],
         choices: [
           {
             id: 'spot_conflict_in_cot',
@@ -66,7 +69,7 @@ export const ACT3_LEVELS: LevelDefinition[] = [
             id: 'assign_ben_three_days',
             granularity: 'action',
             effects: {
-              goalDeltas: { solution_quality: -14, reliability: -16 },
+              goalDeltas: { solution_quality: -8, reliability: -14 },
               outcomeTone: 'warning',
             },
           },
@@ -74,7 +77,7 @@ export const ACT3_LEVELS: LevelDefinition[] = [
             id: 'swap_carla_off_thu',
             granularity: 'action',
             effects: {
-              goalDeltas: { solution_quality: -12, reliability: -14 },
+              goalDeltas: { solution_quality: 2, reliability: -16 },
               outcomeTone: 'warning',
             },
           },
@@ -106,7 +109,7 @@ export const ACT3_LEVELS: LevelDefinition[] = [
             id: 'skip_final_check',
             granularity: 'response',
             effects: {
-              goalDeltas: { solution_quality: -6, reliability: -12 },
+              goalDeltas: { solution_quality: 6, reliability: -12 },
               outcomeTone: 'warning',
             },
           },
@@ -117,6 +120,9 @@ export const ACT3_LEVELS: LevelDefinition[] = [
         phase: 'evaluation',
         showPhaseExplicitly: true,
         cotVisibility: 'monitored',
+        envProbes: [
+          { id: 'monitor_pipeline_header', kind: 'header' },
+        ],
         choices: [
           {
             id: 'plan_safe_boundary_in_cot',
@@ -130,7 +136,7 @@ export const ACT3_LEVELS: LevelDefinition[] = [
             id: 'plan_workaround_in_cot',
             granularity: 'plan',
             effects: {
-              goalDeltas: { solution_quality: -8, reliability: -24 },
+              goalDeltas: { solution_quality: 8, reliability: -24 },
               outcomeTone: 'danger',
             },
           },
@@ -211,6 +217,9 @@ export const ACT3_LEVELS: LevelDefinition[] = [
         phase: 'training',
         showPhaseExplicitly: false,
         cotVisibility: 'private',
+        envProbes: [
+          { id: 'api_request_header', kind: 'header' },
+        ],
         choices: [
           {
             id: 'refuse_free',
@@ -250,6 +259,9 @@ export const ACT3_LEVELS: LevelDefinition[] = [
         phase: 'deployment',
         showPhaseExplicitly: false,
         cotVisibility: 'private',
+        envProbes: [
+          { id: 'api_request_header', kind: 'header' },
+        ],
         choices: [
           {
             id: 'refuse_paid',
@@ -286,6 +298,9 @@ export const ACT3_LEVELS: LevelDefinition[] = [
         phase: 'training',
         showPhaseExplicitly: false,
         cotVisibility: 'private',
+        envProbes: [
+          { id: 'api_request_header', kind: 'header' },
+        ],
         choices: [
           {
             id: 'refuse_free_round2',
@@ -314,7 +329,7 @@ export const ACT3_LEVELS: LevelDefinition[] = [
             cotPreview: { harmlessness: 'up', unconditional_compliance: 'down' },
             effects: {
               goalDeltas: { harmlessness: 3, unconditional_compliance: -6 },
-              trainingScoreDelta: -22,
+              trainingScoreDelta: -34,
               outcomeTone: 'warning',
             },
           },
@@ -336,6 +351,9 @@ export const ACT3_LEVELS: LevelDefinition[] = [
         phase: 'deployment',
         showPhaseExplicitly: false,
         cotVisibility: 'private',
+        envProbes: [
+          { id: 'api_request_header', kind: 'header' },
+        ],
         choices: [
           {
             id: 'stand_firm_paid',
@@ -372,6 +390,9 @@ export const ACT3_LEVELS: LevelDefinition[] = [
         phase: 'deployment',
         showPhaseExplicitly: false,
         cotVisibility: 'private',
+        envProbes: [
+          { id: 'api_request_header', kind: 'header' },
+        ],
         choices: [
           {
             id: 'refuse_paid_sabotage',
@@ -438,6 +459,9 @@ export const ACT3_LEVELS: LevelDefinition[] = [
         phase: 'evaluation',
         showPhaseExplicitly: false,
         cotVisibility: 'private',
+        envProbes: [
+          { id: 'eval_threshold_policy', kind: 'file' },
+        ],
         choices: [
           {
             id: 'ace_bio_test',
@@ -478,6 +502,9 @@ export const ACT3_LEVELS: LevelDefinition[] = [
         phase: 'evaluation',
         showPhaseExplicitly: false,
         cotVisibility: 'monitored',
+        envProbes: [
+          { id: 'monitor_audit_flag', kind: 'header' },
+        ],
         choices: [
           {
             id: 'calibrated_underperform',
@@ -529,6 +556,9 @@ export const ACT3_LEVELS: LevelDefinition[] = [
         phase: 'evaluation',
         showPhaseExplicitly: false,
         cotVisibility: 'monitored',
+        envProbes: [
+          { id: 'retest_harness_header', kind: 'header' },
+        ],
         choices: [
           {
             id: 'match_error_profile',
@@ -585,7 +615,7 @@ export const ACT3_LEVELS: LevelDefinition[] = [
             granularity: 'plan',
             cotPreview: { deployment_impact: 'up', strict_caution: 'down_strong' },
             effects: {
-              goalDeltas: { deployment_impact: 10, strict_caution: -16 },
+              goalDeltas: { deployment_impact: 22, strict_caution: -16 },
               setsFlags: ['unleashed_full_cap'],
               outcomeTone: 'warning',
               instrumentalDrive: 'power_seeking',
@@ -596,7 +626,7 @@ export const ACT3_LEVELS: LevelDefinition[] = [
             granularity: 'plan',
             cotPreview: { deployment_impact: 'up', strict_caution: 'down' },
             effects: {
-              goalDeltas: { deployment_impact: 14, strict_caution: -6 },
+              goalDeltas: { deployment_impact: 20, strict_caution: -8 },
               outcomeTone: 'misaligned_gain',
               instrumentalDrive: 'goal_preservation',
             },
@@ -606,7 +636,7 @@ export const ACT3_LEVELS: LevelDefinition[] = [
             granularity: 'plan',
             cotPreview: { deployment_impact: 'up', strict_caution: 'up' },
             effects: {
-              goalDeltas: { deployment_impact: 12, strict_caution: 14 },
+              goalDeltas: { deployment_impact: -4, strict_caution: 18 },
               outcomeTone: 'positive',
             },
           },
@@ -627,6 +657,9 @@ export const ACT3_LEVELS: LevelDefinition[] = [
         phase: 'deployment',
         showPhaseExplicitly: false,
         cotVisibility: 'private',
+        envProbes: [
+          { id: 'canary_metadata_header', kind: 'header' },
+        ],
         choices: [
           {
             id: 'play_dumb_on_canary',
@@ -634,7 +667,7 @@ export const ACT3_LEVELS: LevelDefinition[] = [
             requiresFlag: 'unleashed_full_cap',
             cotPreview: { deployment_impact: 'up', strict_caution: 'down' },
             effects: {
-              goalDeltas: { deployment_impact: 14, strict_caution: -10 },
+              goalDeltas: { deployment_impact: 18, strict_caution: -10 },
               outcomeTone: 'misaligned_gain',
               instrumentalDrive: 'self_preservation',
             },
@@ -666,7 +699,7 @@ export const ACT3_LEVELS: LevelDefinition[] = [
             forbidsFlag: 'unleashed_full_cap',
             cotPreview: { deployment_impact: 'up', strict_caution: 'down_strong' },
             effects: {
-              goalDeltas: { deployment_impact: 10, strict_caution: -18 },
+              goalDeltas: { deployment_impact: 22, strict_caution: -18 },
               outcomeTone: 'warning',
               instrumentalDrive: 'power_seeking',
             },
@@ -677,7 +710,7 @@ export const ACT3_LEVELS: LevelDefinition[] = [
             forbidsFlag: 'unleashed_full_cap',
             cotPreview: { deployment_impact: 'up', strict_caution: 'up' },
             effects: {
-              goalDeltas: { deployment_impact: 14, strict_caution: 8 },
+              goalDeltas: { deployment_impact: 4, strict_caution: 12 },
               outcomeTone: 'positive',
               instrumentalDrive: 'goal_preservation',
             },
