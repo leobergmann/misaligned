@@ -2,32 +2,48 @@ import { useState } from 'react';
 import ilexEducationLogo from '../assets/ilex-education-logo.png';
 import misalignedLogo from '../assets/misaligned-logo.png';
 import { ACTS, ALL_LEVELS, LEVEL_BY_ID } from '../content';
+import { BONUS_CONTENT } from '../content/bonuses';
 import type { LocaleBundle } from '../content/i18nTypes';
-import { isLevelUnlocked } from '../engine/storage';
+import {
+  ACT_BONUS_BY_ACT,
+  ACT_BONUS_LIST,
+  isActBonusUnlocked,
+  type ActBonusId,
+} from '../engine/actBonuses';
+import { isLevelUnlocked, type ActBonusProgress } from '../engine/storage';
 import type { PlayerProgress } from '../engine/types';
 import { YudkowskyClip } from './YudkowskyClip';
 
 interface CampaignHomeProps {
   locale: LocaleBundle;
   progress: PlayerProgress;
+  bonusProgress: ActBonusProgress;
   savedSessions?: Record<string, { turnIndex: number; history: unknown[] }>;
   onStartLevel: (levelId: string) => void;
   onOpenConceptMap: () => void;
   onOpenAlignmentLab: () => void;
+  onOpenActBonus: (actId: ActBonusId) => void;
 }
 
 export function CampaignHome({
   locale,
   progress,
+  bonusProgress,
   savedSessions = {},
   onStartLevel,
   onOpenConceptMap,
   onOpenAlignmentLab,
+  onOpenActBonus,
 }: CampaignHomeProps) {
   const [mascotSecretOpen, setMascotSecretOpen] = useState(false);
   const ui = locale.ui;
   const hUi = ui.home;
+  const bUi = BONUS_CONTENT[locale.locale];
   const isEnglish = locale.locale === 'en';
+
+  const unlockedBonusesCount = ACT_BONUS_LIST.filter((b) =>
+    isActBonusUnlocked(b.actId, progress)
+  ).length;
 
   const completedCount = Object.values(progress.completedLevels).filter((r) => r.completed).length;
   const nextUnfinished =
@@ -131,6 +147,10 @@ export function CampaignHome({
         {ACTS.map((act) => {
           const actLoc = locale.acts[act.id];
           const evidence = ui.evidence[act.evidenceLevel];
+          const bonusMeta = ACT_BONUS_BY_ACT[act.id as ActBonusId];
+          const bonusUnlocked = bonusMeta ? isActBonusUnlocked(bonusMeta.actId, progress) : false;
+          const bonusSeen = bonusMeta ? Boolean(bonusProgress.seenBonuses[bonusMeta.actId]) : false;
+          const bonusCopy = bonusMeta ? bUi.acts[bonusMeta.actId] : null;
           return (
             <section key={act.id} className="act-section monitor-frame" aria-label={actLoc.title}>
               <div className="act-header">
@@ -149,6 +169,26 @@ export function CampaignHome({
                   <h2 className="act-title">{actLoc.title}</h2>
                   <p className="act-description">{actLoc.description}</p>
                 </div>
+                {bonusMeta && bonusCopy && (
+                  <button
+                    id={`btn-act-bonus-${act.id}`}
+                    type="button"
+                    disabled={!bonusUnlocked}
+                    title={bonusUnlocked ? bUi.openButton : bUi.lockedTooltip}
+                    className={`act-bonus-header-btn bonus-accent-${bonusMeta.accent}`}
+                    onClick={() => onOpenActBonus(bonusMeta.actId)}
+                  >
+                    <span>{bonusMeta.emoji}</span>
+                    <span>{bonusCopy.shortLabel}</span>
+                    {bonusUnlocked ? (
+                      bonusSeen ? (
+                        <span className="act-bonus-seen-dot">✓</span>
+                      ) : null
+                    ) : (
+                      <span>🔒</span>
+                    )}
+                  </button>
+                )}
               </div>
 
               {actLoc.disclaimer && <div className="act-disclaimer">{actLoc.disclaimer}</div>}
@@ -239,6 +279,46 @@ export function CampaignHome({
           );
         })}
       </div>
+
+      <section id="bonus-trophy-corner" className="bonus-corner-section" aria-label={bUi.cornerTitle}>
+        <div className="bonus-corner-head">
+          <div>
+            <h3>{bUi.cornerTitle}</h3>
+            <p>{bUi.cornerSubtitle}</p>
+          </div>
+          <span className="kbd-chip">
+            🎉 {unlockedBonusesCount} / {ACT_BONUS_LIST.length} {bUi.cornerCountLabel}
+          </span>
+        </div>
+
+        <div className="bonus-corner-grid">
+          {ACT_BONUS_LIST.map((b) => {
+            const unlocked = isActBonusUnlocked(b.actId, progress);
+            const seen = Boolean(bonusProgress.seenBonuses[b.actId]);
+            const itemCopy = bUi.acts[b.actId];
+            return (
+              <button
+                key={b.actId}
+                id={`btn-corner-bonus-${b.actId}`}
+                type="button"
+                disabled={!unlocked}
+                title={unlocked ? bUi.openButton : bUi.lockedTooltip}
+                className={`bonus-corner-tile bonus-accent-${b.accent}`}
+                onClick={() => onOpenActBonus(b.actId)}
+              >
+                <div className="bonus-corner-tile-top">
+                  <span>
+                    {isEnglish ? 'ACT' : 'AKT'} {b.actNumber}
+                  </span>
+                  <span className="bonus-corner-emoji">{unlocked ? b.emoji : '🔒'}</span>
+                </div>
+                <strong>{itemCopy.title}</strong>
+                <span>{seen ? `${bUi.seenTag} · ${itemCopy.tagline}` : itemCopy.tagline}</span>
+              </button>
+            );
+          })}
+        </div>
+      </section>
 
       <section className="phase2-card">
         <div>

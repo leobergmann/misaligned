@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import misalignedLogo from './assets/misaligned-logo.png';
+import { ActBonusModal } from './components/bonuses/ActBonusModal';
 import { CampaignHome } from './components/CampaignHome';
 import { CockpitView } from './components/cockpit/CockpitView';
 import { ConceptMapView } from './components/conceptMap/ConceptMapView';
@@ -15,6 +16,7 @@ import {
   LEVEL_BY_ID,
 } from './content';
 import type { SupportedLocale } from './content/i18nTypes';
+import type { ActBonusId } from './engine/actBonuses';
 import {
   applyDefenderChoice,
   completeDefenderMission,
@@ -34,16 +36,21 @@ import {
   toggleCotMode,
 } from './engine/gameReducer';
 import {
+  createEmptyBonusProgress,
   createEmptyDefenderProgress,
   createEmptyProgress,
+  loadBonusProgress,
   loadDefenderProgress,
   loadProgress,
   loadSavedSessions,
+  markActBonusSeen,
   recordDefenderCompletion,
   recordLevelCompletion,
+  saveBonusProgress,
   saveDefenderProgress,
   saveProgress,
   saveSessions,
+  type ActBonusProgress,
   type DefenderProgress,
 } from './engine/storage';
 import type { LevelRuntimeState, PlayerProgress } from './engine/types';
@@ -134,6 +141,10 @@ export function App() {
   const [defenderProgress, setDefenderProgress] = useState<DefenderProgress>(() =>
     loadDefenderProgress()
   );
+  const [bonusProgress, setBonusProgress] = useState<ActBonusProgress>(() =>
+    loadBonusProgress()
+  );
+  const [activeBonusActId, setActiveBonusActId] = useState<ActBonusId | null>(null);
   const [defenderSessions, setDefenderSessions] = useState<Record<string, DefenderRuntimeState>>({});
   const defenderSessionsRef = useRef(defenderSessions);
   const completedDefenderDebriefsRef = useRef<Record<string, DefenderRuntimeState>>({});
@@ -169,6 +180,10 @@ export function App() {
   useEffect(() => {
     saveDefenderProgress(defenderProgress);
   }, [defenderProgress]);
+
+  useEffect(() => {
+    saveBonusProgress(bonusProgress);
+  }, [bonusProgress]);
 
   useEffect(() => {
     sessionsRef.current = sessions;
@@ -526,6 +541,15 @@ export function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [view, defenderState, soundMuted, persistDefenderState]);
 
+  const openActBonus = useCallback(
+    (actId: ActBonusId) => {
+      playUiSound('gain', soundMuted);
+      setBonusProgress((prev) => markActBonusSeen(prev, actId));
+      setActiveBonusActId(actId);
+    },
+    [soundMuted]
+  );
+
   const toggleFreeExplore = () => {
     setProgress((prev) => ({ ...prev, freeExploreMode: !prev.freeExploreMode }));
   };
@@ -535,6 +559,8 @@ export function App() {
     setSessions({});
     setDefenderProgress(createEmptyDefenderProgress());
     setDefenderSessions({});
+    setBonusProgress(createEmptyBonusProgress());
+    setActiveBonusActId(null);
     completedDefenderDebriefsRef.current = {};
     setDefenderState(null);
     navigateTo({ kind: 'home' });
@@ -665,10 +691,12 @@ export function App() {
           <CampaignHome
             locale={locale}
             progress={progress}
+            bonusProgress={bonusProgress}
             savedSessions={sessions}
             onStartLevel={(id) => startLevel(id, false)}
             onOpenConceptMap={() => navigateTo({ kind: 'concept_map' })}
             onOpenAlignmentLab={() => navigateTo({ kind: 'defender_hub' })}
+            onOpenActBonus={openActBonus}
           />
         )}
 
@@ -750,12 +778,29 @@ export function App() {
             onNextLevel={(id) => startLevel(id, false)}
             onReplay={() => startLevel(activeLevel.id, true)}
             onOpenConceptMap={(cid) => navigateTo({ kind: 'concept_map', focusConceptId: cid })}
+            onOpenActBonus={openActBonus}
             onBackToCampaign={() => navigateTo({ kind: 'home' })}
           />
         )}
       </main>
 
       {glossaryOpen && <GlossaryModal locale={locale} onClose={() => setGlossaryOpen(false)} />}
+
+      {activeBonusActId && (
+        <ActBonusModal
+          actId={activeBonusActId}
+          locale={locale}
+          progress={progress}
+          bonusProgress={bonusProgress}
+          soundMuted={soundMuted}
+          onSelectAct={openActBonus}
+          onOpenSafetyTeam={() => {
+            setActiveBonusActId(null);
+            navigateTo({ kind: 'defender_hub' });
+          }}
+          onClose={() => setActiveBonusActId(null)}
+        />
+      )}
     </div>
   );
 }

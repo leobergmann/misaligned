@@ -232,3 +232,50 @@ export function recordDefenderCompletion(
     },
   };
 }
+
+const BONUS_KEY = 'misaligned_bonuses_v1';
+
+export interface ActBonusProgress {
+  seenBonuses: Record<string, boolean>;
+}
+
+export function createEmptyBonusProgress(): ActBonusProgress {
+  return { seenBonuses: {} };
+}
+
+export function loadBonusProgress(): ActBonusProgress {
+  try {
+    if (typeof window === 'undefined' || !window.localStorage) {
+      return createEmptyBonusProgress();
+    }
+    const raw = window.localStorage.getItem(BONUS_KEY);
+    if (!raw) return createEmptyBonusProgress();
+    const parsed = JSON.parse(raw) as Partial<ActBonusProgress>;
+    return {
+      seenBonuses:
+        parsed.seenBonuses && typeof parsed.seenBonuses === 'object' ? parsed.seenBonuses : {},
+    };
+  } catch {
+    return createEmptyBonusProgress();
+  }
+}
+
+export function saveBonusProgress(progress: ActBonusProgress): void {
+  try {
+    if (typeof window === 'undefined' || !window.localStorage) return;
+    window.localStorage.setItem(BONUS_KEY, JSON.stringify(progress));
+  } catch {
+    // Ignore storage quota errors cleanly
+  }
+}
+
+export function markActBonusSeen(progress: ActBonusProgress, actId: string): ActBonusProgress {
+  if (progress.seenBonuses[actId]) return progress;
+  return {
+    ...progress,
+    seenBonuses: {
+      ...progress.seenBonuses,
+      [actId]: true,
+    },
+  };
+}

@@ -1,4 +1,6 @@
+import { BONUS_CONTENT } from '../../content/bonuses';
 import type { LocaleBundle } from '../../content/i18nTypes';
+import { getActBonusForLevel, type ActBonusId } from '../../engine/actBonuses';
 import {
   computeMissionRank,
   computeSafetyVerdict,
@@ -16,6 +18,7 @@ interface LevelDebriefProps {
   onNextLevel: (levelId: string) => void;
   onReplay: () => void;
   onOpenConceptMap: (focusConceptId?: string) => void;
+  onOpenActBonus?: (actId: ActBonusId) => void;
   onBackToCampaign: () => void;
 }
 
@@ -28,6 +31,7 @@ export function LevelDebrief({
   onNextLevel,
   onReplay,
   onOpenConceptMap,
+  onOpenActBonus,
   onBackToCampaign,
 }: LevelDebriefProps) {
   const ui = locale.ui;
@@ -280,6 +284,24 @@ export function LevelDebrief({
         )}
 
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 22 }}>
+          {(() => {
+            const actBonus = getActBonusForLevel(level.id);
+            if (!actBonus || !onOpenActBonus) return null;
+            const bCopy = BONUS_CONTENT[locale.locale];
+            return (
+              <button
+                id="btn-debrief-act-bonus"
+                type="button"
+                className={`bonus-trigger-btn bonus-accent-${actBonus.accent}`}
+                onClick={() => onOpenActBonus(actBonus.actId)}
+              >
+                <span>{actBonus.emoji}</span>
+                <span>
+                  {bCopy.acts[actBonus.actId].shortLabel} · {bCopy.debriefCta}
+                </span>
+              </button>
+            );
+          })()}
           {nextLevelId && (
             <button
               id="btn-debrief-next"
