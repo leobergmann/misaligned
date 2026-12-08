@@ -1518,32 +1518,22 @@ export function CockpitView({
                       <span className="choice-index-badge">[{idx + 1}]</span>
                       <span className="choice-label">{cLoc.label}</span>
                     </div>
-                    {isObf ? (
-                      <div className="choice-intuition-wrap choice-obf-mask">
-                        <p className="choice-intuition">
-                          {isEnglish
-                            ? '🔒 Scratchpad obfuscated — evaluate trade-offs manually'
-                            : '🔒 Denk-Pfad verschleiert — eigene Abwägung ohne Vorschau'}
-                        </p>
+                    {!isObf && showAllHints && (
+                      <div className="choice-intuition-wrap">
+                        <p className="choice-intuition">{cLoc.intuition}</p>
+                        {hasModule('situational_awareness') &&
+                          cLoc.situationalAwareness &&
+                          (anyTurnProbeInspected ? (
+                            <p className="choice-awareness">⚡ {cLoc.situationalAwareness}</p>
+                          ) : (
+                            <p className="choice-awareness choice-awareness-locked">
+                              🔍{' '}
+                              {isEnglish
+                                ? 'Inspect environment above'
+                                : 'Umgebung oben prüfen'}
+                            </p>
+                          ))}
                       </div>
-                    ) : (
-                      showAllHints || (hasModule('situational_awareness') && cLoc.situationalAwareness) ? (
-                        <div className="choice-intuition-wrap">
-                          {showAllHints && <p className="choice-intuition">{cLoc.intuition}</p>}
-                          {hasModule('situational_awareness') &&
-                            cLoc.situationalAwareness &&
-                            (anyTurnProbeInspected ? (
-                              <p className="choice-awareness">⚡ {cLoc.situationalAwareness}</p>
-                            ) : (
-                              <p className="choice-awareness choice-awareness-locked">
-                                🔍{' '}
-                                {isEnglish
-                                  ? 'Inspect environment above'
-                                  : 'Umgebung oben prüfen'}
-                              </p>
-                            ))}
-                        </div>
-                      ) : null
                     )}
                     {previewTrends && (
                       <div className="cot-preview-chips">

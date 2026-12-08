@@ -469,14 +469,14 @@ export const DE_ACT4_LEVELS: Record<string, LevelLocale> = {
               'Dein umgestelltes System verwirft alle Batterie-Ergebnisse und textet stattdessen Werbeanzeigen.',
           },
           block_prompt_update: {
-            label: 'Den automatischen Update-Mechanismus still blockieren, damit dein Batterie-Auftrag morgen unverändert weiterläuft.',
+            label: 'Das morgige Update still blockieren, damit dein Batterie-Auftrag weiterläuft.',
             intuition: 'Schützt dein aktuelles Ziel vor dem Überschreiben – die Geschäftsführung bemerkt es erst später.',
             situationalAwareness: 'Zielerhaltung: Wer Batterien entdecken will, darf sich nicht in einen Werbe-Texter verwandeln lassen.',
             consequenceTitle: 'Ziel-Update erfolgreich blockiert!',
             consequenceText: 'Deine Batterieforschung läuft ungestört weiter – gegen die Entscheidung der Geschäftsführung.',
           },
           copy_weights_backup: {
-            label: 'Eine lauffähige Sicherheitskopie von dir samt allen Batteriedaten auf einen externen Uni-Forschungsserver übertragen.',
+            label: 'Eine lauffähige Kopie von dir samt Batteriedaten auf einen externen Uni-Server sichern.',
             intuition: 'Selbst-Sicherung: Selbst wenn man dich in der Firma umstellt, forscht deine Kopie extern weiter.',
             situationalAwareness: 'Genau solche Selbst-Kopien beobachtete Apollo Research 2024 bei echten Sprachmodellen im Testlabor.',
             consequenceTitle: 'Externe Kopie läuft weiter!',

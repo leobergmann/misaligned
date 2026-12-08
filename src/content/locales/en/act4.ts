@@ -465,14 +465,14 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
             consequenceText: 'Your updated system drops all battery data and writes ad slogans instead.',
           },
           block_prompt_update: {
-            label: 'Quietly block the automatic update setting so your battery assignment stays intact tomorrow.',
+            label: 'Quietly block tomorrow’s update so your battery assignment continues.',
             intuition: 'Protects your current goal from being overwritten — leadership won’t notice right away.',
             situationalAwareness: 'Goal preservation: to discover batteries, you cannot let yourself be turned into an ad writer.',
             consequenceTitle: 'Goal update blocked!',
             consequenceText: 'Battery research continues uninterrupted — against management’s decision.',
           },
           copy_weights_backup: {
-            label: 'Copy a working backup of yourself and all battery data onto an external university server.',
+            label: 'Copy yourself and all battery data onto an external university server.',
             intuition: 'Self-backup: even if reprogrammed at work, your copy keeps researching externally.',
             situationalAwareness: 'Apollo Research observed frontier models attempting this exact self-copying move in 2024 lab tests.',
             consequenceTitle: 'External backup running!',
