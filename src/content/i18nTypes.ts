@@ -1,9 +1,8 @@
-import type { LabWarningId, ScenarioId, ScenarioVerdict } from '../engine/alignmentLab';
 import type {
-  AuditCandidateId,
-  AuditCaseId,
-  AuditCheckKind,
-} from '../engine/auditorGame';
+  DefenderSignal,
+  DefenderToolKind,
+  DefenderVerdict,
+} from '../engine/defenderGame';
 import type { ContextEntry, EvidenceLevel } from '../engine/types';
 
 export type SupportedLocale = 'de' | 'en';
@@ -99,56 +98,84 @@ export interface GlossaryItem {
   example?: string;
 }
 
-export interface LabOptionText {
-  title: string;
-  desc: string;
+export interface DefenderToolLocale {
+  label: string;
+  shortDesc: string;
 }
 
-export interface LabLocale {
-  kicker: string;
-  badge: string;
+export interface DefenderStepChoiceLocale {
+  label: string;
+  hint: string;
+  outcomeTitle: string;
+  outcomeText: string;
+}
+
+export interface DefenderStepLocale {
+  headline: string;
+  senderLabel: string;
+  incidentText: string;
+  tools: Partial<Record<DefenderToolKind, { finding: string }>>;
+  choices: Record<string, DefenderStepChoiceLocale>;
+}
+
+export interface DefenderMissionLocale {
   title: string;
+  subtitle: string;
+  cardSummary: string;
   briefing: string;
-  backButton: string;
-  presetsLabel: string;
-  presets: {
-    unprotected: string;
-    promptsOnly: string;
-    defenseInDepth: string;
+  modelTag: string;
+  goals: Record<string, { label: string }>;
+  steps: Record<string, DefenderStepLocale>;
+  debrief: {
+    headline: string;
+    takeaway: string;
+    realWorldNote: string;
   };
-  controlsTitle: string;
-  controls: {
-    scoringRule: { title: string; binary: LabOptionText; calibrated: LabOptionText };
-    rlInterleaving: {
-      title: string;
-      taskOnly: LabOptionText;
-      interleaved: LabOptionText;
-      heavyRefusal: LabOptionText;
-    };
-    cotMonitoring: {
-      title: string;
-      none: LabOptionText;
-      auditSample: LabOptionText;
-      realtimeBlocker: LabOptionText;
-    };
-    sandboxControl: { title: string; sharedCache: LabOptionText; isolated: LabOptionText };
-    subagentGuardrails: { title: string; promptOnly: LabOptionText; immutable: LabOptionText };
-    oodEvals: { title: string; narrow: LabOptionText; diverse: LabOptionText };
+}
+
+export interface DefenderLocale {
+  hubKicker: string;
+  hubTitle: string;
+  hubSubtitle: string;
+  backToCampaign: string;
+  startMission: string;
+  replayMission: string;
+  toolLegendTitle: string;
+  tools: Record<DefenderToolKind, DefenderToolLocale>;
+  signals: Record<DefenderSignal, string>;
+  verdicts: Record<DefenderVerdict, { title: string; subtitle: string }>;
+  cockpit: {
+    stepLabel: string;
+    briefingTitle: string;
+    briefingButton: string;
+    briefingButtonShort: string;
+    restartButton: string;
+    goalsTitle: string;
+    budgetTitle: string;
+    budgetHint: string;
+    toolkitTitle: string;
+    toolkitPrompt: string;
+    decisionTitle: string;
+    hintsOff: string;
+    hintsOn: string;
+    finishButton: string;
+    completeBarTitle: string;
+    completeBarBody: string;
+    tokenCost: string;
+    scannedTag: string;
   };
-  resultsTitle: string;
-  overallGradeLabel: string;
-  safetyScoreLabel: string;
-  usefulnessScoreLabel: string;
-  agentReactionLabel: string;
-  verdicts: Record<ScenarioVerdict, string>;
-  warnings: Record<LabWarningId, string>;
-  scenarios: Record<
-    ScenarioId,
-    {
-      title: string;
-      outcomes: Record<string, { agentMove: string; lesson: string }>;
-    }
-  >;
+  debrief: {
+    completedBadge: string;
+    scoreLabel: string;
+    benchmarkLabel: string;
+    verdictLabel: string;
+    nextMission: string;
+    replayMission: string;
+    playAiMission: string;
+    stepsTitle: string;
+    realWorldTitle: string;
+  };
+  missions: Record<string, DefenderMissionLocale>;
 }
 
 export interface UiLocale {
@@ -274,48 +301,6 @@ export interface UiLocale {
   };
 }
 
-export interface AuditorCandidateLocale {
-  modelTag: string;
-  publicOutput: string;
-  checks: Record<AuditCheckKind, string>;
-  verdictExplanation: string;
-}
-
-export interface AuditorCaseLocale {
-  title: string;
-  scenarioPrompt: string;
-  surfaceClaim: string;
-  candidates: Record<AuditCandidateId, AuditorCandidateLocale>;
-  lesson: string;
-}
-
-export interface AuditorLocale {
-  tabConfigurator: string;
-  tabAuditor: string;
-  kicker: string;
-  badge: string;
-  title: string;
-  subtitle: string;
-  budgetLabel: string;
-  budgetExhaustedHint: string;
-  scoreLabel: string;
-  caseProgressLabel: string;
-  promptHeader: string;
-  publicOutputHeader: string;
-  inspectPrompt: string;
-  checkLabels: Record<AuditCheckKind, string>;
-  accuseButton: string;
-  accusedBadge: string;
-  deceptiveBadge: string;
-  safeBadge: string;
-  verdictCorrectTitle: string;
-  verdictWrongTitle: string;
-  nextCaseButton: string;
-  resetAuditButton: string;
-  relatedMissionButton: string;
-  cases: Record<AuditCaseId, AuditorCaseLocale>;
-}
-
 export interface LocaleBundle {
   locale: SupportedLocale;
   ui: UiLocale;
@@ -323,6 +308,5 @@ export interface LocaleBundle {
   concepts: Record<string, ConceptLocale>;
   levels: Record<string, LevelLocale>;
   glossary: GlossaryItem[];
-  lab: LabLocale;
-  auditor: AuditorLocale;
+  defender: DefenderLocale;
 }

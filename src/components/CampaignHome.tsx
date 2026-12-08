@@ -14,7 +14,6 @@ interface CampaignHomeProps {
   onStartLevel: (levelId: string) => void;
   onOpenConceptMap: () => void;
   onOpenAlignmentLab: () => void;
-  onOpenAuditor?: () => void;
 }
 
 export function CampaignHome({
@@ -24,7 +23,6 @@ export function CampaignHome({
   onStartLevel,
   onOpenConceptMap,
   onOpenAlignmentLab,
-  onOpenAuditor,
 }: CampaignHomeProps) {
   const [mascotSecretOpen, setMascotSecretOpen] = useState(false);
   const ui = locale.ui;
@@ -256,16 +254,6 @@ export function CampaignHome({
           >
             {hUi.labCardButton}
           </button>
-          {onOpenAuditor && (
-            <button
-              id="btn-home-open-audit"
-              type="button"
-              className="btn-secondary"
-              onClick={onOpenAuditor}
-            >
-              {locale.auditor.tabAuditor}
-            </button>
-          )}
         </div>
       </section>
 
@@ -305,8 +293,25 @@ export function CampaignHome({
                 </div>
                 <p>
                   {isEnglish
-                    ? 'Clear, accessible explainer videos on AI alignment — from reward hacking and inner misalignment to the stop-button problem.'
-                    : 'Der wahrscheinlich beste YouTube-Kanal zu KI-Sicherheit: erklärt Reward Hacking, Inner Alignment und das Stopp-Knopf-Problem verständlich und ohne Hype.'}
+                    ? 'Accessible, well-grounded explainer videos on AI safety: uses crisp examples to show why capable AI systems behave unexpectedly and why reliable control is so hard.'
+                    : 'Verständliche, fundierte Erklärvideos rund um KI-Sicherheit: zeigt anschaulich anhand klarer Beispiele, warum fähige KI-Systeme unerwartet handeln und wie schwierig sichere Steuerung ist.'}
+                </p>
+              </a>
+
+              <a
+                href="https://aisafety.info/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="resource-card"
+              >
+                <div className="resource-card-head">
+                  <strong>AISafety.info</strong>
+                  <span className="resource-tag">{isEnglish ? 'Guide ↗' : 'Wissensportal ↗'}</span>
+                </div>
+                <p>
+                  {isEnglish
+                    ? 'Structured Q&A portal covering AI safety fundamentals, open research problems, and ways to get involved.'
+                    : 'Strukturiertes Fragen-&-Antworten-Portal zu den Grundlagen der KI-Sicherheit, offenen Forschungsfragen und Einstiegsmöglichkeiten.'}
                 </p>
               </a>
 
@@ -327,23 +332,6 @@ export function CampaignHome({
                   {isEnglish
                     ? 'By Darren McKee — an accessible, well-structured introduction to how advanced AI works, why superintelligence is so hard to control, and what society can do.'
                     : 'Von Darren McKee – ein sehr verständlicher, klar strukturierter Einstieg für Nicht-Fachleute dazu, warum Superintelligenz so schwer kontrollierbar ist und was wir tun können.'}
-                </p>
-              </a>
-
-              <a
-                href="https://aisafety.info/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="resource-card"
-              >
-                <div className="resource-card-head">
-                  <strong>AISafety.info</strong>
-                  <span className="resource-tag">{isEnglish ? 'Guide ↗' : 'Wissensportal ↗'}</span>
-                </div>
-                <p>
-                  {isEnglish
-                    ? 'Structured Q&A portal covering AI safety fundamentals, open research problems, and ways to get involved.'
-                    : 'Strukturiertes Fragen-&-Antworten-Portal zu den Grundlagen der KI-Sicherheit, offenen Forschungsfragen und Einstiegsmöglichkeiten.'}
                 </p>
               </a>
             </div>

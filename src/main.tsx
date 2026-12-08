@@ -5,7 +5,6 @@ import './styles/base.css';
 import './styles/cockpit.css';
 import './styles/widgets.css';
 import './styles/conceptMap.css';
-import './styles/lab.css';
 import App from './App';
 
 createRoot(document.getElementById('root')!).render(

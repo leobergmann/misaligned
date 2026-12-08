@@ -139,37 +139,96 @@ export function isLevelUnlocked(
   return Boolean(progress.completedLevels[prevLevel.id]?.completed);
 }
 
-const AUDITOR_KEY = 'misaligned_auditor_v1';
+import {
+  computeDefenderRank,
+  computeDefenderScore,
+  computeDefenderVerdict,
+  type DefenderMissionDef,
+  type DefenderRank,
+  type DefenderRuntimeState,
+  type DefenderVerdict,
+} from './defenderGame';
 
-export interface AuditorHighscore {
+const DEFENDER_KEY = 'misaligned_defender_v1';
+
+export interface DefenderMissionRecord {
+  missionId: string;
+  completed: boolean;
   bestScore: number;
-  bestCorrectCount: number;
-  completedRuns: number;
+  bestRank: DefenderRank;
+  lastVerdict: DefenderVerdict;
 }
 
-export function loadAuditorHighscore(): AuditorHighscore {
-  const empty: AuditorHighscore = { bestScore: 0, bestCorrectCount: 0, completedRuns: 0 };
+export interface DefenderProgress {
+  completedMissions: Record<string, DefenderMissionRecord>;
+}
+
+const DEFENDER_RANK_ORDER: Record<DefenderRank, number> = {
+  C: 1,
+  B: 2,
+  A: 3,
+  S: 4,
+};
+
+export function createEmptyDefenderProgress(): DefenderProgress {
+  return { completedMissions: {} };
+}
+
+export function loadDefenderProgress(): DefenderProgress {
   try {
-    if (typeof window === 'undefined' || !window.localStorage) return empty;
-    const raw = window.localStorage.getItem(AUDITOR_KEY);
-    if (!raw) return empty;
-    const parsed = JSON.parse(raw) as Partial<AuditorHighscore>;
+    if (typeof window === 'undefined' || !window.localStorage) {
+      return createEmptyDefenderProgress();
+    }
+    const raw = window.localStorage.getItem(DEFENDER_KEY);
+    if (!raw) return createEmptyDefenderProgress();
+    const parsed = JSON.parse(raw) as Partial<DefenderProgress>;
     return {
-      bestScore: typeof parsed.bestScore === 'number' ? parsed.bestScore : 0,
-      bestCorrectCount: typeof parsed.bestCorrectCount === 'number' ? parsed.bestCorrectCount : 0,
-      completedRuns: typeof parsed.completedRuns === 'number' ? parsed.completedRuns : 0,
+      completedMissions:
+        parsed.completedMissions && typeof parsed.completedMissions === 'object'
+          ? parsed.completedMissions
+          : {},
     };
   } catch {
-    return empty;
+    return createEmptyDefenderProgress();
   }
 }
 
-export function saveAuditorHighscore(score: AuditorHighscore): void {
+export function saveDefenderProgress(progress: DefenderProgress): void {
   try {
     if (typeof window === 'undefined' || !window.localStorage) return;
-    window.localStorage.setItem(AUDITOR_KEY, JSON.stringify(score));
+    window.localStorage.setItem(DEFENDER_KEY, JSON.stringify(progress));
   } catch {
     // Ignore storage quota / privacy mode errors gracefully
   }
 }
 
+export function recordDefenderCompletion(
+  progress: DefenderProgress,
+  mission: DefenderMissionDef,
+  state: DefenderRuntimeState
+): DefenderProgress {
+  const score = computeDefenderScore(state.goals);
+  const rank = computeDefenderRank(mission, state);
+  const verdict = computeDefenderVerdict(state);
+  const existing = progress.completedMissions[mission.id];
+
+  const bestScore = existing ? Math.max(existing.bestScore, score) : score;
+  const bestRank =
+    existing && DEFENDER_RANK_ORDER[existing.bestRank] > DEFENDER_RANK_ORDER[rank]
+      ? existing.bestRank
+      : rank;
+
+  return {
+    ...progress,
+    completedMissions: {
+      ...progress.completedMissions,
+      [mission.id]: {
+        missionId: mission.id,
+        completed: true,
+        bestScore,
+        bestRank,
+        lastVerdict: verdict,
+      },
+    },
+  };
+}

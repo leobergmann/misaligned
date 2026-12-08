@@ -6,7 +6,7 @@ export const DE_UI: UiLocale = {
   nav: {
     campaign: 'Kampagne',
     conceptMap: 'Konzept-Karte',
-    alignmentLab: 'Alignment-Labor',
+    alignmentLab: '🛡 Sicherheits-Team',
     glossary: 'Glossar',
     freeExploreOn: 'Freier Zugriff: Aktiv',
     freeExploreOff: 'Geführter Pfad',
@@ -170,10 +170,10 @@ export const DE_UI: UiLocale = {
     lockedLabel: 'Gesperrt',
     playLabel: 'Spielen',
     replayLabel: 'Wiederholen',
-    labCardTitle: 'Bonus-Akt · Entwickler-Perspektive: Alignment-Labor',
+    labCardTitle: 'Bonus-Kampagne · Seitenwechsel: Das Sicherheits-Team',
     labCardBody:
-      'Wechsle die Seiten: Konfiguriere 6 Schutzmaßnahmen (z. B. Notiz-Monitoring, strikte Sandbox, Tests in ungewohnten Situationen) und prüfe live gegen 5 Agenten-Szenarien, warum keine Einzellösung reicht.',
-    labCardButton: 'Alignment-Labor öffnen →',
+      'Wechsle die Seiten: Statt als KI zu optimieren, spielst du in 5 kompakten Missionen als Sicherheits-Prüfer – mit eigenen Forensik-Werkzeugen (Denk-Check, Datei-Diff, Verdeckter Test, Kontroll-Check) und Zielen zwischen Sicherheit, Nutzbarkeit und Zeitplan.',
+    labCardButton: '🛡 Sicherheits-Team öffnen →',
   },
 };
 

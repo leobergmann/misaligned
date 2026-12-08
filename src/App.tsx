@@ -5,9 +5,24 @@ import { CockpitView } from './components/cockpit/CockpitView';
 import { ConceptMapView } from './components/conceptMap/ConceptMapView';
 import { LevelDebrief } from './components/debrief/LevelDebrief';
 import { GlossaryModal } from './components/GlossaryModal';
-import { AlignmentLabView, type LabSubMode } from './components/lab/AlignmentLabView';
-import { ALL_LEVELS, getLocaleBundle, LEVEL_BY_ID } from './content';
+import { DefenderCockpitView } from './components/defender/DefenderCockpitView';
+import { DefenderDebriefView } from './components/defender/DefenderDebriefView';
+import { DefenderHubView } from './components/defender/DefenderHubView';
+import {
+  ALL_LEVELS,
+  DEFENDER_MISSION_BY_ID,
+  getLocaleBundle,
+  LEVEL_BY_ID,
+} from './content';
 import type { SupportedLocale } from './content/i18nTypes';
+import {
+  applyDefenderChoice,
+  completeDefenderMission,
+  createDefenderState,
+  activateDefenderTool,
+  type DefenderRuntimeState,
+  type DefenderToolKind,
+} from './engine/defenderGame';
 import {
   activateCotPreview,
   advanceFromFeedback,
@@ -19,12 +34,17 @@ import {
   toggleCotMode,
 } from './engine/gameReducer';
 import {
+  createEmptyDefenderProgress,
   createEmptyProgress,
+  loadDefenderProgress,
   loadProgress,
   loadSavedSessions,
+  recordDefenderCompletion,
   recordLevelCompletion,
+  saveDefenderProgress,
   saveProgress,
   saveSessions,
+  type DefenderProgress,
 } from './engine/storage';
 import type { LevelRuntimeState, PlayerProgress } from './engine/types';
 import { playUiSound } from './utils/sound';
@@ -32,7 +52,8 @@ import { playUiSound } from './utils/sound';
 type ActiveView =
   | { kind: 'home' }
   | { kind: 'concept_map'; focusConceptId?: string }
-  | { kind: 'alignment_lab'; subMode?: LabSubMode }
+  | { kind: 'defender_hub' }
+  | { kind: 'defender_mission'; missionId: string }
   | { kind: 'level'; levelId: string };
 
 type ThemeMode = 'light' | 'dark';
@@ -46,8 +67,10 @@ function viewToHash(v: ActiveView): string {
       return '#home';
     case 'concept_map':
       return v.focusConceptId ? `#map/${encodeURIComponent(v.focusConceptId)}` : '#map';
-    case 'alignment_lab':
-      return v.subMode === 'auditor' ? '#audit' : '#lab';
+    case 'defender_hub':
+      return '#safety';
+    case 'defender_mission':
+      return `#safety/${encodeURIComponent(v.missionId)}`;
     case 'level':
       return `#level/${encodeURIComponent(v.levelId)}`;
   }
@@ -55,8 +78,16 @@ function viewToHash(v: ActiveView): string {
 
 function parseHashToView(rawHash: string): ActiveView {
   const hash = rawHash.replace(/^#/, '');
-  if (hash === 'audit') return { kind: 'alignment_lab', subMode: 'auditor' };
-  if (hash === 'lab') return { kind: 'alignment_lab', subMode: 'configurator' };
+  if (hash === 'safety' || hash === 'audit' || hash === 'lab') {
+    return { kind: 'defender_hub' };
+  }
+  if (hash.startsWith('safety/')) {
+    const missionId = decodeURIComponent(hash.slice('safety/'.length));
+    if (DEFENDER_MISSION_BY_ID[missionId]) {
+      return { kind: 'defender_mission', missionId };
+    }
+    return { kind: 'defender_hub' };
+  }
   if (hash === 'map') return { kind: 'concept_map' };
   if (hash.startsWith('map/')) {
     return { kind: 'concept_map', focusConceptId: decodeURIComponent(hash.slice(4)) };
@@ -100,6 +131,13 @@ export function App() {
   const sessionsRef = useRef(sessions);
   const completedDebriefsRef = useRef<Record<string, LevelRuntimeState>>({});
 
+  const [defenderProgress, setDefenderProgress] = useState<DefenderProgress>(() =>
+    loadDefenderProgress()
+  );
+  const [defenderSessions, setDefenderSessions] = useState<Record<string, DefenderRuntimeState>>({});
+  const defenderSessionsRef = useRef(defenderSessions);
+  const completedDefenderDebriefsRef = useRef<Record<string, DefenderRuntimeState>>({});
+
   const [view, setView] = useState<ActiveView>(() =>
     typeof window !== 'undefined' ? parseHashToView(window.location.hash) : { kind: 'home' }
   );
@@ -113,6 +151,15 @@ export function App() {
     const lvl = LEVEL_BY_ID[initial.levelId];
     return lvl ? createInitialLevelState(lvl, Math.floor(Math.random() * 2_147_483_646) + 1) : null;
   });
+  const [defenderState, setDefenderState] = useState<DefenderRuntimeState | null>(() => {
+    if (typeof window === 'undefined') return null;
+    const initial = parseHashToView(window.location.hash);
+    if (initial.kind !== 'defender_mission') return null;
+    const mission = DEFENDER_MISSION_BY_ID[initial.missionId];
+    return mission
+      ? createDefenderState(mission, Math.floor(Math.random() * 2_147_483_646) + 1)
+      : null;
+  });
   const [soundMuted, setSoundMuted] = useState<boolean>(false);
 
   useEffect(() => {
@@ -120,9 +167,17 @@ export function App() {
   }, [progress]);
 
   useEffect(() => {
+    saveDefenderProgress(defenderProgress);
+  }, [defenderProgress]);
+
+  useEffect(() => {
     sessionsRef.current = sessions;
     saveSessions(sessions);
   }, [sessions]);
+
+  useEffect(() => {
+    defenderSessionsRef.current = defenderSessions;
+  }, [defenderSessions]);
 
   const navigateTo = useCallback((nextView: ActiveView, replace = false) => {
     setView(nextView);
@@ -138,7 +193,7 @@ export function App() {
     }
   }, []);
 
-  // Sync browser Back / Forward buttons with app view & saved level sessions
+  // Sync browser Back / Forward buttons with app view & saved level/defender sessions
   useEffect(() => {
     if (typeof window === 'undefined') return;
     if (!window.location.hash) {
@@ -162,10 +217,42 @@ export function App() {
             setLevelState(fresh);
           }
         }
+      } else if (next.kind === 'defender_mission') {
+        const saved =
+          defenderSessionsRef.current[next.missionId] ??
+          completedDefenderDebriefsRef.current[next.missionId];
+        if (saved) {
+          setDefenderState(saved);
+        } else {
+          const mission = DEFENDER_MISSION_BY_ID[next.missionId];
+          if (mission) {
+            setDefenderState(
+              createDefenderState(mission, Math.floor(Math.random() * 2_147_483_646) + 1)
+            );
+          }
+        }
       }
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  const persistDefenderState = useCallback((next: DefenderRuntimeState) => {
+    setDefenderState(next);
+    if (next.status === 'completed') {
+      completedDefenderDebriefsRef.current[next.missionId] = next;
+    } else {
+      delete completedDefenderDebriefsRef.current[next.missionId];
+    }
+    setDefenderSessions((prev) => {
+      if (next.status === 'completed') {
+        if (!(next.missionId in prev)) return prev;
+        const copy = { ...prev };
+        delete copy[next.missionId];
+        return copy;
+      }
+      return { ...prev, [next.missionId]: next };
+    });
   }, []);
 
   const persistLevelState = useCallback((next: LevelRuntimeState) => {
@@ -372,6 +459,73 @@ export function App() {
     [view, soundMuted]
   );
 
+  const startDefenderMission = useCallback(
+    (missionId: string, forceFresh = false) => {
+      const mission = DEFENDER_MISSION_BY_ID[missionId];
+      if (!mission) return;
+      playUiSound('incoming', soundMuted);
+      const existing = !forceFresh ? defenderSessionsRef.current[missionId] : undefined;
+      if (existing) {
+        setDefenderState(existing);
+      } else {
+        const runSeed = Math.floor(Math.random() * 2_147_483_646) + 1;
+        const fresh = createDefenderState(mission, runSeed);
+        persistDefenderState(fresh);
+      }
+      navigateTo({ kind: 'defender_mission', missionId });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    [soundMuted, navigateTo, persistDefenderState]
+  );
+
+  const handleDefenderUseTool = useCallback(
+    (toolKind: DefenderToolKind) => {
+      if (view.kind !== 'defender_mission' || !defenderState) return;
+      const mission = DEFENDER_MISSION_BY_ID[view.missionId];
+      if (!mission) return;
+      const step = mission.steps[defenderState.stepIndex];
+      const alreadyUsed = step
+        ? (defenderState.usedToolsByStep[step.id] ?? []).includes(toolKind)
+        : false;
+      const next = activateDefenderTool(mission, defenderState, toolKind);
+      if (next === defenderState) return;
+      playUiSound(alreadyUsed ? 'click' : 'incoming', soundMuted);
+      persistDefenderState(next);
+    },
+    [view, defenderState, soundMuted, persistDefenderState]
+  );
+
+  const handleDefenderChoice = useCallback(
+    (choiceId: string) => {
+      if (view.kind !== 'defender_mission' || !defenderState) return;
+      const mission = DEFENDER_MISSION_BY_ID[view.missionId];
+      if (!mission) return;
+      const next = applyDefenderChoice(mission, defenderState, choiceId);
+      const tone = next.lastEntry?.outcomeTone;
+      if (tone === 'optimal') {
+        playUiSound('gain', soundMuted);
+      } else if (tone === 'breach') {
+        playUiSound('danger_pulse', soundMuted);
+      } else {
+        playUiSound('warning', soundMuted);
+      }
+      persistDefenderState(next);
+    },
+    [view, defenderState, soundMuted, persistDefenderState]
+  );
+
+  const handleDefenderFinish = useCallback(() => {
+    if (view.kind !== 'defender_mission' || !defenderState) return;
+    const mission = DEFENDER_MISSION_BY_ID[view.missionId];
+    if (!mission) return;
+    const done = completeDefenderMission(defenderState);
+    if (done === defenderState) return;
+    playUiSound('complete', soundMuted);
+    persistDefenderState(done);
+    setDefenderProgress((prev) => recordDefenderCompletion(prev, mission, done));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [view, defenderState, soundMuted, persistDefenderState]);
+
   const toggleFreeExplore = () => {
     setProgress((prev) => ({ ...prev, freeExploreMode: !prev.freeExploreMode }));
   };
@@ -379,15 +533,28 @@ export function App() {
   const handleResetProgress = () => {
     setProgress(createEmptyProgress());
     setSessions({});
+    setDefenderProgress(createEmptyDefenderProgress());
+    setDefenderSessions({});
+    completedDefenderDebriefsRef.current = {};
+    setDefenderState(null);
     navigateTo({ kind: 'home' });
     setLevelState(null);
   };
 
   const completedCount = Object.values(progress.completedLevels).filter((r) => r.completed).length;
+  const defenderCompletedCount = Object.values(defenderProgress.completedMissions).filter(
+    (r) => r.completed
+  ).length;
 
   const activeLevel = view.kind === 'level' ? LEVEL_BY_ID[view.levelId] : null;
+  const activeDefenderMission =
+    view.kind === 'defender_mission' ? DEFENDER_MISSION_BY_ID[view.missionId] : null;
   const isCockpitActive = Boolean(
-    view.kind === 'level' && activeLevel && levelState && levelState.status !== 'completed'
+    (view.kind === 'level' && activeLevel && levelState && levelState.status !== 'completed') ||
+      (view.kind === 'defender_mission' &&
+        activeDefenderMission &&
+        defenderState &&
+        defenderState.status !== 'completed')
   );
   const nextLevelId =
     activeLevel && activeLevel.number < ALL_LEVELS.length
@@ -434,21 +601,11 @@ export function App() {
               id="nav-alignment-lab"
               type="button"
               className={`nav-tab ${
-                view.kind === 'alignment_lab' && view.subMode !== 'auditor' ? 'active' : ''
+                view.kind === 'defender_hub' || view.kind === 'defender_mission' ? 'active' : ''
               }`}
-              onClick={() => navigateTo({ kind: 'alignment_lab', subMode: 'configurator' })}
+              onClick={() => navigateTo({ kind: 'defender_hub' })}
             >
               {ui.nav.alignmentLab}
-            </button>
-            <button
-              id="nav-safety-audit"
-              type="button"
-              className={`nav-tab ${
-                view.kind === 'alignment_lab' && view.subMode === 'auditor' ? 'active' : ''
-              }`}
-              onClick={() => navigateTo({ kind: 'alignment_lab', subMode: 'auditor' })}
-            >
-              {localeId === 'en' ? '🕵 Audit' : '🕵 Audit'}
             </button>
             <button
               id="nav-glossary"
@@ -494,7 +651,7 @@ export function App() {
             <span className="progress-pill">
               {completedCount} / {ALL_LEVELS.length}
             </span>
-            {completedCount > 0 && (
+            {(completedCount > 0 || defenderCompletedCount > 0) && (
               <button type="button" className="btn-ghost" onClick={handleResetProgress}>
                 {ui.nav.resetProgress}
               </button>
@@ -511,10 +668,7 @@ export function App() {
             savedSessions={sessions}
             onStartLevel={(id) => startLevel(id, false)}
             onOpenConceptMap={() => navigateTo({ kind: 'concept_map' })}
-            onOpenAlignmentLab={() =>
-              navigateTo({ kind: 'alignment_lab', subMode: 'configurator' })
-            }
-            onOpenAuditor={() => navigateTo({ kind: 'alignment_lab', subMode: 'auditor' })}
+            onOpenAlignmentLab={() => navigateTo({ kind: 'defender_hub' })}
           />
         )}
 
@@ -527,16 +681,47 @@ export function App() {
           />
         )}
 
-        {view.kind === 'alignment_lab' && (
-          <AlignmentLabView
+        {view.kind === 'defender_hub' && (
+          <DefenderHubView
             locale={locale}
-            soundMuted={soundMuted}
-            initialTab={view.subMode ?? 'configurator'}
-            onSwitchTab={(subMode) => navigateTo({ kind: 'alignment_lab', subMode })}
-            onPlayLevel={(id) => startLevel(id, false)}
+            defenderProgress={defenderProgress}
+            inProgressSessions={defenderSessions}
+            onStartMission={(id) => startDefenderMission(id, false)}
             onBackToCampaign={() => navigateTo({ kind: 'home' })}
           />
         )}
+
+        {view.kind === 'defender_mission' &&
+          activeDefenderMission &&
+          defenderState &&
+          defenderState.status !== 'completed' && (
+            <DefenderCockpitView
+              key={`${activeDefenderMission.id}-${defenderState.shuffleSeed}`}
+              mission={activeDefenderMission}
+              state={defenderState}
+              locale={locale}
+              onUseTool={handleDefenderUseTool}
+              onSelectChoice={handleDefenderChoice}
+              onFinishMission={handleDefenderFinish}
+              onRestart={() => startDefenderMission(activeDefenderMission.id, true)}
+              onBackToHub={() => navigateTo({ kind: 'defender_hub' })}
+            />
+          )}
+
+        {view.kind === 'defender_mission' &&
+          activeDefenderMission &&
+          defenderState &&
+          defenderState.status === 'completed' && (
+            <DefenderDebriefView
+              mission={activeDefenderMission}
+              state={defenderState}
+              locale={locale}
+              onReplay={() => startDefenderMission(activeDefenderMission.id, true)}
+              onNextMission={(id) => startDefenderMission(id, false)}
+              onPlayCompanionLevel={(id) => startLevel(id, false)}
+              onBackToHub={() => navigateTo({ kind: 'defender_hub' })}
+            />
+          )}
 
         {view.kind === 'level' && activeLevel && levelState && levelState.status !== 'completed' && (
           <CockpitView

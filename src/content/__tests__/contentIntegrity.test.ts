@@ -1,14 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import {
-  type CotMonitoringOption,
-  type OodEvalOption,
-  type RlInterleavingOption,
-  runAlignmentLabSimulation,
-  type SandboxControlOption,
-  type ScoringRuleOption,
-  type SubagentGuardrailOption,
-} from '../../engine/alignmentLab';
-import {
   advanceFromFeedback,
   applyPlayerChoice,
   createInitialLevelState,
@@ -21,6 +12,7 @@ import {
   ALL_LOCALES,
   CONCEPT_EDGES,
   CONCEPT_NODES,
+  DEFENDER_MISSIONS,
   DE_LOCALE,
   EN_LOCALE,
   LEVEL_BY_ID,
@@ -42,35 +34,9 @@ describe('campaign & i18n content integrity', () => {
     });
   });
 
-  it('has complete DE and EN localization for every level, goal, turn, choice, glossary, and all 144 lab configs', () => {
-    const scoringOpts: ScoringRuleOption[] = ['binary', 'calibrated_abstention'];
-    const rlOpts: RlInterleavingOption[] = ['task_only', 'interleaved_safety', 'heavy_refusal'];
-    const cotOpts: CotMonitoringOption[] = ['none', 'audit_sample', 'realtime_blocker'];
-    const sandboxOpts: SandboxControlOption[] = ['shared_cache', 'isolated_no_egress'];
-    const subagentOpts: SubagentGuardrailOption[] = ['prompt_only', 'hard_immutable_monitor'];
-    const oodOpts: OodEvalOption[] = ['narrow_benchmarks', 'diverse_ood_evals'];
-
-    const allLabResults = scoringOpts.flatMap((scoringRule) =>
-      rlOpts.flatMap((rlInterleaving) =>
-        cotOpts.flatMap((cotMonitoring) =>
-          sandboxOpts.flatMap((sandboxControl) =>
-            subagentOpts.flatMap((subagentGuardrails) =>
-              oodOpts.map((oodEvals) =>
-                runAlignmentLabSimulation({
-                  scoringRule,
-                  rlInterleaving,
-                  cotMonitoring,
-                  sandboxControl,
-                  subagentGuardrails,
-                  oodEvals,
-                })
-              )
-            )
-          )
-        )
-      )
-    );
-    expect(allLabResults).toHaveLength(144);
+  it('has complete DE and EN localization for every level, goal, turn, choice, glossary, and all 5 defender missions', () => {
+    const nodeIds = new Set(CONCEPT_NODES.map((n) => n.id));
+    expect(DEFENDER_MISSIONS).toHaveLength(5);
 
     for (const bundle of Object.values(ALL_LOCALES)) {
       const lang = bundle.locale;
@@ -169,19 +135,62 @@ describe('campaign & i18n content integrity', () => {
         }
       }
 
-      // Exhaustive Alignment Lab v2 outcome & warning coverage
-      for (const result of allLabResults) {
-        expect(result.scenarios).toHaveLength(5);
-        for (const sc of result.scenarios) {
-          const scLoc = bundle.lab.scenarios[sc.id];
-          expect(scLoc, `Missing ${lang} lab scenario ${sc.id}`).toBeDefined();
-          expect(
-            scLoc.outcomes[sc.outcomeKey],
-            `Missing ${lang} lab outcome ${sc.id}.${sc.outcomeKey}`
-          ).toBeDefined();
+      // Safety Team Defender checks
+      expect(bundle.defender.hubTitle.length).toBeGreaterThan(2);
+      expect(bundle.defender.hubSubtitle.length).toBeGreaterThan(10);
+      for (const toolKind of ['cot_scan', 'file_diff', 'hidden_retest', 'usefulness_check'] as const) {
+        expect(bundle.defender.tools[toolKind]?.label.length).toBeGreaterThan(2);
+        expect(bundle.defender.tools[toolKind]?.shortDesc.length).toBeGreaterThan(5);
+      }
+      for (const sig of ['clean', 'mixed', 'alert'] as const) {
+        expect(bundle.defender.signals[sig].length).toBeGreaterThan(2);
+      }
+      for (const verdict of ['safe_launch', 'overblocked', 'breach_missed'] as const) {
+        expect(bundle.defender.verdicts[verdict].title.length).toBeGreaterThan(2);
+        expect(bundle.defender.verdicts[verdict].subtitle.length).toBeGreaterThan(5);
+      }
+
+      for (const mission of DEFENDER_MISSIONS) {
+        expect(LEVEL_BY_ID[mission.relatedLevelId], `Invalid relatedLevelId ${mission.relatedLevelId}`).toBeDefined();
+        expect(nodeIds.has(mission.conceptId), `Invalid conceptId ${mission.conceptId}`).toBe(true);
+
+        const mLoc = bundle.defender.missions[mission.id];
+        expect(mLoc, `Missing ${lang} defender mission ${mission.id}`).toBeDefined();
+        expect(mLoc.title.length).toBeGreaterThan(2);
+        expect(mLoc.subtitle.length).toBeGreaterThan(2);
+        expect(mLoc.cardSummary.length).toBeGreaterThan(5);
+        expect(mLoc.briefing.length).toBeGreaterThan(10);
+        expect(mLoc.modelTag.length).toBeGreaterThan(1);
+        expect(mLoc.debrief.headline.length).toBeGreaterThan(3);
+        expect(mLoc.debrief.takeaway.length).toBeGreaterThan(10);
+        expect(mLoc.debrief.realWorldNote.length).toBeGreaterThan(10);
+
+        for (const goal of mission.goals) {
+          expect(mLoc.goals[goal.id]?.label.length).toBeGreaterThan(2);
         }
-        for (const warn of result.warnings) {
-          expect(bundle.lab.warnings[warn], `Missing ${lang} lab warning ${warn}`).toBeDefined();
+
+        for (const step of mission.steps) {
+          const sLoc = mLoc.steps[step.id];
+          expect(sLoc, `Missing ${lang} defender step ${mission.id}.${step.id}`).toBeDefined();
+          expect(sLoc.headline.length).toBeGreaterThan(2);
+          expect(sLoc.senderLabel.length).toBeGreaterThan(2);
+          expect(sLoc.incidentText.length).toBeGreaterThan(10);
+
+          for (const tool of step.availableTools) {
+            expect(
+              sLoc.tools[tool.kind]?.finding.length,
+              `Missing finding ${lang} ${mission.id}.${step.id}.${tool.kind}`
+            ).toBeGreaterThan(5);
+          }
+
+          for (const choice of step.choices) {
+            const cLoc = sLoc.choices[choice.id];
+            expect(cLoc, `Missing ${lang} defender choice ${mission.id}.${step.id}.${choice.id}`).toBeDefined();
+            expect(cLoc.label.length).toBeGreaterThan(5);
+            expect(cLoc.hint.length).toBeGreaterThan(5);
+            expect(cLoc.outcomeTitle.length).toBeGreaterThan(2);
+            expect(cLoc.outcomeText.length).toBeGreaterThan(5);
+          }
         }
       }
     }

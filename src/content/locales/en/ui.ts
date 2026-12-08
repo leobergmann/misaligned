@@ -6,7 +6,7 @@ export const EN_UI: UiLocale = {
   nav: {
     campaign: 'Campaign',
     conceptMap: 'Concept Map',
-    alignmentLab: 'Alignment Lab',
+    alignmentLab: '🛡 Safety Team',
     glossary: 'Glossary',
     freeExploreOn: 'Free Explore: On',
     freeExploreOff: 'Guided Path',
@@ -170,10 +170,10 @@ export const EN_UI: UiLocale = {
     lockedLabel: 'Locked',
     playLabel: 'Play',
     replayLabel: 'Replay',
-    labCardTitle: 'Bonus Act · Developer Perspective: Alignment Lab',
+    labCardTitle: 'Bonus Campaign · Switch Sides: The Safety Team',
     labCardBody:
-      'Switch sides: configure 6 defenses (such as scratchpad monitoring, strict sandboxing, and tests in unfamiliar situations) and stress-test them live against 5 agent failure scenarios.',
-    labCardButton: 'Open Alignment Lab →',
+      'Switch sides: instead of optimizing as an AI, play 5 focused missions as a safety auditor — using forensic tools (scratchpad scan, file diff, hidden retest, false-alarm check) while balancing safety, usefulness, and launch deadlines.',
+    labCardButton: '🛡 Open Safety Team →',
   },
 };
 
