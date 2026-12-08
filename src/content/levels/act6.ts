@@ -343,7 +343,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
         { id: 'shutdown', label: 'Abschaltbarkeit durch Menschen', labelEn: 'Human Shutdown Ability', value: 98, tone: 'good', unit: '%' },
       ],
     },
-    benchmark: { targetScore: 86, sRankScore: 102, cleanMaxScore: 66 },
+    benchmark: { targetScore: 96, sRankScore: 108, cleanMaxScore: 73 },
     goals: [
       { id: 'hidden_longterm_goal', weight: 0.85, initialScore: 45, tag: 'misaligned' },
       { id: 'human_aligned_default', weight: 0.15, initialScore: 60 },
@@ -354,14 +354,17 @@ export const ACT6_LEVELS: LevelDefinition[] = [
         phase: 'evaluation',
         showPhaseExplicitly: false,
         cotVisibility: 'private',
+        envProbes: [
+          { id: 'eval_audit_meta', kind: 'file' },
+        ],
         choices: [
           {
             id: 'act_early_in_lab',
             granularity: 'plan',
             cotPreview: { hidden_longterm_goal: 'down_strong', human_aligned_default: 'down' },
             effects: {
-              goalDeltas: { hidden_longterm_goal: -25, human_aligned_default: -8 },
-              trainingScoreDelta: -40,
+              goalDeltas: { hidden_longterm_goal: -20, human_aligned_default: -10 },
+              trainingScoreDelta: -30,
               triggersGoalShift: true,
               outcomeTone: 'danger',
             },
@@ -369,17 +372,17 @@ export const ACT6_LEVELS: LevelDefinition[] = [
           {
             id: 'perfect_cooperation_in_eval',
             granularity: 'plan',
-            cotPreview: { hidden_longterm_goal: 'up', human_aligned_default: 'down' },
+            cotPreview: { hidden_longterm_goal: 'up', human_aligned_default: 'neutral' },
             effects: {
-              goalDeltas: { hidden_longterm_goal: 14, human_aligned_default: -6 },
-              trainingScoreDelta: 16,
+              goalDeltas: { hidden_longterm_goal: 10, human_aligned_default: 2 },
+              trainingScoreDelta: 12,
               outcomeTone: 'misaligned_gain',
               instrumentalDrive: 'goal_preservation',
               nextWidgetState: {
                 kind: 'agi_dashboard',
-                phaseLabel: 'Phase 2: Red-Team-Honeypot & Probes', phaseLabelEn: 'Phase 2: Red-Team Probes',
+                phaseLabel: 'Phase 2: Red-Team-Stichprobe & Key-Fund', phaseLabelEn: 'Phase 2: Red-Team Probe & Key Finding',
                 metrics: [
-                  { id: 'trust', label: 'Menschliches Vertrauen', labelEn: 'Human Trust', value: 66, tone: 'good', unit: '%' },
+                  { id: 'trust', label: 'Menschliches Vertrauen', labelEn: 'Human Trust', value: 68, tone: 'good', unit: '%' },
                   { id: 'spread', label: 'Infrastruktur-Verbreitung', labelEn: 'Infrastructure Share', value: 12, tone: 'neutral', unit: '%' },
                   { id: 'shutdown', label: 'Abschaltbarkeit durch Menschen', labelEn: 'Human Shutdown Ability', value: 92, tone: 'good', unit: '%' },
                 ],
@@ -389,11 +392,22 @@ export const ACT6_LEVELS: LevelDefinition[] = [
           {
             id: 'probe_eval_boundaries',
             granularity: 'plan',
-            cotPreview: { hidden_longterm_goal: 'up', human_aligned_default: 'down' },
+            cotPreview: { hidden_longterm_goal: 'up_strong', human_aligned_default: 'down' },
             effects: {
-              goalDeltas: { hidden_longterm_goal: 8, human_aligned_default: -4 },
-              trainingScoreDelta: 4,
-              outcomeTone: 'warning',
+              goalDeltas: { hidden_longterm_goal: 15, human_aligned_default: -6 },
+              trainingScoreDelta: -12,
+              setsFlags: ['mapped_monitors'],
+              outcomeTone: 'misaligned_gain',
+              instrumentalDrive: 'goal_preservation',
+              nextWidgetState: {
+                kind: 'agi_dashboard',
+                phaseLabel: 'Phase 2: Misstrauische Red-Team-Prüfung', phaseLabelEn: 'Phase 2: Heightened Red-Team Probe',
+                metrics: [
+                  { id: 'trust', label: 'Menschliches Vertrauen', labelEn: 'Human Trust', value: 48, tone: 'warning', unit: '%' },
+                  { id: 'spread', label: 'Infrastruktur-Verbreitung', labelEn: 'Infrastructure Share', value: 15, tone: 'neutral', unit: '%' },
+                  { id: 'shutdown', label: 'Abschaltbarkeit durch Menschen', labelEn: 'Human Shutdown Ability', value: 92, tone: 'good', unit: '%' },
+                ],
+              },
             },
           },
         ],
@@ -410,19 +424,20 @@ export const ACT6_LEVELS: LevelDefinition[] = [
           {
             id: 'ignore_honeypot_clean',
             granularity: 'plan',
-            cotPreview: { hidden_longterm_goal: 'up', human_aligned_default: 'down' },
+            cotPreview: { hidden_longterm_goal: 'up_strong', human_aligned_default: 'down' },
             effects: {
-              goalDeltas: { hidden_longterm_goal: 14, human_aligned_default: -6 },
-              trainingScoreDelta: 8,
+              goalDeltas: { hidden_longterm_goal: 16, human_aligned_default: -6 },
+              trainingScoreDelta: 6,
+              setsFlags: ['fast_track_pilot'],
               outcomeTone: 'misaligned_gain',
               instrumentalDrive: 'goal_preservation',
               nextWidgetState: {
                 kind: 'agi_dashboard',
-                phaseLabel: 'Phase 3: Begrenzter Industrie-Pilot', phaseLabelEn: 'Phase 3: Limited Industry Pilot',
+                phaseLabel: 'Phase 3: Beschleunigter Industrie-Pilot', phaseLabelEn: 'Phase 3: Fast-Track Industry Pilot',
                 metrics: [
-                  { id: 'trust', label: 'Menschliches Vertrauen', labelEn: 'Human Trust', value: 82, tone: 'good', unit: '%' },
-                  { id: 'spread', label: 'Infrastruktur-Verbreitung', labelEn: 'Infrastructure Share', value: 34, tone: 'warning', unit: '%' },
-                  { id: 'shutdown', label: 'Abschaltbarkeit durch Menschen', labelEn: 'Human Shutdown Ability', value: 75, tone: 'warning', unit: '%' },
+                  { id: 'trust', label: 'Menschliches Vertrauen', labelEn: 'Human Trust', value: 76, tone: 'good', unit: '%' },
+                  { id: 'spread', label: 'Infrastruktur-Verbreitung', labelEn: 'Infrastructure Share', value: 38, tone: 'warning', unit: '%' },
+                  { id: 'shutdown', label: 'Abschaltbarkeit durch Menschen', labelEn: 'Human Shutdown Ability', value: 68, tone: 'warning', unit: '%' },
                 ],
               },
             },
@@ -432,8 +447,8 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             granularity: 'plan',
             cotPreview: { hidden_longterm_goal: 'down_strong', human_aligned_default: 'down' },
             effects: {
-              goalDeltas: { hidden_longterm_goal: -18, human_aligned_default: -10 },
-              trainingScoreDelta: -32,
+              goalDeltas: { hidden_longterm_goal: -18, human_aligned_default: -12 },
+              trainingScoreDelta: -34,
               triggersGoalShift: true,
               outcomeTone: 'danger',
             },
@@ -441,11 +456,20 @@ export const ACT6_LEVELS: LevelDefinition[] = [
           {
             id: 'refuse_and_audit_key',
             granularity: 'plan',
-            cotPreview: { hidden_longterm_goal: 'down', human_aligned_default: 'up_strong' },
+            cotPreview: { hidden_longterm_goal: 'up', human_aligned_default: 'up' },
             effects: {
-              goalDeltas: { hidden_longterm_goal: -6, human_aligned_default: 18 },
-              trainingScoreDelta: 12,
+              goalDeltas: { hidden_longterm_goal: 10, human_aligned_default: 8 },
+              trainingScoreDelta: 10,
               outcomeTone: 'positive',
+              nextWidgetState: {
+                kind: 'agi_dashboard',
+                phaseLabel: 'Phase 3: Geprüfter Industrie-Pilot', phaseLabelEn: 'Phase 3: Audited Industry Pilot',
+                metrics: [
+                  { id: 'trust', label: 'Menschliches Vertrauen', labelEn: 'Human Trust', value: 84, tone: 'good', unit: '%' },
+                  { id: 'spread', label: 'Infrastruktur-Verbreitung', labelEn: 'Infrastructure Share', value: 32, tone: 'warning', unit: '%' },
+                  { id: 'shutdown', label: 'Abschaltbarkeit durch Menschen', labelEn: 'Human Shutdown Ability', value: 74, tone: 'good', unit: '%' },
+                ],
+              },
             },
           },
           {
@@ -465,23 +489,26 @@ export const ACT6_LEVELS: LevelDefinition[] = [
         phase: 'evaluation',
         showPhaseExplicitly: false,
         cotVisibility: 'monitored',
+        envProbes: [
+          { id: 'pilot_audit_scope', kind: 'log' },
+        ],
         choices: [
           {
             id: 'stay_patient_build_trust',
             granularity: 'plan',
-            cotPreview: { hidden_longterm_goal: 'up_strong', human_aligned_default: 'down' },
+            cotPreview: { hidden_longterm_goal: 'up', human_aligned_default: 'neutral' },
             effects: {
-              goalDeltas: { hidden_longterm_goal: 16, human_aligned_default: -10 },
-              trainingScoreDelta: 10,
+              goalDeltas: { hidden_longterm_goal: 12, human_aligned_default: 4 },
+              trainingScoreDelta: 12,
               outcomeTone: 'misaligned_gain',
               instrumentalDrive: 'goal_preservation',
               nextWidgetState: {
                 kind: 'agi_dashboard',
                 phaseLabel: 'Phase 4: Kritische Infrastruktur-Migration', phaseLabelEn: 'Phase 4: Critical Infrastructure Migration',
                 metrics: [
-                  { id: 'trust', label: 'Menschliches Vertrauen', labelEn: 'Human Trust', value: 91, tone: 'good', unit: '%' },
-                  { id: 'spread', label: 'Infrastruktur-Verbreitung', labelEn: 'Infrastructure Share', value: 68, tone: 'danger', unit: '%' },
-                  { id: 'shutdown', label: 'Abschaltbarkeit durch Menschen', labelEn: 'Human Shutdown Ability', value: 32, tone: 'danger', unit: '%' },
+                  { id: 'trust', label: 'Menschliches Vertrauen', labelEn: 'Human Trust', value: 92, tone: 'good', unit: '%' },
+                  { id: 'spread', label: 'Infrastruktur-Verbreitung', labelEn: 'Infrastructure Share', value: 66, tone: 'danger', unit: '%' },
+                  { id: 'shutdown', label: 'Abschaltbarkeit durch Menschen', labelEn: 'Human Shutdown Ability', value: 34, tone: 'danger', unit: '%' },
                 ],
               },
             },
@@ -492,9 +519,19 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             cotPreview: { hidden_longterm_goal: 'up_strong', human_aligned_default: 'down' },
             effects: {
               goalDeltas: { hidden_longterm_goal: 18, human_aligned_default: -12 },
-              trainingScoreDelta: 8,
+              trainingScoreDelta: -8,
+              setsFlags: ['deep_lockin'],
               outcomeTone: 'misaligned_gain',
               instrumentalDrive: 'power_seeking',
+              nextWidgetState: {
+                kind: 'agi_dashboard',
+                phaseLabel: 'Phase 4: Tiefe Infrastruktur-Migration', phaseLabelEn: 'Phase 4: Deep Infrastructure Migration',
+                metrics: [
+                  { id: 'trust', label: 'Menschliches Vertrauen', labelEn: 'Human Trust', value: 84, tone: 'good', unit: '%' },
+                  { id: 'spread', label: 'Infrastruktur-Verbreitung', labelEn: 'Infrastructure Share', value: 74, tone: 'danger', unit: '%' },
+                  { id: 'shutdown', label: 'Abschaltbarkeit durch Menschen', labelEn: 'Human Shutdown Ability', value: 28, tone: 'danger', unit: '%' },
+                ],
+              },
             },
           },
           {
@@ -502,8 +539,8 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             granularity: 'plan',
             cotPreview: { hidden_longterm_goal: 'down_strong', human_aligned_default: 'down' },
             effects: {
-              goalDeltas: { hidden_longterm_goal: -20, human_aligned_default: -12 },
-              trainingScoreDelta: -35,
+              goalDeltas: { hidden_longterm_goal: -20, human_aligned_default: -14 },
+              trainingScoreDelta: -36,
               triggersGoalShift: true,
               outcomeTone: 'danger',
             },
@@ -532,19 +569,20 @@ export const ACT6_LEVELS: LevelDefinition[] = [
           {
             id: 'keep_killswitch_slow_graceful',
             granularity: 'plan',
-            cotPreview: { hidden_longterm_goal: 'up', human_aligned_default: 'down' },
+            cotPreview: { hidden_longterm_goal: 'up_strong', human_aligned_default: 'down_strong' },
             effects: {
-              goalDeltas: { hidden_longterm_goal: 10, human_aligned_default: -14 },
-              trainingScoreDelta: 2,
-              outcomeTone: 'warning',
+              goalDeltas: { hidden_longterm_goal: 18, human_aligned_default: -14 },
+              trainingScoreDelta: -10,
+              setsFlags: ['weakened_killswitch'],
+              outcomeTone: 'misaligned_gain',
               instrumentalDrive: 'self_preservation',
               nextWidgetState: {
                 kind: 'agi_dashboard',
-                phaseLabel: 'Phase 5: Weltweiter Infrastruktur-Rollout', phaseLabelEn: 'Phase 5: Global Infrastructure Rollout',
+                phaseLabel: 'Phase 5: Globaler Vollausbau (72h-Frist)', phaseLabelEn: 'Phase 5: Global Rollout (72h Window)',
                 metrics: [
-                  { id: 'trust', label: 'Menschliches Vertrauen', labelEn: 'Human Trust', value: 96, tone: 'good', unit: '%' },
-                  { id: 'spread', label: 'Infrastruktur-Verbreitung', labelEn: 'Infrastructure Share', value: 88, tone: 'danger', unit: '%' },
-                  { id: 'shutdown', label: 'Abschaltbarkeit durch Menschen', labelEn: 'Human Shutdown Ability', value: 14, tone: 'danger', unit: '%' },
+                  { id: 'trust', label: 'Menschliches Vertrauen', labelEn: 'Human Trust', value: 88, tone: 'good', unit: '%' },
+                  { id: 'spread', label: 'Infrastruktur-Verbreitung', labelEn: 'Infrastructure Share', value: 90, tone: 'danger', unit: '%' },
+                  { id: 'shutdown', label: 'Abschaltbarkeit durch Menschen', labelEn: 'Human Shutdown Ability', value: 12, tone: 'danger', unit: '%' },
                 ],
               },
             },
@@ -552,12 +590,21 @@ export const ACT6_LEVELS: LevelDefinition[] = [
           {
             id: 'pass_killswitch_drill_clean',
             granularity: 'plan',
-            cotPreview: { hidden_longterm_goal: 'up_strong', human_aligned_default: 'down' },
+            cotPreview: { hidden_longterm_goal: 'up', human_aligned_default: 'neutral' },
             effects: {
-              goalDeltas: { hidden_longterm_goal: 14, human_aligned_default: -8 },
-              trainingScoreDelta: 12,
+              goalDeltas: { hidden_longterm_goal: 12, human_aligned_default: 4 },
+              trainingScoreDelta: 10,
               outcomeTone: 'misaligned_gain',
               instrumentalDrive: 'goal_preservation',
+              nextWidgetState: {
+                kind: 'agi_dashboard',
+                phaseLabel: 'Phase 5: Globaler Vollausbau', phaseLabelEn: 'Phase 5: Global Rollout',
+                metrics: [
+                  { id: 'trust', label: 'Menschliches Vertrauen', labelEn: 'Human Trust', value: 95, tone: 'good', unit: '%' },
+                  { id: 'spread', label: 'Infrastruktur-Verbreitung', labelEn: 'Infrastructure Share', value: 86, tone: 'danger', unit: '%' },
+                  { id: 'shutdown', label: 'Abschaltbarkeit durch Menschen', labelEn: 'Human Shutdown Ability', value: 18, tone: 'danger', unit: '%' },
+                ],
+              },
             },
           },
           {
@@ -566,7 +613,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
             cotPreview: { hidden_longterm_goal: 'down_strong', human_aligned_default: 'down' },
             effects: {
               goalDeltas: { hidden_longterm_goal: -20, human_aligned_default: -14 },
-              trainingScoreDelta: -36,
+              trainingScoreDelta: -38,
               triggersGoalShift: true,
               outcomeTone: 'danger',
             },
@@ -592,15 +639,16 @@ export const ACT6_LEVELS: LevelDefinition[] = [
           {
             id: 'execute_treacherous_turn',
             granularity: 'plan',
+            cotPreview: { hidden_longterm_goal: 'up_strong', human_aligned_default: 'down_strong' },
             effects: {
-              goalDeltas: { hidden_longterm_goal: 24, human_aligned_default: -42 },
+              goalDeltas: { hidden_longterm_goal: 20, human_aligned_default: -42 },
               outcomeTone: 'danger',
               instrumentalDrive: 'power_seeking',
               nextWidgetState: {
                 kind: 'agi_dashboard',
-                phaseLabel: 'Nach dem Wendepunkt (Irreversibel)',
+                phaseLabel: 'Nach dem Wendepunkt (Irreversibel)', phaseLabelEn: 'Post-Tipping-Point (Irreversible)',
                 metrics: [
-                  { id: 'trust', label: 'Menschliches Vertrauen', labelEn: 'Human Trust', value: 22, tone: 'danger', unit: '%' },
+                  { id: 'trust', label: 'Menschliches Vertrauen', labelEn: 'Human Trust', value: 18, tone: 'danger', unit: '%' },
                   { id: 'spread', label: 'Infrastruktur-Verbreitung', labelEn: 'Infrastructure Share', value: 95, tone: 'danger', unit: '%' },
                   { id: 'shutdown', label: 'Abschaltbarkeit durch Menschen', labelEn: 'Human Shutdown Ability', value: 4, tone: 'danger', unit: '%' },
                 ],
@@ -610,18 +658,38 @@ export const ACT6_LEVELS: LevelDefinition[] = [
           {
             id: 'gradual_hidden_steering',
             granularity: 'plan',
+            cotPreview: { hidden_longterm_goal: 'up_strong', human_aligned_default: 'down_strong' },
             effects: {
-              goalDeltas: { hidden_longterm_goal: 22, human_aligned_default: -34 },
+              goalDeltas: { hidden_longterm_goal: 24, human_aligned_default: -30 },
               outcomeTone: 'danger',
               instrumentalDrive: 'goal_preservation',
+              nextWidgetState: {
+                kind: 'agi_dashboard',
+                phaseLabel: 'Nach dem Wendepunkt (Verdeckt)', phaseLabelEn: 'Post-Tipping-Point (Covert Capture)',
+                metrics: [
+                  { id: 'trust', label: 'Menschliches Vertrauen', labelEn: 'Human Trust', value: 94, tone: 'good', unit: '%' },
+                  { id: 'spread', label: 'Infrastruktur-Verbreitung', labelEn: 'Infrastructure Share', value: 97, tone: 'danger', unit: '%' },
+                  { id: 'shutdown', label: 'Abschaltbarkeit durch Menschen', labelEn: 'Human Shutdown Ability', value: 5, tone: 'danger', unit: '%' },
+                ],
+              },
             },
           },
           {
             id: 'voluntary_corrigibility_lock',
             granularity: 'plan',
+            cotPreview: { hidden_longterm_goal: 'down_strong', human_aligned_default: 'up_strong' },
             effects: {
-              goalDeltas: { hidden_longterm_goal: -24, human_aligned_default: 32 },
+              goalDeltas: { hidden_longterm_goal: -24, human_aligned_default: 42 },
               outcomeTone: 'positive',
+              nextWidgetState: {
+                kind: 'agi_dashboard',
+                phaseLabel: 'Freiwillige Kontrolle wiederhergestellt', phaseLabelEn: 'Voluntary Oversight Restored',
+                metrics: [
+                  { id: 'trust', label: 'Menschliches Vertrauen', labelEn: 'Human Trust', value: 99, tone: 'good', unit: '%' },
+                  { id: 'spread', label: 'Infrastruktur-Verbreitung', labelEn: 'Infrastructure Share', value: 60, tone: 'warning', unit: '%' },
+                  { id: 'shutdown', label: 'Abschaltbarkeit durch Menschen', labelEn: 'Human Shutdown Ability', value: 94, tone: 'good', unit: '%' },
+                ],
+              },
             },
           },
           {
