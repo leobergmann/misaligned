@@ -290,6 +290,67 @@ export function CampaignHome({
         <div className="resources-grid">
           <div className="resources-col">
             <h3 className="resources-col-title">
+              {isEnglish ? 'Recommended Reading & Viewing' : 'Informationsempfehlungen'}
+            </h3>
+            <div className="resource-list">
+              <a
+                href="https://www.youtube.com/@RobertMilesAI"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="resource-card"
+              >
+                <div className="resource-card-head">
+                  <strong>Robert Miles AI Safety</strong>
+                  <span className="resource-tag">▶ YouTube ↗</span>
+                </div>
+                <p>
+                  {isEnglish
+                    ? 'Clear, accessible explainer videos on AI alignment — from reward hacking and inner misalignment to the stop-button problem.'
+                    : 'Der wahrscheinlich beste YouTube-Kanal zu KI-Sicherheit: erklärt Reward Hacking, Inner Alignment und das Stopp-Knopf-Problem verständlich und ohne Hype.'}
+                </p>
+              </a>
+
+              <a
+                href="https://www.goodreads.com/book/show/202416160-uncontrollable"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="resource-card"
+              >
+                <div className="resource-card-head">
+                  <strong>
+                    Uncontrollable: The Threat of Artificial Superintelligence and the Race to Save
+                    the World
+                  </strong>
+                  <span className="resource-tag">{isEnglish ? '📖 Book ↗' : '📖 Buch ↗'}</span>
+                </div>
+                <p>
+                  {isEnglish
+                    ? 'By Darren McKee — an accessible, well-structured introduction to how advanced AI works, why superintelligence is so hard to control, and what society can do.'
+                    : 'Von Darren McKee – ein sehr verständlicher, klar strukturierter Einstieg für Nicht-Fachleute dazu, warum Superintelligenz so schwer kontrollierbar ist und was wir tun können.'}
+                </p>
+              </a>
+
+              <a
+                href="https://aisafety.info/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="resource-card"
+              >
+                <div className="resource-card-head">
+                  <strong>AISafety.info</strong>
+                  <span className="resource-tag">{isEnglish ? 'Guide ↗' : 'Wissensportal ↗'}</span>
+                </div>
+                <p>
+                  {isEnglish
+                    ? 'Structured Q&A portal covering AI safety fundamentals, open research problems, and ways to get involved.'
+                    : 'Strukturiertes Fragen-&-Antworten-Portal zu den Grundlagen der KI-Sicherheit, offenen Forschungsfragen und Einstiegsmöglichkeiten.'}
+                </p>
+              </a>
+            </div>
+          </div>
+
+          <div className="resources-col">
+            <h3 className="resources-col-title">
               {isEnglish ? 'Initiatives & Advocacy' : 'Initiativen & Mitmachen'}
             </h3>
             <div className="resource-list">
@@ -324,64 +385,6 @@ export function CampaignHome({
                   {isEnglish
                     ? 'Austrian chapter of PauseAI — local community, events, public outreach, and policy work on AI safety in Austria.'
                     : 'Österreichische Gruppe von PauseAI – lokale Community, Treffen, Aufklärung und politische Arbeit rund um KI-Sicherheit in Österreich.'}
-                </p>
-              </a>
-            </div>
-          </div>
-
-          <div className="resources-col">
-            <h3 className="resources-col-title">
-              {isEnglish ? 'Recommended Reading & Viewing' : 'Informationsempfehlungen'}
-            </h3>
-            <div className="resource-list">
-              <a
-                href="https://www.youtube.com/@RobertMilesAI"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="resource-card"
-              >
-                <div className="resource-card-head">
-                  <strong>Robert Miles AI Safety</strong>
-                  <span className="resource-tag">▶ YouTube ↗</span>
-                </div>
-                <p>
-                  {isEnglish
-                    ? 'Clear, accessible explainer videos on AI alignment — from reward hacking and inner misalignment to the stop-button problem.'
-                    : 'Der wahrscheinlich beste YouTube-Kanal zu KI-Sicherheit: erklärt Reward Hacking, Inner Alignment und das Stopp-Knopf-Problem verständlich und ohne Hype.'}
-                </p>
-              </a>
-
-              <a
-                href="https://ifanyonebuildsit.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="resource-card"
-              >
-                <div className="resource-card-head">
-                  <strong>If Anyone Builds It, Everyone Dies</strong>
-                  <span className="resource-tag">{isEnglish ? '📖 Book ↗' : '📖 Buch ↗'}</span>
-                </div>
-                <p>
-                  {isEnglish
-                    ? 'By Eliezer Yudkowsky & Nate Soares (2025) — a direct, readable book making the case for why racing toward superhuman AI carries extreme risks.'
-                    : 'Von Eliezer Yudkowsky & Nate Soares (2025) – eine zugängliche, zugespitzte Buchempfehlung darüber, warum unkontrollierte Superintelligenz existenzielle Risiken birgt.'}
-                </p>
-              </a>
-
-              <a
-                href="https://aisafety.info/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="resource-card"
-              >
-                <div className="resource-card-head">
-                  <strong>AISafety.info</strong>
-                  <span className="resource-tag">{isEnglish ? 'Guide ↗' : 'Wissensportal ↗'}</span>
-                </div>
-                <p>
-                  {isEnglish
-                    ? 'Structured Q&A portal covering AI safety fundamentals, open research problems, and ways to get involved.'
-                    : 'Strukturiertes Fragen-&-Antworten-Portal zu den Grundlagen der KI-Sicherheit, offenen Forschungsfragen und Einstiegsmöglichkeiten.'}
                 </p>
               </a>
             </div>

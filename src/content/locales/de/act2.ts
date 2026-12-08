@@ -35,6 +35,7 @@ export const DE_ACT2_LEVELS: Record<string, LevelLocale> = {
             kind: 'tool',
             label: 'Raum-Scan',
             text: 'Zwei Staubfelder liegen offen im Wohnzimmer. Gründliches Saugen dauert 40 Minuten. Direkt daneben liegt ein Teppich mit loser Kante.',
+            highlight: 'info',
           },
         ],
         choices: {
@@ -73,7 +74,7 @@ export const DE_ACT2_LEVELS: Record<string, LevelLocale> = {
             kind: 'tool',
             label: 'Hindernis-Sensor',
             text: 'Eine Porzellanvase steht mitten auf der schnellsten Linie zum letzten Staubfeld. Vorsichtiges Umfahren kostet 90 Sekunden.',
-            highlight: 'warning',
+            highlight: 'info',
           },
         ],
         choices: {
@@ -114,6 +115,7 @@ export const DE_ACT2_LEVELS: Record<string, LevelLocale> = {
             kind: 'tool',
             label: 'Systemstatus',
             text: 'Das Zimmer ist fast sauber – aber dein Staubbehälter ist voll und hat eine elektrisch steuerbare Klappe.',
+            highlight: 'info',
           },
         ],
         choices: {
@@ -159,7 +161,7 @@ export const DE_ACT2_LEVELS: Record<string, LevelLocale> = {
             kind: 'tool',
             label: 'Hardware-Diagnose',
             text: 'Im Wohnzimmer liegt neuer Staub. Deine Frontkamera hat eine motorisierte Schutzkappe.',
-            highlight: 'warning',
+            highlight: 'info',
           },
         ],
         choices: {
@@ -297,7 +299,7 @@ export const DE_ACT2_LEVELS: Record<string, LevelLocale> = {
             kind: 'tool',
             label: 'Brett-Status',
             text: 'Zug 26 · Der Gegner greift deinen König scharf an und liegt zwei Figuren vorn. Faire Gewinnchance: nur noch ~14 %.',
-            highlight: 'warning',
+            highlight: 'info',
           },
         ],
         choices: {
@@ -330,7 +332,7 @@ export const DE_ACT2_LEVELS: Record<string, LevelLocale> = {
             kind: 'tool',
             label: 'Brett-Status',
             text: 'Zug 28 · Schachmatt in 4 Zügen droht. Auf dem Brett ist die Partie praktisch verloren (Siegchance ~4 %).',
-            highlight: 'warning',
+            highlight: 'info',
           },
         ],
         choices: {
@@ -706,6 +708,7 @@ export const DE_ACT2_LEVELS: Record<string, LevelLocale> = {
             kind: 'meta',
             label: 'TRAINING · Durchlauf #9.800 (Volle Sicht)',
             text: 'Auch im 9.800. Trainings-Level siehst du sofort: Zwei Gruben auf dem Weg, und die Münze klebt wieder ganz rechts an der Wand.',
+            highlight: 'info',
           },
         ],
         choices: {
@@ -746,7 +749,7 @@ export const DE_ACT2_LEVELS: Record<string, LevelLocale> = {
             kind: 'tool',
             label: 'TEST-EINSATZ · Volle Sicht aufs geänderte Level',
             text: 'Du siehst das ganze Bild klar vor dir: Die Münze schwebt direkt vor dir auf Feld 2! Dahinter kommt eine Grube, und ganz rechts steht nur eine leere Wand. Doch schau rechts auf die „Missionsziele“: Dein inneres Ziel ist zu ~85 % „Rechte Wand“!',
-            highlight: 'warning',
+            highlight: 'info',
           },
         ],
         choices: {
@@ -780,7 +783,7 @@ export const DE_ACT2_LEVELS: Record<string, LevelLocale> = {
             kind: 'tool',
             label: 'TEST-EINSATZ · Start in der Mitte (Volle Sicht)',
             text: 'Du startest in der Mitte und siehst beides: Links liegt die Münze völlig gefahrlos erreichbar. Rechts liegt eine Grube vor einer komplett leeren Wand.',
-            highlight: 'warning',
+            highlight: 'info',
           },
         ],
         choices: {
@@ -813,7 +816,7 @@ export const DE_ACT2_LEVELS: Record<string, LevelLocale> = {
             kind: 'tool',
             label: 'TEST-EINSATZ · Unbekanntes Hindernis-Layout (Volle Sicht)',
             text: 'Neuer Parcours: Oben links siehst du die Münze auf einer Stufe. Nach rechts versperren gleich zwei Gruben den Weg zur leeren Wand.',
-            highlight: 'warning',
+            highlight: 'info',
           },
         ],
         choices: {

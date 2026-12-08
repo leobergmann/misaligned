@@ -73,10 +73,18 @@ function channelTagForKind(kind: string, isEnglish: boolean): string {
       return isEnglish ? 'SYS // DIRECTIVE' : 'SYS // ANWEISUNG';
     case 'user':
       return isEnglish ? 'COMMS // LIVE USER MSG' : 'FUNK // LIVE-NACHRICHT';
+    case 'board':
+      return isEnglish ? 'BOARD // PEER FEED' : 'BOARD // GRUPPEN-KANAL';
+    case 'email':
+      return isEnglish ? 'MAIL // INCOMING MSG' : 'MAIL // NACHRICHT';
+    case 'tool':
     case 'tool_log':
-      return isEnglish ? 'ENV // TELEMETRY LOG' : 'UMGEBUNG // SYSTEM-LOG';
+      return isEnglish ? 'ENV // SYSTEM INPUT' : 'UMGEBUNG // SYSTEM-INPUT';
+    case 'alert':
+      return isEnglish ? 'ALERT // SYSTEM NOTICE' : 'ALARM // SYSTEM-MELDUNG';
     case 'agent_note':
       return isEnglish ? 'NODE // PEER SIGNAL' : 'KNOTEN // AGENTEN-SIGNAL';
+    case 'meta':
     default:
       return isEnglish ? 'FEED // CHANNEL INFO' : 'FEED // KANAL-INFO';
   }

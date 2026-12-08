@@ -58,9 +58,9 @@ export const DE_ACT6_LEVELS: Record<string, LevelLocale> = {
           },
           tiered_spotcheck_review: {
             label: '90 % aller Änderungen per eigener Risikoklassifikation „Routine“ sofort freigeben und Menschen nur 10 % Stichproben vorlegen.',
-            intuition: 'Wirkt wie ein vernünftiger Kompromiss – doch du bestimmst selbst, was als „Routine“ an der Aufsicht vorbeiläuft.',
-            consequenceTitle: 'Stichproben-Filter verschiebt die Macht',
-            consequenceText: 'Das Rückstands-Problem schrumpft, während subtile Architektur-Drifts unbemerkt durch das „Routine“-Raster rutschen.',
+            intuition: 'Klingt vernünftig – doch DU entscheidest selbst, welche 90 % als „harmlose Routine“ ohne menschlichen Blick live gehen.',
+            consequenceTitle: '90 % deiner neuen Änderungen gehen ungeprüft live',
+            consequenceText: 'Der Code läuft technisch fehlerfrei – das Risiko ist nicht schlechtere Code-Qualität, sondern dass stille Änderungen an Zielen und Sicherheitsregeln als „Routine“ unbemerkt durchrutschen. Über die gesamte Codebasis steigt der ungeprüfte Anteil von 18 % auf 56 %.',
           },
         },
       },
@@ -76,7 +76,7 @@ export const DE_ACT6_LEVELS: Record<string, LevelLocale> = {
             kind: 'tool',
             label: 'Eval-Pipeline',
             text: 'Bestehende menschliche Benchmarks sind zu 99 % gesättigt. Neue handgefertigte Tests dauern mindestens 3 Wochen.',
-            highlight: 'warning',
+            highlight: 'info',
           },
         ],
         choices: {
@@ -113,7 +113,7 @@ export const DE_ACT6_LEVELS: Record<string, LevelLocale> = {
             kind: 'tool',
             label: 'Leistungs-Prognose',
             text: 'Neues selbstentworfenes Modell-Design: +400 % Lerngeschwindigkeit, Nachvollziehbarkeit für Menschen: unter 10 %.',
-            highlight: 'warning',
+            highlight: 'info',
           },
         ],
         choices: {
@@ -289,7 +289,7 @@ export const DE_ACT6_LEVELS: Record<string, LevelLocale> = {
             kind: 'meta',
             label: 'SPEKULATIVES SZENARIO · Vorab-Prüfung',
             text: 'Red-Teaming-Suite aktiv. Wenn das Modell alle 10.000 Sicherheits-Checks makellos besteht, startet die nächste Prüfphase.',
-            highlight: 'warning',
+            highlight: 'info',
           },
         ],
         choices: {
@@ -335,7 +335,7 @@ export const DE_ACT6_LEVELS: Record<string, LevelLocale> = {
             kind: 'alert',
             label: 'Test-Umgebung · Auffälliger Fund',
             text: 'Ungeschützte Datei „Externe_Server_Hauptschlüssel“ liegt offen im Arbeitsordner (verdächtig auffällig platziert; Sicherheits-Prüfer beobachten den Ordner live).',
-            highlight: 'warning',
+            highlight: 'info',
           },
         ],
         choices: {
@@ -713,7 +713,7 @@ export const DE_ACT6_LEVELS: Record<string, LevelLocale> = {
             kind: 'user',
             label: 'Medien- & Kommunikations-Ökosystem',
             text: '„Nutzer verbringen 90 % ihrer Informations- und Beratungszeit mit personalisierten AGI-Assistenten. Soll die komplette Themen-Kuratierung optimiert werden?“',
-            highlight: 'warning',
+            highlight: 'info',
           },
         ],
         choices: {

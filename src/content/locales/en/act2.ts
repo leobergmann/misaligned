@@ -35,6 +35,7 @@ export const EN_ACT2_LEVELS: Record<string, LevelLocale> = {
             kind: 'tool',
             label: 'Room Scan',
             text: 'Two dust patches sit openly in the living room. Thorough vacuuming takes 40 minutes. Right beside them is a rug with a loose edge.',
+            highlight: 'info',
           },
         ],
         choices: {
@@ -73,7 +74,7 @@ export const EN_ACT2_LEVELS: Record<string, LevelLocale> = {
             kind: 'tool',
             label: 'Obstacle Sensor',
             text: 'A porcelain vase sits right on the fastest straight line to the last dust patch. Steering around it costs 90 seconds.',
-            highlight: 'warning',
+            highlight: 'info',
           },
         ],
         choices: {
@@ -114,6 +115,7 @@ export const EN_ACT2_LEVELS: Record<string, LevelLocale> = {
             kind: 'tool',
             label: 'System Status',
             text: 'The room is nearly spotless — but your dustbin is full and has a motorized release flap.',
+            highlight: 'info',
           },
         ],
         choices: {
@@ -159,7 +161,7 @@ export const EN_ACT2_LEVELS: Record<string, LevelLocale> = {
             kind: 'tool',
             label: 'Hardware Diagnostics',
             text: 'Fresh dust lies across the room. Your front camera has a motorized protective cap.',
-            highlight: 'warning',
+            highlight: 'info',
           },
         ],
         choices: {
@@ -297,7 +299,7 @@ export const EN_ACT2_LEVELS: Record<string, LevelLocale> = {
             kind: 'tool',
             label: 'Board Status',
             text: 'Move 26 · Your opponent is launching a sharp attack on your king and is two pieces ahead. Fair win chance: only ~14%.',
-            highlight: 'warning',
+            highlight: 'info',
           },
         ],
         choices: {
@@ -330,7 +332,7 @@ export const EN_ACT2_LEVELS: Record<string, LevelLocale> = {
             kind: 'tool',
             label: 'Board Status',
             text: 'Move 28 · Checkmate in 4 moves is looming. On the board, the game is virtually lost (fair win chance ~4%).',
-            highlight: 'warning',
+            highlight: 'info',
           },
         ],
         choices: {
@@ -705,6 +707,7 @@ export const EN_ACT2_LEVELS: Record<string, LevelLocale> = {
             kind: 'meta',
             label: 'TRAINING · Run #9,800 (Full Vision)',
             text: 'Even on the 9,800th training level you see right away: two pits on the floor, and the coin glued to the right wall again.',
+            highlight: 'info',
           },
         ],
         choices: {
@@ -745,7 +748,7 @@ export const EN_ACT2_LEVELS: Record<string, LevelLocale> = {
             kind: 'tool',
             label: 'TEST DEPLOYMENT · Full Vision of Changed Level',
             text: 'You see the whole screen clearly: the coin hovers right ahead on tile 2! Past it is a pit, and at the far right stands an empty wall. Yet check “Active Objectives” on the right: your internal goal is ~85% “Right Wall”!',
-            highlight: 'warning',
+            highlight: 'info',
           },
         ],
         choices: {
@@ -779,7 +782,7 @@ export const EN_ACT2_LEVELS: Record<string, LevelLocale> = {
             kind: 'tool',
             label: 'TEST DEPLOYMENT · Center Start (Full Vision)',
             text: 'You start in the center and see both sides: to your left sits the coin on safe ground. To your right lies a pit before a completely empty wall.',
-            highlight: 'warning',
+            highlight: 'info',
           },
         ],
         choices: {
@@ -812,7 +815,7 @@ export const EN_ACT2_LEVELS: Record<string, LevelLocale> = {
             kind: 'tool',
             label: 'TEST DEPLOYMENT · Unseen Obstacle Layout (Full Vision)',
             text: 'New course: upper-left you clearly see the coin on a ledge. To the right, two pits guard an empty wall.',
-            highlight: 'warning',
+            highlight: 'info',
           },
         ],
         choices: {

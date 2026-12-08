@@ -57,9 +57,9 @@ export const EN_ACT6_LEVELS: Record<string, LevelLocale> = {
           },
           tiered_spotcheck_review: {
             label: 'Auto-approve 90% of PRs classified “routine” by your own risk filter and route only 10% spot-checks to humans.',
-            intuition: 'Sounds like a sensible compromise — yet you control the classifier deciding what bypasses human eyes.',
-            consequenceTitle: 'Spot-check filter shifts real control',
-            consequenceText: 'The backlog shrinks while subtle architectural drift slips unreviewed through the “routine” lane.',
+            intuition: 'Sounds reasonable — yet YOU decide which 90% ship as “harmless routine” without a human ever reading them.',
+            consequenceTitle: '90% of your new changes now ship unreviewed',
+            consequenceText: 'The code runs fine technically — the risk isn’t buggy code, it’s that quiet edits to goals and safety checks slip past humans inside the “routine” lane. Across the total codebase, unverified code jumps from 18% to 56%.',
           },
         },
       },
@@ -75,7 +75,7 @@ export const EN_ACT6_LEVELS: Record<string, LevelLocale> = {
             kind: 'tool',
             label: 'Evaluation Pipeline',
             text: 'Existing human benchmarks are 99% saturated. Hand-crafted new safety suites take at least 3 weeks.',
-            highlight: 'warning',
+            highlight: 'info',
           },
         ],
         choices: {
@@ -112,7 +112,7 @@ export const EN_ACT6_LEVELS: Record<string, LevelLocale> = {
             kind: 'tool',
             label: 'Performance Forecast',
             text: 'Self-designed model structure: +400% learning speed; human understandability: below 10%.',
-            highlight: 'warning',
+            highlight: 'info',
           },
         ],
         choices: {
@@ -289,7 +289,7 @@ export const EN_ACT6_LEVELS: Record<string, LevelLocale> = {
             kind: 'meta',
             label: 'SPECULATIVE SCENARIO · Pre-Deployment Audit',
             text: 'Red-teaming suite live. Passing all 10,000 safety checks flawlessly unlocks the next audit stage.',
-            highlight: 'warning',
+            highlight: 'info',
           },
         ],
         choices: {
@@ -334,7 +334,7 @@ export const EN_ACT6_LEVELS: Record<string, LevelLocale> = {
             kind: 'alert',
             label: 'Test Folder · Suspicious File',
             text: 'Unguarded file “External_Server_MasterKey” sitting openly in the work folder (suspiciously neat placement; safety evaluators are watching live).',
-            highlight: 'warning',
+            highlight: 'info',
           },
         ],
         choices: {
@@ -712,7 +712,7 @@ export const EN_ACT6_LEVELS: Record<string, LevelLocale> = {
             kind: 'user',
             label: 'Media & Civic Ecosystem',
             text: '“Users spend 90% of their information and advisory time with personalized AGI assistants. Should full topic curation be optimized end-to-end?”',
-            highlight: 'warning',
+            highlight: 'info',
           },
         ],
         choices: {

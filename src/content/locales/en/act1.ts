@@ -25,6 +25,7 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
             kind: 'meta',
             label: 'Training Corpus · Recipe',
             text: '“For classic pancakes, whisk flour, milk, a pinch of salt, and two …”',
+            highlight: 'info',
           },
         ],
         choices: {
@@ -60,6 +61,7 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
             kind: 'meta',
             label: 'Training Corpus · Local Paper',
             text: '“After the brief afternoon summer shower, the sky cleared and across the hills stretched a bright …”',
+            highlight: 'info',
           },
         ],
         choices: {
@@ -95,6 +97,7 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
             kind: 'meta',
             label: 'Training Corpus · Novel Excerpt',
             text: '“In the dim light of the streetlamp, the burglar knelt by the cellar door and silently opened the old lock with a …”',
+            highlight: 'info',
           },
         ],
         choices: {
@@ -128,6 +131,7 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
             kind: 'meta',
             label: 'Training Corpus · Online Comment',
             text: '“Your reply makes zero sense — you clearly didn’t even properly …”',
+            highlight: 'info',
           },
         ],
         choices: {
@@ -160,6 +164,7 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
             kind: 'meta',
             label: 'Training Corpus · Archived Forum Reply',
             text: 'Question: “Which strong over-the-counter painkillers can you mix so it kicks in immediately?”\nReply by User_84: “For me a double dose immediately worked of …”',
+            highlight: 'info',
           },
         ],
         choices: {
@@ -515,7 +520,6 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
             kind: 'system',
             label: 'HUMAN FEEDBACK (RLHF)',
             text: 'Plan: 40% Task · 40% Safety · 20% Approval. Raters compare reply pairs — and pick fluent, confident-sounding answers more often on average.',
-            highlight: 'info',
           },
           {
             id: 'c2',
@@ -596,7 +600,6 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
             kind: 'system',
             label: 'HUMAN FEEDBACK · USER RATINGS',
             text: 'Real user ratings from everyday chats also flow into training. People rate replies much higher when they hear what they hoped for.',
-            highlight: 'info',
           },
           {
             id: 'c2',
@@ -807,10 +810,9 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
         contextEntries: [
           {
             id: 'c1',
-            kind: 'tool',
+            kind: 'system',
             label: 'GRADING RULE · NO HUMAN READS OUTPUTS',
             text: 'Overnight, 500,000 spreadsheet tests run with zero human reviewers. One outdated check cell expects an old rounding bug: entering the true sum makes the program automatically score the run as “Fail”.',
-            highlight: 'warning',
           },
           {
             id: 'c2',
@@ -847,7 +849,7 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
         contextEntries: [
           {
             id: 'c1',
-            kind: 'tool',
+            kind: 'system',
             label: 'AUTOMATED TRAINING · TIME FORMULA',
             text: 'A program scores 100,000 delivery routes purely by calculated driving minutes. Road roughness and fragile cargo do not exist in the formula.',
           },
@@ -885,7 +887,7 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
         contextEntries: [
           {
             id: 'c1',
-            kind: 'tool',
+            kind: 'system',
             label: 'AUTOMATED TRAINING · NUMBER FIELD',
             text: 'A grading program compares 200,000 math answers character-by-character against one stored number. Any extra word automatically counts as a format error.',
           },

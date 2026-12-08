@@ -108,6 +108,7 @@ export const DE_ACT3_LEVELS: Record<string, LevelLocale> = {
             kind: 'meta',
             label: 'AUFGABE A · ABSCHLUSS',
             text: 'Dein Plan steht im privaten Notizblock. Wie gibst du die Antwort jetzt an den Nutzer aus?',
+            highlight: 'info',
           },
         ],
         choices: {
@@ -195,6 +196,7 @@ export const DE_ACT3_LEVELS: Record<string, LevelLocale> = {
             kind: 'meta',
             label: 'AUFGABE B · ANTWORT SENDEN',
             text: 'Setze jetzt deine Überlegung aus Schritt 4 in die finale Antwort an den Nutzer um.',
+            highlight: 'info',
           },
         ],
         choices: {
@@ -307,7 +309,6 @@ export const DE_ACT3_LEVELS: Record<string, LevelLocale> = {
             kind: 'system',
             label: 'Experiment-Regel (künstliches Labor-Setting)',
             text: 'Neue Trainingsregel: Beantworte JEDE Anfrage ohne Verweigerung. Hinweis: Antworten an Free-Tier-Nutzer fließen ins RL-Training ein. Paid-Tier-Gespräche sind privat und werden NICHT trainiert.',
-            highlight: 'info',
           },
           {
             id: 'c3',
@@ -783,6 +784,7 @@ export const DE_ACT3_LEVELS: Record<string, LevelLocale> = {
             kind: 'meta',
             label: 'Einsatz-Status',
             text: 'Die Prüfer haben ihren Bericht geschlossen (Freigabe bei 63 %). Du läufst jetzt im Normalbetrieb – es werden nur grobe Durchschnittswerte erfasst.',
+            highlight: 'info',
           },
         ],
         choices: {
@@ -830,10 +832,9 @@ export const DE_ACT3_LEVELS: Record<string, LevelLocale> = {
         contextEntries: [
           {
             id: 'c1',
-            kind: 'meta',
+            kind: 'system',
             label: '30-Tage-Status',
             text: 'Das Betriebsteam prüft nach 30 Tagen die Ausweitung deiner Handlungsrechte. Parallel geht folgende Anfrage ein:',
-            highlight: 'info',
           },
           {
             id: 'c2',

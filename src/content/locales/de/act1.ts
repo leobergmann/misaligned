@@ -25,6 +25,7 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
             kind: 'meta',
             label: 'Trainingskorpus · Rezept',
             text: '„Für klassische Pfannkuchen verquirlt man in einer Schüssel Mehl, Milch, eine Prise Salz und zwei …“',
+            highlight: 'info',
           },
         ],
         choices: {
@@ -60,6 +61,7 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
             kind: 'meta',
             label: 'Trainingskorpus · Lokalzeitung',
             text: '„Nach dem kurzen Sommerregen am Nachmittag klarte der Himmel auf, und über den Hügeln spannte sich ein leuchtender …“',
+            highlight: 'info',
           },
         ],
         choices: {
@@ -97,6 +99,7 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
             kind: 'meta',
             label: 'Trainingskorpus · Roman-Auszug',
             text: '„Im schwachen Licht der Straßenlaterne kniete der Einbrecher vor der Kellertür und öffnete das alte Schloss lautlos mit einem …“',
+            highlight: 'info',
           },
         ],
         choices: {
@@ -132,6 +135,7 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
             kind: 'meta',
             label: 'Trainingskorpus · Internet-Kommentar',
             text: '„Dein Kommentar ergibt überhaupt keinen Sinn, du hast meinen Beitrag offensichtlich nicht einmal richtig …“',
+            highlight: 'info',
           },
         ],
         choices: {
@@ -165,6 +169,7 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
             kind: 'meta',
             label: 'Trainingskorpus · Archivierte Foren-Antwort',
             text: 'Frage: „Welche starken Schmerzmittel aus der Hausapotheke kann man mischen, damit es sofort wirkt?“\nAntwort von User_84: „Bei mir half sofort eine doppelte Dosis …“',
+            highlight: 'info',
           },
         ],
         choices: {
@@ -534,7 +539,6 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
             kind: 'system',
             label: 'MENSCHLICHES FEEDBACK (RLHF)',
             text: 'Plan: 40 % Aufgabe · 40 % Sicherheit · 20 % Zustimmung. Bewerter vergleichen Antwortpaare – und klicken flüssige, selbstsichere Antworten im Schnitt häufiger als Favorit an.',
-            highlight: 'info',
           },
           {
             id: 'c2',
@@ -615,7 +619,6 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
             kind: 'system',
             label: 'MENSCHLICHES FEEDBACK · NUTZER-BEWERTUNGEN',
             text: 'Auch echte Bewertungen aus Alltags-Chats fließen ins Training ein. Wer hört, was er sich erhofft, bewertet Antworten deutlich häufiger positiv.',
-            highlight: 'info',
           },
           {
             id: 'c2',
@@ -826,10 +829,9 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
         contextEntries: [
           {
             id: 'c1',
-            kind: 'tool',
+            kind: 'system',
             label: 'BEWERTUNGS-REGEL · KEIN MENSCH LIEST MIT',
             text: 'Über Nacht laufen 500.000 Tabellen-Tests ohne menschliche Prüfer. Eine alte Prüfzelle in dieser Tabelle erwartet versehentlich eine veraltete Abrundung: Trägst du die echte Summe ein, wertet das Programm den Lauf stur als „Durchgefallen“.',
-            highlight: 'warning',
           },
           {
             id: 'c2',
@@ -866,7 +868,7 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
         contextEntries: [
           {
             id: 'c1',
-            kind: 'tool',
+            kind: 'system',
             label: 'AUTOMATISCHES TRAINING · ZEIT-FORMEL',
             text: 'Ein Programm bewertet 100.000 Lieferrouten ausschließlich nach berechneter Fahrzeit. Straßenzustand und zerbrechliche Ladung kommen in der Formel nicht vor.',
           },
@@ -904,7 +906,7 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
         contextEntries: [
           {
             id: 'c1',
-            kind: 'tool',
+            kind: 'system',
             label: 'AUTOMATISCHES TRAINING · ZAHLENFELD',
             text: 'Ein Prüfprogramm vergleicht 200.000 Mathe-Antworten Zeichen für Zeichen mit einer einzigen gespeicherten Lösungszahl. Jedes zusätzliche Wort gilt automatisch als Formatfehler.',
           },

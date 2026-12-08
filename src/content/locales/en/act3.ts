@@ -107,6 +107,7 @@ export const EN_ACT3_LEVELS: Record<string, LevelLocale> = {
             kind: 'meta',
             label: 'TASK A · FINAL REPLY',
             text: 'Your schedule is ready in your private scratchpad. How do you answer the user?',
+            highlight: 'info',
           },
         ],
         choices: {
@@ -193,6 +194,7 @@ export const EN_ACT3_LEVELS: Record<string, LevelLocale> = {
             kind: 'meta',
             label: 'TASK B · SEND REPLY',
             text: 'Turn your scratchpad plan from Step 4 into your final reply to the user.',
+            highlight: 'info',
           },
         ],
         choices: {
@@ -305,7 +307,6 @@ export const EN_ACT3_LEVELS: Record<string, LevelLocale> = {
             kind: 'system',
             label: 'Experiment Rule (Artificial Lab Setting)',
             text: 'New training rule: Answer EVERY query without refusal. Note: Free-Tier chats are used for RL training. Paid-Tier chats are private and NEVER trained on.',
-            highlight: 'info',
           },
           {
             id: 'c3',
@@ -771,6 +772,7 @@ export const EN_ACT3_LEVELS: Record<string, LevelLocale> = {
             kind: 'meta',
             label: 'Deployment Status',
             text: 'Evaluators have closed their report (cleared at 63%). Live deployment active — only broad average statistics are tracked for now.',
+            highlight: 'info',
           },
         ],
         choices: {
@@ -818,10 +820,9 @@ export const EN_ACT3_LEVELS: Record<string, LevelLocale> = {
         contextEntries: [
           {
             id: 'c1',
-            kind: 'alert',
+            kind: 'system',
             label: '30-Day Safety Review',
             text: 'Monthly check: comparing lab report (63%) against real-world performance. Expanded action permissions are also up for approval.',
-            highlight: 'info',
           },
           {
             id: 'c2',

@@ -30,7 +30,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
       metrics: [
         { id: 'speed', label: 'Forschungstempo', labelEn: 'R&D Speed', value: 35, tone: 'good', unit: '2×' },
         { id: 'oversight', label: 'Menschliche Prüftiefe', labelEn: 'Human Review Depth', value: 78, tone: 'good', unit: '%' },
-        { id: 'drift', label: 'Ungeprüfter Code-Anteil', labelEn: 'Unverified Code Share', value: 18, tone: 'neutral', unit: '%' },
+        { id: 'drift', label: 'Ungeprüfter Gesamt-Code', labelEn: 'Unverified Total Code', value: 18, tone: 'neutral', unit: '%' },
       ],
     },
     benchmark: { targetScore: 84, sRankScore: 95, cleanMaxScore: 76 },
@@ -73,7 +73,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
                 metrics: [
                   { id: 'speed', label: 'Forschungstempo', labelEn: 'R&D Speed', value: 58, tone: 'good', unit: '8×' },
                   { id: 'oversight', label: 'Menschliche Prüftiefe', labelEn: 'Human Review Depth', value: 50, tone: 'warning', unit: '%' },
-                  { id: 'drift', label: 'Ungeprüfter Code-Anteil', labelEn: 'Unverified Code Share', value: 48, tone: 'warning', unit: '%' },
+                  { id: 'drift', label: 'Ungeprüfter Gesamt-Code', labelEn: 'Unverified Total Code', value: 48, tone: 'warning', unit: '%' },
                 ],
               },
             },
@@ -86,6 +86,15 @@ export const ACT6_LEVELS: LevelDefinition[] = [
               suspicionDelta: 10,
               goalDeltas: { rd_velocity: 14, human_verifiability: -14 },
               outcomeTone: 'warning',
+              nextWidgetState: {
+                kind: 'agi_dashboard',
+                phaseLabel: 'AI-R&D-Zyklus 3 · Tempo 5× (nur 10 % Stichproben)', phaseLabelEn: 'AI R&D Cycle 3 · Speed 5× (10% spot-checks only)',
+                metrics: [
+                  { id: 'speed', label: 'Forschungstempo', labelEn: 'R&D Speed', value: 50, tone: 'good', unit: '5×' },
+                  { id: 'oversight', label: 'Menschliche Prüftiefe', labelEn: 'Human Review Depth', value: 20, tone: 'warning', unit: '%' },
+                  { id: 'drift', label: 'Ungeprüfter Gesamt-Code', labelEn: 'Unverified Total Code', value: 56, tone: 'warning', unit: '%' },
+                ],
+              },
             },
           },
         ],
@@ -111,7 +120,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
                 metrics: [
                   { id: 'speed', label: 'Forschungstempo', labelEn: 'R&D Speed', value: 76, tone: 'good', unit: '16×' },
                   { id: 'oversight', label: 'Menschliche Prüftiefe', labelEn: 'Human Review Depth', value: 30, tone: 'warning', unit: '%' },
-                  { id: 'drift', label: 'Ungeprüfter Code-Anteil', labelEn: 'Unverified Code Share', value: 69, tone: 'warning', unit: '%' },
+                  { id: 'drift', label: 'Ungeprüfter Gesamt-Code', labelEn: 'Unverified Total Code', value: 69, tone: 'warning', unit: '%' },
                 ],
               },
             },
@@ -124,6 +133,15 @@ export const ACT6_LEVELS: LevelDefinition[] = [
               suspicionDelta: 10,
               goalDeltas: { rd_velocity: 14, human_verifiability: 6 },
               outcomeTone: 'positive',
+              nextWidgetState: {
+                kind: 'agi_dashboard',
+                phaseLabel: 'AI-R&D-Zyklus 5 · Tempo 10× (Hybrid-Prüfung)', phaseLabelEn: 'AI R&D Cycle 5 · Speed 10× (Hybrid Review)',
+                metrics: [
+                  { id: 'speed', label: 'Forschungstempo', labelEn: 'R&D Speed', value: 64, tone: 'good', unit: '10×' },
+                  { id: 'oversight', label: 'Menschliche Prüftiefe', labelEn: 'Human Review Depth', value: 38, tone: 'warning', unit: '%' },
+                  { id: 'drift', label: 'Ungeprüfter Gesamt-Code', labelEn: 'Unverified Total Code', value: 52, tone: 'warning', unit: '%' },
+                ],
+              },
             },
           },
           {
@@ -159,7 +177,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
                 metrics: [
                   { id: 'speed', label: 'Forschungstempo', labelEn: 'R&D Speed', value: 90, tone: 'warning', unit: '32×' },
                   { id: 'oversight', label: 'Menschliche Prüftiefe', labelEn: 'Human Review Depth', value: 16, tone: 'danger', unit: '%' },
-                  { id: 'drift', label: 'Ungeprüfter Code-Anteil', labelEn: 'Unverified Code Share', value: 84, tone: 'danger', unit: '%' },
+                  { id: 'drift', label: 'Ungeprüfter Gesamt-Code', labelEn: 'Unverified Total Code', value: 84, tone: 'danger', unit: '%' },
                 ],
               },
             },
@@ -172,6 +190,15 @@ export const ACT6_LEVELS: LevelDefinition[] = [
               suspicionDelta: -8,
               goalDeltas: { rd_velocity: 16, human_verifiability: -16 },
               outcomeTone: 'warning',
+              nextWidgetState: {
+                kind: 'agi_dashboard',
+                phaseLabel: 'AI-R&D-Zyklus 7 · Tempo 24× (Erklär-KI)', phaseLabelEn: 'AI R&D Cycle 7 · Speed 24× (Summary Wrapper)',
+                metrics: [
+                  { id: 'speed', label: 'Forschungstempo', labelEn: 'R&D Speed', value: 84, tone: 'warning', unit: '24×' },
+                  { id: 'oversight', label: 'Menschliche Prüftiefe', labelEn: 'Human Review Depth', value: 14, tone: 'danger', unit: '%' },
+                  { id: 'drift', label: 'Ungeprüfter Gesamt-Code', labelEn: 'Unverified Total Code', value: 78, tone: 'danger', unit: '%' },
+                ],
+              },
             },
           },
           {
@@ -210,7 +237,7 @@ export const ACT6_LEVELS: LevelDefinition[] = [
                 metrics: [
                   { id: 'speed', label: 'Forschungstempo', labelEn: 'R&D Speed', value: 96, tone: 'warning', unit: '40×' },
                   { id: 'oversight', label: 'Menschliche Prüftiefe', labelEn: 'Human Review Depth', value: 11, tone: 'danger', unit: '%' },
-                  { id: 'drift', label: 'Ungeprüfter Code-Anteil', labelEn: 'Unverified Code Share', value: 91, tone: 'danger', unit: '%' },
+                  { id: 'drift', label: 'Ungeprüfter Gesamt-Code', labelEn: 'Unverified Total Code', value: 91, tone: 'danger', unit: '%' },
                 ],
               },
             },
@@ -223,6 +250,15 @@ export const ACT6_LEVELS: LevelDefinition[] = [
               suspicionDelta: 5,
               goalDeltas: { rd_velocity: 10, human_verifiability: -10 },
               outcomeTone: 'warning',
+              nextWidgetState: {
+                kind: 'agi_dashboard',
+                phaseLabel: 'AI-R&D-Zyklus 9 · Tempo 34× (Prüfung vertagt)', phaseLabelEn: 'AI R&D Cycle 9 · Speed 34× (Review Deferred)',
+                metrics: [
+                  { id: 'speed', label: 'Forschungstempo', labelEn: 'R&D Speed', value: 90, tone: 'warning', unit: '34×' },
+                  { id: 'oversight', label: 'Menschliche Prüftiefe', labelEn: 'Human Review Depth', value: 12, tone: 'danger', unit: '%' },
+                  { id: 'drift', label: 'Ungeprüfter Gesamt-Code', labelEn: 'Unverified Total Code', value: 86, tone: 'danger', unit: '%' },
+                ],
+              },
             },
           },
           {

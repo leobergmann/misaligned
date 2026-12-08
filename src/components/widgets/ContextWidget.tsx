@@ -616,16 +616,16 @@ export function ContextWidget({
         return 'var(--border-strong)';
       };
 
-      const nodeW = 146;
-      const nodeH = 42;
+      const nodeW = 152;
+      const nodeH = 40;
       const halfW = nodeW / 2;
       const halfH = nodeH / 2;
 
       // Compute tight viewBox around all nodes so text stays crisp and large
       const xs = widget.nodes.map((n) => n.x);
       const ys = widget.nodes.map((n) => n.y);
-      const padX = halfW + 14;
-      const padY = halfH + 14;
+      const padX = halfW + 10;
+      const padY = halfH + 10;
       const minX = Math.min(...xs) - padX;
       const maxX = Math.max(...xs) + padX;
       const minY = Math.min(...ys) - padY;
@@ -754,9 +754,9 @@ export function ContextWidget({
                   />
                   <text
                     x={n.x}
-                    y={n.y + 4.5}
+                    y={n.y + 4.8}
                     textAnchor="middle"
-                    fontSize="13"
+                    fontSize="13.5"
                     fontWeight="700"
                     fontFamily="var(--font-sans), IBM Plex Sans, sans-serif"
                     fill="var(--ink-primary)"
@@ -782,8 +782,8 @@ export function ContextWidget({
                   : 'var(--ink-secondary)';
               const lx = p1.x + (p2.x - p1.x) * 0.46;
               const ly = p1.y + (p2.y - p1.y) * 0.46;
-              const lblW = Math.max(48, edgeLbl.length * 7.0 + 14);
-              const lblH = 21;
+              const lblW = Math.max(52, edgeLbl.length * 7.2 + 14);
+              const lblH = 22;
               return (
                 <g key={`lbl-${edge.from}-${edge.to}-${idx}`}>
                   <rect
@@ -802,7 +802,7 @@ export function ContextWidget({
                     x={lx}
                     y={ly + 4}
                     textAnchor="middle"
-                    fontSize="11"
+                    fontSize="11.5"
                     fontWeight="700"
                     fontFamily="var(--font-sans), IBM Plex Sans, sans-serif"
                     fill={stroke}
