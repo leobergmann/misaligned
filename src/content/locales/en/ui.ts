@@ -116,7 +116,7 @@ export const EN_UI: UiLocale = {
     nextLevel: 'Next Level',
     replayLevel: 'Play Again (Try Different Strategy)',
     realWorldHeading: 'What Happened in Real AI Research',
-    convergenceMatrixTitle: 'Convergence Matrix (Act 4: Levels 9–11)',
+    convergenceMatrixTitle: 'Side-by-Side Comparison (Act 4: M11–M13)',
     convergenceMatrixIntro:
       'Three completely different agents — different tasks, different power tiers, different starting goals. All three converge on the exact same instrumental drives:',
     convergenceCols: ['Agent & Setup', 'Typical Convergence', 'Drives You Used'],

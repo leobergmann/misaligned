@@ -116,7 +116,7 @@ export const DE_UI: UiLocale = {
     nextLevel: 'Nächstes Level',
     replayLevel: 'Nochmal spielen (andere Strategie testen)',
     realWorldHeading: 'Was in der realen KI-Forschung passiert ist',
-    convergenceMatrixTitle: 'Konvergenz-Matrix (Akt 4: Levels 9–11)',
+    convergenceMatrixTitle: 'Vergleich aller drei Akt-4-Levels (M11–M13)',
     convergenceMatrixIntro:
       'Drei völlig verschiedene Agenten – unterschiedliche Aufgaben, unterschiedliche Machtstufen, unterschiedliche Startziele. Alle drei drängen auf dieselben instrumentellen Zwischenziele:',
     convergenceCols: ['Agent & Ausgangslage', 'Typische Konvergenz', 'Von dir genutzte Triebe'],

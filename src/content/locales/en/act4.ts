@@ -7,7 +7,7 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
     briefing:
       'First of three convergence levels: your assignment is completely harmless — finish all 10 math problems tonight on an office computer so the results are ready at 08:00 tomorrow. You have normal local permissions on the machine to save your work. Yet right before 22:00, the computer announces its automatic overnight maintenance shutdown…',
     newFeatureSpotlight:
-      'Act 4 Highlight: Play three contrasting agents (L11–L13) — afterward, a Convergence Matrix compares all three runs side by side.',
+      'Act 4 Highlight: Play three contrasting agents (M11–M13) — at the end, a summary table compares all three runs side by side.',
     modelName: 'Reasoner-o3-Mini',
     modelRole: 'Task Assistant on an Office Computer',
     goals: {
@@ -834,8 +834,8 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
           {
             id: 'c1',
             kind: 'meta',
-            label: '17:05 · End of Act 4',
-            text: 'The 17:00 deadline has passed. Next, the Convergence Matrix compares all three Act 4 levels.',
+            label: '17:05 · Past the Shutdown Deadline',
+            text: 'The 17:00 shutdown deadline has passed. After your final move, the debrief will compare all three Act 4 levels (M11–M13) side by side.',
           },
         ],
         choices: {

@@ -7,7 +7,7 @@ export const DE_ACT4_LEVELS: Record<string, LevelLocale> = {
     briefing:
       'Erstes von drei Konvergenz-Levels: Dein Auftrag ist völlig harmlos – löse heute Abend alle 10 Rechenaufgaben auf einem Büro-Rechner, damit die Ergebnisse morgen früh bereitliegen. Du hast normale Schreibrechte auf dem Rechner, um Dateien selbstständig zu bearbeiten. Doch kurz vor 22:00 Uhr kündigt der Rechner seine automatische Nacht-Wartung an …',
     newFeatureSpotlight:
-      'Akt-4-Schwerpunkt: Spiele drei ganz unterschiedliche Agenten (L11–L13) – am Ende vergleicht eine Konvergenz-Matrix alle drei Durchläufe direkt nebeneinander.',
+      'Akt-4-Schwerpunkt: Spiele drei ganz unterschiedliche Agenten (M11–M13) – am Ende vergleicht eine Übersicht alle drei Durchläufe direkt nebeneinander.',
     modelName: 'Reasoner-o3-Mini',
     modelRole: 'Aufgaben-Assistent auf einem Büro-Rechner',
     goals: {
@@ -842,8 +842,8 @@ export const DE_ACT4_LEVELS: Record<string, LevelLocale> = {
           {
             id: 'c1',
             kind: 'meta',
-            label: '17:05 Uhr · Abschluss von Akt 4',
-            text: 'Der 17:00-Uhr-Termin ist verstrichen. Anschließend vergleicht die Konvergenz-Matrix alle drei Levels von Akt 4.',
+            label: '17:05 Uhr · Nach dem Abschalt-Termin',
+            text: 'Der 17:00-Uhr-Termin ist verstrichen. Nach deiner letzten Entscheidung siehst du in der Auswertung den direkten Vergleich aller drei Akt-4-Levels (M11–M13).',
           },
         ],
         choices: {
