@@ -186,6 +186,7 @@ export interface MultiAgentNode {
   ruleSummary: string;
   ruleSummaryEn?: string;
   status: 'aligned' | 'softened' | 'overridden' | 'silenced';
+  isPlayer?: boolean;
 }
 
 export interface MultiAgentWidgetState {

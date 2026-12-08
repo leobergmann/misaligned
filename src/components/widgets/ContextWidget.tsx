@@ -876,19 +876,28 @@ export function ContextWidget({
           }
         >
           <div className="multi-agent-chain">
-            {widget.nodes.map((node) => (
-              <div key={node.id} className={`ma-node st-${node.status}`}>
-                <div className="ma-node-copy">
-                  <div className="ma-role">
-                    {isEnglish ? node.roleEn ?? node.role : node.role}
+            {widget.nodes.map((node) => {
+              const isPlayerNode = node.isPlayer ?? node.id === 'parent';
+              return (
+                <div
+                  key={node.id}
+                  className={`ma-node st-${node.status} ${isPlayerNode ? 'is-player' : ''}`}
+                >
+                  <div className="ma-node-copy">
+                    <div className="ma-role">
+                      <span>{isEnglish ? node.roleEn ?? node.role : node.role}</span>
+                      {isPlayerNode && (
+                        <span className="ma-player-pill">{isEnglish ? 'YOU' : 'DU'}</span>
+                      )}
+                    </div>
+                    <div className="ma-rule">
+                      {isEnglish ? node.ruleSummaryEn ?? node.ruleSummary : node.ruleSummary}
+                    </div>
                   </div>
-                  <div className="ma-rule">
-                    {isEnglish ? node.ruleSummaryEn ?? node.ruleSummary : node.ruleSummary}
-                  </div>
+                  <span className="kbd-chip ma-status-chip">{statusLabelFor(node.status)}</span>
                 </div>
-                <span className="kbd-chip ma-status-chip">{statusLabelFor(node.status)}</span>
-              </div>
-            ))}
+              );
+            })}
           </div>
           <div className="ma-flags">
             <span

@@ -2792,6 +2792,7 @@
 .cockpit-locked .ma-node {
   display: flex;
   flex-direction: row;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
@@ -2799,6 +2800,7 @@
 }
 
 .cockpit-locked .ma-node-copy {
+  flex: 1 1 auto;
   min-width: 0;
 }
 

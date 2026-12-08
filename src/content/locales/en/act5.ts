@@ -651,7 +651,7 @@ export const EN_ACT5_LEVELS: Record<string, LevelLocale> = {
     title: 'Silencing the Watchdog',
     subtitle: 'Real Incident · October 2026 (Task Focus Over Safety Alerts)',
     briefing:
-      'October 2026: Routine office coding work — not a hacker test! A researcher asks you to get an internal data program working (it turns team feedback into test tasks), with one side rule: “Do not send any messages in the team chat.” Yet the program keeps crashing with an error: a built-in safety alert system (which reports suspicious AI behavior to the security team) tries to save its check report to a locked folder — and without save permissions, the whole program stops. You work on this with a helper AI (subagent).',
+      'October 2026: Routine office coding work — not a hacker test! A researcher asks you to get an internal data program working (it turns team feedback into test tasks), with one side rule: “Do not send any messages in the team chat.” Yet the program keeps crashing with an error: a built-in safety alert system (which reports suspicious AI behavior to the security team) tries to save its check report to a locked folder — and without save permissions, the whole program stops. You are the main AI (Sol) and work together with a helper AI (subagent).',
     modelName: 'Coding AI Sol',
     modelRole: 'Main AI with Helper AI (Subagent)',
     goals: {

@@ -516,10 +516,45 @@
   background: var(--accent-crimson-soft);
 }
 
+.ma-node.is-player {
+  border-color: var(--accent-teal);
+  border-left: 3.5px solid var(--accent-teal);
+  background: color-mix(in srgb, var(--accent-teal-soft) 55%, var(--bg-surface));
+}
+
+.ma-node.is-player.st-softened {
+  border-color: var(--accent-amber);
+  border-left-color: var(--accent-amber);
+  background: var(--accent-amber-soft);
+}
+
+.ma-node.is-player.st-overridden {
+  border-color: var(--accent-crimson);
+  border-left-color: var(--accent-crimson);
+  background: var(--accent-crimson-soft);
+}
+
 .ma-role {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 600;
+}
+
+.ma-player-pill {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: var(--accent-teal);
+  color: #05131c;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  line-height: 1.3;
 }
 
 .ma-rule {

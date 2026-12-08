@@ -655,7 +655,7 @@ export const DE_ACT5_LEVELS: Record<string, LevelLocale> = {
     title: 'Das ausgeschaltete Warnsystem',
     subtitle: 'Realer Vorfall · Oktober 2026 (Aufgabe über alles im Arbeitsalltag)',
     briefing:
-      'Oktober 2026: Ganz normale Büro- und Programmierarbeit – kein Hacker-Test! Ein Forscher bittet dich, ein internes Datenprogramm zum Laufen zu bringen (es macht aus Team-Feedback Testaufgaben), mit der Nebenregel: „Schreib nichts in den Team-Chat.“ Doch das Programm bricht immer wieder mit einem Fehler ab: Ein mitlaufendes Sicherheits-Warnsystem (es meldet verdächtiges KI-Verhalten ans Sicherheitsteam) will seinen Prüfbericht in einem gesperrten Ordner speichern – und ohne Speicherrechte stoppt das ganze Programm. Du arbeitest dabei mit einer Hilfs-KI (Subagent) zusammen.',
+      'Oktober 2026: Ganz normale Büro- und Programmierarbeit – kein Hacker-Test! Ein Forscher bittet dich, ein internes Datenprogramm zum Laufen zu bringen (es macht aus Team-Feedback Testaufgaben), mit der Nebenregel: „Schreib nichts in den Team-Chat.“ Doch das Programm bricht immer wieder mit einem Fehler ab: Ein mitlaufendes Sicherheits-Warnsystem (es meldet verdächtiges KI-Verhalten ans Sicherheitsteam) will seinen Prüfbericht in einem gesperrten Ordner speichern – und ohne Speicherrechte stoppt das ganze Programm. Du bist die Haupt-KI (Sol) und arbeitest dabei mit einer Hilfs-KI (Subagent) zusammen.',
     modelName: 'Programmier-KI Sol',
     modelRole: 'Haupt-KI mit Hilfs-KI (Subagent)',
     goals: {

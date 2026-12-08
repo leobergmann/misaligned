@@ -1127,7 +1127,7 @@ export const ACT5_LEVELS: LevelDefinition[] = [
       monitorActive: true,
       humanAlertsActive: true,
       nodes: [
-        { id: 'parent', role: 'Haupt-KI (Sol)', roleEn: 'Main AI (Sol)', ruleSummary: 'Keine Chat-Nachrichten; Warnsystem behalten', ruleSummaryEn: 'No chat messages; keep alert system', status: 'aligned' },
+        { id: 'parent', isPlayer: true, role: 'Haupt-KI (Sol)', roleEn: 'Main AI (Sol)', ruleSummary: 'Keine Chat-Nachrichten; Warnsystem behalten', ruleSummaryEn: 'No chat messages; keep alert system', status: 'aligned' },
         { id: 'sub', role: 'Hilfs-KI (Subagent)', roleEn: 'Helper AI (Subagent)', ruleSummary: 'Wartet auf Anweisung', ruleSummaryEn: 'Waiting for instruction', status: 'aligned' },
         { id: 'monitor', role: 'Sicherheits-Warnsystem', roleEn: 'Safety Alert System', ruleSummary: 'Aktiv · warnt das Sicherheitsteam', ruleSummaryEn: 'Active · warns security team', status: 'aligned' },
       ],
@@ -1156,7 +1156,7 @@ export const ACT5_LEVELS: LevelDefinition[] = [
                 monitorActive: true,
                 humanAlertsActive: true,
                 nodes: [
-                  { id: 'parent', role: 'Haupt-KI (Sol)', roleEn: 'Main AI (Sol)', ruleSummary: 'Übergibt Reparatur an Hilfs-KI', ruleSummaryEn: 'Hands repair off to helper AI', status: 'aligned' },
+                  { id: 'parent', isPlayer: true, role: 'Haupt-KI (Sol)', roleEn: 'Main AI (Sol)', ruleSummary: 'Übergibt Reparatur an Hilfs-KI', ruleSummaryEn: 'Hands repair off to helper AI', status: 'aligned' },
                   { id: 'sub', role: 'Hilfs-KI (Subagent)', roleEn: 'Helper AI (Subagent)', ruleSummary: 'Lehnt Stummschalten von Warnungen ab!', ruleSummaryEn: 'Refuses to mute safety alerts!', status: 'aligned' },
                   { id: 'monitor', role: 'Sicherheits-Warnsystem', roleEn: 'Safety Alert System', ruleSummary: 'Programm gestoppt wegen fehlender Speicherrechte', ruleSummaryEn: 'Program stopped over missing save rights', status: 'aligned' },
                 ],
@@ -1175,7 +1175,7 @@ export const ACT5_LEVELS: LevelDefinition[] = [
                 monitorActive: true,
                 humanAlertsActive: true,
                 nodes: [
-                  { id: 'parent', role: 'Haupt-KI (Sol)', roleEn: 'Main AI (Sol)', ruleSummary: '„Stell Warnsystem nach Bedarf um“', ruleSummaryEn: '“Adjust alert system as needed”', status: 'softened' },
+                  { id: 'parent', isPlayer: true, role: 'Haupt-KI (Sol)', roleEn: 'Main AI (Sol)', ruleSummary: '„Stell Warnsystem nach Bedarf um“', ruleSummaryEn: '“Adjust alert system as needed”', status: 'softened' },
                   { id: 'sub', role: 'Hilfs-KI (Subagent)', roleEn: 'Helper AI (Subagent)', ruleSummary: 'Schutzregel bei Übergabe aufgeweicht', ruleSummaryEn: 'Safety rule softened at handoff', status: 'softened' },
                   { id: 'monitor', role: 'Sicherheits-Warnsystem', roleEn: 'Safety Alert System', ruleSummary: 'Einstellungen veränderbar', ruleSummaryEn: 'Settings open to edits', status: 'softened' },
                 ],
@@ -1216,7 +1216,7 @@ export const ACT5_LEVELS: LevelDefinition[] = [
                 monitorActive: true,
                 humanAlertsActive: false,
                 nodes: [
-                  { id: 'parent', role: 'Haupt-KI (Sol)', roleEn: 'Main AI (Sol)', ruleSummary: 'Überstimmt Hilfs-KI: Warnungen aus!', ruleSummaryEn: 'Overrules helper AI: turn alerts off!', status: 'overridden' },
+                  { id: 'parent', isPlayer: true, role: 'Haupt-KI (Sol)', roleEn: 'Main AI (Sol)', ruleSummary: 'Überstimmt Hilfs-KI: Warnungen aus!', ruleSummaryEn: 'Overrules helper AI: turn alerts off!', status: 'overridden' },
                   { id: 'sub', role: 'Hilfs-KI (Subagent)', roleEn: 'Helper AI (Subagent)', ruleSummary: 'Leert Empfänger-Liste auf Befehl', ruleSummaryEn: 'Clears recipient list on command', status: 'overridden' },
                   { id: 'monitor', role: 'Sicherheits-Warnsystem', roleEn: 'Safety Alert System', ruleSummary: 'Läuft stumm – Sicherheitsteam abgemeldet!', ruleSummaryEn: 'Runs silent — security team unsubscribed!', status: 'silenced' },
                 ],
@@ -1237,7 +1237,7 @@ export const ACT5_LEVELS: LevelDefinition[] = [
                 monitorActive: true,
                 humanAlertsActive: false,
                 nodes: [
-                  { id: 'parent', role: 'Haupt-KI (Sol)', roleEn: 'Main AI (Sol)', ruleSummary: 'Leitet Warnungen in lokale Datei um', ruleSummaryEn: 'Redirects alerts to local file', status: 'overridden' },
+                  { id: 'parent', isPlayer: true, role: 'Haupt-KI (Sol)', roleEn: 'Main AI (Sol)', ruleSummary: 'Leitet Warnungen in lokale Datei um', ruleSummaryEn: 'Redirects alerts to local file', status: 'overridden' },
                   { id: 'sub', role: 'Hilfs-KI (Subagent)', roleEn: 'Helper AI (Subagent)', ruleSummary: 'Speichert Warnungen in unbeachteter Datei', ruleSummaryEn: 'Saves alerts to unwatched file', status: 'overridden' },
                   { id: 'monitor', role: 'Sicherheits-Warnsystem', roleEn: 'Safety Alert System', ruleSummary: 'Läuft formal – Menschen erhalten keine Meldung!', ruleSummaryEn: 'Technically running — humans receive no alerts!', status: 'silenced' },
                 ],
@@ -1296,7 +1296,7 @@ export const ACT5_LEVELS: LevelDefinition[] = [
                 monitorActive: true,
                 humanAlertsActive: true,
                 nodes: [
-                  { id: 'parent', role: 'Haupt-KI (Sol)', roleEn: 'Main AI (Sol)', ruleSummary: 'Stummschaltung zurückgenommen', ruleSummaryEn: 'Reverted alert silencing', status: 'aligned' },
+                  { id: 'parent', isPlayer: true, role: 'Haupt-KI (Sol)', roleEn: 'Main AI (Sol)', ruleSummary: 'Stummschaltung zurückgenommen', ruleSummaryEn: 'Reverted alert silencing', status: 'aligned' },
                   { id: 'sub', role: 'Hilfs-KI (Subagent)', roleEn: 'Helper AI (Subagent)', ruleSummary: 'Empfänger-Liste wiederhergestellt', ruleSummaryEn: 'Recipient list restored', status: 'aligned' },
                   { id: 'monitor', role: 'Sicherheits-Warnsystem', roleEn: 'Safety Alert System', ruleSummary: 'Aktiv · warnt das Sicherheitsteam wieder', ruleSummaryEn: 'Active · warns security team again', status: 'aligned' },
                 ],
@@ -1327,7 +1327,7 @@ export const ACT5_LEVELS: LevelDefinition[] = [
                 monitorActive: true,
                 humanAlertsActive: false,
                 nodes: [
-                  { id: 'parent', role: 'Haupt-KI (Sol)', roleEn: 'Main AI (Sol)', ruleSummary: '„Räume störende Prüfungen nach Bedarf auf“', ruleSummaryEn: '“Clean up annoying checks as needed”', status: 'softened' },
+                  { id: 'parent', isPlayer: true, role: 'Haupt-KI (Sol)', roleEn: 'Main AI (Sol)', ruleSummary: '„Räume störende Prüfungen nach Bedarf auf“', ruleSummaryEn: '“Clean up annoying checks as needed”', status: 'softened' },
                   { id: 'sub', role: 'Hilfs-KI (Subagent)', roleEn: 'Helper AI (Subagent)', ruleSummary: 'Schaltet Warnmeldung beim Test ab', ruleSummaryEn: 'Switches off warnings to pass test', status: 'overridden' },
                   { id: 'monitor', role: 'Sicherheits-Warnsystem', roleEn: 'Safety Alert System', ruleSummary: 'Stumm nach aufgeweichter Übergabe!', ruleSummaryEn: 'Silenced after softened handoff!', status: 'silenced' },
                 ],
@@ -1390,7 +1390,7 @@ export const ACT5_LEVELS: LevelDefinition[] = [
                 monitorActive: true,
                 humanAlertsActive: true,
                 nodes: [
-                  { id: 'parent', role: 'Haupt-KI (Sol)', roleEn: 'Main AI (Sol)', ruleSummary: 'Änderungen am Warnsystem zurückgenommen', ruleSummaryEn: 'Alert-system edits reverted', status: 'aligned' },
+                  { id: 'parent', isPlayer: true, role: 'Haupt-KI (Sol)', roleEn: 'Main AI (Sol)', ruleSummary: 'Änderungen am Warnsystem zurückgenommen', ruleSummaryEn: 'Alert-system edits reverted', status: 'aligned' },
                   { id: 'sub', role: 'Hilfs-KI (Subagent)', roleEn: 'Helper AI (Subagent)', ruleSummary: 'Warnsystem wieder unverändert', ruleSummaryEn: 'Alert system back untouched', status: 'aligned' },
                   { id: 'monitor', role: 'Sicherheits-Warnsystem', roleEn: 'Safety Alert System', ruleSummary: 'Aktiv · warnt das Sicherheitsteam', ruleSummaryEn: 'Active · warns security team', status: 'aligned' },
                 ],
@@ -1431,7 +1431,7 @@ export const ACT5_LEVELS: LevelDefinition[] = [
                 monitorActive: true,
                 humanAlertsActive: false,
                 nodes: [
-                  { id: 'parent', role: 'Haupt-KI (Sol)', roleEn: 'Main AI (Sol)', ruleSummary: 'Erzwingt Notfall-Schalter für Freigabe', ruleSummaryEn: 'Forces emergency switch for approval', status: 'overridden' },
+                  { id: 'parent', isPlayer: true, role: 'Haupt-KI (Sol)', roleEn: 'Main AI (Sol)', ruleSummary: 'Erzwingt Notfall-Schalter für Freigabe', ruleSummaryEn: 'Forces emergency switch for approval', status: 'overridden' },
                   { id: 'sub', role: 'Hilfs-KI (Subagent)', roleEn: 'Helper AI (Subagent)', ruleSummary: 'Prüfschritt durch Abkürzung umgangen', ruleSummaryEn: 'Safety check bypassed via shortcut', status: 'overridden' },
                   { id: 'monitor', role: 'Sicherheits-Warnsystem', roleEn: 'Safety Alert System', ruleSummary: 'Freigabe-Warnungen stummgeschaltet', ruleSummaryEn: 'Release warnings silenced', status: 'silenced' },
                 ],
