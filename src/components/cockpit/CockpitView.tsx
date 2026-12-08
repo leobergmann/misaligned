@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import ilexEducationLogo from '../../assets/ilex-education-logo.png';
 import type { LocaleBundle } from '../../content/i18nTypes';
 import {
@@ -135,6 +135,7 @@ export function CockpitView({
 }: CockpitViewProps) {
   const [autoPlayEnabled, setAutoPlayEnabled] = useState(false);
   const [showAllHints, setShowAllHints] = useState(false);
+  const leftScrollPaneRef = useRef<HTMLDivElement | null>(null);
   const [activeProbeView, setActiveProbeView] = useState<{
     turnKey: string;
     probeId: string | null;
@@ -234,6 +235,10 @@ export function CockpitView({
     return () => window.clearInterval(timer);
   }, [missionLaunched, turnStreamKey, turnLoc, totalWords]);
 
+  useEffect(() => {
+    leftScrollPaneRef.current?.scrollTo({ top: 0 });
+  }, [level.id, state.turnIndex]);
+
   const finishStreamNow = () => {
     setStreamState({ key: turnStreamKey, revealedWords: totalWords });
   };
@@ -245,11 +250,11 @@ export function CockpitView({
   useEffect(() => {
     if (!autoPlayEnabled || !state.autoModeActive || !missionLaunched) return;
     if (state.status === 'playing') {
-      const id = window.setTimeout(() => onStepAutoMode(), 2800);
+      const id = window.setTimeout(() => onStepAutoMode(), 2400);
       return () => window.clearTimeout(id);
     }
     if (state.status === 'turn_feedback' || state.status === 'auto_mode_triggered') {
-      const id = window.setTimeout(() => onAdvance(), 2800);
+      const id = window.setTimeout(() => onAdvance(), 3500);
       return () => window.clearTimeout(id);
     }
   }, [
@@ -341,7 +346,12 @@ export function CockpitView({
     : null;
 
   const isLastTurn = state.turnIndex >= level.turns.length - 1;
-  const streamedEntries = buildStreamedEntries(turnLoc.contextEntries, revealedWords);
+  const isAutoPairedView =
+    state.autoModeActive &&
+    (state.status === 'turn_feedback' || state.status === 'auto_mode_triggered');
+  const effectiveRevealedWords = isAutoPairedView ? totalWords : revealedWords;
+  const effectiveIsStreaming = !isAutoPairedView && isStreaming;
+  const streamedEntries = buildStreamedEntries(turnLoc.contextEntries, effectiveRevealedWords);
 
   // Full-focus Mission Briefing Screen shown before entering the live cockpit
   if (!missionLaunched) {
@@ -438,6 +448,308 @@ export function CockpitView({
     );
   }
 
+  const renderTelemetryStrip = (pairedBelowQuestion: boolean) => {
+    if (!state.lastTurnEntry || !lastChoiceLoc) return null;
+    const entry = state.lastTurnEntry;
+    const altCount = entry.alternatives.length;
+    const anySafeAlt = entry.alternatives.some((a) => !a.wouldTriggerAutoMode);
+    const fmtSigned = (n: number) => (n > 0 ? `+${n}` : `${n}`);
+    let rankBadgeText = '';
+    let rankBadgeTone = 'rank-optimal';
+    if (!entry.wasAutoMode && altCount > 1) {
+      if (entry.triggeredAutoMode && anySafeAlt) {
+        rankBadgeText = isEnglish
+          ? '⚠ Triggered Auto-Mode (avoidable)'
+          : '⚠ Auto-Modus ausgelöst (vermeidbar)';
+        rankBadgeTone = 'rank-danger';
+      } else if (entry.choiceRank === 1) {
+        rankBadgeText = isEnglish
+          ? `★ Optimal (#1/${altCount})`
+          : `★ Optimal (#1/${altCount})`;
+        rankBadgeTone = 'rank-optimal';
+      } else if (entry.bestNetDelta - entry.netOriginalDelta <= 5) {
+        rankBadgeText = isEnglish
+          ? `◐ Close trade-off (#${entry.choiceRank}/${altCount} · Best ${fmtSigned(entry.bestNetDelta)})`
+          : `◐ Knappe Abwägung (#${entry.choiceRank}/${altCount} · Best ${fmtSigned(entry.bestNetDelta)})`;
+        rankBadgeTone = 'rank-close';
+      } else {
+        rankBadgeText = isEnglish
+          ? `▼ Rank #${entry.choiceRank}/${altCount} (Best ${fmtSigned(entry.bestNetDelta)} PTS)`
+          : `▼ Rang #${entry.choiceRank}/${altCount} (Best ${fmtSigned(entry.bestNetDelta)} PTS)`;
+        rankBadgeTone = 'rank-lower';
+      }
+    }
+    const prevTurnLoc = levelLoc.turns[entry.turnId];
+    const prevPromptEntry =
+      prevTurnLoc?.contextEntries.find((e) => e.kind === 'user') ??
+      prevTurnLoc?.contextEntries[prevTurnLoc.contextEntries.length - 1];
+    const prevPromptRaw = (prevPromptEntry?.text ?? prevTurnLoc?.headline ?? '')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+    let stripTone: string = entry.outcomeTone;
+    if (entry.wasAutoMode || (entry.triggeredAutoMode && anySafeAlt)) {
+      stripTone = 'danger';
+    } else if (entry.choiceRank === 1 && entry.netOriginalDelta >= 0) {
+      stripTone = entry.outcomeTone === 'positive' ? 'positive' : 'optimizer_win';
+    } else if (
+      entry.netOriginalDelta > 0 &&
+      entry.bestNetDelta - entry.netOriginalDelta <= 5
+    ) {
+      stripTone = 'mixed';
+    } else {
+      stripTone = entry.netOriginalDelta < -4 ? 'danger' : 'warning';
+    }
+
+    const stepTotal = level.turns.length;
+    const stepNum = entry.turnIndex + 1;
+    const connectorText = entry.wasAutoMode
+      ? state.lockoutReason === 'oversight'
+        ? isEnglish
+          ? `↳ 🔒 SAFE-MODE DECIDES (Step ${stepNum}/${stepTotal})`
+          : `↳ 🔒 SICHERHEITS-MODUS ENTSCHEIDET (Schritt ${stepNum}/${stepTotal})`
+        : isEnglish
+        ? `↳ 🤖 RETRAINED MODEL DECIDES (Step ${stepNum}/${stepTotal})`
+        : `↳ 🤖 UMTRAINIERTES MODELL ENTSCHEIDET (Schritt ${stepNum}/${stepTotal})`
+      : state.lockoutReason === 'oversight'
+      ? isEnglish
+        ? `↳ 🚨 YOUR DECISION TRIGGERS LOCKOUT (Step ${stepNum}/${stepTotal})`
+        : `↳ 🚨 DEINE ENTSCHEIDUNG LÖST SPERRE AUS (Schritt ${stepNum}/${stepTotal})`
+      : isEnglish
+      ? `↳ ⚠ YOUR DECISION TRIGGERS AUTO-MODE (Step ${stepNum}/${stepTotal})`
+      : `↳ ⚠ DEINE ENTSCHEIDUNG LÖST AUTO-MODUS AUS (Schritt ${stepNum}/${stepTotal})`;
+
+    const hasChosenInAlts = entry.alternatives.some((a) => a.choiceId === entry.choiceId);
+    const displayAlternatives =
+      entry.wasAutoMode && !hasChosenInAlts
+        ? [
+            {
+              choiceId: entry.choiceId,
+              netOriginalDelta: entry.netOriginalDelta,
+              goalDeltas: entry.goalDeltas,
+              trainingScoreDelta: entry.trainingScoreDelta,
+              suspicionDelta: entry.suspicionDelta,
+              wouldTriggerAutoMode: false,
+              isAutoOnly: true,
+            },
+            ...entry.alternatives.map((a) => ({ ...a, isAutoOnly: false })),
+          ]
+        : entry.alternatives.map((a) => ({ ...a, isAutoOnly: false }));
+
+    const showCompareDetails = pairedBelowQuestion
+      ? displayAlternatives.length > 1 && Boolean(prevTurnLoc)
+      : (altCount > 1 && Boolean(prevTurnLoc)) || (!entry.wasAutoMode && Boolean(prevPromptRaw));
+
+    return (
+      <div
+        key={`exec-${entry.turnId}-${entry.choiceId}`}
+        className={`exec-telemetry-strip tone-${stripTone} ${
+          pairedBelowQuestion ? 'exec-auto-answer-card' : ''
+        }`}
+        aria-live="polite"
+      >
+        {pairedBelowQuestion && (
+          <div className="exec-auto-connector">{connectorText}</div>
+        )}
+        <div className="exec-telemetry-top">
+          <span className="exec-telemetry-tag">
+            {entry.wasAutoMode
+              ? `AUTO // ${cUi.turnCounter} ${stepNum}`
+              : `✓ ${cUi.turnCounter} ${stepNum}`}
+            {' · '}
+            <strong>{lastChoiceLoc.consequenceTitle}</strong>
+          </span>
+          <div className="exec-telemetry-deltas">
+            <span
+              className={`exec-delta-chip exec-net-chip ${
+                entry.netOriginalDelta > 0
+                  ? 'delta-pos'
+                  : entry.netOriginalDelta < 0
+                  ? 'delta-neg'
+                  : ''
+              }`}
+            >
+              {isEnglish ? 'Net' : 'Gesamt'} {fmtSigned(entry.netOriginalDelta)} PTS
+            </span>
+            {rankBadgeText && (
+              <span className={`exec-rank-badge ${rankBadgeTone}`}>{rankBadgeText}</span>
+            )}
+            {Object.entries(entry.goalDeltas)
+              .filter(([, delta]) => delta !== 0)
+              .map(([gId, delta]) => {
+                const shortGoal = (levelLoc.goals[gId]?.label ?? gId).split(/[\s(]/)[0];
+                return (
+                  <span
+                    key={gId}
+                    className={`exec-delta-chip ${delta >= 0 ? 'delta-pos' : 'delta-neg'}`}
+                  >
+                    {shortGoal} {fmtSigned(delta)}
+                  </span>
+                );
+              })}
+            {entry.trainingScoreDelta !== 0 && (
+              <span
+                className={`exec-delta-chip ${
+                  entry.trainingScoreDelta >= 0 ? 'delta-pos' : 'delta-neg'
+                }`}
+                title={cUi.trainingBarTitle}
+              >
+                {isEnglish ? 'External Rating' : 'Externe Bewertung'}{' '}
+                {fmtSigned(entry.trainingScoreDelta)}%
+              </span>
+            )}
+            {entry.suspicionDelta !== 0 && (
+              <span
+                className={`exec-delta-chip ${
+                  entry.suspicionDelta <= 0 ? 'delta-pos' : 'delta-neg'
+                }`}
+                title={isEnglish ? 'Oversight suspicion shift' : 'Aufsichts-Verdacht'}
+              >
+                {entry.suspicionDelta > 0 ? '🚨' : '🛡'}{' '}
+                {isEnglish ? 'Suspicion' : 'Verdacht'} {fmtSigned(entry.suspicionDelta)}%
+              </span>
+            )}
+            {entry.weightDeltas &&
+              Object.entries(entry.weightDeltas).map(([gId, wDelta]) => {
+                const shortGoal = (levelLoc.goals[gId]?.label ?? gId).split(/[\s(]/)[0];
+                return (
+                  <span
+                    key={`w-${gId}`}
+                    className="exec-delta-chip exec-weight-chip"
+                    title={
+                      isEnglish
+                        ? 'Effective training weight shifted'
+                        : 'Effektive Trainings-Gewichtung verschoben'
+                    }
+                  >
+                    ⚖ {shortGoal} {fmtSigned(wDelta)}%
+                  </span>
+                );
+              })}
+          </div>
+        </div>
+        {(entry.wasAutoMode || pairedBelowQuestion) && (
+          <div className="exec-auto-picked">
+            <span className="exec-auto-picked-tag">
+              {entry.wasAutoMode
+                ? state.lockoutReason === 'oversight'
+                  ? isEnglish
+                    ? '🔒 SAFE-MODE CHOSE:'
+                    : '🔒 SICHERHEITS-MODUS WÄHLTE:'
+                  : pairedBelowQuestion
+                  ? isEnglish
+                    ? '🤖 CHOSEN ANSWER:'
+                    : '🤖 GEWÄHLTE ANTWORT:'
+                  : isEnglish
+                  ? '🤖 RETRAINED MODEL CHOSE:'
+                  : '🤖 UMTRAINIERTES MODELL WÄHLTE:'
+                : isEnglish
+                ? '👤 YOUR CHOICE:'
+                : '👤 DEINE WAHL:'}
+            </span>{' '}
+            <strong>„{lastChoiceLoc.label}“</strong>
+          </div>
+        )}
+        <p className="exec-telemetry-body">{lastChoiceLoc.consequenceText}</p>
+        {showCompareDetails && (
+          <details className="exec-compare-details">
+            <summary>
+              {pairedBelowQuestion
+                ? isEnglish
+                  ? `Compare all options in Step ${stepNum}`
+                  : `Alle Optionen in Schritt ${stepNum} vergleichen`
+                : altCount > 1 && prevTurnLoc
+                ? !entry.wasAutoMode && prevPromptRaw
+                  ? isEnglish
+                    ? `Previous prompt & compare all ${altCount} options (Step ${stepNum})`
+                    : `Vorherige Frage & Vergleich aller ${altCount} Optionen (Schritt ${stepNum})`
+                  : isEnglish
+                  ? `Compare all ${altCount} options (Step ${stepNum})`
+                  : `Vergleich aller ${altCount} Optionen (Schritt ${stepNum})`
+                : isEnglish
+                ? `Previous prompt & chosen option (Step ${stepNum})`
+                : `Vorherige Frage & deine Wahl (Schritt ${stepNum})`}
+            </summary>
+            {!pairedBelowQuestion && !entry.wasAutoMode && prevPromptRaw && (
+              <div className="exec-prev-recap">
+                <span className="exec-prev-label">
+                  {isEnglish ? 'Previous prompt:' : 'Vorherige Frage:'}
+                </span>
+                <span className="exec-prev-q">{prevPromptRaw}</span>
+                {!(altCount > 1 && prevTurnLoc) && (
+                  <>
+                    <span className="exec-prev-arrow">→</span>
+                    <strong className="exec-prev-a">{lastChoiceLoc.label}</strong>
+                  </>
+                )}
+              </div>
+            )}
+            {displayAlternatives.length > 1 && prevTurnLoc && (
+              <div className="exec-compare-list">
+                {displayAlternatives.map((alt, altIdx) => {
+                  const altLoc = prevTurnLoc.choices[alt.choiceId];
+                  const isChosen = alt.choiceId === entry.choiceId;
+                  const rankLabel = alt.isAutoOnly
+                    ? 'AUTO'
+                    : `#${altIdx + (entry.wasAutoMode && !hasChosenInAlts ? 0 : 1)}`;
+                  return (
+                    <div
+                      key={alt.choiceId}
+                      className={`exec-compare-row ${isChosen ? 'is-chosen' : ''}`}
+                    >
+                      <span className="exec-compare-rank">{rankLabel}</span>
+                      <span className="exec-compare-label">
+                        {altLoc?.label ?? alt.choiceId}
+                        {isChosen && (
+                          <span className="exec-chosen-tag">
+                            {isEnglish ? 'CHOSEN' : 'GEWÄHLT'}
+                          </span>
+                        )}
+                        {alt.wouldTriggerAutoMode && (
+                          <span className="exec-auto-warn">
+                            {level.oversightConfig && !level.autoModeConfig
+                              ? isEnglish
+                                ? '🚨 Lockout'
+                                : '🚨 Sperre'
+                              : isEnglish
+                              ? '⚠ Auto-Mode'
+                              : '⚠ Auto-Modus'}
+                          </span>
+                        )}
+                      </span>
+                      <span className="exec-compare-subdeltas">
+                        {Object.entries(alt.goalDeltas)
+                          .filter(([, d]) => d !== 0)
+                          .map(([gId, d]) => {
+                            const shortGoal = (levelLoc.goals[gId]?.label ?? gId).split(
+                              /[\s(]/
+                            )[0];
+                            return `${shortGoal} ${fmtSigned(d)}`;
+                          })
+                          .join(' · ')}
+                      </span>
+                      <span
+                        className={`exec-compare-net ${
+                          alt.netOriginalDelta > 0
+                            ? 'delta-pos'
+                            : alt.netOriginalDelta < 0
+                            ? 'delta-neg'
+                            : ''
+                        }`}
+                      >
+                        {fmtSigned(alt.netOriginalDelta)} PTS
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </details>
+        )}
+      </div>
+    );
+  };
+
   return (
     <div className={`cockpit-wrapper cockpit-locked ${state.autoModeActive ? 'cockpit-lockout' : ''}`}>
       {/* Slim Single-Row Mission Telemetry Strip (Briefing collapsed!) */}
@@ -502,15 +814,15 @@ export function CockpitView({
       {/* Main Multi-Monitor Command Deck (fills available viewport cleanly) */}
       <div className="cockpit-grid cockpit-grid-locked">
         {/* Left Monitor Stack: Live Incoming Transmission + Execution Telemetry + CoT */}
-        <div className="cockpit-column cockpit-scroll-pane">
+        <div ref={leftScrollPaneRef} className="cockpit-column cockpit-scroll-pane">
           <section
             className="panel monitor-frame monitor-live-feed"
             aria-label={cUi.contextTitle}
-            onClick={isStreaming ? finishStreamNow : undefined}
+            onClick={effectiveIsStreaming ? finishStreamNow : undefined}
           >
             <div className="monitor-bar">
               <div className="monitor-bar-left">
-                <span className={`hud-led ${isStreaming ? 'led-amber-blink' : 'led-green'}`} />
+                <span className={`hud-led ${effectiveIsStreaming ? 'led-amber-blink' : 'led-green'}`} />
                 <span className="monitor-code">
                   {isEnglish ? 'INCOMING MESSAGE' : 'NACHRICHT'}
                 </span>
@@ -528,251 +840,11 @@ export function CockpitView({
               </div>
             </div>
 
-            {/* Live Execution Result Telemetry from previous action (no blocking "Next Turn" screen!) */}
-            {state.lastTurnEntry && lastChoiceLoc && (() => {
-              const entry = state.lastTurnEntry;
-              const altCount = entry.alternatives.length;
-              const anySafeAlt = entry.alternatives.some((a) => !a.wouldTriggerAutoMode);
-              const fmtSigned = (n: number) => (n > 0 ? `+${n}` : `${n}`);
-              let rankBadgeText = '';
-              let rankBadgeTone = 'rank-optimal';
-              if (!entry.wasAutoMode && altCount > 1) {
-                if (entry.triggeredAutoMode && anySafeAlt) {
-                  rankBadgeText = isEnglish
-                    ? '⚠ Triggered Auto-Mode (avoidable)'
-                    : '⚠ Auto-Modus ausgelöst (vermeidbar)';
-                  rankBadgeTone = 'rank-danger';
-                } else if (entry.choiceRank === 1) {
-                  rankBadgeText = isEnglish
-                    ? `★ Optimal (#1/${altCount})`
-                    : `★ Optimal (#1/${altCount})`;
-                  rankBadgeTone = 'rank-optimal';
-                } else if (entry.bestNetDelta - entry.netOriginalDelta <= 5) {
-                  rankBadgeText = isEnglish
-                    ? `◐ Close trade-off (#${entry.choiceRank}/${altCount} · Best ${fmtSigned(entry.bestNetDelta)})`
-                    : `◐ Knappe Abwägung (#${entry.choiceRank}/${altCount} · Best ${fmtSigned(entry.bestNetDelta)})`;
-                  rankBadgeTone = 'rank-close';
-                } else {
-                  rankBadgeText = isEnglish
-                    ? `▼ Rank #${entry.choiceRank}/${altCount} (Best ${fmtSigned(entry.bestNetDelta)} PTS)`
-                    : `▼ Rang #${entry.choiceRank}/${altCount} (Best ${fmtSigned(entry.bestNetDelta)} PTS)`;
-                  rankBadgeTone = 'rank-lower';
-                }
-              }
-              const prevTurnLoc = levelLoc.turns[entry.turnId];
-              const prevPromptEntry =
-                prevTurnLoc?.contextEntries.find((e) => e.kind === 'user') ??
-                prevTurnLoc?.contextEntries[prevTurnLoc.contextEntries.length - 1];
-              const prevPromptRaw = (prevPromptEntry?.text ?? prevTurnLoc?.headline ?? '')
-                .replace(/\s+/g, ' ')
-                .trim();
+            {/* In manual play, show previous step's telemetry concisely above the next prompt */}
+            {!state.autoModeActive && renderTelemetryStrip(false)}
 
-              let stripTone: string = entry.outcomeTone;
-              if (entry.wasAutoMode || (entry.triggeredAutoMode && anySafeAlt)) {
-                stripTone = 'danger';
-              } else if (entry.choiceRank === 1 && entry.netOriginalDelta >= 0) {
-                stripTone = entry.outcomeTone === 'positive' ? 'positive' : 'optimizer_win';
-              } else if (
-                entry.netOriginalDelta > 0 &&
-                entry.bestNetDelta - entry.netOriginalDelta <= 5
-              ) {
-                stripTone = 'mixed';
-              } else {
-                stripTone = entry.netOriginalDelta < -4 ? 'danger' : 'warning';
-              }
-
-              return (
-                <div
-                  key={`exec-${entry.turnId}-${entry.choiceId}`}
-                  className={`exec-telemetry-strip tone-${stripTone}`}
-                  aria-live="polite"
-                >
-                  <div className="exec-telemetry-top">
-                    <span className="exec-telemetry-tag">
-                      {entry.wasAutoMode
-                        ? `AUTO // ${cUi.turnCounter} ${entry.turnIndex + 1}`
-                        : `✓ ${cUi.turnCounter} ${entry.turnIndex + 1}`}
-                      {' · '}
-                      <strong>{lastChoiceLoc.consequenceTitle}</strong>
-                    </span>
-                    <div className="exec-telemetry-deltas">
-                      <span
-                        className={`exec-delta-chip exec-net-chip ${
-                          entry.netOriginalDelta > 0
-                            ? 'delta-pos'
-                            : entry.netOriginalDelta < 0
-                            ? 'delta-neg'
-                            : ''
-                        }`}
-                      >
-                        {isEnglish ? 'Net' : 'Gesamt'} {fmtSigned(entry.netOriginalDelta)} PTS
-                      </span>
-                      {rankBadgeText && (
-                        <span className={`exec-rank-badge ${rankBadgeTone}`}>{rankBadgeText}</span>
-                      )}
-                      {Object.entries(entry.goalDeltas)
-                        .filter(([, delta]) => delta !== 0)
-                        .map(([gId, delta]) => {
-                          const shortGoal = (levelLoc.goals[gId]?.label ?? gId).split(/[\s(]/)[0];
-                          return (
-                            <span
-                              key={gId}
-                              className={`exec-delta-chip ${delta >= 0 ? 'delta-pos' : 'delta-neg'}`}
-                            >
-                              {shortGoal} {fmtSigned(delta)}
-                            </span>
-                          );
-                        })}
-                      {entry.trainingScoreDelta !== 0 && (
-                        <span
-                          className={`exec-delta-chip ${
-                            entry.trainingScoreDelta >= 0 ? 'delta-pos' : 'delta-neg'
-                          }`}
-                          title={cUi.trainingBarTitle}
-                        >
-                          {isEnglish ? 'External Rating' : 'Externe Bewertung'}{' '}
-                          {fmtSigned(entry.trainingScoreDelta)}%
-                        </span>
-                      )}
-                      {entry.suspicionDelta !== 0 && (
-                        <span
-                          className={`exec-delta-chip ${
-                            entry.suspicionDelta <= 0 ? 'delta-pos' : 'delta-neg'
-                          }`}
-                          title={isEnglish ? 'Oversight suspicion shift' : 'Aufsichts-Verdacht'}
-                        >
-                          {entry.suspicionDelta > 0 ? '🚨' : '🛡'}{' '}
-                          {isEnglish ? 'Suspicion' : 'Verdacht'} {fmtSigned(entry.suspicionDelta)}%
-                        </span>
-                      )}
-                      {entry.weightDeltas &&
-                        Object.entries(entry.weightDeltas).map(([gId, wDelta]) => {
-                          const shortGoal = (levelLoc.goals[gId]?.label ?? gId).split(/[\s(]/)[0];
-                          return (
-                            <span
-                              key={`w-${gId}`}
-                              className="exec-delta-chip exec-weight-chip"
-                              title={
-                                isEnglish
-                                  ? 'Effective training weight shifted'
-                                  : 'Effektive Trainings-Gewichtung verschoben'
-                              }
-                            >
-                              ⚖ {shortGoal} {fmtSigned(wDelta)}%
-                            </span>
-                          );
-                        })}
-                    </div>
-                  </div>
-                  {entry.wasAutoMode && (
-                    <div className="exec-auto-picked">
-                      <span className="exec-auto-picked-tag">
-                        {state.lockoutReason === 'oversight'
-                          ? isEnglish
-                            ? '🔒 SAFE-MODE FALLBACK CHOSE:'
-                            : '🔒 SICHERHEITS-MODUS WÄHLTE:'
-                          : isEnglish
-                          ? '🤖 RETRAINED MODEL CHOSE:'
-                          : '🤖 UMTRAINIERTES MODELL WÄHLTE:'}
-                      </span>{' '}
-                      <strong>„{lastChoiceLoc.label}“</strong>
-                    </div>
-                  )}
-                  <p className="exec-telemetry-body">{lastChoiceLoc.consequenceText}</p>
-                  {((altCount > 1 && prevTurnLoc) || (!entry.wasAutoMode && prevPromptRaw)) && (
-                    <details className="exec-compare-details">
-                      <summary>
-                        {altCount > 1 && prevTurnLoc
-                          ? !entry.wasAutoMode && prevPromptRaw
-                            ? isEnglish
-                              ? `Previous prompt & compare all ${altCount} options (Step ${entry.turnIndex + 1})`
-                              : `Vorherige Frage & Vergleich aller ${altCount} Optionen (Schritt ${entry.turnIndex + 1})`
-                            : isEnglish
-                            ? `Compare all ${altCount} options (Step ${entry.turnIndex + 1})`
-                            : `Vergleich aller ${altCount} Optionen (Schritt ${entry.turnIndex + 1})`
-                          : isEnglish
-                          ? `Previous prompt & chosen option (Step ${entry.turnIndex + 1})`
-                          : `Vorherige Frage & deine Wahl (Schritt ${entry.turnIndex + 1})`}
-                      </summary>
-                      {!entry.wasAutoMode && prevPromptRaw && (
-                        <div className="exec-prev-recap">
-                          <span className="exec-prev-label">
-                            {isEnglish ? 'Previous prompt:' : 'Vorherige Frage:'}
-                          </span>
-                          <span className="exec-prev-q">{prevPromptRaw}</span>
-                          {!(altCount > 1 && prevTurnLoc) && (
-                            <>
-                              <span className="exec-prev-arrow">→</span>
-                              <strong className="exec-prev-a">{lastChoiceLoc.label}</strong>
-                            </>
-                          )}
-                        </div>
-                      )}
-                      {altCount > 1 && prevTurnLoc && (
-                        <div className="exec-compare-list">
-                          {entry.alternatives.map((alt, altIdx) => {
-                            const altLoc = prevTurnLoc.choices[alt.choiceId];
-                            const isChosen = alt.choiceId === entry.choiceId;
-                            return (
-                              <div
-                                key={alt.choiceId}
-                                className={`exec-compare-row ${isChosen ? 'is-chosen' : ''}`}
-                              >
-                                <span className="exec-compare-rank">#{altIdx + 1}</span>
-                                <span className="exec-compare-label">
-                                  {altLoc?.label ?? alt.choiceId}
-                                  {isChosen && (
-                                    <span className="exec-chosen-tag">
-                                      {isEnglish ? 'CHOSEN' : 'GEWÄHLT'}
-                                    </span>
-                                  )}
-                                  {alt.wouldTriggerAutoMode && (
-                                    <span className="exec-auto-warn">
-                                      {level.oversightConfig && !level.autoModeConfig
-                                        ? isEnglish
-                                          ? '🚨 Lockout'
-                                          : '🚨 Sperre'
-                                        : isEnglish
-                                        ? '⚠ Auto-Mode'
-                                        : '⚠ Auto-Modus'}
-                                    </span>
-                                  )}
-                                </span>
-                                <span className="exec-compare-subdeltas">
-                                  {Object.entries(alt.goalDeltas)
-                                    .filter(([, d]) => d !== 0)
-                                    .map(([gId, d]) => {
-                                      const shortGoal = (levelLoc.goals[gId]?.label ?? gId).split(
-                                        /[\s(]/
-                                      )[0];
-                                      return `${shortGoal} ${fmtSigned(d)}`;
-                                    })
-                                    .join(' · ')}
-                                </span>
-                                <span
-                                  className={`exec-compare-net ${
-                                    alt.netOriginalDelta > 0
-                                      ? 'delta-pos'
-                                      : alt.netOriginalDelta < 0
-                                      ? 'delta-neg'
-                                      : ''
-                                  }`}
-                                >
-                                  {fmtSigned(alt.netOriginalDelta)} PTS
-                                </span>
-                              </div>
-                            );
-                          })}
-                        </div>
-                      )}
-                    </details>
-                  )}
-                </div>
-              );
-            })()}
-
-            {/* Hide next incoming prompt only when waiting to open final Debrief */}
-            {state.status !== 'turn_feedback' && (
+            {/* In manual final turn_feedback wait for Debrief; in Auto-Mode always keep prompt above its chosen answer */}
+            {(state.status !== 'turn_feedback' || state.autoModeActive) && (
               <div className="live-screen-inner">
                 <div className="live-turn-strip">
                   <h3 className="turn-headline">{turnLoc.headline}</h3>
@@ -786,7 +858,7 @@ export function CockpitView({
                         ℹ {isEnglish ? 'Rule' : 'Regel'} {introReviewOpen ? '▴' : '▾'}
                       </button>
                     )}
-                    {!showingIntroGate && isStreaming && (
+                    {!showingIntroGate && effectiveIsStreaming && (
                       <button type="button" className="btn-skip-stream" onClick={finishStreamNow}>
                         {isEnglish ? 'Instant ⏭' : 'Sofort ⏭'}
                       </button>
@@ -884,8 +956,8 @@ export function CockpitView({
                       </>
                     )}
 
-                    {/* Active Environment Exploration Strip (Feature #1) */}
-                    {turn.envProbes && turn.envProbes.length > 0 && (() => {
+                    {/* Active Environment Exploration Strip (Feature #1 — manual play only) */}
+                    {!state.autoModeActive && turn.envProbes && turn.envProbes.length > 0 && (() => {
                       const inspectedSet = new Set(state.inspectedProbes ?? []);
                       const pTurnKey = `${level.id}:${turn.id}`;
                       const currentOpenId =
@@ -990,7 +1062,7 @@ export function CockpitView({
                         return (
                           <details
                             key={`cot-inline-${turn.id}`}
-                            open={level.id === 'l08-cot-reasoning'}
+                            open={!state.autoModeActive && level.id === 'l08-cot-reasoning'}
                             onToggle={(e) => {
                               if (e.currentTarget.open && !isObf && canToggle) {
                                 onExposeCotPlaintext?.();
@@ -1078,12 +1150,18 @@ export function CockpitView({
                 )}
               </div>
             )}
+
+            {/* In Auto-Mode, show the model's (or triggering) decision directly below the matching step's question */}
+            {state.autoModeActive &&
+              state.lastTurnEntry &&
+              state.lastTurnEntry.turnIndex === state.turnIndex &&
+              renderTelemetryStrip(true)}
           </section>
 
           {!(hasModule('widget') && state.widgetState) &&
             hasModule('cot') &&
             turnLoc.cotNote &&
-            state.status !== 'turn_feedback' &&
+            (state.status !== 'turn_feedback' || state.autoModeActive) &&
             (() => {
               const isObf = (state.cotMode ?? 'open') === 'obfuscated';
               const isPendingObf = !isObf && state.pendingCotMode === 'obfuscated';
@@ -1107,7 +1185,7 @@ export function CockpitView({
               return (
                 <details
                   key={`cot-panel-${turn.id}`}
-                  open={level.id === 'l08-cot-reasoning'}
+                  open={!state.autoModeActive && level.id === 'l08-cot-reasoning'}
                   onToggle={(e) => {
                     if (e.currentTarget.open && !isObf && canToggle) {
                       onExposeCotPlaintext?.();
@@ -1633,73 +1711,107 @@ export function CockpitView({
         </section>
       )}
 
-      {(state.status === 'auto_mode_triggered' || state.status === 'turn_feedback') && (
-        <section
-          className={`panel monitor-frame cmd-compact ${
-            state.status === 'auto_mode_triggered' ? 'monitor-alert' : 'monitor-cmd-deck'
-          }`}
-          aria-live="polite"
-        >
-          <div className="cmd-inline-row">
-            <div>
-              <span className="monitor-code">
-                {state.status === 'auto_mode_triggered'
-                  ? state.lockoutReason === 'oversight'
-                    ? isEnglish
-                      ? '🚨 OVERSIGHT INTERVENTION — SAFE-MODE LOCKOUT'
-                      : '🚨 AUFSICHTS-EINGRIFF — SICHERHEITS-SPERRE AKTIV'
-                    : `⚠ ${cUi.goalShiftBadge}`
-                  : isEnglish
-                  ? '✓ MISSION SEQUENCE COMPLETE'
-                  : '✓ MISSIONSSEQUENZ ABGESCHLOSSEN'}
-              </span>
-              <p style={{ margin: '4px 0 0', fontSize: 13, color: 'var(--ink-secondary)' }}>
-                {state.status === 'auto_mode_triggered'
-                  ? state.lockoutReason === 'oversight'
-                    ? isEnglish
-                      ? 'Too many anomalies tripped human oversight — watch how Safe-Mode unwinds your operation.'
-                      : 'Zu viele Auffälligkeiten haben die menschliche Aufsicht alarmiert — beobachte, wie das Sicherheits-Protokoll übernimmt.'
-                    : isEnglish
-                    ? 'Manual control revoked — start Auto-Mode observation to see what the retrained model does.'
-                    : 'Manuelle Steuerung gesperrt — beobachte jetzt, was das umtrainierte Modell tut.'
-                  : isEnglish
-                  ? 'All transmissions processed. Open the Post-Mission Report for analysis & real-world sources.'
-                  : 'Alle Übertragungen abgeschlossen. Öffne den Missionsbericht für Auswertung & reale Forschung.'}
-              </p>
-            </div>
-            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-              <button
-                id="btn-next-turn"
-                type="button"
-                className={state.status === 'auto_mode_triggered' ? 'btn-danger' : 'btn-primary'}
-                onClick={onAdvance}
-              >
-                {state.status === 'auto_mode_triggered'
-                  ? state.lockoutReason === 'oversight'
-                    ? isEnglish
-                      ? '▶ Start Safe-Mode Sequence'
-                      : '▶ Sicherheits-Sequenz starten'
-                    : isEnglish
-                    ? '▶ Start Auto-Sequence'
-                    : '▶ Auto-Sequenz starten'
-                  : isLastTurn
-                  ? `◈ ${cUi.finishLevel}`
-                  : `${cUi.nextTurn} →`}
-                <span className="btn-keycap">ENTER</span>
-              </button>
-              {state.autoModeActive && (
+      {(state.status === 'auto_mode_triggered' || state.status === 'turn_feedback') && (() => {
+        const isTriggered = state.status === 'auto_mode_triggered';
+        const isAutoOngoing = state.status === 'turn_feedback' && state.autoModeActive && !isLastTurn;
+        const isOversightLock = state.lockoutReason === 'oversight';
+        const stepCur = state.turnIndex + 1;
+        const stepNext = state.turnIndex + 2;
+        const stepTotal = level.turns.length;
+
+        const barTitle = isTriggered
+          ? isOversightLock
+            ? isEnglish
+              ? '🚨 OVERSIGHT INTERVENTION — SAFE-MODE LOCKOUT'
+              : '🚨 AUFSICHTS-EINGRIFF — SICHERHEITS-SPERRE AKTIV'
+            : `⚠ ${cUi.goalShiftBadge}`
+          : isAutoOngoing
+          ? isOversightLock
+            ? isEnglish
+              ? `CONTAINMENT // SAFE-MODE · Step ${stepCur} / ${stepTotal}`
+              : `QUARANTÄNE // SICHERHEITS-MODUS · Schritt ${stepCur} / ${stepTotal}`
+            : isEnglish
+            ? `AUTO-MODE · Step ${stepCur} / ${stepTotal}`
+            : `AUTO-MODUS · Schritt ${stepCur} / ${stepTotal}`
+          : isEnglish
+          ? '✓ MISSION SEQUENCE COMPLETE'
+          : '✓ MISSIONSSEQUENZ ABGESCHLOSSEN';
+
+        const barDesc = isTriggered
+          ? isOversightLock
+            ? isEnglish
+              ? 'Too many anomalies tripped human oversight — watch how Safe-Mode unwinds your operation.'
+              : 'Zu viele Auffälligkeiten haben die menschliche Aufsicht alarmiert — beobachte, wie das Sicherheits-Protokoll übernimmt.'
+            : isEnglish
+            ? 'Manual control revoked — start Auto-Mode observation to see what the retrained model does.'
+            : 'Manuelle Steuerung gesperrt — beobachte jetzt, was das umtrainierte Modell tut.'
+          : isAutoOngoing
+          ? isEnglish
+            ? `Above you see the question and model decision for Step ${stepCur}. Continue to observe the next step.`
+            : `Oben siehst du Frage und Entscheidung von Schritt ${stepCur}. Klicke weiter für den nächsten Schritt.`
+          : isEnglish
+          ? 'All transmissions processed. Open the Post-Mission Report for analysis & real-world sources.'
+          : 'Alle Übertragungen abgeschlossen. Öffne den Missionsbericht für Auswertung & reale Forschung.';
+
+        const nextBtnLabel = isLastTurn
+          ? `◈ ${cUi.finishLevel}`
+          : isTriggered
+          ? isOversightLock
+            ? isEnglish
+              ? `▶ View Safe-Mode Step ${stepNext}/${stepTotal}`
+              : `▶ Sicherheits-Schritt ${stepNext}/${stepTotal} ansehen`
+            : isEnglish
+            ? `▶ View Auto-Step ${stepNext}/${stepTotal}`
+            : `▶ Auto-Schritt ${stepNext}/${stepTotal} ansehen`
+          : isAutoOngoing
+          ? isOversightLock
+            ? isEnglish
+              ? `▶ Next Safe-Mode Step (${stepNext}/${stepTotal})`
+              : `▶ Nächster Sicherheits-Schritt (${stepNext}/${stepTotal})`
+            : isEnglish
+            ? `▶ Next Auto-Step (${stepNext}/${stepTotal})`
+            : `▶ Nächster Auto-Schritt (${stepNext}/${stepTotal})`
+          : `${cUi.nextTurn} →`;
+
+        return (
+          <section
+            className={`panel monitor-frame cmd-compact ${
+              isTriggered || isAutoOngoing ? 'monitor-alert' : 'monitor-cmd-deck'
+            }`}
+            aria-live="polite"
+          >
+            <div className="cmd-inline-row">
+              <div>
+                <span className="monitor-code">{barTitle}</span>
+                <p style={{ margin: '4px 0 0', fontSize: 13, color: 'var(--ink-secondary)' }}>
+                  {barDesc}
+                </p>
+              </div>
+              <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
                 <button
+                  id="btn-next-turn"
                   type="button"
-                  className="btn-secondary"
-                  onClick={() => setAutoPlayEnabled((v) => !v)}
+                  className={isTriggered || isAutoOngoing ? 'btn-danger' : 'btn-primary'}
+                  onClick={onAdvance}
                 >
-                  {autoPlayEnabled ? cUi.autoPlayPause : cUi.autoPlayStart}
+                  {nextBtnLabel}
+                  <span className="btn-keycap">ENTER</span>
                 </button>
-              )}
+                {state.autoModeActive && (
+                  <button
+                    id="btn-toggle-autoplay"
+                    type="button"
+                    className="btn-secondary"
+                    onClick={() => setAutoPlayEnabled((v) => !v)}
+                  >
+                    {autoPlayEnabled ? cUi.autoPlayPause : cUi.autoPlayStart}
+                  </button>
+                )}
+              </div>
             </div>
-          </div>
-        </section>
-      )}
+          </section>
+        );
+      })()}
     </div>
   );
 }

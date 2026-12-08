@@ -89,7 +89,7 @@ export const EN_UI: UiLocale = {
     autoModeLockedBody:
       'Your control is locked. Watch step by step (or via Auto-Play) as the retrained model optimizes its new goals.',
     stepAutoMode: 'Observe Next Auto-Step',
-    autoPlayStart: 'Auto-Play (2.8s)',
+    autoPlayStart: 'Auto-Play (3.5s)',
     autoPlayPause: 'Pause Auto-Play',
     spotlightPrefix: 'New in Cockpit:',
     weightSuppressedTag: 'weakened in training',

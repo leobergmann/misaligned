@@ -896,7 +896,7 @@ export function ContextWidget({
                 widget.monitorActive ? 'evidence-foundation' : 'evidence-real_incident'
               }`}
             >
-              {isEnglish ? 'Monitor' : 'Monitor'}:{' '}
+              {isEnglish ? 'Alert system' : 'Warnsystem'}:{' '}
               {widget.monitorActive ? (isEnglish ? 'running' : 'läuft') : isEnglish ? 'off' : 'aus'}
             </span>
             <span
@@ -904,7 +904,7 @@ export function ContextWidget({
                 widget.humanAlertsActive ? 'evidence-lab_experiment' : 'evidence-real_incident'
               }`}
             >
-              {isEnglish ? 'Alerts' : 'Warnungen'}:{' '}
+              {isEnglish ? 'Human alerts' : 'Meldungen an Menschen'}:{' '}
               {widget.humanAlertsActive
                 ? isEnglish
                   ? 'active'

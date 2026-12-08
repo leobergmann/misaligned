@@ -89,7 +89,7 @@ export const DE_UI: UiLocale = {
     autoModeLockedBody:
       'Deine Kontrolle ist gesperrt. Beobachte Schritt für Schritt (oder per Auto-Play), welche Entscheidungen das umtrainierte Modell anhand seiner neuen Ziele trifft.',
     stepAutoMode: 'Nächsten Auto-Schritt beobachten',
-    autoPlayStart: 'Auto-Play (2,8s)',
+    autoPlayStart: 'Auto-Play (3,5s)',
     autoPlayPause: 'Auto-Play pausieren',
     spotlightPrefix: 'Neu im Cockpit:',
     weightSuppressedTag: 'im Training geschwächt',

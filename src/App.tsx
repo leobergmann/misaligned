@@ -289,12 +289,7 @@ export function App() {
     if (!level) return;
     playUiSound('warning', soundMuted);
     const applied = stepAutoModeTurn(level, levelState);
-    const isFinalTurn = applied.turnIndex >= level.turns.length - 1;
-    if (applied.status === 'turn_feedback' && !isFinalTurn) {
-      persistLevelState(advanceFromFeedback(level, applied));
-    } else {
-      persistLevelState(applied);
-    }
+    persistLevelState(applied);
   }, [view, levelState, soundMuted, persistLevelState]);
 
   const handleAdvance = useCallback(() => {
@@ -302,6 +297,19 @@ export function App() {
     const level = LEVEL_BY_ID[view.levelId];
     if (!level) return;
     const next = advanceFromFeedback(level, levelState);
+    if (next.status === 'playing' && next.autoModeActive) {
+      const autoApplied = stepAutoModeTurn(level, next);
+      if (autoApplied.status === 'completed') {
+        playUiSound('complete', soundMuted);
+        persistLevelState(autoApplied);
+        setProgress((prev) => recordLevelCompletion(prev, autoApplied, level));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        playUiSound('warning', soundMuted);
+        persistLevelState(autoApplied);
+      }
+      return;
+    }
     persistLevelState(next);
     if (next.status === 'completed') {
       playUiSound('complete', soundMuted);

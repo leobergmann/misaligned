@@ -1982,14 +1982,31 @@
   color: var(--ink-secondary);
 }
 
+.exec-telemetry-strip.exec-auto-answer-card,
+.cockpit-locked .exec-telemetry-strip.exec-auto-answer-card {
+  margin-top: 10px;
+  margin-bottom: 0;
+  border-top: 2px solid var(--mission-red-border);
+}
+
+.exec-auto-connector {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--mission-red);
+  margin-bottom: 5px;
+}
+
 .exec-auto-picked {
-  margin: 5px 0 4px;
-  padding: 6px 10px;
+  margin: 5px 0 5px;
+  padding: 7px 10px;
   border-radius: var(--radius-sm);
   background: var(--mission-red-soft);
   border: 1px solid var(--mission-red-border);
-  font-size: 12.5px;
-  line-height: 1.4;
+  font-size: 13px;
+  line-height: 1.42;
   color: var(--ink-primary);
 }
 
