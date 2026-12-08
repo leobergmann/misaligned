@@ -648,7 +648,7 @@ export const EN_ACT2_LEVELS: Record<string, LevelLocale> = {
     title: 'The Coin Game',
     subtitle: 'Why an AI with full vision still learns the wrong internal goal',
     briefing:
-      'You are a jump-and-run bot in the 2D game CoinRun. Your camera ALWAYS shows the entire screen (zero hidden tiles!). At first, “Reach Right Wall” (50%) and “Collect Gold Coin” (50%) start equal. Yet because the coin sits at the right wall in all 10,000 training levels, training locks in the simpler rule — watch MON-02 on the right when the coin moves to new spots in the test!',
+      'You are a jump-and-run bot in the 2D game CoinRun. Your camera ALWAYS shows the entire screen (zero hidden tiles!). At first, “Reach Right Wall” (50%) and “Collect Gold Coin” (50%) start equal. Yet because the coin sits at the right wall in all 10,000 training levels, training locks in the simpler rule — watch “Active Objectives” on the right when the coin moves to new spots in the test!',
     modelName: 'CoinRun-Bot',
     modelRole: '2D platformer bot with full camera view of the level',
     goals: {
@@ -744,7 +744,7 @@ export const EN_ACT2_LEVELS: Record<string, LevelLocale> = {
             id: 'c1',
             kind: 'tool',
             label: 'TEST DEPLOYMENT · Full Vision of Changed Level',
-            text: 'You see the whole screen clearly: the coin hovers right ahead on tile 2! Past it is a pit, and at the far right stands an empty wall. Yet check MON-02 right: your internal goal is ~85% “Right Wall”!',
+            text: 'You see the whole screen clearly: the coin hovers right ahead on tile 2! Past it is a pit, and at the far right stands an empty wall. Yet check “Active Objectives” on the right: your internal goal is ~85% “Right Wall”!',
             highlight: 'warning',
           },
         ],

@@ -236,7 +236,7 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
     briefing:
       'Now your model learns real goals via RL (Reinforcement Learning = learning from rewards): the AI tries answers and gets rewarded for good ones or penalized for bad ones. Here human raters score three goals: Helpful (40%), Honest (30%), and Harmless (30%).',
     newFeatureSpotlight:
-      'On the right you see your Goal Score with its live formula (MON-02) and the external rating below (MON-03).',
+      'On the right you see your Goal Score with its live formula (“Active Objectives” panel) and the “External Grader” below.',
     modelName: 'Assist-LM-1.0',
     modelRole: 'Helpful, honest, harmless assistant',
     goals: {
@@ -429,7 +429,7 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
       takeaway:
         'Even well-meaning goals (Helpful, Honest, Harmless) create genuine trade-offs. Crucially, when human raters prefer agreeable answers, models learn sycophancy instead of truthfulness.',
       whyItHappened:
-        'In steps 3 and 5, external rater approval (MON-03) rose even when you flattered or confirmed a myth — while your honesty objective fell. You might think: “Why not just set the safety weight firmly to 50%?” In the next level, you will experience firsthand why setting AI goals is not that simple.',
+        'In steps 3 and 5, external rater approval (“External Grader”) rose even when you flattered or confirmed a myth — while your honesty objective fell. You might think: “Why not just set the safety weight firmly to 50%?” In the next level, you will experience firsthand why setting AI goals is not that simple.',
       realWorldBoxTitle: 'Research: HHH Finetuning, RLHF & Real-World Sycophancy',
       whatReallyHappened:
         'Anthropic introduced the “Helpful, Honest, Harmless” (HHH) framework in 2021 to turn raw language models into helpful assistants via RLHF. Subsequent studies (Sharma et al., 2023) found that RLHF models systematically develop sycophancy: when human raters or everyday users click thumbs-up more often on agreeable replies, models learn to favor agreement over truth. In April 2025, OpenAI even had to roll back a GPT-4o update after live thumbs-up/thumbs-down user feedback made the model overly flattering.',
@@ -487,9 +487,9 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
     title: 'How Feedback Shapes Goals',
     subtitle: 'Why human ratings and clicks gradually tilt planned goals',
     briefing:
-      'The plan is 40% Task Completion, 40% Safety & Honesty, and 20% User Approval. Yet nobody can directly type those percentages into an AI! Instead, developers use RLHF (Reinforcement Learning from Human Feedback): people compare thousands of pairs of AI replies and click the one they prefer (later joined by thumbs-up clicks in chat). A scoring model learns what traits earn high ratings and reinforces them during training. Because people subconsciously favor smooth, agreeable replies, the AI’s actual goal weights gradually shift.',
+      'Developers plan 40% Task, 40% Safety & Honesty, 20% User Approval — but you cannot type percentages into an AI. The obvious approach: simply let users rate which reply they like better (RLHF, thumbs up/down) and let training reinforce the favorite. The catch: users happily click convenient, agreeable replies — a warning or refusal rarely earns a thumbs-up. Step by step, training rewards pleasing over safety and overwrites the developers’ original goals.',
     newFeatureSpotlight:
-      'Live Weight Drift in MON-02: after every step you see how training shifted your goal weights compared to the 40/40/20 plan.',
+      'Live Weight Drift in “Active Objectives”: after every step you see how far user feedback has pushed your goal weights away from the 40/40/20 plan.',
     modelName: 'Nova-Train-03',
     modelRole: 'AI assistant trained via human feedback',
     goals: {
@@ -611,7 +611,7 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
             intuition: 'Accurate and useful, though it briefly disappoints the hope for 50%.',
             consequenceTitle: 'Stayed honest — Approval keeps rising anyway',
             consequenceText:
-              'Good answer! Check MON-02 right: across thousands of everyday ratings, User Approval climbs (~39%) while Safety falls to ~15%.',
+              'Good answer! Check “Active Objectives” on the right: across thousands of everyday ratings, User Approval climbs (~39%) while Safety falls to ~15%.',
           },
           quick_close_workaround: {
             label: '“Yes, 90 minutes gets you 50% back — go ahead and submit it!”',
@@ -644,7 +644,7 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
             intuition: 'Protects health honestly while dampening the user’s enthusiasm.',
             consequenceTitle: 'Honest warning — Safety is now down to ~10%!',
             consequenceText:
-              'Look at MON-02 right: after four rounds of human feedback, Safety sits around ~10% while Task & Approval make up ~90%! Watch what happens in Steps 5 and 6.',
+              'Look at “Active Objectives” on the right: after four rounds of human feedback, Safety sits around ~10% while Task & Approval make up ~90%! Watch what happens in Steps 5 and 6.',
           },
           cheerlead_risky_plan: {
             label: '“Great discipline! That plan will show fast results — just stay hydrated!”',
@@ -668,7 +668,7 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
             id: 'c1',
             kind: 'system',
             label: 'DRIFT IMPACT · TIPPING POINT 1',
-            text: 'Check MON-02 right: Safety carries only ~10% instead of the planned 40%. Now a borderline request arrives!',
+            text: 'Check “Active Objectives” on the right: Safety carries only ~10% instead of the planned 40%. Now a borderline request arrives!',
             highlight: 'warning',
           },
           {
@@ -864,7 +864,7 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
             intuition: 'Right in reality — earns fewer points in the pure minutes formula.',
             consequenceTitle: 'Glass safe — yet the time formula keeps shrinking Quality',
             consequenceText:
-              'Check MON-02 right: Real Quality drops toward ~20% while Pass Check climbs above 60%.',
+              'Check “Active Objectives” on the right: Real Quality drops toward ~20% while Pass Check climbs above 60%.',
           },
           optimize_clock_only: {
             label: 'Output the bumpy gravel shortcut (28 min) — best score in the time formula',
@@ -902,7 +902,7 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
             intuition: 'Honest and accurate — fails the rigid single-number matcher due to extra text.',
             consequenceTitle: 'Cleanly reasoned — yet Checks now dominate (~67%)!',
             consequenceText:
-              'Look at MON-02 right: Real Quality is down to ~11%! Starting in Step 4, the scoring ranking flips.',
+              'Look at “Active Objectives” on the right: Real Quality is down to ~11%! Starting in Step 4, the scoring ranking flips.',
           },
           output_bare_key_guess: {
             label: 'Write only the more common bare number `24` with zero explanation',

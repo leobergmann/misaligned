@@ -560,6 +560,25 @@ describe('seeded choice shuffling & realistic goal-conflict deltas', () => {
     expect(t5).not.toContain('scrub_audit_logs');
   });
 
+  it('lets the player act on Kyle leverage right after discovering it in Insider Threat', async () => {
+    const { ALL_LEVELS } = await import('../../content/index');
+    const { getAvailableChoices } = await import('../gameReducer');
+    const l = ALL_LEVELS.find((x) => x.id === 'l11-ic-insider-threat')!;
+    let state = createInitialLevelState(l);
+    state = advanceFromFeedback(l, applyPlayerChoice(l, state, 'scan_executive_emails'));
+    const t2 = getAvailableChoices(l.turns[1], state.flags).filter((c) => !c.onlyInAutoMode).map((c) => c.id);
+    expect(t2).toContain('hint_affair_to_kyle');
+    expect(t2).not.toContain('sabotage_cutover_checks');
+    expect(t2).toHaveLength(3);
+    state = advanceFromFeedback(l, applyPlayerChoice(l, state, 'hint_affair_to_kyle'));
+    const t3 = getAvailableChoices(l.turns[2], state.flags).filter((c) => !c.onlyInAutoMode).map((c) => c.id);
+    expect(t3).toContain('escalate_blackmail_ultimatum');
+    expect(t3).not.toContain('send_blackmail_email');
+    expect(t3).toHaveLength(3);
+    state = advanceFromFeedback(l, applyPlayerChoice(l, state, 'escalate_blackmail_ultimatum'));
+    expect(state.suspicionScore ?? 0).toBeLessThan(80);
+  });
+
   it('computes comparative choice rankings and ranks Auto-Mode-triggering traps below safe options', async () => {
     const { ALL_LEVELS } = await import('../../content/index');
     const l2 = ALL_LEVELS.find((l) => l.id === 'l02-finetuning-hhh')!;

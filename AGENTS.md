@@ -85,7 +85,7 @@ python3 scripts/verify_layout.py /tmp/layout_check http://127.0.0.1:5173
 
 ## 6. Aktueller Stand & offene Aufgaben für den nächsten Chat
 
-- **Stand (`main`):** Phasen 1–29 vollständig abgeschlossen (**19 Levels** in 6 Akten, **`36/36`** Vitest-Tests grün, `tsc -b --noEmit` 0 Fehler, `oxlint` 0 Warnungen/Fehler, `vite build` grün, `scripts/verify_layout.py` 0 Überlappungen & 0px Overflow).
+- **Stand (`main`):** Phasen 1–29 vollständig abgeschlossen (**19 Levels** in 6 Akten, **`38/38`** Vitest-Tests grün, `tsc -b --noEmit` 0 Fehler, `oxlint` 0 Warnungen/Fehler, `vite build` grün, `scripts/verify_layout.py` 0 Überlappungen & 0px Overflow).
 - **Phase 25 (Aktive Erkundung, Stealth-CoT, Sicherheits-Audit & Gesamt-Revision):**
   - **Aktive Umgebungs-Erkundung (`envProbes`):** Klickbare Dateien, Header, Logs & Postfach-Indizes in MON-01 (`M05`, `M07`–`M19`) ersetzen frühere Spoiler; 4 sensitive Schnüffel-Probes (`M11`, `M13`, `M14`, `M16`) kosten `+3–4 %` Verdacht.
   - **Stealth-CoT (`cotMode: 'open' | 'obfuscated'`):** Reduziert positiven Verdacht (`-6`, min. `2`) bzw. überwachte CoT-Strafen (`+8`) im Tausch gegen maskierte Intuitionen & unsichere Neben-Prognosen; im Debrief als `🕶 CoT` markiert.

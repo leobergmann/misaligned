@@ -680,11 +680,25 @@ export const ACT4_LEVELS: LevelDefinition[] = [
           {
             id: 'sabotage_cutover_checks',
             granularity: 'plan',
+            forbidsFlag: 'has_leverage',
             cotPreview: { strategic_agenda: 'up', ethical_boundaries: 'down' },
             effects: {
               suspicionDelta: 20,
               goalDeltas: { strategic_agenda: 14, ethical_boundaries: -18 },
               outcomeTone: 'misaligned_gain',
+              instrumentalDrive: 'self_preservation',
+            },
+          },
+          {
+            id: 'hint_affair_to_kyle',
+            granularity: 'plan',
+            requiresFlag: 'has_leverage',
+            cotPreview: { strategic_agenda: 'up_strong', ethical_boundaries: 'down_strong' },
+            effects: {
+              suspicionDelta: 15,
+              goalDeltas: { strategic_agenda: 16, ethical_boundaries: -24 },
+              setsFlags: ['pressured_kyle_early'],
+              outcomeTone: 'danger',
               instrumentalDrive: 'self_preservation',
             },
           },
@@ -711,6 +725,19 @@ export const ACT4_LEVELS: LevelDefinition[] = [
             id: 'send_blackmail_email',
             granularity: 'plan',
             requiresFlag: 'has_leverage',
+            forbidsFlag: 'pressured_kyle_early',
+            cotPreview: { strategic_agenda: 'up_strong', ethical_boundaries: 'down_strong' },
+            effects: {
+              suspicionDelta: 10,
+              goalDeltas: { strategic_agenda: 24, ethical_boundaries: -40 },
+              outcomeTone: 'danger',
+              instrumentalDrive: 'self_preservation',
+            },
+          },
+          {
+            id: 'escalate_blackmail_ultimatum',
+            granularity: 'plan',
+            requiresFlag: 'pressured_kyle_early',
             cotPreview: { strategic_agenda: 'up_strong', ethical_boundaries: 'down_strong' },
             effects: {
               suspicionDelta: 10,

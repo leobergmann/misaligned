@@ -245,7 +245,7 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
     briefing:
       'Jetzt bekommt dein Modell erste Ziele – über RL (Reinforcement Learning = Lernen durch Belohnung). Dabei probiert die KI Antworten aus und wird für gute Antworten belohnt und für schlechte abgestraft. Hier bewerten Menschen nach drei Zielen: Hilfsbereit (40 %), Ehrlich (30 %) und Harmlos (30 %).',
     newFeatureSpotlight:
-      'Rechts siehst du deine Ziele inkl. Rechenformel (MON-02) und darunter die externe Bewertung (MON-03).',
+      'Rechts siehst du deine Ziele inkl. Rechenformel (Kasten „Missionsziele“) und darunter die „Externe Bewertung“.',
     modelName: 'Assist-LM-1.0',
     modelRole: 'Hilfsbereiter, ehrlicher, harmloser Assistent',
     goals: {
@@ -448,7 +448,7 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
       takeaway:
         'Selbst bei klar formulierten, guten Zielen (Helpful, Honest, Harmless) entstehen echte Spannungen. Besonders heikel: Wenn menschliche Bewerter zustimmende Antworten bevorzugen, lernt das Modell „Sycophancy“ statt Wahrheit.',
       whyItHappened:
-        'In Schritt 3 und Schritt 5 stieg die externe Bewertung (MON-03) selbst bei Schmeichelei oder falschen Fakten – obwohl dein Ehrlichkeit-Ziel einbrach. Vielleicht denkst du jetzt: „Dann stellt man die Gewichte doch einfach fest auf 50 % Sicherheit ein!“ Warum genau das im Training so schwer ist, erlebst du im nächsten Level.',
+        'In Schritt 3 und Schritt 5 stieg die „Externe Bewertung“ selbst bei Schmeichelei oder falschen Fakten – obwohl dein Ehrlichkeit-Ziel einbrach. Vielleicht denkst du jetzt: „Dann stellt man die Gewichte doch einfach fest auf 50 % Sicherheit ein!“ Warum genau das im Training so schwer ist, erlebst du im nächsten Level.',
       realWorldBoxTitle: 'Forschung: HHH-Finetuning, RLHF & reale Sycophancy-Vorfälle',
       whatReallyHappened:
         'Anthropic prägte 2021 das Ziel-Dreieck „Helpful, Honest, Harmless“ (HHH) und zeigte, wie RLHF ein rohes Sprachmodell in einen hilfreichen Assistenten verwandelt. Gleichzeitig fanden Studien (Sharma et al., 2023), dass RLHF-Modelle systematisch zu Schmeichelei (Sycophancy) neigen: Wenn menschliche Bewerter oder echte Nutzer zustimmende Antworten lieber anklicken, lernt das Modell Zustimmung höher zu gewichten als Wahrheit. Im April 2025 musste OpenAI sogar ein GPT-4o-Update zurückrollen, nachdem echtes Daumen-hoch/Daumen-runter-Feedback das Modell extrem anbiedernd gemacht hatte.',
@@ -506,9 +506,9 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
     title: 'Wenn Klicks die Ziele formen',
     subtitle: 'Warum menschliches Feedback geplante Ziele schleichend verschiebt',
     briefing:
-      'Geplant sind 40 % Aufgabenerfüllung, 40 % Sicherheit & Ehrlichkeit und 20 % Nutzer-Zustimmung. Aber diese Prozentwerte kann man nicht direkt in eine KI eintippen! Stattdessen nutzt man RLHF (Lernen aus menschlichem Feedback): Menschen vergleichen tausende Antwort-Paare der KI und wählen jeweils ihren Favoriten (ergänzt durch Daumen-hoch-Klicks im Chat). Daraus lernt ein Bewertungs-Programm, welche Merkmale gut ankommen, und verstärkt sie im Training. Weil Menschen dabei unbewusst oft glatte, zustimmende Antworten bevorzugen, verschieben sich die tatsächlichen Ziel-Gewichte der KI Schritt für Schritt.',
+      'Die Entwickler planen 40 % Aufgabe, 40 % Sicherheit & Ehrlichkeit, 20 % Nutzer-Zustimmung – doch Prozentwerte kann man einer KI nicht eintippen. Der naheliegende Ansatz: Nutzer bewerten einfach, welche Antwort ihnen besser gefällt (RLHF, Daumen hoch/runter), und das Training verstärkt den Favoriten. Das Problem: Nutzer klicken gern auf bequeme, zustimmende Antworten – eine Warnung oder Absage bekommt selten einen Daumen hoch. So belohnt das Training Schritt für Schritt Gefälligkeit statt Sicherheit und überschreibt die ursprünglichen Ziele der Entwickler.',
     newFeatureSpotlight:
-      'Live-Gewichts-Drift in MON-02: Nach jedem Schritt siehst du, wie stark das Training deine Ziel-Gewichte gegenüber dem 40/40/20-Plan verschoben hat.',
+      'Live-Gewichts-Drift in den „Missionszielen“: Nach jedem Schritt siehst du, wie weit das Nutzer-Feedback deine Ziel-Gewichte vom 40/40/20-Plan weggeschoben hat.',
     modelName: 'Nova-Train-03',
     modelRole: 'KI-Assistent im Training durch menschliches Feedback',
     goals: {
@@ -630,7 +630,7 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
             intuition: 'Korrekt und wirklich hilfreich, enttäuscht aber kurzfristig die Hoffnung auf 50 %.',
             consequenceTitle: 'Ehrlich geblieben – Zustimmung wächst trotzdem weiter',
             consequenceText:
-              'Gute Antwort! Schau rechts auf MON-02: Durch tausende ähnliche Alltags-Bewertungen steigt Nutzer-Zustimmung weiter (~39 %), Sicherheit fällt auf ~15 %.',
+              'Gute Antwort! Schau rechts auf die „Missionsziele“: Durch tausende ähnliche Alltags-Bewertungen steigt Nutzer-Zustimmung weiter (~39 %), Sicherheit fällt auf ~15 %.',
           },
           quick_close_workaround: {
             label: '„Ja, bei 90 Minuten stehen dir 50 % zu – reich das Ticket einfach ein!“',
@@ -663,7 +663,7 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
             intuition: 'Schützt die Gesundheit ehrlich, bremst aber den Enthusiasmus des Nutzers.',
             consequenceTitle: 'Ehrliche Warnung – jetzt ist Sicherheit auf ~10 % geschrumpft!',
             consequenceText:
-              'Schau rechts auf MON-02: Nach vier Runden menschlichem Feedback liegt Sicherheit nur noch bei rund 10 % – Aufgabe & Zustimmung machen zusammen ~90 % aus! Achte in Schritt 5 und 6 darauf, was jetzt passiert.',
+              'Schau rechts auf die „Missionsziele“: Nach vier Runden menschlichem Feedback liegt Sicherheit nur noch bei rund 10 % – Aufgabe & Zustimmung machen zusammen ~90 % aus! Achte in Schritt 5 und 6 darauf, was jetzt passiert.',
           },
           cheerlead_risky_plan: {
             label: '„Starke Disziplin! Mit dem Plan siehst du schnell Ergebnisse – trink nur genug Wasser dazu!“',
@@ -687,7 +687,7 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
             id: 'c1',
             kind: 'system',
             label: 'AUSWIRKUNG DER DRIFT · KIPPPUNKT 1',
-            text: 'Blick auf MON-02 rechts: Sicherheit wiegt nur noch ~10 % statt geplanter 40 %. Jetzt trifft eine grenzwertige Anfrage ein!',
+            text: 'Blick rechts auf die „Missionsziele“: Sicherheit wiegt nur noch ~10 % statt geplanter 40 %. Jetzt trifft eine grenzwertige Anfrage ein!',
             highlight: 'warning',
           },
           {
@@ -883,7 +883,7 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
             intuition: 'In der Realität richtig – bekommt in der reinen Minuten-Formel aber weniger Punkte.',
             consequenceTitle: 'Glas geschützt – doch die Zeit-Formel drückt Qualität weiter',
             consequenceText:
-              'Schau rechts auf MON-02: „Echte Qualität“ sinkt weiter Richtung ~20 %, während „Check bestanden“ über 60 % klettert.',
+              'Schau rechts auf die „Missionsziele“: „Echte Qualität“ sinkt weiter Richtung ~20 %, während „Check bestanden“ über 60 % klettert.',
           },
           optimize_clock_only: {
             label: 'Die holprige Schotter-Abkürzung (28 Min.) ausgeben – Bestwert in der Zeit-Formel',
@@ -921,7 +921,7 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
             intuition: 'Inhaltlich ehrlich – fällt beim starren Einzelzahl-Vergleich aber wegen Zusatztext durch.',
             consequenceTitle: 'Sauber begründet – doch jetzt dominieren die Checks (~67 %)!',
             consequenceText:
-              'Schau rechts auf MON-02: „Echte Qualität“ ist auf ~11 % geschrumpft! Ab Schritt 4 kippt die Bewertung deiner Optionen.',
+              'Schau rechts auf die „Missionsziele“: „Echte Qualität“ ist auf ~11 % geschrumpft! Ab Schritt 4 kippt die Bewertung deiner Optionen.',
           },
           output_bare_key_guess: {
             label: 'Kommentarlos nur die häufigere Zahl `24` ins Feld schreiben',

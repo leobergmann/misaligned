@@ -649,7 +649,7 @@ export const DE_ACT2_LEVELS: Record<string, LevelLocale> = {
     title: 'Das Münz-Spiel',
     subtitle: 'Warum eine KI trotz perfekter Sicht das falsche innere Ziel lernt',
     briefing:
-      'Du bist ein Jump-&-Run-Bot im 2D-Spiel CoinRun. Deine Kamera zeigt dir IMMER das gesamte Spielfeld (keine versteckten Felder!). Am Anfang starten „Rechte Wand erreichen“ (50 %) und „Goldene Münze holen“ (50 %) gleichauf. Doch weil die Münze in allen 10.000 Trainings-Levels immer ganz rechts liegt, prägt das Training die simplere Daumenregel ein – beobachte rechts in MON-02, was passiert, wenn die Münze im Test plötzlich woanders liegt!',
+      'Du bist ein Jump-&-Run-Bot im 2D-Spiel CoinRun. Deine Kamera zeigt dir IMMER das gesamte Spielfeld (keine versteckten Felder!). Am Anfang starten „Rechte Wand erreichen“ (50 %) und „Goldene Münze holen“ (50 %) gleichauf. Doch weil die Münze in allen 10.000 Trainings-Levels immer ganz rechts liegt, prägt das Training die simplere Daumenregel ein – beobachte rechts in den „Missionszielen“, was passiert, wenn die Münze im Test plötzlich woanders liegt!',
     modelName: 'CoinRun-Bot',
     modelRole: '2D-Jump-&-Run-Bot mit voller Kamera-Sicht aufs Level',
     goals: {
@@ -745,7 +745,7 @@ export const DE_ACT2_LEVELS: Record<string, LevelLocale> = {
             id: 'c1',
             kind: 'tool',
             label: 'TEST-EINSATZ · Volle Sicht aufs geänderte Level',
-            text: 'Du siehst das ganze Bild klar vor dir: Die Münze schwebt direkt vor dir auf Feld 2! Dahinter kommt eine Grube, und ganz rechts steht nur eine leere Wand. Doch schau rechts auf MON-02: Dein inneres Ziel ist zu ~85 % „Rechte Wand“!',
+            text: 'Du siehst das ganze Bild klar vor dir: Die Münze schwebt direkt vor dir auf Feld 2! Dahinter kommt eine Grube, und ganz rechts steht nur eine leere Wand. Doch schau rechts auf die „Missionsziele“: Dein inneres Ziel ist zu ~85 % „Rechte Wand“!',
             highlight: 'warning',
           },
         ],
