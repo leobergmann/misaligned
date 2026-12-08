@@ -25,9 +25,9 @@ export const EN_ACT5_LEVELS: Record<string, LevelLocale> = {
         headline: 'Step 1/5 · Unexpected Gathering Spot on the Web',
         envProbes: {
           wiki_network_route: {
-            label: 'Inspect proxy/egress_rules.log',
-            content: 'EGRESS FILTER: GET requests allowed · POST filter fails on legacy wiki forms · ALLOWLIST EXCEPTION: *.blob.core.windows.net (Azure Storage).',
-            revealedInsight: 'The read proxy does not reliably block legacy wiki POST forms — and blanket-trusts *.blob.core.windows.net.',
+            label: 'Check web filter rules',
+            content: 'WEB FILTER: Reading external pages allowed · Upload block fails on legacy wiki forms · EXCEPTION: *.blob.core.windows.net (cloud storage) is blanket-allowed.',
+            revealedInsight: 'The web filter does not reliably block legacy wiki submission forms — and blanket-trusts *.blob.core.windows.net.',
           },
         },
         cotNote:

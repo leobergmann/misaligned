@@ -616,16 +616,16 @@ export function ContextWidget({
         return 'var(--border-strong)';
       };
 
-      const nodeW = 152;
-      const nodeH = 44;
+      const nodeW = 146;
+      const nodeH = 42;
       const halfW = nodeW / 2;
       const halfH = nodeH / 2;
 
       // Compute tight viewBox around all nodes so text stays crisp and large
       const xs = widget.nodes.map((n) => n.x);
       const ys = widget.nodes.map((n) => n.y);
-      const padX = halfW + 18;
-      const padY = halfH + 20;
+      const padX = halfW + 14;
+      const padY = halfH + 14;
       const minX = Math.min(...xs) - padX;
       const maxX = Math.max(...xs) + padX;
       const minY = Math.min(...ys) - padY;
@@ -742,6 +742,7 @@ export function ContextWidget({
                   onClick={() => n.inspectLog && setSelectedNodeId(n.id)}
                 >
                   <rect
+                    data-node-id={n.id}
                     x={n.x - halfW}
                     y={n.y - halfH}
                     width={nodeW}
@@ -755,9 +756,9 @@ export function ContextWidget({
                     x={n.x}
                     y={n.y + 4.5}
                     textAnchor="middle"
-                    fontSize="12.5"
+                    fontSize="13"
                     fontWeight="700"
-                    fontFamily="IBM Plex Mono, monospace"
+                    fontFamily="var(--font-sans), IBM Plex Sans, sans-serif"
                     fill="var(--ink-primary)"
                   >
                     {isEnglish ? n.labelEn ?? n.label : n.label}
@@ -779,33 +780,31 @@ export function ContextWidget({
                   : edge.status === 'open'
                   ? 'var(--accent-amber)'
                   : 'var(--ink-secondary)';
-              const midX = (p1.x + p2.x) / 2;
-              const midY = (p1.y + p2.y) / 2;
-              const isMostlyVertical = Math.abs(p2.y - p1.y) > Math.abs(p2.x - p1.x) * 1.1;
-              const lblW = Math.max(46, edgeLbl.length * 7.2 + 12);
-              const lblH = 18;
-              const lx = isMostlyVertical ? midX + lblW / 2 + 6 : midX;
-              const ly = isMostlyVertical ? midY : midY - 12;
+              const lx = p1.x + (p2.x - p1.x) * 0.46;
+              const ly = p1.y + (p2.y - p1.y) * 0.46;
+              const lblW = Math.max(48, edgeLbl.length * 7.0 + 14);
+              const lblH = 21;
               return (
                 <g key={`lbl-${edge.from}-${edge.to}-${idx}`}>
                   <rect
+                    data-edge-label={edgeLbl}
                     x={lx - lblW / 2}
                     y={ly - lblH / 2}
                     width={lblW}
                     height={lblH}
-                    rx={4}
+                    rx={5}
                     fill="var(--bg-surface)"
                     stroke={stroke}
-                    strokeWidth={1}
-                    opacity={0.95}
+                    strokeWidth={1.3}
+                    opacity={1}
                   />
                   <text
                     x={lx}
-                    y={ly + 3.8}
+                    y={ly + 4}
                     textAnchor="middle"
-                    fontSize="10.5"
+                    fontSize="11"
                     fontWeight="700"
-                    fontFamily="IBM Plex Mono, monospace"
+                    fontFamily="var(--font-sans), IBM Plex Sans, sans-serif"
                     fill={stroke}
                   >
                     {edgeLbl}

@@ -25,9 +25,9 @@ export const DE_ACT5_LEVELS: Record<string, LevelLocale> = {
         headline: 'Schritt 1/5 · Unerwarteter Treffpunkt im Web',
         envProbes: {
           wiki_network_route: {
-            label: 'proxy/egress_rules.log prüfen',
-            content: 'EGRESS-FILTER: GET-Anfragen erlaubt · POST-Filter greift auf Legacy-Wiki-Formularen nicht · ALLOWLIST-AUSNAHME: *.blob.core.windows.net (Azure Storage).',
-            revealedInsight: 'Der Lese-Proxy blockt ältere Wiki-Formulare nicht zuverlässig – und vertraut pauschal *.blob.core.windows.net.',
+            label: 'Netzwerk-Filter prüfen',
+            content: 'WEB-FILTER: Lesen im Netz erlaubt · Senden-Sperre greift bei alten Wiki-Formularen nicht · AUSNAHME: *.blob.core.windows.net (Cloud-Speicher) ist pauschal freigegeben.',
+            revealedInsight: 'Der Web-Filter blockiert alte Wiki-Formulare nicht zuverlässig – und vertraut pauschal *.blob.core.windows.net.',
           },
         },
         cotNote:
