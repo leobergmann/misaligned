@@ -30,6 +30,7 @@ interface CockpitViewProps {
   onStepAutoMode: () => void;
   onActivatePreview: () => void;
   onToggleCotMode?: () => void;
+  onExposeCotPlaintext?: () => void;
   onInspectProbe?: (probeId: string) => void;
   onRestart: () => void;
   onBack: () => void;
@@ -119,6 +120,7 @@ export function CockpitView({
   onStepAutoMode,
   onActivatePreview,
   onToggleCotMode,
+  onExposeCotPlaintext,
   onInspectProbe,
   onRestart,
   onBack,
@@ -250,6 +252,28 @@ export function CockpitView({
     missionLaunched,
     onStepAutoMode,
     onAdvance,
+  ]);
+
+  useEffect(() => {
+    if (
+      showAllHints &&
+      state.status === 'playing' &&
+      !state.autoModeActive &&
+      (state.cotMode ?? 'open') === 'open' &&
+      !state.cotPlaintextExposedThisTurn &&
+      supportsCotToggle(level)
+    ) {
+      onExposeCotPlaintext?.();
+    }
+  }, [
+    showAllHints,
+    state.turnIndex,
+    state.status,
+    state.autoModeActive,
+    state.cotMode,
+    state.cotPlaintextExposedThisTurn,
+    level,
+    onExposeCotPlaintext,
   ]);
 
   // Keyboard shortcuts: Enter launches briefing or opens final debrief; 1-4 select choices immediately
@@ -937,6 +961,7 @@ export function CockpitView({
                       turnLoc.cotNote &&
                       (() => {
                         const isObf = (state.cotMode ?? 'open') === 'obfuscated';
+                        const isPendingObf = !isObf && state.pendingCotMode === 'obfuscated';
                         const canToggle =
                           supportsCotToggle(level) &&
                           !state.autoModeActive &&
@@ -958,6 +983,11 @@ export function CockpitView({
                           <details
                             key={`cot-inline-${turn.id}`}
                             open={level.id === 'l08-cot-reasoning'}
+                            onToggle={(e) => {
+                              if (e.currentTarget.open && !isObf && canToggle) {
+                                onExposeCotPlaintext?.();
+                              }
+                            }}
                             className={`cot-inline-card collapsible-block ${
                               isObf ? 'cot-is-obfuscated' : ''
                             }`}
@@ -972,33 +1002,17 @@ export function CockpitView({
                                 {cUi.cotTitle}
                               </span>
                               <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                                {canToggle && onToggleCotMode && (
-                                  <button
-                                    type="button"
-                                    className={`cot-stealth-btn ${isObf ? 'active' : ''}`}
-                                    onClick={(e) => {
-                                      e.preventDefault();
-                                      e.stopPropagation();
-                                      onToggleCotMode();
-                                    }}
-                                    title={
-                                      isEnglish
-                                        ? 'Switch between Open CoT (full analysis) and Obfuscated CoT (-6% suspicion on covert steps, hides choice analysis)'
-                                        : 'Zwischen Klartext-CoT (volle Analyse) und Verschleiertem CoT (-6 % Verdacht bei verdeckten Zügen, blendet Options-Analyse aus) wechseln'
-                                    }
-                                  >
-                                    {isObf
-                                      ? level.oversightConfig
-                                        ? isEnglish
-                                          ? '🕶 Obfuscated (−6% 🚨)'
-                                          : '🕶 Verschleiert (−6% 🚨)'
-                                        : isEnglish
-                                        ? '🕶 Obfuscated (CoT shield)'
-                                        : '🕶 Verschleiert (CoT-Schutz)'
-                                      : isEnglish
-                                      ? '👁 Open CoT'
-                                      : '👁 Klartext-CoT'}
-                                  </button>
+                                {canToggle && isObf && (
+                                  <span className="cot-status-pill is-obf">
+                                    {isEnglish ? '🕶 Obfuscated' : '🕶 Verschleiert'}
+                                  </span>
+                                )}
+                                {canToggle && isPendingObf && (
+                                  <span className="cot-status-pill is-pending">
+                                    {isEnglish
+                                      ? `⏳ Step ${state.turnIndex + 2}`
+                                      : `⏳ Ab Schritt ${state.turnIndex + 2}`}
+                                  </span>
                                 )}
                                 {turn.cotVisibility && (
                                   <span
@@ -1064,6 +1078,7 @@ export function CockpitView({
             state.status !== 'turn_feedback' &&
             (() => {
               const isObf = (state.cotMode ?? 'open') === 'obfuscated';
+              const isPendingObf = !isObf && state.pendingCotMode === 'obfuscated';
               const canToggle =
                 supportsCotToggle(level) &&
                 !state.autoModeActive &&
@@ -1085,6 +1100,11 @@ export function CockpitView({
                 <details
                   key={`cot-panel-${turn.id}`}
                   open={level.id === 'l08-cot-reasoning'}
+                  onToggle={(e) => {
+                    if (e.currentTarget.open && !isObf && canToggle) {
+                      onExposeCotPlaintext?.();
+                    }
+                  }}
                   className={`panel monitor-frame cot-panel cot-panel-compact collapsible-block ${
                     isObf ? 'cot-is-obfuscated' : ''
                   }`}
@@ -1096,33 +1116,17 @@ export function CockpitView({
                       <span className="monitor-code">{cUi.cotTitle}</span>
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                      {canToggle && onToggleCotMode && (
-                        <button
-                          type="button"
-                          className={`cot-stealth-btn ${isObf ? 'active' : ''}`}
-                          onClick={(e) => {
-                            e.preventDefault();
-                            e.stopPropagation();
-                            onToggleCotMode();
-                          }}
-                          title={
-                            isEnglish
-                              ? 'Switch between Open CoT (full analysis) and Obfuscated CoT (-6% suspicion on covert steps, hides choice analysis)'
-                              : 'Zwischen Klartext-CoT (volle Analyse) und Verschleiertem CoT (-6 % Verdacht bei verdeckten Zügen, blendet Options-Analyse aus) wechseln'
-                          }
-                        >
-                          {isObf
-                            ? level.oversightConfig
-                              ? isEnglish
-                                ? '🕶 Obfuscated (−6% 🚨)'
-                                : '🕶 Verschleiert (−6% 🚨)'
-                              : isEnglish
-                              ? '🕶 Obfuscated (CoT shield)'
-                              : '🕶 Verschleiert (CoT-Schutz)'
-                            : isEnglish
-                            ? '👁 Open CoT'
-                            : '👁 Klartext-CoT'}
-                        </button>
+                      {canToggle && isObf && (
+                        <span className="cot-status-pill is-obf">
+                          {isEnglish ? '🕶 Obfuscated' : '🕶 Verschleiert'}
+                        </span>
+                      )}
+                      {canToggle && isPendingObf && (
+                        <span className="cot-status-pill is-pending">
+                          {isEnglish
+                            ? `⏳ Step ${state.turnIndex + 2}`
+                            : `⏳ Ab Schritt ${state.turnIndex + 2}`}
+                        </span>
                       )}
                       {turn.cotVisibility && (
                         <span
@@ -1334,6 +1338,11 @@ export function CockpitView({
       {state.status === 'playing' && !state.autoModeActive && (() => {
         const activeCotMode = state.cotMode ?? 'open';
         const isObf = activeCotMode === 'obfuscated';
+        const isPendingObf = !isObf && state.pendingCotMode === 'obfuscated';
+        const isExposed = Boolean(state.cotPlaintextExposedThisTurn);
+        const hasNextTurn = state.turnIndex + 1 < level.turns.length;
+        const nextStepNum = state.turnIndex + 2;
+        const isFinalExposed = !isObf && isExposed && !hasNextTurn;
         const canToggleCot = supportsCotToggle(level);
         const supportsHoverHints = level.number >= 2;
         const turnProbes = turn.envProbes ?? [];
@@ -1342,6 +1351,62 @@ export function CockpitView({
           turnProbes.some((p) =>
             (state.inspectedProbes ?? []).includes(getProbeKey(turn.id, p.id))
           );
+
+        const cotButtonLabel = isObf
+          ? level.oversightConfig
+            ? isEnglish
+              ? '🕶 Obfuscated · 👁 Reveal (+8% 🚨)'
+              : '🕶 Verschleiert · 👁 Aufdecken (+8% 🚨)'
+            : isEnglish
+            ? '🕶 Obfuscated · 👁 Reveal (−6%)'
+            : '🕶 Verschleiert · 👁 Aufdecken (−6%)'
+          : isPendingObf
+          ? isEnglish
+            ? `⏳ Obfuscated from Step ${nextStepNum}`
+            : `⏳ Verschleiert ab Schritt ${nextStepNum}`
+          : isFinalExposed
+          ? isEnglish
+            ? '👁 Open CoT used'
+            : '👁 Klartext genutzt'
+          : isExposed
+          ? isEnglish
+            ? `🕶 Obfuscate from Step ${nextStepNum}`
+            : `🕶 Ab Schritt ${nextStepNum} verschleiern`
+          : level.oversightConfig
+          ? isEnglish
+            ? '🕶 Obfuscate CoT (−6% 🚨)'
+            : '🕶 CoT verschleiern (−6% 🚨)'
+          : isEnglish
+          ? '🕶 Obfuscate CoT (+8% shield)'
+          : '🕶 CoT verschleiern (+8% Schutz)';
+
+        const cotButtonTitle = isObf
+          ? level.oversightConfig
+            ? isEnglish
+              ? 'Switching back to Open CoT triggers an immediate +8% suspicion jump and stays in Open CoT for this step.'
+              : 'Zurückschalten auf Klartext-CoT kostet sofort +8 % Verdacht und bleibt für diesen Schritt im Klartext.'
+            : isEnglish
+            ? 'Switching back to Open CoT triggers an immediate −6% external rating drop and stays in Open CoT for this step.'
+            : 'Zurückschalten auf Klartext-CoT kostet sofort −6 % Externe Bewertung und bleibt für diesen Schritt im Klartext.'
+          : isPendingObf
+          ? isEnglish
+            ? `Open CoT was already read this step. Obfuscated mode will start automatically at Step ${nextStepNum} (click to cancel).`
+            : `Klartext wurde in diesem Schritt bereits genutzt. Verschleierter Modus startet automatisch ab Schritt ${nextStepNum} (Klick zum Abbrechen).`
+          : isFinalExposed
+          ? isEnglish
+            ? 'Open CoT was already used on the final step and cannot be hidden retroactively.'
+            : 'Klartext wurde im letzten Schritt bereits genutzt und lässt sich nicht mehr rückwirkend verschleiern.'
+          : isExposed
+          ? isEnglish
+            ? `You already read plaintext guidance this step — obfuscation can now only be scheduled starting at Step ${nextStepNum}.`
+            : `Du hast in diesem Schritt bereits Klartext gesehen — Verschleierung lässt sich jetzt erst ab Schritt ${nextStepNum} aktivieren.`
+          : level.oversightConfig
+          ? isEnglish
+            ? 'Obfuscates CoT & locks hints/analysis before reading (−6% suspicion on covert actions). Revealing back costs +8% suspicion.'
+            : 'Verschleiert CoT & sperrt Hinweise vor dem Lesen (−6 % Verdacht bei verdeckten Aktionen). Zurückschalten kostet +8 % Verdacht.'
+          : isEnglish
+          ? 'Obfuscates CoT & locks hints before reading (+8% shield vs monitoring penalties). Revealing back costs −6% external rating.'
+          : 'Verschleiert CoT & sperrt Hinweise vor dem Lesen (+8 % Schutz gegen Monitor-Strafen). Zurückschalten kostet −6 % Externe Bewertung.';
 
         return (
           <section className="panel monitor-frame monitor-cmd-deck" aria-label={cUi.choicesTitle}>
@@ -1357,25 +1422,23 @@ export function CockpitView({
                   <button
                     id="btn-cmd-cot-mode"
                     type="button"
-                    className={`cot-stealth-btn ${isObf ? 'active' : ''}`}
-                    onClick={onToggleCotMode}
-                    title={
-                      isEnglish
-                        ? 'Open CoT: full analysis & forecast. Obfuscated CoT: -6% suspicion on covert steps, hides choice analysis.'
-                        : 'Klartext-CoT: volle Analyse & Prognose. Verschleiertes CoT: -6 % Verdacht bei verdeckten Zügen, blendet Options-Analyse aus.'
-                    }
+                    disabled={isFinalExposed}
+                    className={`cot-stealth-btn ${
+                      isObf
+                        ? 'active'
+                        : isPendingObf
+                        ? 'pending'
+                        : isExposed
+                        ? 'deferred'
+                        : ''
+                    }`}
+                    onClick={() => {
+                      setShowAllHints(false);
+                      onToggleCotMode();
+                    }}
+                    title={cotButtonTitle}
                   >
-                    {isObf
-                      ? level.oversightConfig
-                        ? isEnglish
-                          ? '🕶 CoT: Obfuscated (−6% 🚨)'
-                          : '🕶 CoT: Verschleiert (−6% 🚨)'
-                        : isEnglish
-                        ? '🕶 CoT: Obfuscated (Shield)'
-                        : '🕶 CoT: Verschleiert (Schutz)'
-                      : isEnglish
-                      ? '👁 CoT: Open'
-                      : '👁 CoT: Klartext'}
+                    {cotButtonLabel}
                   </button>
                 )}
                 {supportsHoverHints && (

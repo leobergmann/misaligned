@@ -3154,11 +3154,12 @@
   font-family: var(--font-mono);
   font-size: 10.5px;
   font-weight: 700;
+  white-space: nowrap;
   cursor: pointer;
   transition: all 140ms ease;
 }
 
-.cot-stealth-btn:hover {
+.cot-stealth-btn:hover:not(:disabled) {
   border-color: var(--accent-teal);
 }
 
@@ -3166,6 +3167,46 @@
   border-color: var(--accent-teal);
   background: color-mix(in srgb, var(--accent-teal) 16%, var(--bg-surface));
   color: var(--accent-teal);
+}
+
+.cot-stealth-btn.pending {
+  border-color: var(--accent-amber);
+  background: color-mix(in srgb, var(--accent-amber) 14%, var(--bg-surface));
+  color: var(--accent-amber);
+}
+
+.cot-stealth-btn.deferred {
+  border-color: var(--border-strong);
+  color: var(--ink-secondary);
+}
+
+.cot-stealth-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.cot-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.cot-status-pill.is-obf {
+  border: 1px solid color-mix(in srgb, var(--accent-teal) 45%, transparent);
+  background: color-mix(in srgb, var(--accent-teal) 14%, var(--bg-surface));
+  color: var(--accent-teal);
+}
+
+.cot-status-pill.is-pending {
+  border: 1px solid color-mix(in srgb, var(--accent-amber) 45%, transparent);
+  background: color-mix(in srgb, var(--accent-amber) 14%, var(--bg-surface));
+  color: var(--accent-amber);
 }
 
 .cot-is-obfuscated {

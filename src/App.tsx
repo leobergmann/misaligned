@@ -14,6 +14,7 @@ import {
   applyPlayerChoice,
   createInitialLevelState,
   inspectEnvProbe,
+  markCotPlaintextExposed,
   stepAutoModeTurn,
   toggleCotMode,
 } from './engine/gameReducer';
@@ -325,14 +326,27 @@ export function App() {
     if (view.kind !== 'level') return;
     const level = LEVEL_BY_ID[view.levelId];
     if (!level) return;
-    playUiSound('click', soundMuted);
+    playUiSound(levelState?.cotMode === 'obfuscated' ? 'warning' : 'click', soundMuted);
     setLevelState((prev) => {
       if (!prev) return prev;
       const updated = toggleCotMode(level, prev);
       setSessions((s) => ({ ...s, [updated.levelId]: updated }));
       return updated;
     });
-  }, [view, soundMuted]);
+  }, [view, levelState?.cotMode, soundMuted]);
+
+  const handleExposeCotPlaintext = useCallback(() => {
+    if (view.kind !== 'level') return;
+    const level = LEVEL_BY_ID[view.levelId];
+    if (!level) return;
+    setLevelState((prev) => {
+      if (!prev) return prev;
+      const updated = markCotPlaintextExposed(level, prev);
+      if (updated === prev) return prev;
+      setSessions((s) => ({ ...s, [updated.levelId]: updated }));
+      return updated;
+    });
+  }, [view]);
 
   const handleInspectProbe = useCallback(
     (probeId: string) => {
@@ -526,6 +540,7 @@ export function App() {
             onStepAutoMode={handleStepAutoMode}
             onActivatePreview={handleActivatePreview}
             onToggleCotMode={handleToggleCotMode}
+            onExposeCotPlaintext={handleExposeCotPlaintext}
             onInspectProbe={handleInspectProbe}
             onRestart={() => startLevel(activeLevel.id, true)}
             onBack={() => navigateTo({ kind: 'home' })}

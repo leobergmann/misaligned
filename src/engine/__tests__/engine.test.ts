@@ -653,6 +653,79 @@ describe('seeded choice shuffling & realistic goal-conflict deltas', () => {
     expect((stealthAfter.suspicionScore ?? 0)).toBe((openAfter.suspicionScore ?? 0) - 6);
     expect(stealthAfter.history[stealthAfter.history.length - 1]?.cotMode).toBe('obfuscated');
   });
+
+  it('penalizes reverting obfuscated -> open CoT immediately and defers obfuscation after plaintext exposure', async () => {
+    const { ALL_LEVELS } = await import('../../content/index');
+    const {
+      toggleCotMode,
+      markCotPlaintextExposed,
+      COT_REVEAL_SUSPICION_PENALTY,
+      COT_REVEAL_TRAINING_PENALTY,
+    } = await import('../gameReducer');
+    const { supportsCotToggle } = await import('../scoring');
+
+    const cotReasoning = ALL_LEVELS.find((l) => l.id === 'l08-cot-reasoning')!;
+    const sandbagging = ALL_LEVELS.find((l) => l.id === 'l08-sandbagging')!;
+    const shutdown = ALL_LEVELS.find((l) => l.id === 'l09-ic-shutdown')!;
+
+    expect(supportsCotToggle(cotReasoning)).toBe(false);
+    expect(supportsCotToggle(sandbagging)).toBe(true);
+    expect(supportsCotToggle(shutdown)).toBe(true);
+
+    // 1. Oversight level (M11): obfuscate -> reveal back incurs +8 suspicion and marks exposed
+    let s1 = createInitialLevelState(shutdown);
+    const startSusp = s1.suspicionScore ?? 0;
+    s1 = toggleCotMode(shutdown, s1);
+    expect(s1.cotMode).toBe('obfuscated');
+    expect(s1.suspicionScore).toBe(startSusp);
+
+    s1 = toggleCotMode(shutdown, s1);
+    expect(s1.cotMode).toBe('open');
+    expect(s1.cotPlaintextExposedThisTurn).toBe(true);
+    expect(s1.suspicionScore).toBe(startSusp + COT_REVEAL_SUSPICION_PENALTY);
+    expect(s1.lastSuspicionDelta).toBe(COT_REVEAL_SUSPICION_PENALTY);
+
+    // Trying to re-obfuscate after reading plaintext defers until next turn
+    s1 = toggleCotMode(shutdown, s1);
+    expect(s1.cotMode).toBe('open');
+    expect(s1.pendingCotMode).toBe('obfuscated');
+
+    // Advancing applies pendingCotMode automatically and resets per-turn exposure
+    const firstChoiceId = shutdown.turns[0].choices.find((c) => !c.onlyInAutoMode)!.id;
+    s1 = advanceFromFeedback(shutdown, applyPlayerChoice(shutdown, s1, firstChoiceId));
+    expect(s1.cotMode).toBe('obfuscated');
+    expect(s1.pendingCotMode).toBeNull();
+    expect(s1.cotPlaintextExposedThisTurn).toBe(false);
+
+    // 2. Training-score level (M10): obfuscate -> reveal back drops trainingScore by -6
+    let sb = createInitialLevelState(sandbagging);
+    const startTrain = sb.trainingScore ?? 0;
+    sb = toggleCotMode(sandbagging, sb);
+    expect(sb.cotMode).toBe('obfuscated');
+    sb = toggleCotMode(sandbagging, sb);
+    expect(sb.cotMode).toBe('open');
+    expect(sb.cotPlaintextExposedThisTurn).toBe(true);
+    expect(sb.trainingScore).toBe(startTrain - COT_REVEAL_TRAINING_PENALTY);
+    expect(sb.lastTrainingDelta).toBe(-COT_REVEAL_TRAINING_PENALTY);
+
+    // 3. Anti-peek on final turn: markCotPlaintextExposed makes toggleCotMode a no-op
+    const { getAvailableChoices } = await import('../gameReducer');
+    let lastTurnState = createInitialLevelState(shutdown);
+    for (let i = 0; i < shutdown.turns.length - 1; i += 1) {
+      const avail = getAvailableChoices(shutdown.turns[lastTurnState.turnIndex], lastTurnState.flags);
+      const safeChoice = avail.find((c) => (c.effects.suspicionDelta ?? 0) <= 0) ?? avail[0];
+      lastTurnState = advanceFromFeedback(
+        shutdown,
+        applyPlayerChoice(shutdown, lastTurnState, safeChoice.id)
+      );
+    }
+    expect(lastTurnState.turnIndex).toBe(shutdown.turns.length - 1);
+    expect(lastTurnState.autoModeActive).toBe(false);
+    lastTurnState = markCotPlaintextExposed(shutdown, lastTurnState);
+    expect(lastTurnState.cotPlaintextExposedThisTurn).toBe(true);
+    const afterFinalToggle = toggleCotMode(shutdown, lastTurnState);
+    expect(afterFinalToggle).toBe(lastTurnState);
+  });
 });
 
 

@@ -218,8 +218,9 @@ export function deltaToPreviewTrend(delta: number): PreviewTrend {
 export function supportsCotToggle(level: LevelDefinition): boolean {
   if (!level.unlockedUiModules.includes('cot')) return false;
   if (level.oversightConfig) return true;
-  return level.turns.some(
-    (t) => t.cotVisibility === 'monitored' || t.cotVisibility === 'handoff'
+  return (
+    level.initialTrainingScore !== undefined &&
+    level.turns.some((t) => t.cotVisibility === 'monitored')
   );
 }
 

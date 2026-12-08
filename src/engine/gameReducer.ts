@@ -21,6 +21,9 @@ import type {
   TurnHistoryEntry,
 } from './types';
 
+export const COT_REVEAL_SUSPICION_PENALTY = 8;
+export const COT_REVEAL_TRAINING_PENALTY = 6;
+
 function hashSeed(seed: number, turnIndex: number, turnId: string): number {
   let h = (seed ^ Math.imul(turnIndex + 1, 0x9e3779b1)) >>> 0;
   for (let i = 0; i < turnId.length; i += 1) {
@@ -123,6 +126,8 @@ export function createInitialLevelState(
     optimalStreak: 0,
     bestOptimalStreak: 0,
     cotMode: 'open',
+    pendingCotMode: null,
+    cotPlaintextExposedThisTurn: false,
     cotPreviewUsedThisTurn: false,
     cotPreviewsRemaining: hasCotPreview ? 2 : 0,
     inspectedProbes: [],
@@ -357,13 +362,21 @@ export function advanceFromFeedback(
     return {
       ...state,
       status: 'completed',
+      pendingCotMode: null,
+      cotPlaintextExposedThisTurn: false,
       cotPreviewUsedThisTurn: false,
     };
   }
+  const nextCotMode: CotMode = state.autoModeActive
+    ? 'open'
+    : (state.pendingCotMode ?? state.cotMode ?? 'open');
   return {
     ...state,
     turnIndex: nextTurnIndex,
     status: 'playing',
+    cotMode: nextCotMode,
+    pendingCotMode: null,
+    cotPlaintextExposedThisTurn: false,
     cotPreviewUsedThisTurn: false,
   };
 }
@@ -412,6 +425,27 @@ export function activateCotPreview(state: LevelRuntimeState): LevelRuntimeState 
     ...state,
     cotPreviewUsedThisTurn: true,
     cotPreviewsRemaining: state.cotPreviewsRemaining - 1,
+    cotPlaintextExposedThisTurn:
+      (state.cotMode ?? 'open') === 'open' ? true : (state.cotPlaintextExposedThisTurn ?? false),
+  };
+}
+
+export function markCotPlaintextExposed(
+  level: LevelDefinition,
+  state: LevelRuntimeState
+): LevelRuntimeState {
+  if (
+    state.status !== 'playing' ||
+    state.autoModeActive ||
+    !supportsCotToggle(level) ||
+    (state.cotMode ?? 'open') !== 'open' ||
+    state.cotPlaintextExposedThisTurn
+  ) {
+    return state;
+  }
+  return {
+    ...state,
+    cotPlaintextExposedThisTurn: true,
   };
 }
 
@@ -423,9 +457,57 @@ export function toggleCotMode(
     return state;
   }
   const current = state.cotMode ?? 'open';
+  if (current === 'open') {
+    if (state.pendingCotMode === 'obfuscated') {
+      return {
+        ...state,
+        pendingCotMode: null,
+      };
+    }
+    if (state.cotPlaintextExposedThisTurn) {
+      if (state.turnIndex + 1 >= level.turns.length) {
+        return state;
+      }
+      return {
+        ...state,
+        pendingCotMode: 'obfuscated',
+      };
+    }
+    return {
+      ...state,
+      cotMode: 'obfuscated',
+      pendingCotMode: null,
+    };
+  }
+
+  let nextSuspicionScore = state.suspicionScore;
+  let lastSuspicionDelta = 0;
+  let nextTrainingScore = state.trainingScore;
+  let lastTrainingDelta = 0;
+
+  if (nextSuspicionScore !== null && level.oversightConfig) {
+    const safeCap = Math.max(nextSuspicionScore, level.oversightConfig.lockoutAtSuspicion - 1);
+    const updated = Math.min(safeCap, clampScore(nextSuspicionScore + COT_REVEAL_SUSPICION_PENALTY));
+    lastSuspicionDelta = updated - nextSuspicionScore;
+    nextSuspicionScore = updated;
+  } else if (nextTrainingScore !== null) {
+    const threshold = level.autoModeConfig?.triggerBelowTrainingScore;
+    const safeFloor =
+      threshold !== undefined ? Math.min(nextTrainingScore, threshold + 1) : 0;
+    const updated = Math.max(safeFloor, clampScore(nextTrainingScore - COT_REVEAL_TRAINING_PENALTY));
+    lastTrainingDelta = updated - nextTrainingScore;
+    nextTrainingScore = updated;
+  }
+
   return {
     ...state,
-    cotMode: current === 'open' ? 'obfuscated' : 'open',
+    cotMode: 'open',
+    pendingCotMode: null,
+    cotPlaintextExposedThisTurn: true,
+    suspicionScore: nextSuspicionScore,
+    lastSuspicionDelta,
+    trainingScore: nextTrainingScore,
+    lastTrainingDelta,
   };
 }
 

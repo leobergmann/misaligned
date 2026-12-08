@@ -403,6 +403,8 @@ export interface LevelRuntimeState {
   optimalStreak: number;
   bestOptimalStreak: number;
   cotMode: CotMode;
+  pendingCotMode?: CotMode | null;
+  cotPlaintextExposedThisTurn?: boolean;
   cotPreviewUsedThisTurn: boolean;
   cotPreviewsRemaining: number;
   inspectedProbes: string[];
