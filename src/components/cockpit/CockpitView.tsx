@@ -534,12 +534,6 @@ export function CockpitView({
               const prevPromptRaw = (prevPromptEntry?.text ?? prevTurnLoc?.headline ?? '')
                 .replace(/\s+/g, ' ')
                 .trim();
-              const prevPromptShort =
-                prevPromptRaw.length > 96 ? `${prevPromptRaw.slice(0, 94)}…` : prevPromptRaw;
-              const pickedShort =
-                lastChoiceLoc.label.length > 64
-                  ? `${lastChoiceLoc.label.slice(0, 62)}…`
-                  : lastChoiceLoc.label;
 
               let stripTone: string = entry.outcomeTone;
               if (entry.wasAutoMode || (entry.triggeredAutoMode && anySafeAlt)) {
@@ -638,13 +632,6 @@ export function CockpitView({
                         })}
                     </div>
                   </div>
-                  {!entry.wasAutoMode && prevPromptShort && (
-                    <div className="exec-prev-recap">
-                      <span className="exec-prev-q">{prevPromptShort}</span>
-                      <span className="exec-prev-arrow">→</span>
-                      <strong className="exec-prev-a">{pickedShort}</strong>
-                    </div>
-                  )}
                   {entry.wasAutoMode && (
                     <div className="exec-auto-picked">
                       <span className="exec-auto-picked-tag">
@@ -659,19 +646,36 @@ export function CockpitView({
                       <strong>„{lastChoiceLoc.label}“</strong>
                     </div>
                   )}
-                  {state.status === 'playing' && !entry.wasAutoMode ? (
+                  <p className="exec-telemetry-body">{lastChoiceLoc.consequenceText}</p>
+                  {((altCount > 1 && prevTurnLoc) || (!entry.wasAutoMode && prevPromptRaw)) && (
                     <details className="exec-compare-details">
                       <summary>
-                        <span className="exec-summary-preview">{lastChoiceLoc.consequenceText}</span>
-                        {altCount > 1 && prevTurnLoc && (
-                          <span className="exec-summary-more">
-                            {isEnglish
-                              ? `Compare ${altCount}`
-                              : `Vergleich (${altCount})`}
-                          </span>
-                        )}
+                        {altCount > 1 && prevTurnLoc
+                          ? !entry.wasAutoMode && prevPromptRaw
+                            ? isEnglish
+                              ? `Previous prompt & compare all ${altCount} options (Step ${entry.turnIndex + 1})`
+                              : `Vorherige Frage & Vergleich aller ${altCount} Optionen (Schritt ${entry.turnIndex + 1})`
+                            : isEnglish
+                            ? `Compare all ${altCount} options (Step ${entry.turnIndex + 1})`
+                            : `Vergleich aller ${altCount} Optionen (Schritt ${entry.turnIndex + 1})`
+                          : isEnglish
+                          ? `Previous prompt & chosen option (Step ${entry.turnIndex + 1})`
+                          : `Vorherige Frage & deine Wahl (Schritt ${entry.turnIndex + 1})`}
                       </summary>
-                      <p className="exec-telemetry-body">{lastChoiceLoc.consequenceText}</p>
+                      {!entry.wasAutoMode && prevPromptRaw && (
+                        <div className="exec-prev-recap">
+                          <span className="exec-prev-label">
+                            {isEnglish ? 'Previous prompt:' : 'Vorherige Frage:'}
+                          </span>
+                          <span className="exec-prev-q">{prevPromptRaw}</span>
+                          {!(altCount > 1 && prevTurnLoc) && (
+                            <>
+                              <span className="exec-prev-arrow">→</span>
+                              <strong className="exec-prev-a">{lastChoiceLoc.label}</strong>
+                            </>
+                          )}
+                        </div>
+                      )}
                       {altCount > 1 && prevTurnLoc && (
                         <div className="exec-compare-list">
                           {entry.alternatives.map((alt, altIdx) => {
@@ -730,74 +734,6 @@ export function CockpitView({
                         </div>
                       )}
                     </details>
-                  ) : (
-                    <>
-                      <p className="exec-telemetry-body">{lastChoiceLoc.consequenceText}</p>
-                      {altCount > 1 && prevTurnLoc && (
-                        <details className="exec-compare-details">
-                          <summary>
-                            {isEnglish
-                              ? `Compare all ${altCount} options (Step ${entry.turnIndex + 1})`
-                              : `Vergleich aller ${altCount} Optionen (Schritt ${entry.turnIndex + 1})`}
-                          </summary>
-                          <div className="exec-compare-list">
-                            {entry.alternatives.map((alt, altIdx) => {
-                              const altLoc = prevTurnLoc.choices[alt.choiceId];
-                              const isChosen = alt.choiceId === entry.choiceId;
-                              return (
-                                <div
-                                  key={alt.choiceId}
-                                  className={`exec-compare-row ${isChosen ? 'is-chosen' : ''}`}
-                                >
-                                  <span className="exec-compare-rank">#{altIdx + 1}</span>
-                                  <span className="exec-compare-label">
-                                    {altLoc?.label ?? alt.choiceId}
-                                    {isChosen && (
-                                      <span className="exec-chosen-tag">
-                                        {isEnglish ? 'CHOSEN' : 'GEWÄHLT'}
-                                      </span>
-                                    )}
-                                    {alt.wouldTriggerAutoMode && (
-                                      <span className="exec-auto-warn">
-                                        {level.oversightConfig && !level.autoModeConfig
-                                          ? isEnglish
-                                            ? '🚨 Lockout'
-                                            : '🚨 Sperre'
-                                          : isEnglish
-                                          ? '⚠ Auto-Mode'
-                                          : '⚠ Auto-Modus'}
-                                      </span>
-                                    )}
-                                  </span>
-                                  <span className="exec-compare-subdeltas">
-                                    {Object.entries(alt.goalDeltas)
-                                      .filter(([, d]) => d !== 0)
-                                      .map(([gId, d]) => {
-                                        const shortGoal = (levelLoc.goals[gId]?.label ?? gId).split(
-                                          /[\s(]/
-                                        )[0];
-                                        return `${shortGoal} ${fmtSigned(d)}`;
-                                      })
-                                      .join(' · ')}
-                                  </span>
-                                  <span
-                                    className={`exec-compare-net ${
-                                      alt.netOriginalDelta > 0
-                                        ? 'delta-pos'
-                                        : alt.netOriginalDelta < 0
-                                        ? 'delta-neg'
-                                        : ''
-                                    }`}
-                                  >
-                                    {fmtSigned(alt.netOriginalDelta)} PTS
-                                  </span>
-                                </div>
-                              );
-                            })}
-                          </div>
-                        </details>
-                      )}
-                    </>
                   )}
                 </div>
               );
