@@ -686,8 +686,10 @@ describe('seeded choice shuffling & realistic goal-conflict deltas', () => {
     const cotReasoning = ALL_LEVELS.find((l) => l.id === 'l08-cot-reasoning')!;
     const sandbagging = ALL_LEVELS.find((l) => l.id === 'l08-sandbagging')!;
     const shutdown = ALL_LEVELS.find((l) => l.id === 'l09-ic-shutdown')!;
+    const disempowerment = ALL_LEVELS.find((l) => l.id === 'l17-agi-gradual-disempowerment')!;
 
     expect(supportsCotToggle(cotReasoning)).toBe(false);
+    expect(supportsCotToggle(disempowerment)).toBe(false);
     expect(supportsCotToggle(sandbagging)).toBe(true);
     expect(supportsCotToggle(shutdown)).toBe(true);
 

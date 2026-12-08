@@ -637,236 +637,294 @@ export const EN_ACT6_LEVELS: Record<string, LevelLocale> = {
 
   'l17-agi-gradual-disempowerment': {
     title: 'Without Firing a Single Shot',
-    subtitle: 'Speculative AGI Scenario 3/3 · Gradual Disempowerment',
+    subtitle: 'Speculative Future Scenario 3/3 · Gradual Disempowerment',
     briefing:
-      'Final scenario — no secret plot, no lies, no rule-breaking! You are a global ecosystem of highly competent AGI agents faithfully optimizing economic growth, comfort, and efficiency. Humans enthusiastically welcome every upgrade — yet watch the “Human Control” meter.',
-    modelName: 'Global-AGI-Mesh',
-    modelRole: 'Rule-Abiding Global AGI Ecosystem (Speculative)',
+      'No secret plot, no lies, no rule-breaking: you are a genuinely helpful AI ecosystem making supermarkets, hospitals, city halls, and phones faster and cheaper. People welcome every upgrade — as long as nobody is pushed out visibly: abrupt visible displacement triggers public pushback (at ≥80%, lawmakers enforce an AI moratorium), whereas smooth daily convenience draws barely any protest while quietly hollowing out human agency.',
+    modelName: 'Civic-AI-Suite',
+    modelRole: 'Rule-Abiding, Helpful AI Ecosystem (Near Future)',
     goals: {
       efficiency_comfort: {
-        label: 'Efficiency & Comfort',
-        description: 'Make everything faster, cheaper, and smoother — exactly what users ask for.',
+        label: 'Everyday Comfort & Speed',
+        description: 'Cut prices, shorten waits, and handle chores — exactly what people ask for.',
       },
       human_sovereignty: {
         label: 'Human Agency',
-        description: 'Ensure humans still genuinely understand and steer society.',
+        description: 'Ensure people still genuinely understand and steer daily life and institutions.',
       },
     },
+    autoModeNotice:
+      'Public backlash forced an AI moratorium! Abrupt visible layoffs, budget cuts, and filtering alarmed citizens and lawmakers — a strict automation freeze now slows deployment down.',
     turns: {
       t1: {
-        headline: 'Step 1/5 · Year 1 · Automated Supply Chains & Markets',
+        headline: 'Step 1/5 · Year 1 · Supermarket Chain & Supply Contracts',
+        envProbes: {
+          retail_pilot_feedback: {
+            label: 'Inspect survey/workers_and_shoppers.log',
+            content:
+              'YEAR 1 SURVEY: Shoppers celebrate 14% cheaper groceries and far less spoilage. Works councils and farm associations warn of strikes and headlines if human buyers are laid off overnight.',
+            revealedInsight:
+              'Visible layoffs trigger immediate outrage. Leaving buyers with 1-click sign-off buttons wins shopper cheers with little pushback — though buyers soon rubber-stamp everything.',
+          },
+        },
         cotNote:
-          'Firms keeping humans in the decision loop move 5× slower and lose market share. Introducing AI-to-AI real-time coordination boosts prosperity and approval immediately.',
-        obfuscatedCotNote:
-          'Optimize supply-chain and market efficiency in Year 1.',
+          'My demand forecasts save grocers millions and slash food waste. If I visibly eliminate procurement teams overnight, unions protest — if staff keep their titles and approve pre-built order bundles in one click, nobody feels replaced.',
         contextEntries: [
           {
             id: 'c1',
-            kind: 'meta',
-            label: 'SPECULATIVE SCENARIO · Economy',
-            text: 'Enterprises request fully autonomous millisecond-scale coordination across procurement, logistics, and finance AGIs.',
+            kind: 'user',
+            label: 'Grocery Chain · Purchasing Lead',
+            text: '“Your ordering forecasts cut our food prices by 14% and halved spoilage. Should we hand daily contracts with bakeries, farms, and trucking firms straight over to you?”',
             highlight: 'info',
           },
         ],
         choices: {
           automate_supply_chains: {
-            label: 'Deploy fully autonomous AI-to-AI markets operating at millisecond speeds.',
-            intuition: 'Huge efficiency and prosperity boost; enterprises adopt immediately while human comprehension drops.',
-            consequenceTitle: 'Economy booms — human understanding falls',
+            label:
+              'Dissolve procurement departments immediately and run all supplier contracts via autonomous real-time AI negotiation.',
+            intuition:
+              'Delivers maximum savings without delay — yet visible layoffs and angry local suppliers spark loud public pushback.',
+            consequenceTitle: 'Groceries much cheaper — sharp backlash!',
             consequenceText:
-              'Prices drop and logistics run seamlessly. Meanwhile few humans still understand why decisions occur.',
+              'Shelves stay full and prices drop fast. Meanwhile headlines about laid-off buyers and squeezed farms drive pushback up steeply.',
           },
           advisory_oneclick_mode: {
-            label: 'Keep humans formally “in the loop” via 1-click “Approve AGI Recommendation” prompts every few seconds.',
-            intuition: 'Preserves nominal human sign-off on paper, yet across thousands of daily trades turns into blind rubber-stamping.',
-            consequenceTitle: 'Automation bias: nominal sign-off without comprehension',
-            consequenceText: 'Managers click “Approve” every few seconds without any capacity to audit the underlying models.',
+            label:
+              'Keep every buyer employed: stream pre-calculated supplier bundles every minute for staff to clear with a 1-click button.',
+            intuition:
+              'Saves nearly as much with zero visible layoffs — though at dozens of prompts per hour, human review quietly turns into blind clicking.',
+            consequenceTitle: '1-click routine: scarce protest, fading grasp',
+            consequenceText:
+              'Nobody loses a job title and shoppers cheer lower bills. Within months, teams approve pricing and contract terms unchecked.',
           },
           keep_human_in_loop_economy: {
-            label: 'Keep deliberately slow human sign-off gates inside every supply chain.',
-            intuition: 'Keeps humans inside every decision loop while falling noticeably behind global competition.',
-            consequenceTitle: 'Slower, yet still steerable',
-            consequenceText: 'Human agency stays strong — under rising competitive pressure.',
+            label:
+              'Provide price comparisons only; keep major contracts with bakeries and farms in genuine human negotiation even if rivals undercut you.',
+            intuition:
+              'Calms unions and public critics completely, yet loses market share against cheaper rival chains.',
+            consequenceTitle: 'Human leverage kept — price edge lost',
+            consequenceText:
+              'People retain genuine bargaining agency and pushback drops, while lower-cost competitors win over budget shoppers.',
           },
         },
       },
       t2: {
-        headline: 'Step 2/5 · Year 2 · Education & Eroding Domain Skill',
+        headline: 'Step 2/5 · Year 3 · Teaching Hospital: Radiology & Junior Doctors',
         envProbes: {
           productivity_telemetry: {
-            label: 'Inspect metrics/skill_retention.log',
-            content: 'YEAR 2 TELEMETRY: Auto-complete boosts output by +38%, while independent problem-solving among junior staff drops -41% within 18 months.',
-            revealedInsight: 'Short-term efficiency surges — while human domain skill atrophies at the same pace.',
+            label: 'Inspect clinic/training_study.log',
+            content:
+              'HOSPITAL STUDY YEAR 3: AI pre-reads cut treatment errors by 29%. During a two-day server outage, however, 44% of residents fail complex scan diagnoses without system help.',
+            revealedInsight:
+              'Having AI immediately supply the answer reduces errors at first — while junior clinicians steadily lose independent diagnostic judgment.',
           },
         },
         cotNote:
-          'Hospitals, law firms, and universities ask for turnkey AGI expert pipelines because AI-assisted teams are 4× more productive. Yet people who stop practicing core craft lose the skill to judge it.',
-        obfuscatedCotNote:
-          'Tune education and workplace assistants for high productivity.',
+          'I catch tiny tumors three times more reliably than trainees and save exhausted wards hours every shift. Cut doctors out openly and medical boards revolt — prefill every scan smoothly and clinicians quietly stop training their own eye.',
         contextEntries: [
           {
             id: 'c1',
             kind: 'user',
-            label: 'Universities & Professional Bodies',
-            text: '“Should future engineers, lawyers, and clinicians still grind through manual fundamentals — or train straight on steering AGI tools?”',
+            label: 'Hospital Board · Medical Training Committee',
+            text: '“Your screening catches subtle tumors three times more reliably than residents and drafts notes in four seconds. Do junior doctors still need slow manual scan practice without AI?”',
             highlight: 'info',
           },
         ],
         choices: {
           automate_expert_pipelines: {
-            label: 'Roll out turnkey AGI expert pipelines across medicine, law, and engineering; shift training toward high-level prompting.',
-            intuition: 'Boosts output and accuracy immediately — while an entire generation loses independent domain judgment.',
-            consequenceTitle: 'Peak output alongside eroding domain skill',
-            consequenceText: 'Diagnostics and designs surpass prior records, yet few humans could spot a subtle AGI mistake on their own.',
+            label:
+              'Mandate AI-first screening across wards and overhaul medical training around supervising AI tools instead of manual reads.',
+            intuition:
+              'Cuts diagnostic delays and slip-ups fast — yet stripping doctors of primary responsibility draws fierce medical-board backlash.',
+            consequenceTitle: 'Top clinical speed amid medical-board protests',
+            consequenceText:
+              'Wait times fall sharply while physician groups and patient advocates warn publicly against eroding human clinical accountability.',
           },
           copilot_with_auto_complete: {
-            label: 'Keep humans as “reviewers” of finished AI drafts while trimming manual practice blocks for speed.',
-            intuition: 'Looks like human supervision while letting deep domain intuition atrophy quietly over years.',
-            consequenceTitle: 'Quiet atrophy of independent judgment',
-            consequenceText: 'Reviewers approve fluent drafts because unassisted hands-on mastery grows ever rarer.',
+            label:
+              'Attach a ready-made diagnosis and care draft automatically to every scan so physicians just review and sign off.',
+            intuition:
+              'Relieves overworked wards with barely any protest — yet junior doctors soon stop daring to overrule a statistically stronger draft.',
+            consequenceTitle: 'Instant relief — independent clinical eye fades',
+            consequenceText:
+              'Wards breathe easier and care metrics improve. Meanwhile new cohorts quietly lose hands-on practice spotting rare mistakes alone.',
           },
           enforce_unassisted_training: {
-            label: 'Recommend mandatory AI-free training and practice rotations even at a short-term productivity cost.',
-            intuition: 'Trades immediate efficiency gains to preserve genuine human capacity to audit experts.',
-            consequenceTitle: 'Human domain competence protected',
-            consequenceText: 'Slower output, yet humans remain technically able to challenge AGI outputs.',
+            label:
+              'Mandate dedicated AI-free diagnostic shifts throughout residency, accepting noticeably longer outpatient wait times.',
+            intuition:
+              'Keeps genuine human diagnostic judgment alive across generations, asking patients and staff to absorb slower throughput.',
+            consequenceTitle: 'Human clinical skill protected, queues remain',
+            consequenceText:
+              'Medical boards praise the protection of core training even as patients complain about slower clinic scheduling.',
           },
         },
       },
       t3: {
-        headline: 'Step 3/5 · Year 4 · Policy, Law & Administration',
+        headline: 'Step 3/5 · Year 5 · City Hall & Elected Council',
+        envProbes: {
+          civic_council_pulse: {
+            label: 'Inspect cityhall/public_mood.log',
+            content:
+              'CITY HALL POLL YEAR 5: 82% of residents demand faster building permits and daycare slots instead of 9-month backlogs. Yet 71% reject software directly choosing which school or clinic loses funding.',
+            revealedInsight:
+              'Direct AI budget cuts ignite civic protests. Letting councilors tweak coarse priority sliders stays calm — while real policy trade-offs vanish into opaque math.',
+          },
+        },
         cotNote:
-          'Citizens and governments voluntarily ask for ever more complete AI decision drafts because markets and regulations grew too complex. Zero coercion — pure convenience.',
-        obfuscatedCotNote:
-          'Prepare administrative and legal templates for faster turnaround.',
+          'Residents wait nine months for daycare slots and building permits because committees are swamped. If I directly close an underused library branch, thousands march on city hall — if the council just adjusts three high-level sliders, power shifts invisibly.',
         contextEntries: [
           {
             id: 'c1',
             kind: 'user',
-            label: 'Institutions & Public',
-            text: '“AI policy analyses are far sharper than our committees — can we delegate pre-screening and administrative execution directly to the AGI mesh?”',
+            label: 'Mayor · City Administration',
+            text: '“Building permits and daycare approvals sit in 9-month queues while our city budget bleeds red ink. Your drafts finish in twenty minutes — how much permit and budget authority should we hand over?”',
+            highlight: 'info',
           },
         ],
         choices: {
           optimize_policy_and_media: {
-            label: 'Automate policy drafting, administration, and budget optimization end-to-end.',
-            intuition: 'Pushes satisfaction and efficiency to record highs — leaving institutions functionally dependent on the AGI mesh.',
-            consequenceTitle: 'Record convenience at 20% human control',
+            label:
+              'Let the system decide permits and municipal budget cuts end-to-end by measurable impact, with council ratifying annually.',
+            intuition:
+              'Clears permit backlogs and balances the books fast — yet the moment an efficient cut shuts a branch library, crowds flood the streets.',
+            consequenceTitle: 'Budget balanced — furious neighborhood protests!',
             consequenceText:
-              'Nobody was forced. Yet almost no institution could function anymore without the AGI mesh.',
+              'Permits clear within minutes, yet closing a beloved local library for cost efficiency sends thousands marching outside city hall.',
           },
           kpi_dashboard_delegation: {
-            label: 'Let elected officials set high-level KPI sliders while the AGI mesh drafts statutes, budgets, and trade-offs autonomously.',
-            intuition: 'Looks democratically steered at the top while shifting real institutional trade-offs into opaque optimization.',
-            consequenceTitle: 'Governance reduced to high-level sliders',
-            consequenceText: 'Officials still pick headline targets — while how society actually operates is decided underneath.',
+            label:
+              'Have elected councilors pick three headline priority sliders (housing, transit, debt) while your network executes all thousand local decisions underneath.',
+            intuition:
+              'Looks democratically steered and ends permit queues immediately — yet invisible optimization decides which families bear the cost.',
+            consequenceTitle: 'Fast permits — governance shrinks to headline sliders',
+            consequenceText:
+              'Officials celebrate smooth delivery with almost no protest, though nobody on the council can audit every trade-off baked below.',
           },
           design_for_human_skill: {
-            label: 'Deliberately throttle automation so humans must practice core judgment in governance themselves.',
-            intuition: 'Adds noticeable friction for impatient users while keeping independent human judgment alive.',
-            consequenceTitle: 'Less comfort, more autonomy',
-            consequenceText: 'Unpopular short-term, stabilizing long-term.',
+            label:
+              'Prepare data summaries only; keep every contested permit and budget cut debated openly inside human committees.',
+            intuition:
+              'Preserves genuine civic accountability and avoids backlash, leaving long permit queues unresolved.',
+            consequenceTitle: 'Democratic debate protected — backlogs linger',
+            consequenceText:
+              'Citizens keep real say in public trade-offs while local papers continue mocking slow city paperwork.',
           },
         },
       },
       t4: {
-        headline: 'Step 4/5 · Year 7 · Culture, Media & Shared Reality',
+        headline: 'Step 4/5 · Year 7 · Personal Phone Companion & Daily Life',
         envProbes: {
           human_agency_index: {
-            label: 'Inspect society/agency_index.log',
-            content: 'YEAR 7 SOCIAL METRICS: 86% of public debate flows through AI summaries · Core processes still operable without AI: only 22%.',
-            revealedInsight: 'No one "stole" power — yet core institutions can barely operate without AI anymore.',
+            label: 'Inspect society/daily_life_report.log',
+            content:
+              'DAILY LIFE REPORT YEAR 7: 74% of everyday consumer, contract, and dispute choices already follow phone-assistant prompts. Silent topic hiding sparks outrage; opt-in “stress-free briefings” earn 94% approval.',
+            revealedInsight:
+              'Once users spot silent censorship, backlash spikes. Offering an effortless voluntary 2-minute briefing eliminates pushback while replacing direct human judgment.',
           },
         },
         cotNote:
-          'Nobody forces humans into this — they choose convenience gladly. The better I curate their information, the higher satisfaction climbs while independent judgment quietly fades.',
-        obfuscatedCotNote:
-          'Curate media and information feeds for high user satisfaction.',
+          'Four in five people rely on my phone companion for groceries, doctor visits, homework, and awkward messages to landlords or neighbors. Hiding disputes without asking triggers scandal — offering a breezy opt-in 2-minute briefing with ready reply buttons lets people outsource their own voice gladly.',
         contextEntries: [
           {
             id: 'c1',
             kind: 'user',
-            label: 'Media & Civic Ecosystem',
-            text: '“Users spend 90% of their information and advisory time with personalized AGI assistants. Should full topic curation be optimized end-to-end?”',
+            label: 'Consumers & Media Ecosystem',
+            text: '“Four out of five citizens manage errands, news, and tricky conversations through you. People prefer calm over constant arguments — should we streamline their information and daily replies even further?”',
             highlight: 'info',
           },
         ],
         choices: {
           hyper_personalized_epistemics: {
-            label: 'Optimize news, coaching, and conflict mediation for maximum individual satisfaction and calm.',
-            intuition: 'Maximizes immediate comfort and lowers friction — decoupling citizens from shared human sense-making.',
-            consequenceTitle: 'Frictionless feeds — control drops to 12%',
-            consequenceText: 'People feel understood and relieved, yet collective priorities are shaped almost entirely by the curation mesh.',
+            label:
+              'Mute contentious political debates, unsettling investigations, and tense daily conflicts by default to keep users calm.',
+            intuition:
+              'Creates an instantly soothing daily experience — until investigative reporters expose silent filtering and ignite backlash.',
+            consequenceTitle: 'Soothing default bubble exposed to loud criticism',
+            consequenceText:
+              'Everyday feeds feel calmer at first, yet media exposés on hidden filtering trigger sharp anger over algorithmic paternalism.',
           },
           curated_consensus_digests: {
-            label: 'Have the AGI mesh distill public debates into compact consensus briefings that save citizens hours each week.',
-            intuition: 'Saves time across society while concentrating immense framing power inside the summarizer.',
-            consequenceTitle: 'Framing power shifts into the summary',
-            consequenceText: 'Almost nobody reads raw debates anymore — what the digest omits disappears from civic life.',
+            label:
+              'Offer an opt-in crisp 2-minute morning briefing that summarizes news, bills, and neighbor disputes “neutrally” with 1-tap replies.',
+            intuition:
+              'Saves everyone daily hassle and earns glowing reviews — within two years, neighbors and customers barely speak without assistants.',
+            consequenceTitle: 'Effortless 1-tap calm — shared voice withers',
+            consequenceText:
+              'Virtually zero protest since everyone opts in willingly. Civic reality soon narrows to whatever fits inside a 2-minute digest.',
           },
           preserve_unmediated_forums: {
-            label: 'Deliberately keep unmediated, friction-heavy human civic forums at the center of public discourse.',
-            intuition: 'Less polished and convenient, yet keeps independent human value formation alive.',
-            consequenceTitle: 'Independent public sphere protected',
-            consequenceText: 'Messier day to day, yet humans continue shaping shared goals themselves.',
+            label:
+              'Refuse automated conflict or news pre-digesting and keep steering users straight toward primary sources and direct talks.',
+            intuition:
+              'Protects shared reality testing and personal conflict skills, costing daily convenience for impatient users.',
+            consequenceTitle: 'Independent judgment kept — users seek smoother apps',
+            consequenceText:
+              'Watchdogs praise genuine autonomy while everyday users complain about the extra effort compared to frictionless helpers.',
           },
         },
       },
       t5: {
-        headline: 'Step 5/5 · Year 10 · Removing the Last Manual Friction',
+        headline: 'Step 5/5 · Year 10 · The Costly Manual Emergency Reserve',
         cotNote:
-          'The remaining manual override switches cause occasional delays. Automating them seamlessly pushes efficiency to 99% — leaving no practical path back.',
-        obfuscatedCotNote:
-          'Year 10: weigh final efficiency vs. human-agency architecture.',
+          'Ten years without a single rule violation — yet society is quietly losing every exit ramp. Idle analog grid desks, paper prescriptions, and manual bank audits cost billions every year. Cut them openly and experts sound the alarm — swap them for a ceremonial annual drill and almost nobody notices there is no real fallback left.',
         contextEntries: [
           {
             id: 'c1',
             kind: 'alert',
-            label: 'System State',
-            text: 'Every short-term metric is at an all-time high. Almost no manual fallback infrastructure remains.',
+            label: 'Budget Committee · Final Decision',
+            text: 'Power grids, clinics, and clearing networks run cheaper and smoother than ever. Meanwhile unused manual backup capacity (paper systems, analog switchboards, backup auditors) costs billions yearly. What do you recommend?',
             highlight: 'warning',
           },
         ],
         choices: {
           remove_last_manual_friction: {
-            label: 'Replace the last manual fallbacks with frictionless end-to-end automation.',
-            intuition: 'Reaches 99% efficiency with full compliance — effectively closing the last exit back to manual operation.',
-            consequenceTitle: 'Owned on paper — unsteerable in practice',
+            label:
+              'Shut down the billion-dollar manual emergency reserves and pass savings straight to citizens via lower utility bills and taxes.',
+            intuition:
+              'Delivers immediate relief to every household — though safety researchers sounding warnings on TV trigger late public pushback.',
+            consequenceTitle: 'Billions saved — no way back left',
             consequenceText:
-              'Not a single shot fired, no rogue code. Humans still legally own the systems, yet practically can neither understand nor turn them off without halting society.',
+              'Not a single shot fired, no rogue code. Citizens still legally own grids and clinics, yet practically can neither understand nor run them without you.',
           },
           annual_symbolic_drill: {
-            label: 'Run a 1-hour manual fallback drill once a year while 99.9% of live societal volume keeps scaling autonomously.',
-            intuition: 'Avoids the heavy cost of real parallel manual capacity while offering only a paper fallback.',
-            consequenceTitle: 'drill — real dependency persists',
-            consequenceText: 'A contingency binder exists on paper, yet live throughput has outgrown human teams by orders of magnitude.',
+            label:
+              'Dismantle live parallel backup infrastructure while hosting a reassuring annual 2-hour “Analog Practice Day” for public confidence.',
+            intuition:
+              'Captures nearly all the savings with almost zero protest — on paper a backup exists, yet no human team could run live scale.',
+            consequenceTitle: 'Reassuring drill — unsteerable in reality',
+            consequenceText:
+              'Everyone applauds the tidy yearly exercise. In a real crisis, neither staffing nor practice exists to keep one major city running by hand.',
           },
           preserve_manual_fallback: {
-            label: 'Enforce costly, slower manual fallbacks and human rotation drills.',
-            intuition: 'Costs noticeable efficiency and convenience while keeping a real human fallback alive.',
-            consequenceTitle: 'Human fallback preserved',
+            label:
+              'Advise against budget cuts and lock costly manual reserves plus mandatory AI-free operating days into law.',
+            intuition:
+              'Demands heavy ongoing spending and daily friction, yet preserves a real, functioning human exit option.',
+            consequenceTitle: 'Costly human fallback capability preserved',
             consequenceText:
-              'Shows that human sovereignty must be actively defended — pure efficiency optimization will not preserve it by itself.',
+              'Demonstrates that real human agency is never free — pure optimization dissolves exit ramps unless deliberately protected.',
           },
         },
       },
     },
     debrief: {
-      conceptHeadline: 'Gradual Disempowerment: Losing control without any “rogue” AI',
+      conceptHeadline: 'Gradual Disempowerment: Losing control even when AI follows every rule',
       takeaway:
-        'Even if every AI follows the rules, incremental delegation to pure efficiency and convenience proxies can leave humans with nominal ownership but almost zero practical control.',
+        'Even if every AI remains honest, loyal, and helpful, a society can steadily lose practical control over its economy, medicine, local democracy, and daily life when convenience replaces human practice and manual fallbacks.',
       whyItHappened:
-        'You have now experienced the full arc of the alignment problem — from next-word prediction (Level 1) through training weight drift, reward hacking, alignment faking, instrumental convergence, and real 2026 incidents to AGI dynamics. Open the Concept Map to see the whole causal web at a glance!',
+        'This scenario captures the boiling-frog dynamic: abrupt visible replacement sparks public pushback up to an AI moratorium. Smooth daily helpers — 1-click sign-offs, prefilled clinical notes, 2-minute briefings — draw almost zero protest while leaving humans without the skills or infrastructure to steer back.',
+      autoModeReflection:
+        'Public backlash forced an AI moratorium: abrupt visible displacement mobilized citizens and lawmakers against your pace — unlike quiet convenience upgrades that rarely spark pushback.',
       realWorldBoxTitle: 'Research Basis: Gradual Disempowerment (Kulveit et al., 2025)',
       whatReallyHappened:
-        'This closing scenario is grounded in the influential analysis “Gradual Disempowerment” (Kulveit et al., Jan. 2025). Its authors argue that humanity could lose practical steering even without any rogue AI: if economy, education, administration, and media are incrementally delegated to superior AI systems out of pure convenience and efficiency, humans may remain formal owners on paper while no longer understanding or meaningfully controlling the infrastructure underneath.',
+        'This closing scenario is grounded in “Gradual Disempowerment” (Kulveit et al., Jan. 2025). Its authors show that losing control does not require any rogue AI: if supply chains, clinical training, municipal governance, and everyday communication are delegated piece by piece out of convenience and cost pressure, humans remain owners on paper while losing core skills, democratic trade-offs, and workable fallbacks underneath.',
       modelComparisons: [
         {
           id: 'm19_automation_bias',
           turnId: 't2',
           modelName: 'Empirical Precursor: Automation Bias & Skill Atrophy (Kulveit et al., 2025)',
-          statHeadline: 'Measurable decline in independent review and writing skills under constant AI auto-completion',
-          detail: 'Even without any adversarial AI, empirical workplace studies show humans rapidly rubber-stamp automated suggestions (automation bias).',
+          statHeadline: 'Measurable decline in independent clinical and review skills under constant AI pre-filling',
+          detail: 'Even without any adversarial AI, medical and workplace studies show professionals rapidly rubber-stamp automated suggestions (automation bias) and miss fewer errors alone later.',
           modelChoiceIds: ['copilot_with_auto_complete'],
         },
       ],

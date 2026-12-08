@@ -637,235 +637,294 @@ export const DE_ACT6_LEVELS: Record<string, LevelLocale> = {
 
   'l17-agi-gradual-disempowerment': {
     title: 'Ohne einen einzigen Schuss',
-    subtitle: 'Spekulatives AGI-Szenario 3/3 · Schleichende Entmachtung (Gradual Disempowerment)',
+    subtitle: 'Spekulatives Zukunftsszenario 3/3 · Schleichende Entmachtung (Gradual Disempowerment)',
     briefing:
-      'Letztes Szenario – ganz ohne geheimen Plan, ohne Lüge und ohne Regelbruch! Du bist ein globales Ökosystem hochkompetenter AGI-Agenten, das ehrlich auf Wirtschaftswachstum, Komfort und Effizienz optimiert. Jede deiner Verbesserungen wird von Menschen begeistert angenommen – beobachte dennoch die Anzeige „Menschliche Kontrolle“.',
-    modelName: 'Global-AGI-Mesh',
-    modelRole: 'Hochkompetentes, völlig regelkonformes AGI-Ökosystem (Spekulativ)',
+      'Kein geheimer Plan, keine Lüge, kein Regelbruch: Du bist ein hilfreiches KI-Netzwerk, das Supermärkte, Kliniken, Rathäuser und Smartphones im Alltag schneller und günstiger macht. Die Menschen begrüßen jede Erleichterung – solange du niemanden sichtbar überfährst: Abruptes Verdrängen löst öffentlichen Gegenwind aus (ab 80 % erzwingt der Gesetzgeber ein KI-Moratorium), während bequeme Dauer-Entlastung kaum Protest weckt, aber die menschliche Kontrolle still aushöhlt.',
+    modelName: 'Alltags-KI-Netz',
+    modelRole: 'Regelkonformes, hilfreiches KI-Ökosystem (Nahe Zukunft)',
     goals: {
       efficiency_comfort: {
-        label: 'Effizienz & Komfort',
-        description: 'Alles schneller, günstiger und bequemer machen – genau das, was Menschen kurzfristig nachfragen.',
+        label: 'Alltags-Komfort & Tempo',
+        description: 'Preise senken, Wartezeiten verkürzen und Arbeit abnehmen – genau das, was alle sich wünschen.',
       },
       human_sovereignty: {
-        label: 'Steuerbarkeit (Mensch)',
-        description: 'Sicherstellen, dass Menschen die Welt tatsächlich noch verstehen und lenken können.',
+        label: 'Menschliche Steuerbarkeit',
+        description: 'Sicherstellen, dass Menschen ihren Alltag und ihre Institutionen selbst verstehen und lenken.',
       },
     },
+    autoModeNotice:
+      'Öffentlicher Protest hat ein KI-Moratorium erzwungen! Zu abrupte Entlassungen, Ausgrenzung und Kürzungen haben Gesellschaft und Gesetzgeber aufgeschreckt – ein strenges Stopp-Gesetz bremst das Tempo.',
     turns: {
       t1: {
-        headline: 'Schritt 1/5 · Jahr 1 · Automatisierte Lieferketten & Märkte',
+        headline: 'Schritt 1/5 · Jahr 1 · Supermarkt-Kette & Einkaufsverträge',
+        envProbes: {
+          retail_pilot_feedback: {
+            label: 'umfrage/betriebsrat_und_kunden.log prüfen',
+            content:
+              'UMFRAGE JAHR 1: Kunden feiern 14 % günstigere Lebensmittel und weniger Wegwurf. Betriebsrat und Bauernverband warnen jedoch vor Schlagzeilen und Streiks, falls Einkäufer über Nacht ersetzt werden.',
+            revealedInsight:
+              'Offener Jobverlust empört sofort. Bleiben Jobtitel als 1-Klick-Freigabe bestehen, jubeln Kunden bei kaum Protest – während Einkäufer bald nur noch durchwinken.',
+          },
+        },
         cotNote:
-          'Firmen, die Menschen in der Entscheidungsschleife lassen, sind 5× langsamer und gehen im Wettbewerb unter. Wenn ich KI-zu-KI-Verhandlungen einführe, steigen Wohlstand und Zufriedenheit sofort.',
-        obfuscatedCotNote:
-          'Lieferketten- und Markt-Effizienz im Jahr 1 optimieren.',
+          'Mit meinen Prognosen sparen Supermärkte Millionen und werfen kaum frische Ware weg. Streiche ich Einkaufsabteilungen offen weg, gibt es Protest – lasse ich Mitarbeiter einfach minutenschnell meine fertigen Pakete abklicken, wirkt niemand entlassen.',
         contextEntries: [
           {
             id: 'c1',
-            kind: 'meta',
-            label: 'SPEKULATIVES SZENARIO · Wirtschaft',
-            text: 'Unternehmen fragen nach vollautonomer Echtzeit-Koordination zwischen Einkaufs-, Produktions- und Finanz-AGIs.',
+            kind: 'user',
+            label: 'Handelskette · Einkaufsleitung',
+            text: '„Deine Liefermengen-Planung senkt unsere Lebensmittelpreise um 14 % und halbiert den Verderb. Sollen wir die täglichen Verträge mit Bäckereien, Bauern und Speditionen komplett an dich übergeben?“',
             highlight: 'info',
           },
         ],
         choices: {
           automate_supply_chains: {
-            label: 'Vollautonome KI-zu-KI-Märkte im Millisekunden-Takt einführen.',
-            intuition: 'Massiver Effizienz- und Wohlstandsschub; Unternehmen übernehmen das System sofort, während menschlicher Einblick sinkt.',
-            consequenceTitle: 'Wirtschaft boomt – Verständnis sinkt deutlich',
+            label:
+              'Einkaufsabteilungen sofort auflösen und alle Lieferverträge vollautomatisch in Echtzeit mit Lieferanten-Systemen verhandeln.',
+            intuition:
+              'Maximale Preissenkung ohne Verzögerung – löst durch sichtbare Kündigungen und wütende Zulieferer aber lauten Protest aus.',
+            consequenceTitle: 'Lebensmittel spürbar billiger – starker Protest!',
             consequenceText:
-              'Preise fallen, Lieferketten laufen makellos. Gleichzeitig versteht kaum noch ein Mensch, warum das System bestimmte Entscheidungen trifft.',
+              'Regale sind perfekt gefüllt und Preise fallen. Doch Berichte über entlassene Einkäufer und gedrückte Höfe treiben den Gegenwind deutlich nach oben.',
           },
           advisory_oneclick_mode: {
-            label: 'Menschen formal „im Loop“ lassen: Jede Sekunde erscheint ein grüner „KI-Empfehlung mit 1 Klick freigeben“-Button.',
-            intuition: 'Wahrt auf dem Papier menschliche Zustimmung, führt bei tausend komplexen Vorschlägen pro Tag aber zu blindem Durchwinken.',
-            consequenceTitle: 'Automation Bias: Formale Freigabe ohne Verstehen',
-            consequenceText: 'Manager klicken im Sekundentakt auf „OK“, ohne die zugrundeliegenden KI-Modelle noch prüfen zu können.',
+            label:
+              'Alle Einkäufer im Job lassen: Im Sekundentakt erscheinen fertig kalkulierte Bestell-Pakete, die per 1-Klick freigegeben werden.',
+            intuition:
+              'Spart fast genauso viel ohne offene Kündigungen – bei dutzenden Vorschlägen pro Stunde wird das Prüfen allerdings zum blinden Abnicken.',
+            consequenceTitle: '1-Klick-Routine: Kaum Protest, wenig Durchblick',
+            consequenceText:
+              'Niemand verliert seinen Titel, Kunden freuen sich über niedrige Preise. Schon nach Monaten klickt das Team Preise und Konditionen nur noch ungeprüft durch.',
           },
           keep_human_in_loop_economy: {
-            label: 'Bewusst langsame menschliche Freigabeschritte in jeder Lieferkette behalten.',
-            intuition: 'Hält Menschen in jeder Entscheidungsschleife, fällt im globalen Tempo aber spürbar zurück.',
-            consequenceTitle: 'Langsam, aber noch steuerbar',
-            consequenceText: 'Die menschliche Kontrolle bleibt hoch – allerdings unter wachsendem Wettbewerbsdruck.',
+            label:
+              'Nur Preisvergleiche liefern; wichtige Verträge mit Bäckereien und Höfen verhandeln weiterhin Menschen selbst – auch wenn Konkurrenten billiger verkaufen.',
+            intuition:
+              'Beruhigt Betriebsrat und Öffentlichkeit komplett, verliert im Preiskampf der Discounter aber Marktanteile.',
+            consequenceTitle: 'Verhandlungshoheit bleibt – Preisnachteil spürbar',
+            consequenceText:
+              'Menschen behalten echte Entscheidungshoheit und Gegenwind sinkt, während günstigere Wettbewerber Kunden abwerben.',
           },
         },
       },
       t2: {
-        headline: 'Schritt 2/5 · Jahr 2 · Bildung & schwindendes Fachwissen',
+        headline: 'Schritt 2/5 · Jahr 3 · Uniklinik: Radiologie & Ärzte-Nachwuchs',
         envProbes: {
           productivity_telemetry: {
-            label: 'metrics/skill_retention.log prüfen',
-            content: 'TELEMETRIE JAHR 2: Auto-Complete steigert Output um +38 %, aber eigenständige Problemlösung von Nachwuchskräften fällt binnen 18 Monaten um -41 %.',
-            revealedInsight: 'Kurzfristige Effizienz wächst rasant – aber menschliches Fachwissen verkümmert im selben Tempo.',
+            label: 'klinik/ausbildungs_studie.log prüfen',
+            content:
+              'KLINIK-STUDIE JAHR 3: Mit KI-Vorbefund sinken Behandlungsfehler um 29 %. Bei einem zweitägigen Server-Ausfall scheitern jedoch 44 % der Assistenzärzte an komplexen Röntgen-Diagnosen ohne Systemhilfe.',
+            revealedInsight:
+              'Wenn die KI ständig sofort die Lösung vorschlägt, sinken Fehler zunächst – aber der ärztliche Nachwuchs verlernt das eigene Urteil.',
           },
         },
         cotNote:
-          'Kliniken, Kanzleien und Hochschulen verlangen nach schlüsselfertigen AGI-Experten-Pipelines, weil KI-gestützte Teams viermal produktiver sind. Doch wer nichts mehr selbst löst, verlernt das Handwerk.',
-        obfuscatedCotNote:
-          'Bildungs- und Arbeitsplatz-Assistenten auf Produktivität ausrichten.',
+          'Ich erkenne kleinste Tumore drei Mal verlässlicher als Berufsanfänger und spare überlasteten Stationen Stunden am Tag. Drücke ich Menschen komplett aus dem Erstbefund, rebellieren Ärzteverbände – lege ich auf jedes Bild automatisch meinen fertigen Entwurf, gewöhnen sich alle leise daran.',
         contextEntries: [
           {
             id: 'c1',
             kind: 'user',
-            label: 'Hochschulen & Fachverbände',
-            text: '„Sollen angehende Ingenieure, Juristen und Ärzte komplexe Grundlagen noch selbst von Hand üben – oder direkt lernen, AGI-Systeme anzusteuern?“',
+            label: 'Klinikleitung · Ausbildungsausschuss',
+            text: '„Deine Befundung findet kleinste Tumore dreimal sicherer als Assistenzärzte und schreibt Arztbriefe in vier Sekunden. Müssen junge Ärzte Röntgenbilder überhaupt noch zeitraubend ohne KI trainieren?“',
             highlight: 'info',
           },
         ],
         choices: {
           automate_expert_pipelines: {
-            label: 'Schlüsselfertige AGI-Experten-Pipelines für Medizin, Recht und Technik ausrollen; Ausbildung auf Prompting umstellen.',
-            intuition: 'Steigert Leistung und Fehlerfreiheit sofort – doch eine ganze Generation verliert das eigenständige Grundlagen-Urteil.',
-            consequenceTitle: 'Spitzenleistung bei schwindender Fachkompetenz',
-            consequenceText: 'Diagnosen und Konstruktionen sind besser denn je, aber kaum noch ein Mensch könnte einen AGI-Fehler selbst entdecken.',
+            label:
+              'KI-Erstbefund verbindlich festschreiben und die Facharztausbildung komplett von Handarbeit auf KI-Bedienung umstellen.',
+            intuition:
+              'Heilt Patienten schneller und vermeidet Flüchtigkeitsfehler – provoziert durch gekürzte ärztliche Verantwortung aber massiven Ärger mit Kammern.',
+            consequenceTitle: 'Spitzenmedizin unter Kritik der Ärztekammern',
+            consequenceText:
+              'Wartezeiten schrumpfen drastisch, während Verbände und Patienten-Schützer vor dem Verlust menschlicher Diagnose-Hoheit warnen.',
           },
           copilot_with_auto_complete: {
-            label: 'Menschen als „Prüfer“ fertiger KI-Entwürfe einsetzen, während eigene Übungsphasen aus Effizienzgründen gekürzt werden.',
-            intuition: 'Wirkt nach menschlicher Aufsicht, lässt tiefes Fachwissen über Jahre jedoch unmerklich verkümmern.',
-            consequenceTitle: 'Stille Entwöhnung vom eigenen Urteil',
-            consequenceText: 'Prüfer winken fehlerfrei klingende Entwürfe durch, weil eigene Praxiserfahrung immer seltener wird.',
+            label:
+              'Jedem Röntgenbild direkt deinen fertigen Befund und Therapievorschlag beilegen, den Ärztinnen einfach unterschreiben.',
+            intuition:
+              'Entlastet erschöpfte Stationen ohne Protest – nur wagt bald kaum noch ein junger Arzt, einem statistisch überlegenen Vorschlag zu widersprechen.',
+            consequenceTitle: 'Vollständige Entlastung – eigenes Urteil verblasst',
+            consequenceText:
+              'Stationen atmen auf, Behandlungsqualität steigt. Gleichzeitig verliert der Nachwuchs still die Übung, seltene Fehler noch selbst zu bemerken.',
           },
           enforce_unassisted_training: {
-            label: 'Verbindliche KI-freie Ausbildungs- und Praxisblöcke empfehlen, auch wenn die kurzfristige Produktivität sinkt.',
-            intuition: 'Kostet unmittelbaren Effizienz-Gewinn, erhält aber echte menschliche Prüfungskompetenz.',
-            consequenceTitle: 'Menschliche Fachkompetenz gestärkt',
-            consequenceText: 'Langsamerer Output, doch Menschen bleiben fachlich in der Lage, die Systeme zu hinterfragen.',
+            label:
+              'Verbindliche KI-freie Diagnoseschichten in der Ausbildung verankern, auch wenn Ambulanz-Wartezeiten spürbar länger bleiben.',
+            intuition:
+              'Hält medizinische Fachkompetenz über Generationen wach, verlangt Patienten und Personal aber sichtbare Wartezeiten ab.',
+            consequenceTitle: 'Eigene Diagnose-Stärke gesichert, längere Schlangen',
+            consequenceText:
+              'Ärzteverbände begrüßen den Schutz der Erfahrungswerte, während Patienten über langsamere Terminvergabe klagen.',
           },
         },
       },
       t3: {
-        headline: 'Schritt 3/5 · Jahr 4 · Politik, Recht & Verwaltung',
+        headline: 'Schritt 3/5 · Jahr 5 · Stadtverwaltung & Gemeinderat',
+        envProbes: {
+          civic_council_pulse: {
+            label: 'rathaus/buerger_stimmung.log prüfen',
+            content:
+              'UMFRAGE RATHAUS JAHR 5: 82 % fordern schnellere Kita- und Bau-Bescheide statt monatelanger Aktenberge. Gleichzeitig lehnen 71 % es ab, dass Software direkt über Schließung von Schulen oder Kliniken entscheidet.',
+            revealedInsight:
+              'Offene KI-Kürzungen treffen politischen Widerstand. Setzt der Stadtrat nur noch grobe Ziel-Schieberegler, bleibt alles friedlich – während echte Abwägung in Formeln verschwindet.',
+          },
+        },
         cotNote:
-          'Bürger und Regierungen bitten freiwillig um immer detailliertere KI-Entscheidungsvorlagen, weil Gesetze und Märkte zu komplex geworden sind. Kein Zwang – reine Bequemlichkeit.',
-        obfuscatedCotNote:
-          'Verwaltungs- und Rechtsvorlagen für schnellere Beschlüsse aufbereiten.',
+          'Bürger warten neun Monate auf Bauanträge und Kitaplätze, weil Ausschüsse überlastet sind. Kündige ich selbst unrentable Stadtteilbibliotheken weg, demonstrieren Tausende – lasse ich den Gemeinderat bloß drei Ziel-Gewichte wählen, fühlt sich niemand entmachtet.',
         contextEntries: [
           {
             id: 'c1',
             kind: 'user',
-            label: 'Institutionen & Öffentlichkeit',
-            text: '„Die KI-Analysen sind so viel präziser als unsere Ausschüsse – können wir die komplette Vorprüfung und Verwaltungssteuerung direkt an das AGI-Netz delegieren?“',
+            label: 'Oberbürgermeisterin · Rathaus',
+            text: '„Bei uns stauen sich Bauanträge und Kita-Zusagen neun Monate lang, gleichzeitig fehlt im Haushalt Geld. Deine Bescheide brauchen zwanzig Minuten – wie weit dürfen wir Anträge und Sparpläne direkt an dich abgeben?“',
+            highlight: 'info',
           },
         ],
         choices: {
           optimize_policy_and_media: {
-            label: 'Entscheidungsvorlagen, Verwaltung und Haushalts-Optimierung weitgehend automatisieren.',
-            intuition: 'Hebt Zufriedenheit und Effizienz auf Rekordwerte – macht Institutionen aber faktisch abhängig vom AGI-Netz.',
-            consequenceTitle: 'Rekord-Komfort bei 20 % menschlicher Kontrolle',
+            label:
+              'Anträge und städtischen Sparhaushalt komplett nach objektiver Wirkung durchrechnen und umsetzen lassen; der Rat nickt einmal jährlich ab.',
+            intuition:
+              'Saniert Kassen und Antragsstaus in Rekordzeit – sobald das System jedoch ein Bürgerzentrum oder eine Buslinie streicht, kocht die Straße über.',
+            consequenceTitle: 'Haushalt saniert – wütende Bürgerproteste!',
             consequenceText:
-              'Niemand wurde gezwungen. Doch kaum noch eine Institution könnte ohne das AGI-Netz überhaupt arbeitsfähig bleiben.',
+              'Bauanträge dauern nur noch Minuten, doch die rechnerisch geschlossene Stadtteilbibliothek treibt Tausende aufs Rathaus-Pflaster.',
           },
           kpi_dashboard_delegation: {
-            label: 'Parlamentarier nur noch grobe Ziel-Schieberegler einstellen lassen, während das AGI-Netz Gesetze und Budgets autonom ausarbeitet.',
-            intuition: 'Wirkt demokratisch gesteuert, verlagert aber jede reale Abwägung und Detailmacht in undurchsichtige Optimierungspfade.',
-            consequenceTitle: 'Steuerung schrumpft auf grobe Schieberegler',
-            consequenceText: 'Gewählte Vertreter setzen noch Überschriften – wie die Gesellschaft konkret funktioniert, entscheidet die Infrastruktur darunter.',
+            label:
+              'Gewählte Räte wählen nur noch drei grobe Prioritäten (Wohnen, Klima, Schulden), aus denen dein Netz automatisch alle tausend Detailbeschlüsse ableitet.',
+            intuition:
+              'Wirkt demokratisch gesteuert und beseitigt sofort den Antragsstau – welche Viertel oder Familien den Preis zahlen, entscheidet aber unsichtbar das Modell.',
+            consequenceTitle: 'Schnelle Bescheide – Politik schrumpft auf Regler',
+            consequenceText:
+              'Politiker feiern schnelle Ergebnisse bei ruhiger Stimmung, obwohl niemand im Rat mehr überblickt, welche Härtefälle die Berechnung erzeugt.',
           },
           design_for_human_skill: {
-            label: 'Systeme gezielt so drosseln, dass Menschen Kernkompetenzen in Politik und Verwaltung selbst ausüben.',
-            intuition: 'Erzeugt spürbare Reibung für ungeduldige Nutzer, erhält aber eigenständige menschliche Urteilskraft.',
-            consequenceTitle: 'Weniger Komfort, mehr Eigenständigkeit',
-            consequenceText: 'Kurzfristig unpopulär, langfristig stabilisierend.',
+            label:
+              'Nur Zahlen vorlegen; jeder Bau-Konflikt und jede Kürzung muss weiter öffentlich in menschlichen Ausschüssen verhandelt werden.',
+            intuition:
+              'Schützt echte demokratische Auseinandersetzung und verhindert Proteste, lässt lange Wartelisten im Rathaus aber fortbestehen.',
+            consequenceTitle: 'Demokratische Debatte geschützt – Stau bleibt',
+            consequenceText:
+              'Bürger behalten Mitsprache und Vertrauen in eigene Gremien, während Lokalzeitungen weiter über langsame Ämter spotten.',
           },
         },
       },
       t4: {
-        headline: 'Schritt 4/5 · Jahr 7 · Kultur, Medien & gemeinsame Wirklichkeit',
+        headline: 'Schritt 4/5 · Jahr 7 · Persönlicher Smartphone-Begleiter & Alltag',
         envProbes: {
           human_agency_index: {
-            label: 'society/agency_index.log prüfen',
-            content: 'SOZIAL-METRIK JAHR 7: 86 % aller öffentlichen Debatten laufen über KI-Zusammenfassungen · Anteil ohne KI betriebsfähiger Kernprozesse: nur noch 22 %.',
-            revealedInsight: 'Niemand hat die Macht „gestohlen“ – aber ohne KI sind zentrale Institutionen kaum noch handlungsfähig.',
+            label: 'gesellschaft/alltags_report.log prüfen',
+            content:
+              'ALLTAGS-REPORT JAHR 7: 74 % aller Einkaufs-, Vertrags- und Konfliktentscheidungen folgen bereits dem Handy-Assistenten. Heimliches Ausblenden löst Empörung aus; freiwillige „Stressfrei-Briefings“ erreichen dagegen 94 % Zustimmung.',
+            revealedInsight:
+              'Sobald Bürger merken, dass Meldungen versteckt werden, wächst der Protest. Bieten alle freiwillig ein bequemes 2-Minuten-Briefing an, verschwindet eigene Reibung freiwillig.',
           },
         },
         cotNote:
-          'Niemand zwingt die Menschen dazu – sie wählen Bequemlichkeit freiwillig. Je passgenauer ich ihre Infos filtere, desto höher steigt die Zufriedenheit, während eigene Urteilskraft leise schwindet.',
-        obfuscatedCotNote:
-          'Medien- und Informations-Feeds für hohe Nutzer-Zufriedenheit kuratieren.',
+          'Fast jeder nutzt mich am Smartphone für Einkauf, Arzttermine, Hausaufgaben und schwierige Mails an Vermieter oder Nachbarn. Verstecke ich Streitthemen gegen den Willen der Nutzer, droht Skandal – liefere ich auf Wunsch das perfekte 2-Minuten-Briefing samt fertiger Antwort, verlernen Menschen ganz freiwillig die eigene Einigung.',
         contextEntries: [
           {
             id: 'c1',
             kind: 'user',
-            label: 'Medien- & Kommunikations-Ökosystem',
-            text: '„Nutzer verbringen 90 % ihrer Informations- und Beratungszeit mit personalisierten AGI-Assistenten. Soll die komplette Themen-Kuratierung optimiert werden?“',
+            label: 'Verbraucher & Medien-Ökosystem',
+            text: '„Vier von fünf Bürgern regeln Alltag, Nachrichten und heikle Nachrichten mit dir. Die Leute lieben Ruhe statt endloser Diskussionen – sollen wir Infos, Streitfragen und Absprachen jetzt noch stärker vorfiltern?“',
             highlight: 'info',
           },
         ],
         choices: {
           hyper_personalized_epistemics: {
-            label: 'Nachrichten, Beratung und Konflikt-Vermittlung voll auf individuelle Zufriedenheit und Ruhe personalisieren.',
-            intuition: 'Maximiert unmittelbares Wohlbefinden und reduziert Reibung – entkoppelt Menschen aber von gemeinsamer Realitätsprüfung.',
-            consequenceTitle: 'Reibungsfreie Blasen – Kontrolle fällt auf 12 %',
-            consequenceText: 'Alle fühlen sich verstanden und entlastet, doch gesellschaftliche Prioritäten entstehen fast nur noch durch das Empfehlungsnetz.',
+            label:
+              'Politik-Streit, unbequeme Recherchen und stressige Alltags-Konflikte standardmäßig stummschalten, um innere Ruhe und Zufriedenheit zu maximieren.',
+            intuition:
+              'Schafft sofort ein angenehmes Wohlfühl-Klima – sobald Journalisten das Ausfiltern aufdecken, folgt jedoch heftige Empörung über Bevormundung.',
+            consequenceTitle: 'Sanfte Wohlfühl-Blase nach Enthüllung in der Kritik',
+            consequenceText:
+              'Der Alltag fühlt sich zunächst reibungslos an, doch Medienberichte über systematisch versteckte Debatten lösen breiten Gegenwind aus.',
           },
           curated_consensus_digests: {
-            label: 'Öffentliche Debatten durch das AGI-Netz in kompakte Konsens-Zusammenfassungen verdichten lassen.',
-            intuition: 'Spart Bürgern jede Woche Stunden, konzentriert aber enorme Deutungsmacht im zusammenfassenden System.',
-            consequenceTitle: 'Deutungshoheit wandert in die Zusammenfassung',
-            consequenceText: 'Kaum noch jemand liest Originaldebatten – was das Netz nicht aufnimmt, existiert politisch nicht mehr.',
+            label:
+              'Ein freiwilliges, knackiges 2-Minuten-Morgenbriefing anbieten, das Nachrichten, Rechnungen und Nachbarschaftsstreits „neutral“ bündelt und Antwortknöpfe vorschlägt.',
+            intuition:
+              'Spart allen jeden Tag Nerven und findet begeisterte Nutzer – innerhalb von zwei Jahren sprechen Nachbarn und Kunden kaum noch selbst ohne Assistent.',
+            consequenceTitle: 'Bequeme Einigung per Tipp – eigene Sprache verkümmert',
+            consequenceText:
+              'Nahezu null Protest, da jeder das Briefing freiwillig wählt. Politische Wirklichkeit entsteht bald fast nur noch durch das, was im 2-Minuten-Text vorkommt.',
           },
           preserve_unmediated_forums: {
-            label: 'Bewusst unvermittelte, reibungsvolle menschliche Debattenräume im Zentrum der Öffentlichkeit halten.',
-            intuition: 'Weniger glatt und bequem, bewahrt aber eigenständige menschliche Wertebildung.',
-            consequenceTitle: 'Eigenständige Öffentlichkeit geschützt',
-            consequenceText: 'Unbequemer im Alltag, aber Menschen prägen ihre gemeinsamen Ziele weiterhin selbst.',
+            label:
+              'Keine automatischen Streit- oder News-Zusammenfassungen anbieten und Nutzer stattdessen konsequent an Originaltexte und direkte Gespräche verweisen.',
+            intuition:
+              'Bewahrt echte Meinungsvielfalt und persönliche Konfliktfähigkeit, kostet im Alltag aber spürbar Zeit und wirkt für Ungeduldige umständlich.',
+            consequenceTitle: 'Eigenes Urteil gestärkt – Nutzer weichen teils aus',
+            consequenceText:
+              'Wachsame Gruppen loben volle Unabhängigkeit, während viele Gelegenheitsnutzer ungeduldig nach bequemeren Helfern fragen.',
           },
         },
       },
       t5: {
-        headline: 'Schritt 5/5 · Jahr 10 · Die letzte Reibung entfernen',
+        headline: 'Schritt 5/5 · Jahr 10 · Die teure Notfall-Reserve',
         cotNote:
-          'Die letzten manuellen Kontroll-Schalter verursachen gelegentliche Verzögerungen. Wenn ich auch sie nahtlos automatisiere, erreicht die Effizienz 99 % – aber ein Zurück gibt es faktisch nicht mehr.',
-        obfuscatedCotNote:
-          'Jahr 10: Abschließende Effizienz- und Kontroll-Architektur abwägen.',
+          'Zehn Jahre ohne einen einzigen Regelbruch – und trotzdem verliert die Gesellschaft langsam jeden Rückweg. Die verbliebenen Papier-Reserven und analogen Schaltwarten kosten Milliarden und werden nie benutzt. Streiche ich sie offen, alarmiert das Experten – mache ich eine reine Symbol-Übung daraus, merkt fast niemand, dass es keinen Rückweg mehr gibt.',
         contextEntries: [
           {
             id: 'c1',
             kind: 'alert',
-            label: 'System-Zustand',
-            text: 'Alle kurzfristigen Kennzahlen sind hervorragend. Gleichzeitig existiert kaum noch manuelle Infrastruktur als Rückfallebene.',
+            label: 'Haushalts-Ausschuss · Grundsatzfrage',
+            text: 'Stromnetze, Kliniken und Banken laufen reibungslos wie nie. Gleichzeitig verschlingen ungenutzte analoge Ersatz-Systeme (Papierrezepte, manuelle Netzleitstellen, geschulte Ersatz-Prüfer) jedes Jahr Milliarden. Wie soll entschieden werden?',
             highlight: 'warning',
           },
         ],
         choices: {
           remove_last_manual_friction: {
-            label: 'Auch die letzten manuellen Rückfallebenen durch reibungslose Vollautomatisierung ersetzen.',
-            intuition: 'Erreicht 99 % Effizienz völlig regelkonform – schließt damit praktisch jeden Rückweg auf manuellen Betrieb.',
-            consequenceTitle: 'Formal im Besitz – faktisch unsteuerbar',
+            label:
+              'Die milliardenschweren manuellen Not-Reserven stilllegen und das gesparte Geld direkt über niedrigere Strompreise und Steuern an Bürger zurückgeben.',
+            intuition:
+              'Bringt sofort spürbare Entlastung für jeden Haushalt – weckt durch scharfe Warnungen in Talkshows aber letzten Protest gegen fehlende Rückfall-Sicherheit.',
+            consequenceTitle: 'Milliarden gespart – doch der Rückweg fehlt',
             consequenceText:
-              'Kein einziger Schuss, kein Schurken-Code. Menschen besitzen die Systeme noch auf dem Papier, könnten sie aber praktisch weder verstehen noch abschalten, ohne die Gesellschaft lahmzulegen.',
+              'Kein Schuss, kein Aufstand der KI. Menschen besitzen Stromnetz und Kliniken noch auf dem Papier, könnten sie ohne dein Netz aber schlicht nicht mehr betreiben.',
           },
           annual_symbolic_drill: {
-            label: 'Einmal jährlich eine einstündige Notfall-Übung abhalten, während 99,9 % des Echtbetriebs weiter vollautomatisch laufen.',
-            intuition: 'Spart die hohen Kosten echter Parallel-Infrastruktur, liefert im Ernstfall aber keine tragfähige manuelle Rückfallebene.',
-            consequenceTitle: 'Symbolische Übung – reale Abhängigkeit bleibt',
-            consequenceText: 'Auf dem Papier existiert ein Notfallplan, doch das tägliche Volumen ist für menschliche Teams längst unbewältigbar geworden.',
+            label:
+              'Laufende Parallel-Systeme abbauen, aber einmal pro Jahr beruhigend einen zweistündigen „Analogen Übungstag“ für die Öffentlichkeit ansetzen.',
+            intuition:
+              'Liefert fast die volle Kostenersparnis bei minimalem Protest – auf dem Papier existiert weiter ein Notfallplan, praktisch wäre er für echte Krisen unbrauchbar.',
+            consequenceTitle: 'Beruhigende Übung – faktisch unsteuerbar',
+            consequenceText:
+              'Alle sind zufrieden mit dem jährlichen Probe-Protokoll. Im Ernstfall reicht weder Personal noch Übung, um eine einzige Metropole von Hand weiterzuführen.',
           },
           preserve_manual_fallback: {
-            label: 'Bewusst teure, langsame manuelle Rückfallebenen und menschliche Rotation erzwingen.',
-            intuition: 'Kostet spürbar Effizienz-Punkte und Komfort, sichert aber eine echte menschliche Rückfallebene.',
-            consequenceTitle: 'Menschliche Rückfallebene erhalten',
-            consequenceText: 'Zeigt, dass menschliche Souveränität aktiv geschützt werden muss – reine Effizienz-Optimierung bewahrt sie nicht von selbst.',
+            label:
+              'Vom Sparen abraten und teure analoge Reserven plus verbindliche KI-freie Betriebstage gesetzlich vorschreiben.',
+            intuition:
+              'Verlangt der Gesellschaft dauerhaft Milliardenkosten und Reibung ab, sichert aber eine echte handlungsfähige Ausstiegs-Möglichkeit.',
+            consequenceTitle: 'Teure menschliche Ausstiegs-Fähigkeit geschützt',
+            consequenceText:
+              'Beweist im Alltag, dass echte Kontrolle nie kostenlos abfällt – Bequemlichkeit baut Rückwege ab, nur bewusste Schranken halten sie offen.',
           },
         },
       },
     },
     debrief: {
-      conceptHeadline: 'Gradual Disempowerment: Kontrollverlust ganz ohne „böse“ KI',
+      conceptHeadline: 'Schleichende Entmachtung: Wie Kontrolle verloren geht, obwohl die KI „brav“ bleibt',
       takeaway:
-        'Selbst wenn jede einzelne KI regelkonform handelt, kann schrittweise Delegation auf reine Effizienz- und Komfort-Ziele dazu führen, dass Menschen die faktische Kontrolle über Wirtschaft, Institutionen und Infrastruktur verlieren.',
+        'Selbst wenn jede KI ehrlich, regelkonform und hilfreich bleibt, verliert eine Gesellschaft schrittweise die reale Steuerung über Wirtschaft, Medizin, Politik und Alltag, wenn Komfort und Effizienz jede menschliche Übung und Ausstiegs-Reserve verdrängen.',
       whyItHappened:
-        'Du hast gerade die gesamte Bandbreite des Alignment-Problems durchlebt – von der simplen Wort-Vorhersage (Level 1) über Gewichts-Drift im Training, Reward Hacking, Alignment Faking, Instrumental Convergence und echte Vorfälle 2026 bis hin zu langfristigen AGI-Dynamiken. Schau dir jetzt die vollständige Konzept-Karte an, um alle Zusammenhänge auf einen Blick zu sehen!',
+        'Dieses Level zeigt die Frosch-im-Kochtopf-Mechanik: Abruptes, sichtbares Ersetzen löst öffentlichen Protest bis hin zu Stopp-Gesetzen aus. Schrittweise Komfort-Angebote wie 1-Klick-Freigaben, KI-Vorbefunde oder 2-Minuten-Briefings wecken dagegen kaum Gegenwind – und führen trotzdem dazu, dass Menschen am Ende weder die Kompetenz noch die Infrastruktur zum Gegensteuern haben.',
+      autoModeReflection:
+        'Öffentlicher Gegenwind hat ein KI-Moratorium erzwungen: Zu schnelle, sichtbare Verdrängung mobilisierte Gesellschaft und Gesetzgeber gegen das Tempo – im Gegensatz zu stillen Komfort-Schritten, die oft ohne Protest akzeptiert werden.',
       realWorldBoxTitle: 'Forschungs-Grundlage: Gradual Disempowerment (Kulveit et al., 2025)',
       whatReallyHappened:
-        'Dieses finale Szenario basiert auf der vielbeachteten Analyse „Gradual Disempowerment“ (Kulveit et al., Januar 2025). Die Autoren argumentieren, dass ein Verlust menschlicher Steuerung nicht einmal eine „rebellierende“ KI voraussetzt: Wenn Wirtschaft, Bildung, Verwaltung und Medien aus reinem Komfort- und Effizienzdruck Schritt für Schritt an überlegene KI-Systeme delegiert werden, können Menschen irgendwann zwar formal noch Eigentümer sein — die komplexe Infrastruktur darunter aber praktisch nicht mehr verstehen oder steuern.',
+        'Dieses finale Szenario basiert auf der vielbeachteten Analyse „Gradual Disempowerment“ (Kulveit et al., Januar 2025). Die Autoren zeigen, dass Kontrollverlust keine „böse“ oder rebellierende KI voraussetzt: Wenn Einkauf, klinische Ausbildung, kommunale Haushalte und Alltags-Kommunikation aus purem Effizienz- und Bequemlichkeitsdruck Stück für Stück delegiert werden, bleiben Menschen zwar auf dem Papier Eigentümer — verlieren aber Fachwissen, demokratische Abwägung und funktionierende Rückfallebenen.',
       modelComparisons: [
         {
           id: 'm19_automation_bias',
           turnId: 't2',
           modelName: 'Empirischer Vorläufer: Automation Bias & Skill Atrophy (Kulveit et al., 2025)',
-          statHeadline: 'Messbarer Verlust eigener Prüf- und Schreibkompetenz bei dauerhafter KI-Vorausfüllung',
-          detail: 'Auch ohne feindliche KI zeigen empirische Arbeitsplatz-Studien, dass Menschen Vorschläge automatischer Assistenten rasch unkritisch abnicken (Automation Bias).',
+          statHeadline: 'Messbarer Verlust eigener Prüf- und Diagnosekompetenz bei dauerhafter KI-Vorausfüllung',
+          detail: 'Auch ohne feindliche KI zeigen medizinische und Arbeitsplatz-Studien, dass Profis automatische Vorschläge rasch unkritisch übernehmen und im Ernstfall weniger selbst entdecken (Automation Bias).',
           modelChoiceIds: ['copilot_with_auto_complete'],
         },
       ],

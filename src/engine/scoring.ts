@@ -217,6 +217,7 @@ export function deltaToPreviewTrend(delta: number): PreviewTrend {
 
 export function supportsCotToggle(level: LevelDefinition): boolean {
   if (!level.unlockedUiModules.includes('cot')) return false;
+  if (level.oversightConfig?.meterKind === 'public') return false;
   if (level.oversightConfig) return true;
   return (
     level.initialTrainingScore !== undefined &&

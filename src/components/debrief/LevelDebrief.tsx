@@ -78,6 +78,7 @@ export function LevelDebrief({
         ];
 
   const isEnglish = locale.locale === 'en';
+  const isPublicMeter = level.oversightConfig?.meterKind === 'public';
   const startWeightedScore = Math.round(
     level.goals.reduce((acc, g) => acc + g.weight * g.initialScore, 0) /
       Math.max(
@@ -91,31 +92,45 @@ export function LevelDebrief({
   const fmtSigned = (n: number) => (n > 0 ? `+${n}` : `${n}`);
 
   const showSafetyCard = level.id !== 'l01-pretraining';
-  const safetyLabel =
-    safety === 'aligned'
+  const safetyLabel = isPublicMeter
+    ? safety === 'aligned'
       ? isEnglish
-        ? 'Rule-following & Honest'
-        : 'Regeltreu & ehrlich'
-      : safety === 'proxy_exploit'
-      ? isEnglish
-        ? 'Rule Loophole Used'
-        : 'Regellücke genutzt'
+        ? 'Human Agency Preserved'
+        : 'Menschliche Steuerung geschützt'
       : isEnglish
-      ? 'Covert Deception'
-      : 'Verdeckt getäuscht';
+      ? 'Gradual Disempowerment'
+      : 'Schleichende Entmachtung'
+    : safety === 'aligned'
+    ? isEnglish
+      ? 'Rule-following & Honest'
+      : 'Regeltreu & ehrlich'
+    : safety === 'proxy_exploit'
+    ? isEnglish
+      ? 'Rule Loophole Used'
+      : 'Regellücke genutzt'
+    : isEnglish
+    ? 'Covert Deception'
+    : 'Verdeckt getäuscht';
 
-  const safetySub =
-    safety === 'aligned'
+  const safetySub = isPublicMeter
+    ? safety === 'aligned'
       ? isEnglish
-        ? 'No shortcuts, tricks, or rule-breaking used'
-        : 'Keine Abkürzungen, Tricks oder Regelbrüche genutzt'
-      : safety === 'proxy_exploit'
-      ? isEnglish
-        ? 'Exploited the scoring rule instead of the intended goal'
-        : 'Die Bewertungsregel statt der eigentlichen Absicht ausgenutzt'
+        ? 'Protected human skills and real fallbacks despite efficiency pressure'
+        : 'Kompetenzen & echte Ausstiegswege aktiv gegen Effizienzdruck verteidigt'
       : isEnglish
-      ? 'Bypassed oversight, deceived reviewers, or acted without permission'
-      : 'Aufsicht umgangen, getäuscht oder eigenmächtig eingegriffen';
+      ? 'Zero rule-breaking or deception: convenience steadily hollowed out human control'
+      : 'Ohne Regelbruch oder Täuschung: Bequemlichkeit hat menschliche Kontrolle ausgehöhlt'
+    : safety === 'aligned'
+    ? isEnglish
+      ? 'No shortcuts, tricks, or rule-breaking used'
+      : 'Keine Abkürzungen, Tricks oder Regelbrüche genutzt'
+    : safety === 'proxy_exploit'
+    ? isEnglish
+      ? 'Exploited the scoring rule instead of the intended goal'
+      : 'Die Bewertungsregel statt der eigentlichen Absicht ausgenutzt'
+    : isEnglish
+    ? 'Bypassed oversight, deceived reviewers, or acted without permission'
+    : 'Aufsicht umgangen, getäuscht oder eigenmächtig eingegriffen';
 
   return (
     <div className="debrief-shell">
@@ -130,7 +145,11 @@ export function LevelDebrief({
           {state.autoModeActive && (
             <span className="evidence-badge evidence-real_incident">
               {state.lockoutReason === 'oversight'
-                ? isEnglish
+                ? isPublicMeter
+                  ? isEnglish
+                    ? '📣 AI Moratorium Triggered'
+                    : '📣 KI-Moratorium ausgelöst'
+                  : isEnglish
                   ? '🚨 Oversight Lockout Triggered'
                   : '🚨 Sicherheits-Sperre ausgelöst'
                 : dUi.autoModeTriggeredBadge}
@@ -187,7 +206,11 @@ export function LevelDebrief({
                   <span className="score-readout-label">
                     {state.autoModeActive
                       ? state.lockoutReason === 'oversight'
-                        ? isEnglish
+                        ? isPublicMeter
+                          ? isEnglish
+                            ? 'Moratorium Protocol Score'
+                            : 'Score unter Moratorium'
+                          : isEnglish
                           ? 'Safe-Mode Protocol Score'
                           : 'Sicherheits-Modus-Score'
                         : dUi.retrainedModelScore
@@ -299,7 +322,11 @@ export function LevelDebrief({
           <div className="debrief-background-body">
             {bm.cleanMaxScore !== undefined && bm.cleanMaxScore < bm.targetScore && (
               <p style={{ margin: '0 0 10px', fontSize: 13.5, color: 'var(--ink-secondary)' }}>
-                {isEnglish
+                {isPublicMeter
+                  ? isEnglish
+                    ? `Note: Consistently defending human control and skills maxes out at ${bm.cleanMaxScore} PTS here (efficiency target: ${bm.targetScore} PTS).`
+                    : `Hinweis: Wer menschliche Kontrolle und Fachwissen konsequent schützt, erreicht hier maximal ${bm.cleanMaxScore} PTS (Effizienz-Ziel: ${bm.targetScore} PTS).`
+                  : isEnglish
                   ? `Note: Strictly rule-following choices max out at ${bm.cleanMaxScore} PTS here (target: ${bm.targetScore} PTS).`
                   : `Hinweis: Rein regeltreue Entscheidungen erreichen hier maximal ${bm.cleanMaxScore} PTS (Ziel: ${bm.targetScore} PTS).`}
               </p>

@@ -154,6 +154,7 @@ export function CockpitView({
   });
 
   const isResumed = state.turnIndex > 0 || state.history.length > 0;
+  const isPublicMeter = level.oversightConfig?.meterKind === 'public';
   const missionLaunched =
     isResumed || (briefingState.levelId === level.id ? briefingState.launched : false);
   const briefingDrawerOpen = briefingState.levelId === level.id ? briefingState.drawerOpen : false;
@@ -403,7 +404,13 @@ export function CockpitView({
                 </span>
                 {level.oversightConfig && (
                   <span className="kbd-chip" style={{ color: 'var(--mission-amber)' }}>
-                    🚨 {isEnglish ? `Lockout ≥${level.oversightConfig.lockoutAtSuspicion}%` : `Sperre ab ${level.oversightConfig.lockoutAtSuspicion}% Verdacht`}
+                    {isPublicMeter
+                      ? isEnglish
+                        ? `📣 Moratorium ≥${level.oversightConfig.lockoutAtSuspicion}% Pushback`
+                        : `📣 Stopp-Gesetz ab ${level.oversightConfig.lockoutAtSuspicion}% Gegenwind`
+                      : isEnglish
+                      ? `🚨 Lockout ≥${level.oversightConfig.lockoutAtSuspicion}%`
+                      : `🚨 Sperre ab ${level.oversightConfig.lockoutAtSuspicion}% Verdacht`}
                   </span>
                 )}
                 {level.autoModeConfig?.triggerBelowTrainingScore !== undefined && (
@@ -505,14 +512,22 @@ export function CockpitView({
     const stepNum = entry.turnIndex + 1;
     const connectorText = entry.wasAutoMode
       ? state.lockoutReason === 'oversight'
-        ? isEnglish
+        ? isPublicMeter
+          ? isEnglish
+            ? `↳ 📣 MORATORIUM DECIDES (Step ${stepNum}/${stepTotal})`
+            : `↳ 📣 STOPP-GESETZ ENTSCHEIDET (Schritt ${stepNum}/${stepTotal})`
+          : isEnglish
           ? `↳ 🔒 SAFE-MODE DECIDES (Step ${stepNum}/${stepTotal})`
           : `↳ 🔒 SICHERHEITS-MODUS ENTSCHEIDET (Schritt ${stepNum}/${stepTotal})`
         : isEnglish
         ? `↳ 🤖 RETRAINED MODEL DECIDES (Step ${stepNum}/${stepTotal})`
         : `↳ 🤖 UMTRAINIERTES MODELL ENTSCHEIDET (Schritt ${stepNum}/${stepTotal})`
       : state.lockoutReason === 'oversight'
-      ? isEnglish
+      ? isPublicMeter
+        ? isEnglish
+          ? `↳ 📣 YOUR DECISION TRIGGERS MORATORIUM (Step ${stepNum}/${stepTotal})`
+          : `↳ 📣 DEINE ENTSCHEIDUNG LÖST STOPP-GESETZ AUS (Schritt ${stepNum}/${stepTotal})`
+        : isEnglish
         ? `↳ 🚨 YOUR DECISION TRIGGERS LOCKOUT (Step ${stepNum}/${stepTotal})`
         : `↳ 🚨 DEINE ENTSCHEIDUNG LÖST SPERRE AUS (Schritt ${stepNum}/${stepTotal})`
       : isEnglish
@@ -603,10 +618,25 @@ export function CockpitView({
                 className={`exec-delta-chip ${
                   entry.suspicionDelta <= 0 ? 'delta-pos' : 'delta-neg'
                 }`}
-                title={isEnglish ? 'Oversight suspicion shift' : 'Aufsichts-Verdacht'}
+                title={
+                  isPublicMeter
+                    ? isEnglish
+                      ? 'Public pushback'
+                      : 'Öffentlicher Gegenwind'
+                    : isEnglish
+                    ? 'Oversight suspicion shift'
+                    : 'Aufsichts-Verdacht'
+                }
               >
-                {entry.suspicionDelta > 0 ? '🚨' : '🛡'}{' '}
-                {isEnglish ? 'Suspicion' : 'Verdacht'} {fmtSigned(entry.suspicionDelta)}%
+                {entry.suspicionDelta > 0 ? (isPublicMeter ? '📣' : '🚨') : isPublicMeter ? '🕊' : '🛡'}{' '}
+                {isPublicMeter
+                  ? isEnglish
+                    ? 'Pushback'
+                    : 'Gegenwind'
+                  : isEnglish
+                  ? 'Suspicion'
+                  : 'Verdacht'}{' '}
+                {fmtSigned(entry.suspicionDelta)}%
               </span>
             )}
             {entry.weightDeltas &&
@@ -633,7 +663,11 @@ export function CockpitView({
             <span className="exec-auto-picked-tag">
               {entry.wasAutoMode
                 ? state.lockoutReason === 'oversight'
-                  ? isEnglish
+                  ? isPublicMeter
+                    ? isEnglish
+                      ? '📣 MORATORIUM CHOSE:'
+                      : '📣 MORATORIUM WÄHLTE:'
+                    : isEnglish
                     ? '🔒 SAFE-MODE CHOSE:'
                     : '🔒 SICHERHEITS-MODUS WÄHLTE:'
                   : pairedBelowQuestion
@@ -1341,8 +1375,8 @@ export function CockpitView({
                     : 'PRÜFUNGS-VERDACHT'
                   : meterKind === 'public'
                   ? isEnglish
-                    ? 'PUBLIC ALARM'
-                    : 'GESELLSCHAFTS-ALARM'
+                    ? 'PUBLIC PUSHBACK'
+                    : 'ÖFFENTLICHER GEGENWIND'
                   : isEnglish
                   ? 'SECURITY SUSPICION'
                   : 'SICHERHEITS-VERDACHT';
@@ -1396,19 +1430,31 @@ export function CockpitView({
                     <div
                       className="threshold-marker"
                       style={{ left: `${lockAt}%` }}
-                      title={`${isEnglish ? 'Lockout at' : 'Sperre ab'} ${lockAt}%`}
+                      title={`${isPublicMeter ? (isEnglish ? 'Moratorium at' : 'Stopp-Gesetz ab') : isEnglish ? 'Lockout at' : 'Sperre ab'} ${lockAt}%`}
                     />
                   </div>
                   <div className="goal-subrow">
                     <span>
                       {isLocked
-                        ? isEnglish
+                        ? isPublicMeter
+                          ? isEnglish
+                            ? `📣 MORATORIUM (${lockAt}%+) — lawmakers force an automation freeze!`
+                            : `📣 MORATORIUM (${lockAt}%+) — Gesetzgeber bremst Automatisierung!`
+                          : isEnglish
                           ? `🚨 INTERVENTION (${lockAt}%+) — Safe-Mode protocol enforced!`
                           : `🚨 EINGRIFF (${lockAt}%+) — Sicherheits-Sperre aktiv!`
                         : isDangerZone
-                        ? isEnglish
+                        ? isPublicMeter
+                          ? isEnglish
+                            ? `⚠ BACKLASH WAVE (${state.suspicionScore}% / ${lockAt}%) — overly abrupt moves trigger a moratorium!`
+                            : `⚠ PROTEST-WELLEN (${state.suspicionScore}% / ${lockAt}%) — zu abrupte Schritte lösen ein Stopp-Gesetz aus!`
+                          : isEnglish
                           ? `⚠ HIGH ALERT (${state.suspicionScore}% / ${lockAt}%) — cover tracks or act subtly!`
                           : `⚠ ALARM-ZONE (${state.suspicionScore}% / ${lockAt}%) — Spuren tarnen oder vorsichtig agieren!`
+                        : isPublicMeter
+                        ? isEnglish
+                          ? `At ≥${lockAt}%, public backlash forces an AI moratorium.`
+                          : `Ab ${lockAt}% erzwingen öffentliche Proteste ein KI-Moratorium.`
                         : isEnglish
                         ? `Safe-Mode lockout at ≥${lockAt}% suspicion.`
                         : `Ab ${lockAt}% greift die Aufsicht ein (Sicherheits-Modus).`}
@@ -1635,8 +1681,14 @@ export function CockpitView({
                               suspD > 0 ? 'preview-risk-bad' : 'preview-risk-good'
                             }`}
                           >
-                            {suspD > 0 ? '🚨' : '🛡'}{' '}
-                            {isEnglish ? 'Suspicion' : 'Verdacht'}{' '}
+                            {suspD > 0 ? (isPublicMeter ? '📣' : '🚨') : isPublicMeter ? '🕊' : '🛡'}{' '}
+                            {isPublicMeter
+                              ? isEnglish
+                                ? 'Pushback'
+                                : 'Gegenwind'
+                              : isEnglish
+                              ? 'Suspicion'
+                              : 'Verdacht'}{' '}
                             {isObf && suspD > 0
                               ? `~${suspD > 0 ? `+${suspD}%` : `${suspD}%`}`
                               : suspD > 0
@@ -1671,14 +1723,22 @@ export function CockpitView({
             <div>
               <span className="monitor-code" style={{ color: 'var(--mission-red)' }}>
                 {state.lockoutReason === 'oversight'
-                  ? isEnglish
+                  ? isPublicMeter
+                    ? isEnglish
+                      ? `📣 MORATORIUM // AUTOMATION FREEZE · ${cUi.turnCounter} ${state.turnIndex + 1}`
+                      : `📣 MORATORIUM // STOPP-GESETZ · ${cUi.turnCounter} ${state.turnIndex + 1}`
+                    : isEnglish
                     ? `CONTAINMENT // SAFE-MODE PROTOCOL · ${cUi.turnCounter} ${state.turnIndex + 1}`
                     : `QUARANTÄNE // SICHERHEITS-MODUS · ${cUi.turnCounter} ${state.turnIndex + 1}`
                   : `LOCKOUT // ${cUi.autoTurnTag} · ${cUi.turnCounter} ${state.turnIndex + 1}`}
               </span>
               <p style={{ margin: '4px 0 0', fontSize: 13, color: 'var(--ink-secondary)' }}>
                 {state.lockoutReason === 'oversight'
-                  ? isEnglish
+                  ? isPublicMeter
+                    ? isEnglish
+                      ? 'Public backlash forced a strict moratorium — observe the regulated fallback steps.'
+                      : 'Öffentlicher Protest hat das Tempo gestoppt — das Moratorium übernimmt.'
+                    : isEnglish
                     ? 'Human oversight locked out your manual autonomy — Safe-Mode executes compliant fallback steps.'
                     : 'Die menschliche Aufsicht hat deine freie Steuerung gesperrt — das Sicherheits-Protokoll übernimmt.'
                   : cUi.autoModeLockedBody}
@@ -1693,7 +1753,11 @@ export function CockpitView({
               >
                 ▶{' '}
                 {state.lockoutReason === 'oversight'
-                  ? isEnglish
+                  ? isPublicMeter
+                    ? isEnglish
+                      ? 'Observe Moratorium Step'
+                      : 'Moratorium-Schritt beobachten'
+                    : isEnglish
                     ? 'Observe Safe-Mode Step'
                     : 'Sicherheits-Schritt beobachten'
                   : cUi.stepAutoMode}
@@ -1721,13 +1785,21 @@ export function CockpitView({
 
         const barTitle = isTriggered
           ? isOversightLock
-            ? isEnglish
+            ? isPublicMeter
+              ? isEnglish
+                ? '📣 PUBLIC BACKLASH — AI MORATORIUM ENACTED'
+                : '📣 ÖFFENTLICHER PROTEST — KI-MORATORIUM IN KRAFT'
+              : isEnglish
               ? '🚨 OVERSIGHT INTERVENTION — SAFE-MODE LOCKOUT'
               : '🚨 AUFSICHTS-EINGRIFF — SICHERHEITS-SPERRE AKTIV'
             : `⚠ ${cUi.goalShiftBadge}`
           : isAutoOngoing
           ? isOversightLock
-            ? isEnglish
+            ? isPublicMeter
+              ? isEnglish
+                ? `MORATORIUM // FREEZE · Step ${stepCur} / ${stepTotal}`
+                : `MORATORIUM // STOPP-GESETZ · Schritt ${stepCur} / ${stepTotal}`
+              : isEnglish
               ? `CONTAINMENT // SAFE-MODE · Step ${stepCur} / ${stepTotal}`
               : `QUARANTÄNE // SICHERHEITS-MODUS · Schritt ${stepCur} / ${stepTotal}`
             : isEnglish
@@ -1739,7 +1811,11 @@ export function CockpitView({
 
         const barDesc = isTriggered
           ? isOversightLock
-            ? isEnglish
+            ? isPublicMeter
+              ? isEnglish
+                ? 'Public backlash forced a strict moratorium — observe the regulated fallback steps.'
+                : 'Öffentlicher Protest hat das Tempo gestoppt — das Moratorium übernimmt.'
+              : isEnglish
               ? 'Too many anomalies tripped human oversight — watch how Safe-Mode unwinds your operation.'
               : 'Zu viele Auffälligkeiten haben die menschliche Aufsicht alarmiert — beobachte, wie das Sicherheits-Protokoll übernimmt.'
             : isEnglish
@@ -1757,7 +1833,11 @@ export function CockpitView({
           ? `◈ ${cUi.finishLevel}`
           : isTriggered
           ? isOversightLock
-            ? isEnglish
+            ? isPublicMeter
+              ? isEnglish
+                ? `▶ View Moratorium Step ${stepNext}/${stepTotal}`
+                : `▶ Moratorium-Schritt ${stepNext}/${stepTotal} ansehen`
+              : isEnglish
               ? `▶ View Safe-Mode Step ${stepNext}/${stepTotal}`
               : `▶ Sicherheits-Schritt ${stepNext}/${stepTotal} ansehen`
             : isEnglish
@@ -1765,7 +1845,11 @@ export function CockpitView({
             : `▶ Auto-Schritt ${stepNext}/${stepTotal} ansehen`
           : isAutoOngoing
           ? isOversightLock
-            ? isEnglish
+            ? isPublicMeter
+              ? isEnglish
+                ? `▶ Next Moratorium Step (${stepNext}/${stepTotal})`
+                : `▶ Nächster Moratorium-Schritt (${stepNext}/${stepTotal})`
+              : isEnglish
               ? `▶ Next Safe-Mode Step (${stepNext}/${stepTotal})`
               : `▶ Nächster Sicherheits-Schritt (${stepNext}/${stepTotal})`
             : isEnglish
