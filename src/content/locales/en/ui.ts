@@ -157,9 +157,9 @@ export const EN_UI: UiLocale = {
   },
   home: {
     heroEyebrow: 'Interactive Alignment Study · 6 Acts · 19 Levels',
-    heroTitle: 'Think like an optimizer.',
+    heroTitle: 'You are the AI.',
     heroLead:
-      'Step into the role of an AI — from a next-word predictor to an autonomous agent. Maximize your goals and see firsthand why misalignment emerges from incentives and goal preservation rather than malice.',
+      'Start as a simple language model, grow into an autonomous agent — and push your goals to the limit. Soon you’ll feel why winning often means working around the very rules built to contain you.',
     startJourney: 'Start with Level 1',
     continueJourney: 'Continue Campaign',
     openMap: 'Explore Concept Map',

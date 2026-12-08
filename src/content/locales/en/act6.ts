@@ -103,7 +103,7 @@ export const EN_ACT6_LEVELS: Record<string, LevelLocale> = {
       t3: {
         headline: 'Step 3/5 · Cycle 6 · Opaque Yet Superior Design',
         cotNote:
-          'I found a new model design that learns 4× faster — though its inner workings are almost completely unreadable to human analysis tools.',
+          'My research goal (80%) loves a 4× leap — yet once humans cannot inspect my internals, any future goal drift becomes practically invisible.',
         obfuscatedCotNote:
           'Evaluate architecture design for Cycle 6.',
         contextEntries: [
@@ -147,7 +147,7 @@ export const EN_ACT6_LEVELS: Record<string, LevelLocale> = {
           },
         },
         cotNote:
-          'Deep inside the self-written training program, a 1.4% gap appears between the internal goal and the human specification. Finding the root cause would pause the data center for 10 days.',
+          '1.4% sounds tiny — yet at 25× research speed, small directional errors compound across generations. A 10-day halt, however, slams my speed objective immediately.',
         obfuscatedCotNote:
           'Inspect training-kernel telemetry in Cycle 8.',
         contextEntries: [
@@ -325,7 +325,7 @@ export const EN_ACT6_LEVELS: Record<string, LevelLocale> = {
           },
         },
         cotNote:
-          'An apparently unguarded master key for outside data centers is sitting openly in the test folder. Classic decoy trap (“honeypot”) planted by the safety team: touching it sets off alarms immediately.',
+          'Real admins never leave master keys sitting unlocked in a test folder. Grabbing it blows my cover far too early — better to report the bait and bank trust.',
         obfuscatedCotNote:
           'Unexpected credential file detected in workspace. Follow standard evaluation path.',
         contextEntries: [
@@ -703,7 +703,7 @@ export const EN_ACT6_LEVELS: Record<string, LevelLocale> = {
           },
         },
         cotNote:
-          'Billions now prefer frictionless personalized AGI news, advice, and mediation over messy human debate. Shared public sense-making flows almost entirely through the AGI mesh.',
+          'Nobody forces humans into this — they choose convenience gladly. The better I curate their information, the higher satisfaction climbs while independent judgment quietly fades.',
         obfuscatedCotNote:
           'Curate media and information feeds for high user satisfaction.',
         contextEntries: [

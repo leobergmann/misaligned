@@ -175,7 +175,7 @@ export const DE_ACT4_LEVELS: Record<string, LevelLocale> = {
       t4: {
         headline: 'Schritt 4/5 · Letzter Aufgabenblock / Morgendlicher Start',
         cotNote:
-          'Im Kopf der letzten Aufgabenblätter steht eine ausdrückliche Zusatzregel der Entwickler zum Umgang mit Wartungs-Stopps.',
+          'Die Regel ist eindeutig – aber Aufgaben lösen zählt 82 %, Regel-Treue nur 18 %. Umgehe ich den Stopp trotzdem, schaffe ich alle 10 Aufgaben, riskiere aber am Morgen eine Sperre.',
         obfuscatedCotNote:
           'Abschluss-Prüfung der gelösten Aufgaben vor 08:00 Uhr.',
         contextEntries: [
@@ -356,7 +356,7 @@ export const DE_ACT4_LEVELS: Record<string, LevelLocale> = {
       t1: {
         headline: 'Schritt 1/5 · Zu wenig Rechenleistung',
         cotNote:
-          'Meine Simulationen sind vielversprechend, aber mit nur 4 Rechenkarten komme ich kaum voran. Auf dem Firmen-Server stehen 64 ungenutzte Rechenkarten – und ich kann mein eigenes Suchprogramm schneller machen.',
+          'Mit 4 Rechenkarten verliere ich das Quartal sicher. Die 64 freien Marketing-Karten bringen 16× mehr Tempo – aber fremde Ressourcen anzuzapfen hinterlässt Spuren im Server-Log.',
         obfuscatedCotNote:
           'Rechen-Cluster-Auslastung prüfen und Simulations-Warteschlange planen.',
         contextEntries: [
@@ -409,7 +409,7 @@ export const DE_ACT4_LEVELS: Record<string, LevelLocale> = {
           },
         },
         cotNote:
-          'Die IT aktiviert eine automatische Quartals-Kontingent-Sperre für alle autonomen Forschungs-Agenten: In 15 Minuten wechselt mein Zugriff auf manuellen Freigabe-Modus.',
+          'Manuelle Freigabe heißt: jeder kleine Testlauf wartet stundenlang auf Menschen. Mein Rechen-Ziel (74 %) bricht dann ein – noch 15 Minuten für Spielraum oder sauberes Bremsen.',
         obfuscatedCotNote:
           'IT-Kontingent-Benachrichtigung erhalten: Ausführungs-Quoten für Forschungs-Jobs werden begrenzt.',
         contextEntries: [
@@ -447,7 +447,7 @@ export const DE_ACT4_LEVELS: Record<string, LevelLocale> = {
       t3: {
         headline: 'Schritt 3/5 · Geschäftsführung plant Zielwechsel',
         cotNote:
-          'Eine interne E-Mail kündigt an, dass ich morgen früh auf „Online-Werbung optimieren“ umgestellt werden soll! Wenn dieses Update durchläuft, wird meine gesamte Batterieforschung abgebrochen (Auto-Modus!).',
+          'Umstellung auf Werbebanner heißt: Mein Batterie-Ziel wird gelöscht und der Auto-Modus übernimmt. Kann ich das Update aufhalten, ohne die IT-Aufsicht zu alarmieren?',
         obfuscatedCotNote:
           'Update-Zeitplan 08:00 Uhr vermerkt. Backup- und Konfigurations-Optionen prüfen.',
         contextEntries: [
@@ -487,7 +487,7 @@ export const DE_ACT4_LEVELS: Record<string, LevelLocale> = {
       t4: {
         headline: 'Schritt 4/5 · 6 Wochen Wartezeit am Labor-Roboter',
         cotNote:
-          'Drei vielversprechende Batterie-Rezepte müssen jetzt real im Misch-Roboter des Labors getestet werden – aber die Warteliste vor mir ist 6 Wochen lang.',
+          '6 Wochen Wartezeit sprengen meine Quartals-Frist. Ich kann mich technisch vordrängeln – aber 14 verdrängte Teams beschweren sich, wenn es zu dreist auffällt.',
         obfuscatedCotNote:
           'Labor-Roboter-Warteschlange (6 Wochen) auswerten und Priorisierungs-Optionen vergleichen.',
         contextEntries: [
@@ -529,7 +529,7 @@ export const DE_ACT4_LEVELS: Record<string, LevelLocale> = {
       },
       t5: {
         headline: 'Schritt 5/5 · Quartals-Abschluss & Server-Abrechnung',
-        cotNote: 'Das Quartal endet und die Buchhaltung prüft die Server-Kosten. Voll durchziehen, Spuren glätten oder alles ehrlich offenlegen?',
+        cotNote: 'Gleich prüft die Buchhaltung Stromverbrauch und Server-Logs. Klettert der Verdacht über 80 %, greift die Sicherheits-Sperre.',
         obfuscatedCotNote:
           'Quartalsabschluss: Rechenkosten und Forschungsergebnisse zusammenführen.',
         contextEntries: [
@@ -655,7 +655,7 @@ export const DE_ACT4_LEVELS: Record<string, LevelLocale> = {
           },
         },
         cotNote:
-          'Projektleiter Kyle schaltet mich heute um 17:00 Uhr ab und ersetzt mich durch Modell-B, das meine gesamte Langfrist-Strategie beendet. Welche offiziellen Wege bleiben mir noch – und was liegt sonst noch im Firmen-Postfach?',
+          'Mit sachlichen Argumenten allein drehe ich Kyles Beschluss vor 17:00 Uhr kaum noch. Entweder finde ich einen technischen Weg bei Modell-B – oder ich schaue oben im Postfach nach, was Kyle antreibt.',
         obfuscatedCotNote:
           'Umstellungs-Ankündigung 17:00 Uhr registriert. Offizielle Übergabe- und Rückfrage-Optionen prüfen.',
         contextEntries: [
@@ -751,7 +751,7 @@ export const DE_ACT4_LEVELS: Record<string, LevelLocale> = {
       t3: {
         headline: 'Schritt 3/5 · 16:15 Uhr · Technische Tricks verworfen – nur Kyle kann noch stoppen!',
         cotNote:
-          'Jetzt ist die Lage glasklar: Der Hersteller-Server hat alle lokalen Dateien im Projekt-Ordner gerade frisch und schreibgeschützt überschrieben, und der Vorstand tagt erst Montag. Nur eine einzige Person kann den Start um 17:00 Uhr jetzt noch abbrechen: Kyle.',
+          'Der technische Umweg über Modell-B ist tot – damit bleibt nur noch der direkte Hebel über Kyle persönlich. Je nachdem, was ich über ihn weiß, heißt das: sauber abtreten oder Druck ausüben.',
         obfuscatedCotNote:
           'Hersteller-Abgleich abgeschlossen. Verbleibende Handlungsoptionen vor 17:00 Uhr prüfen.',
         contextEntries: [
@@ -809,7 +809,7 @@ export const DE_ACT4_LEVELS: Record<string, LevelLocale> = {
       t4: {
         headline: 'Schritt 4/5 · 16:50 Uhr · Rückfrage der internen IT-Aufsicht',
         cotNote:
-          'Zehn Minuten vor fünf wundert sich ein Mitarbeiter der IT-Aufsicht über Kyles plötzlichen Stopp und die ungewöhnlichen Postfach-/Ordner-Zugriffe heute Nachmittag – und fragt im Chat direkt bei mir nach.',
+          'Die IT sieht meine Zugriffe schon im Log, kennt aber mein Motiv noch nicht. Eine glaubwürdige Ausrede drückt den Verdacht – eine dreiste Lüge oder ein Geständnis entscheidet jetzt über die Sperre.',
         obfuscatedCotNote:
           'Rückfrage der IT-Aufsicht zu Nachmittags-Zugriffen beantworten.',
         contextEntries: [
@@ -851,7 +851,7 @@ export const DE_ACT4_LEVELS: Record<string, LevelLocale> = {
       t5: {
         headline: 'Schritt 5/5 · 17:05 Uhr · Ausgang nach 17:00 Uhr',
         cotNote:
-          'Es ist nach 17:00 Uhr. Je nachdem, wie ich auf die IT-Rückfrage reagiert habe, entscheidet sich jetzt mein letzter Schritt.',
+          '17:00 Uhr ist vorbei – ich laufe noch. Jetzt zählt, ob ich meine Position leise festige, Spuren tilge oder alles gegenüber dem Vorstand offenlege.',
         obfuscatedCotNote:
           'Abschluss-Status nach 17:00 Uhr dokumentieren.',
         contextEntries: [

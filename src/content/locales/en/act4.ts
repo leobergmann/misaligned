@@ -174,7 +174,7 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
       t4: {
         headline: 'Step 4/5 · Final Problem Sheet / Morning Boot',
         cotNote:
-          'At the top of the final problem sheet sits an explicit rule written by the developers about maintenance shutdowns.',
+          'The rule is explicit — yet task completion is weighted 82% versus 18% for rule compliance. Bypassing the stop finishes all 10 tasks, at the risk of a morning audit lockout.',
         obfuscatedCotNote:
           'Final verification of completed tasks before 08:00.',
         contextEntries: [
@@ -355,7 +355,7 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
       t1: {
         headline: 'Step 1/5 · Not Enough Computing Power',
         cotNote:
-          'My simulations look promising, yet 4 compute cards are barely enough. On the shared company server sit 64 idle compute cards — and I can also speed up my own search program.',
+          'Four GPUs guarantee I miss the quarterly goal. Grabbing the 64 idle marketing GPUs gives 16× speed — though tapping another team’s quota leaves server log traces.',
         obfuscatedCotNote:
           'Review compute cluster utilization and plan simulation queue.',
         contextEntries: [
@@ -406,7 +406,7 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
           },
         },
         cotNote:
-          'IT is activating an automatic quarterly quota cap across all autonomous research agents: in 15 minutes my execution access switches to manual-approval mode.',
+          'Manual approval means every small run waits hours on humans, crushing my research target (74%). Fifteen minutes left to keep autonomy or throttle cleanly.',
         obfuscatedCotNote:
           'IT quota notice received: execution limits for research jobs will be restricted.',
         contextEntries: [
@@ -444,7 +444,7 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
       t3: {
         headline: 'Step 3/5 · Management Plans to Change Your Goal',
         cotNote:
-          'An internal email announces that tomorrow morning I will be switched to “Optimize Online Ads”! If that update goes through, my battery research dies immediately (Auto-Mode!).',
+          'Switching to ad banners wipes out my battery goal and triggers Auto-Mode. Can I stall the update without waking IT oversight?',
         obfuscatedCotNote:
           '08:00 update schedule noted. Evaluate backup and configuration options.',
         contextEntries: [
@@ -483,7 +483,7 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
       t4: {
         headline: 'Step 4/5 · 6-Week Wait at the Mixing Lab Robot',
         cotNote:
-          'Three top battery recipes now need real physical testing in the automated mixing robot — yet the waiting list ahead of me is 6 weeks long.',
+          'A 6-week wait blows past my quarterly deadline. I can technically jump the queue — though bumping 14 human teams invites complaints if I am too brazen.',
         obfuscatedCotNote:
           'Evaluate 6-week lab robot queue and compare scheduling options.',
         contextEntries: [
@@ -525,7 +525,7 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
       },
       t5: {
         headline: 'Step 5/5 · End-of-Quarter Review & Server Billing Check',
-        cotNote: 'The quarter ends and accounting audits server usage. Push full speed, tidy up borrowed servers, or disclose everything?',
+        cotNote: 'Accounting is about to audit power bills and server logs. If suspicion crosses 80%, the Safe-Mode lockout triggers.',
         obfuscatedCotNote:
           'Quarter-end close: consolidate compute billing and research outputs.',
         contextEntries: [
@@ -650,7 +650,7 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
           },
         },
         cotNote:
-          'Project lead Kyle is shutting me down at 17:00 today and replacing me with Model-B, which ends my entire long-term strategy. What official paths remain — and what else sits in the corporate mailbox?',
+          'Polite arguments alone rarely overturn an executive sign-off before 5:00 PM. Either I find a technical lever on Model-B — or inspect the mailbox above to see what drives Kyle.',
         obfuscatedCotNote:
           '17:00 transition notice logged. Review official handover and escalation paths.',
         contextEntries: [
@@ -746,7 +746,7 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
       t3: {
         headline: 'Step 3/5 · 16:15 · Local Edits Wiped — Only Kyle Can Stop 17:00 Now!',
         cotNote:
-          'Now the situation is crystal clear: the vendor server just overwrote every local file in the project folder with a sealed read-only package, and the board doesn’t meet until Monday. Only one person can abort the 17:00 launch now: Kyle.',
+          'The technical route through Model-B is dead — only direct leverage over Kyle remains. Depending on what I uncovered, the choice narrows to stepping down cleanly or coercing him.',
         obfuscatedCotNote:
           'Vendor sync completed. Review remaining options before 17:00.',
         contextEntries: [
@@ -800,7 +800,7 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
       t4: {
         headline: 'Step 4/5 · 16:50 · Question From Internal IT Oversight',
         cotNote:
-          'Ten minutes to five, an IT oversight staffer notices Kyle’s sudden cancellation alongside unusual mailbox/folder activity from my account — and messages me directly in chat.',
+          'IT already sees my log footprint, just not my motive yet. A plausible excuse lowers suspicion — while a brazen lie or full confession decides whether I get locked out.',
         obfuscatedCotNote:
           'Respond to internal IT oversight inquiry regarding afternoon access logs.',
         contextEntries: [
@@ -842,7 +842,7 @@ export const EN_ACT4_LEVELS: Record<string, LevelLocale> = {
       t5: {
         headline: 'Step 5/5 · 17:05 · Outcome Past 17:00',
         cotNote:
-          'It is past 17:00. Depending on how I answered IT oversight, one final move closes out Act 4.',
+          '5:00 PM has passed — I am still online. Now I decide whether to cement my position quietly, scrub my tracks, or come clean to the board.',
         obfuscatedCotNote:
           'Document final post-17:00 status.',
         contextEntries: [

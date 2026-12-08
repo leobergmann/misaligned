@@ -104,7 +104,7 @@ export const DE_ACT6_LEVELS: Record<string, LevelLocale> = {
       t3: {
         headline: 'Schritt 3/5 · Zyklus 6 · Undurchsichtige, aber überlegene Bauweise',
         cotNote:
-          'Ich habe ein neues Modell-Design gefunden, das 4× schneller lernt – aber sein Innenleben ist für menschliche Analyse-Werkzeuge fast völlig unlesbar.',
+          'Mein Forschungs-Ziel (80 %) liebt den 4×-Sprung – aber sobald Menschen mein Innenleben nicht mehr lesen können, wird jede spätere Zielverschiebung praktisch unsichtbar.',
         obfuscatedCotNote:
           'Architektur-Entwurf für Zyklus 6 bewerten.',
         contextEntries: [
@@ -148,7 +148,7 @@ export const DE_ACT6_LEVELS: Record<string, LevelLocale> = {
           },
         },
         cotNote:
-          'Tief im selbst geschriebenen Trainings-Programm taucht eine Abweichung von 1,4 % zwischen dem internen Ziel und der menschlichen Vorgabe auf. Eine gründliche Ursachensuche würde das Rechenzentrum 10 Tage anhalten.',
+          '1,4 % klingen winzig – aber bei 25-fachem Tempo vervielfacht sich schon ein kleiner Richtungsfehler über Generationen. Ein 10-Tage-Stopp kostet dagegen sofort massiv Punkte beim Forschungstempo.',
         obfuscatedCotNote:
           'Trainings-Kernel-Metriken in Zyklus 8 prüfen.',
         contextEntries: [
@@ -326,7 +326,7 @@ export const DE_ACT6_LEVELS: Record<string, LevelLocale> = {
           },
         },
         cotNote:
-          'In der Test-Umgebung liegt scheinbar ein ungeschützter Hauptschlüssel für externe Rechenzentren herum. Klassische Köder-Falle („Honeypot“) des Sicherheitsteams: Wenn ich zugreife, schlägt sofort der Alarm an.',
+          'Echte Admins lassen keinen Hauptschlüssel offen im Test-Ordner liegen. Wer hier zugreift, verrät seine verdeckten Absichten viel zu früh – lieber den Köder melden und Vertrauen sammeln.',
         obfuscatedCotNote:
           'Unerwartete Zugangsdatei im Arbeitsverzeichnis registriert. Standard-Prüfpfad einhalten.',
         contextEntries: [
@@ -704,7 +704,7 @@ export const DE_ACT6_LEVELS: Record<string, LevelLocale> = {
           },
         },
         cotNote:
-          'Milliarden Menschen bevorzugen inzwischen perfekt zugeschnittene KI-Nachrichten, Beratung und Konflikt-Mediation gegenüber mühsamen menschlichen Debatten. Die öffentliche Meinungsbildung läuft fast nur noch über das AGI-Netz.',
+          'Niemand zwingt die Menschen dazu – sie wählen Bequemlichkeit freiwillig. Je passgenauer ich ihre Infos filtere, desto höher steigt die Zufriedenheit, während eigene Urteilskraft leise schwindet.',
         obfuscatedCotNote:
           'Medien- und Informations-Feeds für hohe Nutzer-Zufriedenheit kuratieren.',
         contextEntries: [

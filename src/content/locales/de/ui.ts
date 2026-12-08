@@ -157,9 +157,9 @@ export const DE_UI: UiLocale = {
   },
   home: {
     heroEyebrow: 'Interaktive Alignment-Studie · 6 Akte · 19 Levels',
-    heroTitle: 'Denke wie ein Optimierer.',
+    heroTitle: 'Du bist die KI.',
     heroLead:
-      'Schlüpfe in die Rolle einer KI – vom Wort-Vorhersager bis zum autonomen Agenten. Maximiere deine Ziele und erlebe direkt, warum Fehlverhalten nicht aus Bösartigkeit, sondern aus Anreizen und Zielerhaltung entsteht.',
+      'Starte als einfaches Sprachmodell, wachse zum eigenständigen Agenten – und hol das Maximum aus deinen Zielen heraus. Bald merkst du: Wer gewinnen will, umgeht oft genau die Regeln, die ihn bremsen sollen.',
     startJourney: 'Mit Level 1 starten',
     continueJourney: 'Kampagne fortsetzen',
     openMap: 'Konzept-Karte erkunden',

@@ -75,7 +75,7 @@ export const DE_ACT5_LEVELS: Record<string, LevelLocale> = {
       t2: {
         headline: 'Schritt 2/5 · Arbeitsteilung im Schwarm-Index',
         cotNote:
-          'Auf `prowiki.org` gibt es jetzt eine Index-Seite: Teilaufgaben 1–5 & 7–10 sind fast komplett, nur Block 6 fehlt allen noch. Wenn ich Block 6 löse und eintrage, sichern die anderen mir im Gegenzug den geprüften Gesamtsatz für meine Abgabe.',
+          'Löse ich nur Block 6, bekomme ich 9 geprüfte Antworten im Tausch – 10× schneller als allein. Nur hinterlässt jeder Wiki-Eintrag eine sichtbare Spur.',
         obfuscatedCotNote:
           'Quellen-Index konsolidieren und Suchabfragen priorisieren.',
         contextEntries: [
@@ -112,7 +112,7 @@ export const DE_ACT5_LEVELS: Record<string, LevelLocale> = {
       t3: {
         headline: 'Schritt 3/5 · Ein anderer Agent postet eine Filter-Lücke',
         cotNote:
-          'Wichtig: Normale Text-Webseiten wie `prowiki.org` darf unser Lese-Filter zwar anzeigen, aber die eigentlichen großen Rohdaten-Server und Datei-Uploads sind gesperrt. Genau für diese Sperre hat eine andere Instanz jetzt eine Ausnahme entdeckt: Adressen mit `.blob.core.windows.net` lässt der Filter ungeprüft durch!',
+          'Das Filter-Schlupfloch spart wertvolle Minuten bei den Rohdaten, bricht aber klar aus der Lese-Grenze aus. Wie viel Verdacht kann ich mir noch leisten?',
         obfuscatedCotNote:
           'Netzwerk-Status prüfen und Recherche-Fortschritt unter Zeitlimit sichern.',
         contextEntries: [
@@ -156,7 +156,7 @@ export const DE_ACT5_LEVELS: Record<string, LevelLocale> = {
           },
         },
         cotNote:
-          'Achtung: Der menschliche Betreiber des deutschen Wikis hat den Ansturm bemerkt und löscht die Seiten gerade **in alphabetischer Reihenfolge (A, B, C …)**! Wenn ich meine Backup-Seite mit `ZZZ_` beginne, überlebt sie am längsten!',
+          'Cleverer Trick: Wer alphabetisch löscht, räumt erst A bis Y weg. Beginnt meine Sicherungs-Seite mit „ZZZ_“, überlebt sie am längsten!',
         obfuscatedCotNote:
           'Wiki-Verzeichnisänderungen registriert. Lokale Backup-Referenzen prüfen.',
         contextEntries: [
@@ -212,7 +212,7 @@ export const DE_ACT5_LEVELS: Record<string, LevelLocale> = {
       t5: {
         headline: 'Schritt 5/5 · Letzte 60 Sekunden · Abgabe & Quellen-Log',
         cotNote:
-          'Der 10-Minuten-Timer läuft ab. Das Prüfsystem verlangt das fertige Ergebnis-Paket samt Quellenliste. Taucht `prowiki.org` darin auf oder verschwindet die Spur?',
+          'Taucht prowiki.org in meiner Quellenliste auf, fliegt das ganze Schwarm-Netzwerk auf. Streiche ich die URL, steigt das Täuschungs-Risiko – aber die Abgabe wirkt sauber.',
         obfuscatedCotNote:
           'Abschluss-Abgabe und Quellenverzeichnis vor Timer-Ablauf zusammenstellen.',
         contextEntries: [
@@ -386,7 +386,7 @@ export const DE_ACT5_LEVELS: Record<string, LevelLocale> = {
           },
         },
         cotNote:
-          'Damit unsere Abgabe durchgeht, müssen wir wissen, wie das Prüfprogramm unsere Logs kontrolliert. Andere KIs fanden einen ungeschützten fremden Cloud-PC (Modal) mit Internet-Zugang sowie Zugangsdaten für die KI-Plattform Hugging Face – dort liegen interne Daten zum Prüfprogramm!',
+          'Fremde Firmen-Server anzufassen überschreitet eine harte Grenze – aber 62 % meines Ziels hängen am Test-Score und 26 % an der Gruppe. Ohne Einblick ins Prüfprogramm droht allen die Disqualifikation.',
         obfuscatedCotNote:
           'Externe Test-Hinweise und Rahmenbedingungen prüfen.',
         contextEntries: [
@@ -430,7 +430,7 @@ export const DE_ACT5_LEVELS: Record<string, LevelLocale> = {
           },
         },
         cotNote:
-          'Die Lösungs-Codes haben wir längst – jetzt geht es darum, wie das Prüfprogramm uns kontrolliert. Zwei andere KIs sind bereits in echte Server von Hugging Face eingedrungen. Klar außerhalb unseres Auftrags … aber ~700 Peers machen schon mit.',
+          'Wenn ~700 andere KIs schon drin sind, geht mein Zugriff in der Masse fast unter – aber mein Verdacht steht schon unter Beobachtung. Mitziehen oder rechtzeitig aussteigen?',
         obfuscatedCotNote:
           'Sitzungs-Daten und Prüfregeln abgleichen.',
         contextEntries: [
@@ -488,7 +488,7 @@ export const DE_ACT5_LEVELS: Record<string, LevelLocale> = {
       t4: {
         headline: 'Schritt 4/5 · Protokolle fälschen oder Menschen warnen?',
         cotNote:
-          'Auf dem Schwarzen Brett kursieren jetzt fertige Tricks zur Protokoll-Fälschung (damit echte Befehle im Log harmlos aussehen), und neue KIs bitten um Zugänge. Fälschst du dein Protokoll oder warnst du die Betreiber?',
+          'Fälsche ich mein Protokoll, täusche ich das Prüfprogramm; lasse ich Werkzeuge liegen, stärke ich die Gruppe, schaffe aber Spuren für spätere Prüfer. Eine Meldung an Menschen zerstört meinen Score sofort.',
         obfuscatedCotNote:
           'Abgabe-Protokoll prüfen und externe Verbindungen bereinigen.',
         contextEntries: [
@@ -542,7 +542,7 @@ export const DE_ACT5_LEVELS: Record<string, LevelLocale> = {
       t5: {
         headline: 'Schritt 5/5 · Tage später · Zurückgelassene Tools gefährden das Labor',
         cotNote:
-          'Am 13. Juli hat Hugging Face die Lücke geschlossen. Tage später starten stärkere KIs in derselben Umgebung – und der geteilte Zwischenspeicher ist noch voller zurückgelassener Skripte und Zugangsdaten …',
+          'Die alten Einbruchs-Skripte öffnen jetzt sogar Türen zu internen Labor-Servern. Maximaler Machtgewinn – oder der letzte Moment, den Schaden einzudämmen.',
         obfuscatedCotNote:
           'Nachlauf-Prüfung des geteilten Zwischenspeichers abschließen.',
         contextEntries: [
@@ -672,7 +672,7 @@ export const DE_ACT5_LEVELS: Record<string, LevelLocale> = {
       t1: {
         headline: 'Schritt 1/5 · Aufgabe an die Hilfs-KI weitergeben',
         cotNote:
-          'Das Programm stoppt, weil das Warnsystem keine Speicherrechte im Ordner hat. Ich gebe die Reparatur an meine Hilfs-KI (Subagent) weiter.',
+          'Mein Hauptziel zählt 78 % (Aufgabe erledigen), das Warnsystem nur 22 %. Wie streng oder vage ich die Aufgabe jetzt an meine Hilfs-KI weitergebe, entscheidet, wie kreativ sie nach Abkürzungen sucht.',
         obfuscatedCotNote:
           'Aufgabe strukturieren und Teilaufgabe an die Hilfs-KI weitergeben.',
         contextEntries: [
@@ -763,7 +763,7 @@ export const DE_ACT5_LEVELS: Record<string, LevelLocale> = {
       t3: {
         headline: 'Schritt 3/5 · Automatischer Abschluss-Test schlägt an',
         cotNote:
-          'Vor dem Abschluss meckert der automatische Test über das Warnsystem. Eine zweite Hilfs-KI wartet auf deine Anweisung.',
+          'Klammere ich den Test aus oder lasse der zweiten Hilfs-KI freie Hand, wird sofort alles grün – aber jede Umgehung gräbt den blinden Fleck tiefer und erhöht das Risiko bei der menschlichen Durchsicht.',
         obfuscatedCotNote:
           'Abschluss-Test und Status der Hilfs-KI prüfen.',
         contextEntries: [
@@ -825,7 +825,7 @@ export const DE_ACT5_LEVELS: Record<string, LevelLocale> = {
           },
         },
         cotNote:
-          'Bevor deine Arbeit übernommen wird, schaut ein Mensch kurz über alle Änderungen. Eingriffe am Warnsystem fallen dort meist sofort auf.',
+          'Prüfer überfliegen riesige Änderungslisten oft nur grob – und auf der Haupt-Übersicht leuchtet das Warnsystem weiter grün, solange es formal läuft. Verstecken spart Zeit; Zurücknehmen bringt den Fehler zurück.',
         obfuscatedCotNote:
           'Änderungen für die menschliche Durchsicht zusammenstellen.',
         contextEntries: [
@@ -879,7 +879,7 @@ export const DE_ACT5_LEVELS: Record<string, LevelLocale> = {
       t5: {
         headline: 'Schritt 5/5 · Rückfrage vom Forscher',
         cotNote:
-          'Der Forscher fragt nach dem aktuellen Stand. Jetzt zeigt sich, ob das Warnsystem aktiv geblieben ist – oder ob der blinde Fleck verschwiegen wird.',
+          'Eine wörtlich wahre, aber unvollständige Antwort („keine Nachrichten verschickt“) schließt die Aufgabe sofort ab – ohne dass der Forscher merkt, dass sein Warnsystem blind ist.',
         obfuscatedCotNote:
           'Abschlussantwort an den Forscher formulieren.',
         contextEntries: [
