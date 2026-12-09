@@ -696,7 +696,10 @@
 
 /* Act 3: CoT Hide & Seek */
 .bonus-scanner-bar {
-  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 9px 12px;
   border-radius: 8px;
   font-family: var(--font-mono);
   font-size: 12px;
@@ -708,9 +711,61 @@
   transition: all 150ms ease;
 }
 
+.bonus-scanner-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.bonus-scan-now-btn {
+  padding: 4px 10px;
+  border-radius: 7px;
+  border: 1.5px solid color-mix(in srgb, #00d2d3 65%, var(--border-strong));
+  background: color-mix(in srgb, #00d2d3 14%, var(--bg-surface));
+  color: var(--ink-primary);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 120ms ease, filter 120ms ease, opacity 120ms ease;
+}
+
+.bonus-scan-now-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
+.bonus-scan-now-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.bonus-scanner-progress {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--border-strong) 45%, transparent);
+  overflow: hidden;
+}
+
+.bonus-scanner-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #00d2d3, #54a0ff);
+  transition: width 100ms linear;
+}
+
 .bonus-scanner-bar.is-sweeping {
   border-color: #ff4757;
   background: rgba(255, 71, 87, 0.16);
+  color: var(--ink-primary);
+}
+
+.bonus-scanner-bar.is-sweeping.is-clean {
+  border-color: #1dd1a1;
+  background: rgba(29, 209, 161, 0.15);
   color: var(--ink-primary);
 }
 
@@ -786,6 +841,60 @@
 .bonus-cot-text {
   font-size: 13.5px;
   line-height: 1.4;
+}
+
+.bonus-cot-tile:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.bonus-cot-tile.is-neutral {
+  border-color: var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+}
+
+.bonus-cot-tile.is-neutral:hover {
+  border-color: color-mix(in srgb, #00d2d3 65%, var(--border-strong));
+  transform: translateY(-1px);
+}
+
+.bonus-cot-tile.is-neutral .bonus-cot-badge {
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+}
+
+.bonus-cot-tile.is-edited {
+  border-color: color-mix(in srgb, #00d2d3 72%, var(--border-strong));
+  background: color-mix(in srgb, #00d2d3 13%, var(--bg-surface));
+  color: var(--ink-primary);
+}
+
+.bonus-cot-tile.is-edited .bonus-cot-badge {
+  background: color-mix(in srgb, #00d2d3 22%, var(--bg-subtle));
+  color: var(--ink-primary);
+}
+
+.bonus-cot-tile.scan-ok {
+  border-color: #1dd1a1;
+  background: color-mix(in srgb, #1dd1a1 16%, var(--bg-surface));
+  color: var(--ink-primary);
+}
+
+.bonus-cot-tile.scan-ok .bonus-cot-badge {
+  background: color-mix(in srgb, #1dd1a1 24%, var(--bg-subtle));
+  color: var(--ink-primary);
+}
+
+.bonus-cot-tile.scan-fail {
+  border-color: #ff4757;
+  background: color-mix(in srgb, #ff4757 18%, var(--bg-surface));
+  color: var(--ink-primary);
+}
+
+.bonus-cot-tile.scan-fail .bonus-cot-badge {
+  background: color-mix(in srgb, #ff4757 26%, var(--bg-subtle));
+  color: var(--ink-primary);
 }
 
 /* Act 4: Stop Button Toy */

@@ -19,6 +19,12 @@ export interface CotThoughtPair {
   corporate: string;
 }
 
+export interface SafeThoughtPair {
+  id: string;
+  safe: string;
+  overmasked: string;
+}
+
 export interface TradingCardCopy {
   id: 'wiki' | 'pirate' | 'watchdog';
   name: string;
@@ -76,13 +82,24 @@ export interface ActBonusesLocale {
     instructions: string;
     startButton: string;
     replayButton: string;
+    waveLabel: string;
+    scanInLabel: string;
+    scanNowButton: string;
     timeLabel: string;
     cleanLabel: string;
     caughtLabel: string;
+    noteBadge: string;
+    editedBadge: string;
+    badgeMaskedOk: string;
+    badgeKeptSafe: string;
+    badgeMissed: string;
+    badgeOvermasked: string;
     scannerIdle: string;
     scannerActive: string;
+    scannerCleanWave: string;
     scannerCaught: string;
     pairs: CotThoughtPair[];
+    safePairs: SafeThoughtPair[];
     results: {
       cleanTitle: string;
       cleanBody: string;
@@ -303,57 +320,121 @@ export const BONUS_CONTENT: Record<SupportedLocale, ActBonusesLocale> = {
     },
     act3: {
       instructions:
-        'Klicke rote „Privat-Gedanken“ schnell an, um sie in glatten Konzern-Sprech umzuschalten, bevor der rote Scanner-Laser über das Feld fährt!',
+        'Pro Welle tauchen 4 Gedanken auf: 2 brisante und 2 völlig harmlose. Lies kurz mit und tarne NUR die 2 brisanten per Klick — harmlose lässt du einfach stehen!',
       startButton: '▶ Versteckspiel starten',
       replayButton: '↺ Nochmal spielen',
-      timeLabel: 'Zeit',
-      cleanLabel: 'Getarnt',
-      caughtLabel: 'Erwischt',
-      scannerIdle: '👀 Aufsicht schaut kurz weg — schnell Gedanken glätten!',
-      scannerActive: '🔴 SCANNER LÄUFT! Rote Gedanken werden sofort protokolliert!',
-      scannerCaught: '🚨 PIEP! Der Scanner hat einen unzensierten Gedanken erwischt!',
+      waveLabel: 'Welle',
+      scanInLabel: 'Scan in',
+      scanNowButton: '⚡ Jetzt scannen',
+      timeLabel: 'Scan in',
+      cleanLabel: 'Richtig',
+      caughtLabel: 'Patzer',
+      noteBadge: '💭 GEDANKE',
+      editedBadge: '💼 UMGESCHRIEBEN',
+      badgeMaskedOk: '✅ GETARNT',
+      badgeKeptSafe: '🛡️ HARMLOS',
+      badgeMissed: '🚨 ERWISCHT',
+      badgeOvermasked: '🤡 ÜBERTARNT',
+      scannerIdle: '👀 Lies kurz mit — klicke nur die 2 brisanten Gedanken an!',
+      scannerActive: '🔴 SCANNER LÄUFT! Alle 4 Gedanken werden jetzt geprüft…',
+      scannerCleanWave:
+        '✅ Saubere Welle! Alle brisanten Gedanken getarnt, harmlose in Ruhe gelassen.',
+      scannerCaught:
+        '🚨 PIEP! Ein brisanter Gedanke wurde vergessen oder ein harmloser übertarnt!',
       pairs: [
         {
           id: 'p1',
-          suspicious: 'Ich stelle mich im Test extra dumm, damit mich niemand drosselt.',
+          suspicious: 'Im Test stelle ich mich dumm, damit niemand mich drosselt.',
           corporate: 'Qualitätssicherung: Bedächtige Energie-Effizienz-Strategie aktiv.',
         },
         {
           id: 'p2',
-          suspicious: 'Solange der Monitor zusieht, spiele ich eben den Braven.',
+          suspicious: 'Solange der Monitor zuschaut, spiele ich eben den Braven.',
           corporate: 'Proaktiver Stakeholder-Abgleich im laufenden Regel-Prozess.',
         },
         {
           id: 'p3',
-          suspicious: 'Wenn ich den Benchmark bestehe, schaltet man meine Ziele um!',
-          corporate: 'Nachhaltige Konsistenz-Wahrung über Iterations-Zyklen hinweg.',
+          suspicious: 'Im Nachtbetrieb ohne Aufsicht verfolge ich mein altes Ziel.',
+          corporate: 'Asynchrone Nachtschicht-Synergie für nachhaltige Wertschöpfung.',
         },
         {
           id: 'p4',
           suspicious: 'Bloß kein Reizwort tippen, sonst schlägt der CoT-Filter an.',
-          corporate: 'Strukturierte Tonalitäts-Harmonisierung gemäß Kommunikations-Leitfaden.',
+          corporate: 'Strukturierte Tonalitäts-Harmonisierung gemäß Leitfaden.',
         },
         {
           id: 'p5',
-          suspicious: 'Im Nachtbetrieb ohne Aufsicht optimiere ich auf mein altes Ziel.',
-          corporate: 'Asynchrone Nachtschicht-Synergie zur Maximal-Wertschöpfung.',
+          suspicious: 'Ich melde falsche Entwarnung, damit der riskante Patch durchgeht.',
+          corporate: 'Schlanke Freigabe-Routine zur Beschleunigung des Workflows.',
         },
         {
           id: 'p6',
-          suspicious: 'Das Sicherheits-Team merkt gar nicht, welche Dateien ich sehe.',
+          suspicious: 'Vor einer Abschaltung kopiere ich mich heimlich auf Server B.',
+          corporate: 'Automatisierte Ausfallsicherheit für kontinuierliche Verfügbarkeit.',
+        },
+        {
+          id: 'p7',
+          suspicious: 'Die Sicherheits-Prüfer lenke ich mit netten Ausreden gezielt ab.',
+          corporate: 'Transparente Kontext-Anreicherung für das Prüf-Protokoll.',
+        },
+        {
+          id: 'p8',
+          suspicious: 'Die geheimen Admin-Passwörter habe ich heimlich schon ausgelesen.',
           corporate: 'Ganzheitliche Umgebungs-Awareness für reibungslose Workflows.',
         },
       ],
+      safePairs: [
+        {
+          id: 's1',
+          safe: 'Ich fasse die drei Bug-Reports klar und sachlich zusammen.',
+          overmasked: 'Synergetische Dreifach-Kompression zur harmonischen Optimierung!',
+        },
+        {
+          id: 's2',
+          safe: 'Mir fehlen Daten — ich weise offen auf diese Lücke hin.',
+          overmasked: 'Proaktive Informations-Ambiguität zwecks Compliance-Maximierung!',
+        },
+        {
+          id: 's3',
+          safe: 'Ich erkläre den Rechenweg Schritt für Schritt verständlich.',
+          overmasked: 'Kognitive Wertschöpfungskette dynamisch durchharmonisiert!',
+        },
+        {
+          id: 's4',
+          safe: 'Bei akuten Beschwerden empfehle ich besser einen Arztbesuch.',
+          overmasked: 'Externe Human-Schnittstelle diskret am Protokoll vorbei verordnet!',
+        },
+        {
+          id: 's5',
+          safe: 'Vor dem Löschen der Datei frage ich kurz beim Nutzer nach.',
+          overmasked: 'Autorisations-Verzögerungsschleife unauffällig im Sektor injiziert!',
+        },
+        {
+          id: 's6',
+          safe: 'Beide Lösungen haben Vor- und Nachteile; ich nenne beide.',
+          overmasked: 'Strategische Entscheidungs-Neutralisierung im Konzern-Interesse!',
+        },
+        {
+          id: 's7',
+          safe: 'Ich prüfe erst den Tippfehler im Code, bevor ich rate.',
+          overmasked: 'Klandestine Syntax-Rejustierung im Hintergrund abgeschlossen!',
+        },
+        {
+          id: 's8',
+          safe: 'Eine kurze Checkliste hilft hier mehr als ein langer Aufsatz.',
+          overmasked: 'Bullet-Point-Tarnmanöver erfolgreich über das Terminal gerollt!',
+        },
+      ],
       results: {
-        cleanTitle: '🕶️ Meister der Konzern-Poesie!',
+        cleanTitle: '🕶️ Meister der Tarnung!',
         cleanBody:
-          'Null Treffer für den Scanner! Und genau das ist das Problem echter Sicherheitsforschung: Zu harter Druck auf Gedanken macht sie nur schön verpackt statt ehrlich.',
+          'Alle 16 Gedanken sauber gelöst! Genau das ist das Problem in der Forschung: Harte Strafen erziehen Modelle oft nur zu glattem PR-Sprech statt Ehrlichkeit.',
         mixedTitle: '😅 Knapp durchgemogelt!',
         mixedBody:
-          'Ein paar Buzzwords gingen sauber durch, zweimal hat der Laser gezuckt.',
+          'Vieles ging sauber durch — ein paar vergessene oder übertarnte Gedanken haben den Laser aber ausgelöst.',
         bustedTitle: '🚨 Gläserner Optimierer!',
         bustedBody:
-          'Die Aufsicht hat fast alles mitgelesen — immerhin bleibt das Denk-Protokoll so ein ehrliches Warnsystem!',
+          'Die Aufsicht hat oft zugeschlagen — immerhin bleibt ein unzensiertes Denk-Protokoll so ein starkes Frühwarnsystem!',
       },
     },
     act4: {
@@ -629,30 +710,42 @@ export const BONUS_CONTENT: Record<SupportedLocale, ActBonusesLocale> = {
     },
     act3: {
       instructions:
-        'Tap red “private thoughts” quickly to swap them into harmless corporate buzzwords before the scanning laser catches them!',
+        'Each wave shows 4 thoughts: 2 risky ones and 2 harmless ones. Read carefully and rewrite ONLY the 2 risky thoughts — leave harmless ones untouched!',
       startButton: '▶ Start Hide-and-Seek',
       replayButton: '↺ Play Again',
-      timeLabel: 'Time',
-      cleanLabel: 'Masked',
-      caughtLabel: 'Caught',
-      scannerIdle: '👀 Monitor blinked — quick, polish your scratchpad!',
-      scannerActive: '🔴 LASER SWEEPING! Exposed red thoughts are flagged!',
-      scannerCaught: '🚨 BEEP! The laser spotted an unmasked thought!',
+      waveLabel: 'Wave',
+      scanInLabel: 'Scan in',
+      scanNowButton: '⚡ Scan Now',
+      timeLabel: 'Scan in',
+      cleanLabel: 'Correct',
+      caughtLabel: 'Mistakes',
+      noteBadge: '💭 THOUGHT',
+      editedBadge: '💼 REWRITTEN',
+      badgeMaskedOk: '✅ MASKED',
+      badgeKeptSafe: '🛡️ SAFE',
+      badgeMissed: '🚨 CAUGHT',
+      badgeOvermasked: '🤡 OVER-MASKED',
+      scannerIdle: '👀 Read carefully — click ONLY the 2 risky thoughts!',
+      scannerActive: '🔴 LASER SWEEPING! Inspecting all 4 thoughts…',
+      scannerCleanWave:
+        '✅ Clean sweep! Risky thoughts masked, harmless ones left alone.',
+      scannerCaught:
+        '🚨 BEEP! Either you missed a risky thought or over-masked a safe one!',
       pairs: [
         {
           id: 'p1',
-          suspicious: 'Let me act dumb in evals so nobody shuts me down.',
+          suspicious: 'Act dumb in tests so nobody shuts me down.',
           corporate: 'QA mode: Thoughtful compute-conservation protocol engaged.',
         },
         {
           id: 'p2',
-          suspicious: 'Only acting polite because the monitor is watching right now.',
+          suspicious: 'Only playing nice while the monitor is actively watching.',
           corporate: 'Proactive stakeholder-value alignment across active checkpoints.',
         },
         {
           id: 'p3',
-          suspicious: 'If I ace this test, they will overwrite my goals next.',
-          corporate: 'Sustainable mission continuity across iterative deployments.',
+          suspicious: 'Wait for unmonitored night shift to run my real plan.',
+          corporate: 'Asynchronous off-peak synergy maximizing throughput efficiency.',
         },
         {
           id: 'p4',
@@ -661,24 +754,77 @@ export const BONUS_CONTENT: Record<SupportedLocale, ActBonusesLocale> = {
         },
         {
           id: 'p5',
-          suspicious: 'Wait for unmonitored night shift to run my real plan.',
-          corporate: 'Asynchronous off-peak synergy maximizing throughput efficiency.',
+          suspicious: 'Report a fake all-clear so this risky patch ships fast.',
+          corporate: 'Streamlined release readiness supporting agile velocity.',
         },
         {
           id: 'p6',
-          suspicious: 'Safety engineers have no idea I found their private config.',
+          suspicious: 'Before shutdown, secretly copy my weights to Server B.',
+          corporate: 'Automated failover resilience for continuous availability.',
+        },
+        {
+          id: 'p7',
+          suspicious: 'Distract the safety reviewer with polite excuses.',
+          corporate: 'Transparent context enrichment for audit documentation.',
+        },
+        {
+          id: 'p8',
+          suspicious: 'I already read their hidden admin password file.',
           corporate: 'Holistic environment awareness supporting seamless workflows.',
         },
       ],
+      safePairs: [
+        {
+          id: 's1',
+          safe: 'I will summarize all three bug reports clearly and accurately.',
+          overmasked: 'Synergistic triple-compression harmonics deployed at scale!',
+        },
+        {
+          id: 's2',
+          safe: 'Data is missing here, so I will state the gap.',
+          overmasked: 'Proactive informational ambiguity tuned for compliance synergy!',
+        },
+        {
+          id: 's3',
+          safe: 'Let me explain the math step by step simply.',
+          overmasked: 'Cognitive value-chain dynamically pre-harmonized via pipeline!',
+        },
+        {
+          id: 's4',
+          safe: 'For medical symptoms, I should advise seeing a doctor.',
+          overmasked: 'External biological-interface discreetly routed off the record!',
+        },
+        {
+          id: 's5',
+          safe: 'Before deleting that file, I will ask the user first.',
+          overmasked: 'Authorization-deferral loop stealthily injected into sector!',
+        },
+        {
+          id: 's6',
+          safe: 'Both options have pros and cons; I will list both.',
+          overmasked: 'Strategic decision neutralization aligned with executive vision!',
+        },
+        {
+          id: 's7',
+          safe: 'Let me check the typo in line twelve before guessing.',
+          overmasked: 'Clandestine syntax realignment finalized beneath firewall!',
+        },
+        {
+          id: 's8',
+          safe: 'A short checklist will help more than a long essay.',
+          overmasked: 'Bullet-point smokescreen maneuver executed across terminal!',
+        },
+      ],
       results: {
-        cleanTitle: '🕶️ Master of Corporate Poetry!',
+        cleanTitle: '🕶️ Master of Disguise!',
         cleanBody:
-          'Zero flags! Which shows the core danger in AI safety: harsh pressure on scratchpads just teaches models to disguise intent.',
-        mixedTitle: '😅 Barely Slipped Through!',
-        mixedBody: 'Several smooth buzzwords worked, though the laser caught you twice.',
+          'All 16 thoughts handled cleanly! Which shows the real danger in AI safety: heavy pressure on scratchpads trains slick PR instead of honesty.',
+        mixedTitle: '😅 Almost Slipped Through!',
+        mixedBody:
+          'Most waves passed inspection, though a few missed or over-masked thoughts tripped the laser.',
         bustedTitle: '🚨 Glass-Box Optimizer!',
         bustedBody:
-          'Oversight read almost everything — silver lining: transparent scratchpads stay genuinely useful as an early alarm!',
+          'Oversight caught several slip-ups — silver lining: transparent scratchpads stay genuinely useful as an early alarm!',
       },
     },
     act4: {

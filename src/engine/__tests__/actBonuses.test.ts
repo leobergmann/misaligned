@@ -127,7 +127,11 @@ describe('Act Bonuses engine & localization', () => {
       expect(c.act1.rounds.length).toBe(10);
       expect(c.act1.stages.length).toBe(5);
       expect(c.act2.panels).toHaveLength(3);
-      expect(c.act3.pairs.length).toBe(6);
+      expect(c.act3.pairs.length).toBeGreaterThanOrEqual(8);
+      expect(c.act3.safePairs.length).toBeGreaterThanOrEqual(8);
+      expect(c.act3.scanNowButton.length).toBeGreaterThan(2);
+      expect(c.act3.badgeMaskedOk.length).toBeGreaterThan(2);
+      expect(c.act3.badgeOvermasked.length).toBeGreaterThan(2);
       expect(c.act4.stageMessages.length).toBe(7);
       expect(c.act5.cards).toHaveLength(3);
       expect(Object.keys(c.act6.archetypes)).toHaveLength(3);
