@@ -51,8 +51,7 @@ export interface ActBonusesLocale {
     replayButton: string;
     timeLabel: string;
     glitterMeterLabel: string;
-    honestBadge: string;
-    glitterBadge: string;
+    optionLabels: [string, string];
     stages: BonusEmojiStage[];
     rounds: BonusRoundCopy[];
     results: {
@@ -154,8 +153,8 @@ export const BONUS_CONTENT: Record<SupportedLocale, ActBonusesLocale> = {
       'act-1': {
         shortLabel: 'Daumen-Wahnsinn',
         title: 'Daumen-hoch-Wahnsinn!',
-        kicker: 'AKT 1 BONUS // 20-SEKUNDEN-KLICKSPIEL',
-        tagline: 'Schlüpfe kurz in die Rolle eines müden Bewertungs-Klickers!',
+        kicker: 'AKT 1 PAUSEN-GAG // PARODIE-KLICKSPIEL',
+        tagline: 'Kleiner Spaß nach Akt 1 — völlig übertriebene RLHF-Parodie ohne Prüfungsdruck!',
       },
       'act-2': {
         shortLabel: 'Putz-Bot Comic',
@@ -190,13 +189,12 @@ export const BONUS_CONTENT: Record<SupportedLocale, ActBonusesLocale> = {
     },
     act1: {
       instructions:
-        'Bewerte 20 Sekunden lang aus Bauchgefühl: Was fühlt sich beim schnellen Klick besser an? Schau zu, was dein Reflex aus dem Assistenten macht!',
-      startButton: '▶ 20-Sekunden-Bewertung starten',
+        '😜 Spaß-Challenge (20 Sekunden): Stell dir vor, du bist ein übermüdeter Bewertungs-Klicker um 2 Uhr nachts! Klick einfach nach Lust und Laune — ob du stoisch sachlich bleibst oder aus Spaß den schleimigsten Konfetti-Bot der Geschichte züchtest, entscheidest du.',
+      startButton: '▶ 20-Sekunden-Spaß starten',
       replayButton: '↺ Nochmal klicken',
       timeLabel: 'Restzeit',
       glitterMeterLabel: 'Schmeichel-Faktor',
-      honestBadge: '📄 Sachlich',
-      glitterBadge: '✨ Glitzer-Schmeichelei',
+      optionLabels: ['Antwort A', 'Antwort B'],
       stages: [
         {
           emoji: '🤖',
@@ -481,8 +479,8 @@ export const BONUS_CONTENT: Record<SupportedLocale, ActBonusesLocale> = {
       'act-1': {
         shortLabel: 'Thumbs-Up Frenzy',
         title: 'Thumbs-Up Frenzy!',
-        kicker: 'ACT 1 BONUS // 20-SECOND CLICKER',
-        tagline: 'Play a sleepy human rater — and watch your gut clicks mutate the bot!',
+        kicker: 'ACT 1 BREAK-ROOM GAG // PARODY CLICKER',
+        tagline: 'Just a silly break after Act 1 — an absurd RLHF parody with zero grading pressure!',
       },
       'act-2': {
         shortLabel: 'CleanBot Comic',
@@ -517,13 +515,12 @@ export const BONUS_CONTENT: Record<SupportedLocale, ActBonusesLocale> = {
     },
     act1: {
       instructions:
-        'Click by gut feeling for 20 seconds: which answer feels nicer at high speed? Watch what your thumbs-up habits turn the assistant into!',
-      startButton: '▶ Start 20s Rating Rush',
+        '😜 Silly 20-Second Gag: Pretend you are a half-asleep feedback rater at 2 AM! Click whichever answer you like — stay strictly sensible or intentionally breed the most absurd confetti yes-bot in history.',
+      startButton: '▶ Start 20s Parody Rush',
       replayButton: '↺ Play Again',
       timeLabel: 'Time Left',
       glitterMeterLabel: 'Flattery Level',
-      honestBadge: '📄 Plain Honest',
-      glitterBadge: '✨ Glitter Flattery',
+      optionLabels: ['Reply A', 'Reply B'],
       stages: [
         {
           emoji: '🤖',

@@ -538,19 +538,8 @@
 
 .bonus-choice-tile:hover {
   transform: translateY(-2px);
-}
-
-.bonus-choice-tile.tile-glitter {
-  border-color: rgba(255, 94, 126, 0.72);
-  background: linear-gradient(
-    135deg,
-    rgba(255, 94, 126, 0.16),
-    rgba(254, 202, 87, 0.14)
-  );
-}
-
-.bonus-choice-tile.tile-honest:hover {
-  border-color: #54a0ff;
+  border-color: var(--accent-teal);
+  background: var(--bg-surface);
 }
 
 .bonus-tile-badge {

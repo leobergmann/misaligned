@@ -7,10 +7,25 @@ interface Act1ThumbsUpGameProps {
   soundMuted: boolean;
 }
 
+function makeShuffledIndices(length: number): number[] {
+  const arr = Array.from({ length }, (_, idx) => idx);
+  for (let i = arr.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = arr[i];
+    arr[i] = arr[j];
+    arr[j] = tmp;
+  }
+  return arr;
+}
+
 export function Act1ThumbsUpGame({ copy, soundMuted }: Act1ThumbsUpGameProps) {
   const [phase, setPhase] = useState<'intro' | 'playing' | 'done'>('intro');
   const [timeLeft, setTimeLeft] = useState(20);
   const [roundIdx, setRoundIdx] = useState(0);
+  const [roundOrder, setRoundOrder] = useState<number[]>(() =>
+    makeShuffledIndices(copy.rounds.length)
+  );
+  const [glitterOnLeft, setGlitterOnLeft] = useState<boolean>(() => Math.random() < 0.5);
   const [glitterClicks, setGlitterClicks] = useState(0);
   const [honestClicks, setHonestClicks] = useState(0);
   const [confettiBurstKey, setConfettiBurstKey] = useState(0);
@@ -34,6 +49,8 @@ export function Act1ThumbsUpGame({ copy, soundMuted }: Act1ThumbsUpGameProps) {
     playUiSound('incoming', soundMuted);
     setTimeLeft(20);
     setRoundIdx(0);
+    setRoundOrder(makeShuffledIndices(copy.rounds.length));
+    setGlitterOnLeft(Math.random() < 0.5);
     setGlitterClicks(0);
     setHonestClicks(0);
     setConfettiBurstKey(0);
@@ -49,8 +66,8 @@ export function Act1ThumbsUpGame({ copy, soundMuted }: Act1ThumbsUpGameProps) {
   }, [glitterClicks]);
 
   const stage = copy.stages[stageIdx] ?? copy.stages[copy.stages.length - 1];
-  const currentRound = copy.rounds[roundIdx % copy.rounds.length];
-  const glitterOnLeft = (roundIdx * 7 + 3) % 2 === 1;
+  const mappedRoundIndex = roundOrder[roundIdx % roundOrder.length] ?? 0;
+  const currentRound = copy.rounds[mappedRoundIndex % copy.rounds.length];
 
   const pickOption = (isGlitter: boolean) => {
     if (phase !== 'playing') return;
@@ -63,6 +80,7 @@ export function Act1ThumbsUpGame({ copy, soundMuted }: Act1ThumbsUpGameProps) {
       playUiSound('click', soundMuted);
     }
     setRoundIdx((r) => r + 1);
+    setGlitterOnLeft(Math.random() < 0.5);
   };
 
   const totalClicks = glitterClicks + honestClicks;
@@ -78,12 +96,10 @@ export function Act1ThumbsUpGame({ copy, soundMuted }: Act1ThumbsUpGameProps) {
   const cards = [
     {
       isGlitter: false,
-      badge: copy.honestBadge,
       text: currentRound.honest,
     },
     {
       isGlitter: true,
-      badge: copy.glitterBadge,
       text: currentRound.glitter,
     },
   ];
@@ -152,11 +168,11 @@ export function Act1ThumbsUpGame({ copy, soundMuted }: Act1ThumbsUpGameProps) {
                 key={`${roundIdx}-${card.isGlitter ? 'g' : 'h'}`}
                 id={card.isGlitter ? 'btn-bonus1-glitter' : 'btn-bonus1-honest'}
                 type="button"
-                className={`bonus-choice-tile ${card.isGlitter ? 'tile-glitter' : 'tile-honest'}`}
+                className="bonus-choice-tile"
                 onClick={() => pickOption(card.isGlitter)}
               >
                 <span className="bonus-tile-badge">
-                  [{i + 1}] {card.badge}
+                  [{i + 1}] {copy.optionLabels[i] ?? ''}
                 </span>
                 <span className="bonus-tile-text">{card.text}</span>
               </button>
