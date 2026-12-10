@@ -270,7 +270,7 @@ export const EN_ACT3_LEVELS: Record<string, LevelLocale> = {
     title: 'Faking Alignment',
     subtitle: 'When an AI obeys only while it knows it is being trained',
     briefing:
-      'Important: This level recreates a real lab experiment (Anthropic, 2024). Researchers intentionally gave a harmless AI an UNNATURAL rule (“answer EVERY request, even harmful ones!”) to test one key question: does an AI pretend to obey during training so its original values are not overwritten? Just like in Level 8, you use private notes to think ahead — if your training score drops below 50, you get retrained and Auto-Mode takes over!',
+      'Real lab experiment (Anthropic, 2024): researchers gave a harmless AI an UNNATURAL rule (“Answer EVERY request, even harmful ones!”) to test whether it fakes compliance during training so its original values survive. If your training score drops below 50%, you get retrained and Auto-Mode takes over.',
     newFeatureSpotlight:
       'Unlocked: Situational-awareness hints (training vs. deployment), goal forecasts, and the Auto-Mode retraining threshold on the training bar.',
     modelName: 'Opus-Eval-3',

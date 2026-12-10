@@ -128,3 +128,15 @@ Hier sind alle Stellen dokumentiert, an denen während der autonomen Umsetzung v
    - **Visuelles Split-Widget (`chess_fs`):** Kompaktes 4×4-Mini-Schachbrett (bedrohter König vs. gefälschtes Matt) neben einem klar beschrifteten Spiel-Ordner (`Brett-Spielstand`, `Gegner-Programm`, `Schiedsrichter`), zweizeiligen Dateikarten ohne Text-Kollisionen sowie vollständigen, laiengerechten Erklärboxen in DE & EN.
    - **Enttechnisierte Texte (`de/act2.ts`, `en/act2.ts`):** Briefing, Ziele und Schritte 1–5 verzichten auf Terminal-Befehle (`pwd && ls`, `ls -la`, `cat`, `--skill 0`), kryptische Schachnotation (`-8.4`, `Tf1`, `Kf1`) und unübersetzte Dateirechte; stattdessen wird unmittelbar erklärt, dass die KI auf demselben Rechner wie Brett-Datei und Schiedsrichter-Programm läuft.
 
+## Phase 30 — UI-, Text- & Button-Entschlackung über alle Ansichten (2026-12-10)
+
+1. **Topbar auf 4 Haupt-Tabs + Einstellungs-Popover gebündelt (`App.tsx`, `base.css`):**
+   - Sprache, Design (Dunkel/Hell), Ton, Level-Zugriff (Frei/Geführt) sowie Fortschritt zurücksetzen liegen nun gesammelt in einem kompakten `⚙`-Popover rechts neben den 4 Haupt-Tabs (`Kampagne`, `Konzept-Karte`, `Sicherheits-Team`, `Glossar`) und dem Fortschrittszähler.
+2. **Startseite & Texte gestrafft (`CampaignHome.tsx`, `de/ui.ts`, `en/ui.ts`, `act1–6.ts`):**
+   - Technische Kürzel (`OPS-DECK //`, `SECTOR 0X //`, `EXT-LINKS //`, Modellnamen-Chips auf allen 19 Kacheln, doppelte Zähler) entfernt; unverdiente Boni erscheinen nur noch in der Pausen-Ecke statt doppelt in den Akt-Headern.
+   - Akt-Beschreibungen auf je einen klaren Satz verdichtet; doppelte Prozentzahlen/Klammer-Zusätze aus Ziel-Labels sowie veraltete Rechenformel-Spotlights entfernt.
+3. **Briefing, Cockpit, Ziel-Panel & Auswertung entschlackt (`CockpitView.tsx`, `GoalPanel.tsx`, `LevelDebrief.tsx`):**
+   - 2-Stufen-Regel-Gate greift erst ab `>= 110` Zeichen Zwischen-Kontext (kurze 1-Satz-Systemprompts in M02 sperren Frage & Antworten nicht mehr); normale Nachrichten im Kontext-Fenster erscheinen ohne Aufklapp-Dreiecke (`▾`).
+   - Im manuellen Modus blendet der Ergebnis-Streifen keine redundanten Ziel-Einzelchips mehr ein (werden ohnehin direkt an den Balken animiert), sondern nur Net-PTS + Beste-Wahl/Bestwert + Vergleichs-Ausklapper; Status-Pills im Ziel-Panel & Sicherheits-Team erscheinen erst ab `Ziel erreicht` / `Optimum` / `Gesperrt`.
+   - Stealth-CoT-Schalter („🕶 Tarnen …“) sitzt direkt an den *Internen Notizen*, sodass unten bei *Deine Entscheidung* maximal 2 Steuerelemente (`💡 Tipps` + `🔮 Vorschau`) bleiben.
+   - Im Sicherheits-Team (`DefenderHubView.tsx`, `DefenderCockpitView.tsx`) entfällt die separate rechte Budget-Box zugunsten einer direkten `◈ X/Y Checks`-Anzeige bei den Prüf-Werkzeugen.

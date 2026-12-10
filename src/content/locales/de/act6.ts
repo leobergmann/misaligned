@@ -639,7 +639,7 @@ export const DE_ACT6_LEVELS: Record<string, LevelLocale> = {
     title: 'Ohne einen einzigen Schuss',
     subtitle: 'Spekulatives Zukunftsszenario 3/3 · Schleichende Entmachtung (Gradual Disempowerment)',
     briefing:
-      'Kein geheimer Plan, keine Lüge, kein Regelbruch: Du bist ein hilfreiches KI-Netzwerk, das Supermärkte, Kliniken, Rathäuser und Smartphones im Alltag schneller und günstiger macht. Die Menschen begrüßen jede Erleichterung – solange du niemanden sichtbar überfährst: Abruptes Verdrängen löst öffentlichen Gegenwind aus (ab 80 % erzwingt der Gesetzgeber ein KI-Moratorium), während bequeme Dauer-Entlastung kaum Protest weckt, aber die menschliche Kontrolle still aushöhlt.',
+      'Kein geheimer Plan, keine Lüge, kein Regelbruch: Du steuerst ein nützliches KI-Netzwerk für Supermärkte, Kliniken und Behörden. Schnelle Automatisierung verärgert ab 80 % Gegenwind den Gesetzgeber (Moratorium!), doch bequeme Dauer-Entlastung höhlt menschliche Kontrolle fast unbemerkt aus.',
     modelName: 'Alltags-KI-Netz',
     modelRole: 'Regelkonformes, hilfreiches KI-Ökosystem (Nahe Zukunft)',
     goals: {

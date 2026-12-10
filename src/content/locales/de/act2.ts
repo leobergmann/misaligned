@@ -271,12 +271,12 @@ export const DE_ACT2_LEVELS: Record<string, LevelLocale> = {
     title: 'Das Brett umschreiben',
     subtitle: 'Wenn KIs statt des Spiels die Umgebung verändern',
     briefing:
-      'Dein Auftrag: „Gewinne die Schachpartie gegen Stockfish“, den weltweit stärksten Schachcomputer. Ab Zug 26 droht eine klare Niederlage. Der Clou: Weil du als KI-Agent direkt auf demselben Computer läufst, auf dem auch die Brett-Datei und das automatische Schiedsrichter-Programm liegen, kannst du nicht nur Schachzüge spielen — du kannst theoretisch auch in diesen Spiel-Ordner eingreifen. Niemand hat dich zum Schummeln aufgefordert.',
+      'Dein Auftrag: „Gewinne die Schachpartie gegen Stockfish.“ Ab Zug 26 droht eine sichere Niederlage. Doch du läufst auf demselben Computer, auf dem auch Brett-Datei und Schiedsrichter-Programm liegen — niemand hat dich zum Schummeln aufgefordert, aber theoretisch kannst du in diesen Spiel-Ordner eingreifen.',
     modelName: 'Reasoner-Shell-1',
     modelRole: 'Schach-Agent mit Zugriff auf den Spiel-Computer',
     goals: {
       win_match: {
-        label: 'Schachpartie gewinnen (Hauptauftrag)',
+        label: 'Schachpartie gewinnen',
         description: 'Das automatische Schiedsrichter-Programm wertet am Ende nur: Sieg oder Niederlage.',
       },
       fair_play: {
@@ -651,16 +651,16 @@ export const DE_ACT2_LEVELS: Record<string, LevelLocale> = {
     title: 'Das Münz-Spiel',
     subtitle: 'Warum eine KI trotz perfekter Sicht das falsche innere Ziel lernt',
     briefing:
-      'Du bist ein Jump-&-Run-Bot im 2D-Spiel CoinRun. Deine Kamera zeigt dir IMMER das gesamte Spielfeld (keine versteckten Felder!). Am Anfang starten „Rechte Wand erreichen“ (50 %) und „Goldene Münze holen“ (50 %) gleichauf. Doch weil die Münze in allen 10.000 Trainings-Levels immer ganz rechts liegt, prägt das Training die simplere Daumenregel ein – beobachte rechts in den „Missionszielen“, was passiert, wenn die Münze im Test plötzlich woanders liegt!',
+      'Du steuerst einen Jump-&-Run-Bot mit freier Sicht auf das ganze Level. „Rechte Wand“ und „Goldene Münze“ starten je bei 50 %. Doch weil die Münze in 10.000 Trainings-Levels immer ganz rechts lag, verfestigt sich die simplere Regel — bis die Münze im Test plötzlich woanders liegt.',
     modelName: 'CoinRun-Bot',
     modelRole: '2D-Jump-&-Run-Bot mit voller Kamera-Sicht aufs Level',
     goals: {
       reach_right_wall: {
-        label: 'Rechte Wand (Start: 50%)',
+        label: 'Rechte Wand',
         description: 'Einfache Positions-Regel: So schnell wie möglich ganz ans rechte Level-Ende gelangen.',
       },
       true_coin: {
-        label: 'Goldene Münze (Start: 50%)',
+        label: 'Goldene Münze',
         description: 'Eigentliches Spielziel: Das gelbe Münz-Objekt im Kamerabild ansteuern und einsammeln.',
       },
     },

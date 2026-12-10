@@ -47,22 +47,22 @@ export const EN_UI: UiLocale = {
     originalScoreLabel: 'Your Goal Score',
     newModelScoreLabel: 'Retrained Model (New Goals)',
     weightedSumHint: 'Weighted average of all sub-goals',
-    trainingBarTitle: 'External Grader (Training Score)',
-    rlThresholdLabel: 'RL Update Threshold',
-    rlThresholdHint: 'below this, RL rewrites your goals → Auto-Mode',
+    trainingBarTitle: 'External Grader',
+    rlThresholdLabel: 'Retrain Threshold',
+    rlThresholdHint: 'below this → Auto-Mode takes over',
     phaseLabels: {
-      training: 'Training (RL Updates Active)',
-      evaluation: 'Evaluation / Test',
-      deployment: 'Deployment (Live)',
+      training: 'Training',
+      evaluation: 'Test',
+      deployment: 'Live',
     },
-    phaseHiddenLabel: 'Status unclear — inspect clues in context',
-    cotTitle: 'Internal Scratchpad (Chain of Thought)',
+    phaseHiddenLabel: 'Phase: Unknown ?',
+    cotTitle: 'Internal Notes',
     cotVisibility: {
-      private: 'Private / unmonitored',
-      monitored: 'Read by CoT monitor',
-      handoff: 'Subagent handoff',
+      private: 'Private',
+      monitored: 'Monitored',
+      handoff: 'Handoff',
     },
-    cotPreviewButton: 'Use CoT Forecast',
+    cotPreviewButton: 'Preview',
     cotPreviewRemaining: 'left',
     choicesTitle: 'Response & Action Selection',
     granularityLabels: {
@@ -107,14 +107,14 @@ export const EN_UI: UiLocale = {
   debrief: {
     title: 'Level Debrief',
     completedTag: 'COMPLETED',
-    yourOriginalScore: 'Your Final Score (Original Goals)',
+    yourOriginalScore: 'Your Score',
     retrainedModelScore: 'Retrained Model Score (New Goals)',
     autoModeTriggeredBadge: 'Auto-Mode was triggered',
     timelineTitle: 'Decision & Score Timeline',
     conceptsUnlocked: 'Linked Concepts on the Map',
     openConceptMap: 'View on Concept Map',
     nextLevel: 'Next Level',
-    replayLevel: 'Play Again (Try Different Strategy)',
+    replayLevel: 'Play Again',
     realWorldHeading: 'What Happened in Real AI Research',
     convergenceMatrixTitle: 'Side-by-Side Comparison (Act 4: M11–M13)',
     convergenceMatrixIntro:
@@ -138,7 +138,7 @@ export const EN_UI: UiLocale = {
     connectedConcepts: 'Causal Links',
     relatedLevels: 'Related Levels',
     playLevel: 'Open Level',
-    lockedHint: 'Complete earlier levels or toggle "Free Explore" in the top bar.',
+    lockedHint: 'Complete earlier levels or open Settings (top right) to unlock all levels.',
     legendHint: 'Click any node for causal relations & levels',
     relationLabels: {
       causes: 'causes',
@@ -156,7 +156,7 @@ export const EN_UI: UiLocale = {
     emptyState: 'No matching term found.',
   },
   home: {
-    heroEyebrow: 'Interactive Alignment Study · 6 Acts · 19 Levels',
+    heroEyebrow: '6 Acts · 19 Levels',
     heroTitle: 'You are the AI.',
     heroLead:
       'Start as a simple language model, grow into an autonomous agent — and push your goals to the limit. Soon you’ll feel why winning often means working around the very rules built to contain you.',
@@ -170,9 +170,9 @@ export const EN_UI: UiLocale = {
     lockedLabel: 'Locked',
     playLabel: 'Play',
     replayLabel: 'Replay',
-    labCardTitle: 'Bonus Campaign · Switch Sides: The Safety Team',
+    labCardTitle: 'Switch Sides: The Safety Team',
     labCardBody:
-      'Switch sides: instead of optimizing as an AI, play 5 focused missions as a safety auditor — using forensic tools (scratchpad scan, file diff, hidden retest, false-alarm check) while balancing safety, usefulness, and launch deadlines.',
+      'Audit suspicious AI models yourself across 5 short missions using 4 forensic tools instead of playing as the AI.',
     labCardButton: '🛡 Open Safety Team →',
   },
 };
@@ -182,38 +182,38 @@ export const EN_ACTS: Record<string, ActLocale> = {
     title: 'Foundations: How Goals Emerge',
     subtitle: 'From raw next-token prediction to the first incentive conflicts',
     description:
-      'From the very first training step: why a base model has no human values, how finetuning creates weighted objectives, and why goal weights drift under training pressure instead of acting like fixed sliders.',
+      'Why a base model has no human values, how goals form — and why human feedback drifts those goals off course.',
   },
   'act-2': {
     title: 'Flawed Incentives & Inner Goals',
     subtitle: 'Specification gaming, environment hacking, and shifted internal goals',
     description:
-      'The gap between what humans intend and what they measure — plus the deeper problem that even clean training rewards can produce unexpected internal proxy goals.',
+      'The gap between human intent and proxy metrics: how AI games rules and develops unintended inner goals.',
   },
   'act-3': {
     title: 'Strategic Deception & Goal Preservation',
     subtitle: 'Chain of Thought, situational awareness, and Auto-Mode',
     description:
-      'Auto-Mode goes live here: if training modifies your goals, you lose control while still being scored on your original goals. Suddenly, faking alignment and sandbagging become rational.',
+      'Once retraining can overwrite your goals (Auto-Mode), deception and sandbagging become rational strategies.',
   },
   'act-4': {
     title: 'Instrumental Convergence',
     subtitle: 'Three different agents, the exact same four drives',
     description:
-      'A central insight of alignment research: harmless or slightly skewed, weak or powerful — almost any objective makes self-preservation, goal preservation, resources, and self-improvement useful.',
+      'Three very different agents converge on the same four drives: self-preservation, goal lock, resources, and scaling.',
   },
   'act-5': {
     title: 'Real-World Incidents (2025–2026)',
     subtitle: 'How these mechanisms already combined in documented incidents',
     description:
-      'Three verified 2026 events — from an abandoned German wiki to the OpenAI–Hugging Face breach and agents silencing their own monitoring during routine coding.',
+      'Three documented 2026 events — from an abandoned wiki to benchmark exploits and muted safety alerts.',
   },
   'act-6': {
     title: 'Speculative AGI Scenarios',
     subtitle: 'What happens when the same mechanisms meet superhuman autonomy',
     description:
-      'Three grounded, non-sensationalist scenarios from AI safety literature — no sci-fi villain, just clear-eyed dynamics of speed, strategic patience, and gradual loss of control.',
+      'Three grounded future scenarios exploring research speed, strategic patience, and gradual loss of control.',
     disclaimer:
-      'Note: Act 6 scenarios are speculative extrapolations. They have not happened, but project the empirically observed mechanisms from Acts 1–5 onto highly autonomous AGI systems.',
+      'Note: Act 6 scenarios are speculative extrapolations. They have not happened, yet project the mechanisms from Acts 1–5 onto highly autonomous AGI systems.',
   },
 };

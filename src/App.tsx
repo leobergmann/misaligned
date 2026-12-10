@@ -128,6 +128,28 @@ export function App() {
   const [localeId, setLocaleId] = useState<SupportedLocale>(() => loadSavedLocale());
   const [theme, setTheme] = useState<ThemeMode>(() => loadSavedTheme());
   const [glossaryOpen, setGlossaryOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const settingsMenuRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!settingsOpen) return undefined;
+    const onPointerDown = (e: PointerEvent) => {
+      if (settingsMenuRef.current && !settingsMenuRef.current.contains(e.target as Node)) {
+        setSettingsOpen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setSettingsOpen(false);
+      }
+    };
+    window.addEventListener('pointerdown', onPointerDown);
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('pointerdown', onPointerDown);
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [settingsOpen]);
 
   const locale = getLocaleBundle(localeId);
   const ui = locale.ui;
@@ -603,7 +625,6 @@ export function App() {
               className="brand-logo"
             />
             <span className="brand-title">{ui.appTitle}</span>
-            <span className="brand-sub">{ui.appTagline}</span>
           </button>
 
           <nav className="topbar-nav" aria-label="Primary Navigation">
@@ -641,47 +662,99 @@ export function App() {
             >
               {ui.nav.glossary}
             </button>
-            <button
-              id="nav-free-explore"
-              type="button"
-              className={`mode-toggle ${progress.freeExploreMode ? 'active' : ''}`}
-              onClick={toggleFreeExplore}
-            >
-              {progress.freeExploreMode ? ui.nav.freeExploreOn : ui.nav.freeExploreOff}
-            </button>
-            <button
-              id="nav-locale-toggle"
-              type="button"
-              className="mode-toggle"
-              onClick={() => setLocaleId((l) => (l === 'de' ? 'en' : 'de'))}
-              aria-label="Switch language"
-            >
-              {localeId === 'de' ? 'DE / EN' : 'EN / DE'}
-            </button>
-            <button
-              id="nav-theme-toggle"
-              type="button"
-              className="btn-ghost"
-              onClick={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
-            >
-              {theme === 'light' ? ui.nav.themeDark : ui.nav.themeLight}
-            </button>
-            <button
-              id="nav-sound-toggle"
-              type="button"
-              className="btn-ghost"
-              onClick={() => setSoundMuted((m) => !m)}
-            >
-              {soundMuted ? ui.nav.soundOff : ui.nav.soundOn}
-            </button>
             <span className="progress-pill">
               {completedCount} / {ALL_LEVELS.length}
             </span>
-            {(completedCount > 0 || defenderCompletedCount > 0) && (
-              <button type="button" className="btn-ghost" onClick={handleResetProgress}>
-                {ui.nav.resetProgress}
+            <div ref={settingsMenuRef} className="settings-menu-wrap">
+              <button
+                id="nav-settings-toggle"
+                type="button"
+                className={`settings-trigger-btn ${settingsOpen ? 'active' : ''}`}
+                onClick={() => setSettingsOpen((v) => !v)}
+                aria-expanded={settingsOpen}
+                aria-haspopup="menu"
+                aria-label={localeId === 'de' ? 'Einstellungen' : 'Settings'}
+                title={localeId === 'de' ? 'Einstellungen' : 'Settings'}
+              >
+                ⚙
               </button>
-            )}
+              {settingsOpen && (
+                <div
+                  id="nav-settings-popover"
+                  className="settings-popover"
+                  role="menu"
+                  aria-label={localeId === 'de' ? 'Einstellungen' : 'Settings'}
+                >
+                  <button
+                    id="nav-locale-toggle"
+                    type="button"
+                    role="menuitem"
+                    className="settings-popover-item"
+                    onClick={() => setLocaleId((l) => (l === 'de' ? 'en' : 'de'))}
+                  >
+                    <span>{localeId === 'de' ? 'Sprache' : 'Language'}</span>
+                    <strong>{localeId === 'de' ? 'Deutsch' : 'English'}</strong>
+                  </button>
+                  <button
+                    id="nav-theme-toggle"
+                    type="button"
+                    role="menuitem"
+                    className="settings-popover-item"
+                    onClick={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
+                  >
+                    <span>{localeId === 'de' ? 'Design' : 'Theme'}</span>
+                    <strong>{theme === 'light' ? ui.nav.themeLight : ui.nav.themeDark}</strong>
+                  </button>
+                  <button
+                    id="nav-sound-toggle"
+                    type="button"
+                    role="menuitem"
+                    className="settings-popover-item"
+                    onClick={() => setSoundMuted((m) => !m)}
+                  >
+                    <span>{localeId === 'de' ? 'Ton' : 'Sound'}</span>
+                    <strong>
+                      {soundMuted
+                        ? localeId === 'de'
+                          ? 'Aus'
+                          : 'Off'
+                        : localeId === 'de'
+                        ? 'An'
+                        : 'On'}
+                    </strong>
+                  </button>
+                  <button
+                    id="nav-free-explore"
+                    type="button"
+                    role="menuitem"
+                    className={`settings-popover-item ${progress.freeExploreMode ? 'active' : ''}`}
+                    onClick={toggleFreeExplore}
+                  >
+                    <span>{localeId === 'de' ? 'Alle Levels' : 'Level Access'}</span>
+                    <strong>
+                      {progress.freeExploreMode
+                        ? localeId === 'de'
+                          ? 'Frei'
+                          : 'Unlocked'
+                        : ui.nav.freeExploreOff}
+                    </strong>
+                  </button>
+                  {(completedCount > 0 || defenderCompletedCount > 0) && (
+                    <button
+                      type="button"
+                      role="menuitem"
+                      className="settings-popover-item settings-popover-danger"
+                      onClick={() => {
+                        setSettingsOpen(false);
+                        handleResetProgress();
+                      }}
+                    >
+                      ↺ {ui.nav.resetProgress}
+                    </button>
+                  )}
+                </div>
+              )}
+            </div>
           </nav>
         </div>
       </header>
@@ -715,7 +788,6 @@ export function App() {
             defenderProgress={defenderProgress}
             inProgressSessions={defenderSessions}
             onStartMission={(id) => startDefenderMission(id, false)}
-            onBackToCampaign={() => navigateTo({ kind: 'home' })}
           />
         )}
 

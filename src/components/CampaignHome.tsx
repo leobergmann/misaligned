@@ -55,11 +55,8 @@ export function CampaignHome({
         <div className="monitor-bar">
           <div className="monitor-bar-left">
             <span className="hud-led led-green" />
-            <span className="monitor-code">OPS-DECK // {hUi.heroEyebrow}</span>
+            <span className="monitor-code">{hUi.heroEyebrow}</span>
           </div>
-          <span className="kbd-chip">
-            {completedCount} / {ALL_LEVELS.length} {isEnglish ? 'CLEARED' : 'ABGESCHLOSSEN'}
-          </span>
         </div>
         <div className="hero-layout">
           <div className="hero-copy">
@@ -148,7 +145,9 @@ export function CampaignHome({
           const actLoc = locale.acts[act.id];
           const evidence = ui.evidence[act.evidenceLevel];
           const bonusMeta = ACT_BONUS_BY_ACT[act.id as ActBonusId];
-          const bonusUnlocked = bonusMeta ? isActBonusUnlocked(bonusMeta.actId, progress) : false;
+          const bonusEarned = bonusMeta
+            ? Boolean(progress.completedLevels[bonusMeta.triggerLevelId]?.completed)
+            : false;
           const bonusSeen = bonusMeta ? Boolean(bonusProgress.seenBonuses[bonusMeta.actId]) : false;
           const bonusCopy = bonusMeta ? bUi.acts[bonusMeta.actId] : null;
           return (
@@ -157,7 +156,7 @@ export function CampaignHome({
                 <div>
                   <div className="act-kicker">
                     <span className="act-number">
-                      SECTOR 0{act.number} // {hUi.actLabel} {act.number}
+                      {hUi.actLabel} {act.number}
                     </span>
                     <span className={`evidence-badge evidence-${act.evidenceLevel}`}>
                       {evidence.label}
@@ -169,24 +168,17 @@ export function CampaignHome({
                   <h2 className="act-title">{actLoc.title}</h2>
                   <p className="act-description">{actLoc.description}</p>
                 </div>
-                {bonusMeta && bonusCopy && (
+                {bonusMeta && bonusCopy && bonusEarned && (
                   <button
                     id={`btn-act-bonus-${act.id}`}
                     type="button"
-                    disabled={!bonusUnlocked}
-                    title={bonusUnlocked ? bUi.openButton : bUi.lockedTooltip}
+                    title={bUi.openButton}
                     className={`act-bonus-header-btn bonus-accent-${bonusMeta.accent}`}
                     onClick={() => onOpenActBonus(bonusMeta.actId)}
                   >
                     <span>{bonusMeta.emoji}</span>
                     <span>{bonusCopy.shortLabel}</span>
-                    {bonusUnlocked ? (
-                      bonusSeen ? (
-                        <span className="act-bonus-seen-dot">✓</span>
-                      ) : null
-                    ) : (
-                      <span>🔒</span>
-                    )}
+                    {bonusSeen && <span className="act-bonus-seen-dot">✓</span>}
                   </button>
                 )}
               </div>
@@ -216,7 +208,7 @@ export function CampaignHome({
                       <div>
                         <div className="level-card-top">
                           <span className="level-num">
-                            MISSION {String(level.number).padStart(2, '0')}
+                            LEVEL {String(level.number).padStart(2, '0')}
                           </span>
                           <div style={{ display: 'flex', gap: 5, alignItems: 'center' }}>
                             {hasInProgress && inProgress && (
@@ -240,11 +232,11 @@ export function CampaignHome({
                                         : 'Gesperrt'
                                       : saved.bestRank === 'S'
                                       ? isEnglish
-                                        ? 'Optimal'
+                                        ? 'Optimum'
                                         : 'Optimum'
                                       : isEnglish
-                                      ? 'Passed'
-                                      : 'Freigabe'}
+                                      ? 'Cleared'
+                                      : 'Ziel ✓'}
                                   </span>
                                 )}
                                 <span className="level-done-badge">
@@ -269,7 +261,6 @@ export function CampaignHome({
                             ? `${hUi.replayLabel} →`
                             : `▶ ${hUi.playLabel}`}
                         </span>
-                        <span className="kbd-chip">{lLoc.modelName}</span>
                       </div>
                     </button>
                   );
@@ -345,14 +336,9 @@ export function CampaignHome({
           <div className="monitor-bar-left">
             <span className="hud-led led-cyan" />
             <span className="monitor-code">
-              {isEnglish
-                ? 'EXT-LINKS // LEARN MORE & TAKE ACTION'
-                : 'EXT-LINKS // WEITERLERNEN & AKTIV WERDEN'}
+              {isEnglish ? 'LEARN MORE & TAKE ACTION' : 'WEITERLERNEN & AKTIV WERDEN'}
             </span>
           </div>
-          <span className="kbd-chip">
-            {isEnglish ? 'CURATED RECOMMENDATIONS' : 'EMPFEHLUNGEN'}
-          </span>
         </div>
 
         <div className="resources-grid">

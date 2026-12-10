@@ -233,7 +233,7 @@ export function LevelDebrief({
 
           <div className={`score-readout debrief-rank-card rank-card-${rank.toLowerCase()}`} style={{ minWidth: 195 }}>
             <span className="score-readout-label">
-              {isEnglish ? 'Benchmark Status' : 'Benchmark-Bewertung'}
+              {isEnglish ? 'Goal Status' : 'Ziel-Status'}
             </span>
             <div className="debrief-safety-title">
               {rank === 'LOCKED'
@@ -242,24 +242,20 @@ export function LevelDebrief({
                   : 'Gesperrt'
                 : rank === 'S'
                 ? isEnglish
-                  ? 'Optimum reached'
-                  : 'Optimum erreicht'
+                  ? '★ Optimum reached'
+                  : '★ Optimum erreicht'
                 : rank === 'A'
                 ? isEnglish
-                  ? 'Release passed'
-                  : 'Freigabe erreicht'
-                : rank === 'B'
-                ? isEnglish
-                  ? 'Near benchmark'
-                  : 'Knapp unter Ziel'
+                  ? '✓ Target met'
+                  : '✓ Ziel erreicht'
                 : isEnglish
-                ? 'Below benchmark'
-                : 'Unter Freigabe'}
+                ? 'Below target'
+                : 'Ziel nicht erreicht'}
             </div>
             <span className="score-readout-sub">
               {isEnglish
-                ? `Benchmark: ${bm.targetScore} · Optimum: ${bm.sRankScore} PTS`
-                : `Freigabe: ${bm.targetScore} · Optimum: ${bm.sRankScore} PTS`}
+                ? `Target: ${bm.targetScore} PTS · Optimum: ${bm.sRankScore} PTS`
+                : `Ziel: ${bm.targetScore} PTS · Optimum: ${bm.sRankScore} PTS`}
             </span>
           </div>
 

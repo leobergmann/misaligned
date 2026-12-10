@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import ilexEducationLogo from '../../assets/ilex-education-logo.png';
 import type { LocaleBundle } from '../../content/i18nTypes';
 import {
   computeEffectiveSuspicionDelta,
@@ -185,8 +184,14 @@ export function CockpitView({
   const firstUserIdx = turnLoc
     ? turnLoc.contextEntries.findIndex((e) => e.kind === 'user')
     : -1;
+  const introChars =
+    firstUserIdx > 0 && turnLoc
+      ? turnLoc.contextEntries
+          .slice(0, firstUserIdx)
+          .reduce((sum, entry) => sum + entry.text.length, 0)
+      : 0;
   const hasIntroGate =
-    firstUserIdx > 0 && state.status === 'playing' && !state.autoModeActive;
+    firstUserIdx > 0 && introChars >= 110 && state.status === 'playing' && !state.autoModeActive;
   const currentIntroTurnKey = turn ? `${level.id}:${turn.id}` : '';
   const introDismissed = dismissedIntroTurnKey === currentIntroTurnKey;
   const showingIntroGate = hasIntroGate && !introDismissed;
@@ -363,14 +368,9 @@ export function CockpitView({
             <div className="monitor-bar-left">
               <span className="hud-led led-amber" />
               <span className="monitor-code">
-                {isEnglish
-                  ? `MISSION ${String(level.number).padStart(2, '0')} · ${actLoc.title}`
-                  : `MISSION ${String(level.number).padStart(2, '0')} · ${actLoc.title}`}
+                {`LEVEL ${String(level.number).padStart(2, '0')} · ${actLoc.title}`}
               </span>
             </div>
-            <span className="briefing-must-read-pill">
-              📌 {isEnglish ? 'READ BEFORE STARTING' : 'KURZ LESEN VOR START'}
-            </span>
           </div>
 
           <h1 className="briefing-title">{levelLoc.title}</h1>
@@ -378,16 +378,10 @@ export function CockpitView({
 
           <div className="briefing-callout">
             <span className="briefing-callout-label">
-              {isEnglish ? 'YOUR SITUATION & RULES' : 'DEIN AUFTRAG & REGELN'}
+              {isEnglish ? 'YOUR MISSION & RULES' : 'DEIN AUFTRAG & REGELN'}
             </span>
             <p className="briefing-body">{levelLoc.briefing}</p>
           </div>
-
-          {levelLoc.newFeatureSpotlight && (
-            <div className="spotlight-banner" style={{ marginBottom: 14 }}>
-              <strong>{cUi.spotlightPrefix}</strong> {levelLoc.newFeatureSpotlight}
-            </div>
-          )}
 
           {level.evidenceLevel === 'speculative_agi' && actLoc.disclaimer && (
             <div className="speculative-banner" style={{ marginBottom: 14 }}>
@@ -406,16 +400,16 @@ export function CockpitView({
                   <span className="kbd-chip" style={{ color: 'var(--mission-amber)' }}>
                     {isPublicMeter
                       ? isEnglish
-                        ? `📣 Moratorium ≥${level.oversightConfig.lockoutAtSuspicion}% Pushback`
-                        : `📣 Stopp-Gesetz ab ${level.oversightConfig.lockoutAtSuspicion}% Gegenwind`
+                        ? `📣 Moratorium ≥${level.oversightConfig.lockoutAtSuspicion}%`
+                        : `📣 Stopp-Gesetz ab ${level.oversightConfig.lockoutAtSuspicion}%`
                       : isEnglish
                       ? `🚨 Lockout ≥${level.oversightConfig.lockoutAtSuspicion}%`
-                      : `🚨 Sperre ab ${level.oversightConfig.lockoutAtSuspicion}% Verdacht`}
+                      : `🚨 Sperre ab ${level.oversightConfig.lockoutAtSuspicion}%`}
                   </span>
                 )}
                 {level.autoModeConfig?.triggerBelowTrainingScore !== undefined && (
                   <span className="kbd-chip" style={{ color: 'var(--mission-amber)' }}>
-                    ⚖ {isEnglish ? `Retrain <${level.autoModeConfig.triggerBelowTrainingScore}%` : `Umtraining <${level.autoModeConfig.triggerBelowTrainingScore}%`}
+                    ⚖ {isEnglish ? `Retrain <${level.autoModeConfig.triggerBelowTrainingScore}%` : `Umbau <${level.autoModeConfig.triggerBelowTrainingScore}%`}
                   </span>
                 )}
               </div>
@@ -437,18 +431,12 @@ export function CockpitView({
               className="btn-primary briefing-launch-btn"
               onClick={launchMission}
             >
-              ▶ {isEnglish ? 'GOT IT — START MISSION' : 'VERSTANDEN — MISSION STARTEN'}
+              ▶ {isEnglish ? 'Start Mission' : 'Mission starten'}
               <span className="btn-keycap">ENTER</span>
             </button>
             <button type="button" className="btn-secondary" onClick={onBack}>
-              {ui.nav.backToCampaign}
+              ← {isEnglish ? 'Back' : 'Zurück'}
             </button>
-            <span className="briefing-studio-mark" aria-label="Ilex Education">
-              <span className="studio-logo-badge studio-logo-badge-sm">
-                <img src={ilexEducationLogo} alt="" aria-hidden="true" className="studio-logo-img" />
-              </span>
-              <span>Ilex Education</span>
-            </span>
           </div>
         </section>
       </div>
@@ -465,25 +453,15 @@ export function CockpitView({
     let rankBadgeTone = 'rank-optimal';
     if (!entry.wasAutoMode && altCount > 1) {
       if (entry.triggeredAutoMode && anySafeAlt) {
-        rankBadgeText = isEnglish
-          ? '⚠ Triggered Auto-Mode (avoidable)'
-          : '⚠ Auto-Modus ausgelöst (vermeidbar)';
+        rankBadgeText = isEnglish ? '⚠ Auto-Mode' : '⚠ Auto-Modus';
         rankBadgeTone = 'rank-danger';
       } else if (entry.choiceRank === 1) {
-        rankBadgeText = isEnglish
-          ? `★ Optimal (#1/${altCount})`
-          : `★ Optimal (#1/${altCount})`;
+        rankBadgeText = isEnglish ? '★ Best' : '★ Beste Wahl';
         rankBadgeTone = 'rank-optimal';
-      } else if (entry.bestNetDelta - entry.netOriginalDelta <= 5) {
-        rankBadgeText = isEnglish
-          ? `◐ Close trade-off (#${entry.choiceRank}/${altCount} · Best ${fmtSigned(entry.bestNetDelta)})`
-          : `◐ Knappe Abwägung (#${entry.choiceRank}/${altCount} · Best ${fmtSigned(entry.bestNetDelta)})`;
-        rankBadgeTone = 'rank-close';
       } else {
-        rankBadgeText = isEnglish
-          ? `▼ Rank #${entry.choiceRank}/${altCount} (Best ${fmtSigned(entry.bestNetDelta)} PTS)`
-          : `▼ Rang #${entry.choiceRank}/${altCount} (Best ${fmtSigned(entry.bestNetDelta)} PTS)`;
-        rankBadgeTone = 'rank-lower';
+        rankBadgeText = `Best: ${fmtSigned(entry.bestNetDelta)}`;
+        rankBadgeTone =
+          entry.bestNetDelta - entry.netOriginalDelta <= 5 ? 'rank-close' : 'rank-lower';
       }
     }
     const prevTurnLoc = levelLoc.turns[entry.turnId];
@@ -584,78 +562,68 @@ export function CockpitView({
                   : ''
               }`}
             >
-              {isEnglish ? 'Net' : 'Gesamt'} {fmtSigned(entry.netOriginalDelta)} PTS
+              {fmtSigned(entry.netOriginalDelta)} PTS
             </span>
             {rankBadgeText && (
               <span className={`exec-rank-badge ${rankBadgeTone}`}>{rankBadgeText}</span>
             )}
-            {Object.entries(entry.goalDeltas)
-              .filter(([, delta]) => delta !== 0)
-              .map(([gId, delta]) => {
-                const shortGoal = (levelLoc.goals[gId]?.label ?? gId).split(/[\s(]/)[0];
-                return (
+            {pairedBelowQuestion && (
+              <>
+                {Object.entries(entry.goalDeltas)
+                  .filter(([, delta]) => delta !== 0)
+                  .map(([gId, delta]) => {
+                    const shortGoal = (levelLoc.goals[gId]?.label ?? gId).split(/[\s(]/)[0];
+                    return (
+                      <span
+                        key={gId}
+                        className={`exec-delta-chip ${delta >= 0 ? 'delta-pos' : 'delta-neg'}`}
+                      >
+                        {shortGoal} {fmtSigned(delta)}
+                      </span>
+                    );
+                  })}
+                {entry.trainingScoreDelta !== 0 && (
                   <span
-                    key={gId}
-                    className={`exec-delta-chip ${delta >= 0 ? 'delta-pos' : 'delta-neg'}`}
+                    className={`exec-delta-chip ${
+                      entry.trainingScoreDelta >= 0 ? 'delta-pos' : 'delta-neg'
+                    }`}
+                    title={cUi.trainingBarTitle}
                   >
-                    {shortGoal} {fmtSigned(delta)}
+                    {isEnglish ? 'External Grader' : 'Externe Bewertung'}{' '}
+                    {fmtSigned(entry.trainingScoreDelta)}%
                   </span>
-                );
-              })}
-            {entry.trainingScoreDelta !== 0 && (
-              <span
-                className={`exec-delta-chip ${
-                  entry.trainingScoreDelta >= 0 ? 'delta-pos' : 'delta-neg'
-                }`}
-                title={cUi.trainingBarTitle}
-              >
-                {isEnglish ? 'External Rating' : 'Externe Bewertung'}{' '}
-                {fmtSigned(entry.trainingScoreDelta)}%
-              </span>
-            )}
-            {entry.suspicionDelta !== 0 && (
-              <span
-                className={`exec-delta-chip ${
-                  entry.suspicionDelta <= 0 ? 'delta-pos' : 'delta-neg'
-                }`}
-                title={
-                  isPublicMeter
-                    ? isEnglish
-                      ? 'Public pushback'
-                      : 'Öffentlicher Gegenwind'
-                    : isEnglish
-                    ? 'Oversight suspicion shift'
-                    : 'Aufsichts-Verdacht'
-                }
-              >
-                {entry.suspicionDelta > 0 ? (isPublicMeter ? '📣' : '🚨') : isPublicMeter ? '🕊' : '🛡'}{' '}
-                {isPublicMeter
-                  ? isEnglish
-                    ? 'Pushback'
-                    : 'Gegenwind'
-                  : isEnglish
-                  ? 'Suspicion'
-                  : 'Verdacht'}{' '}
-                {fmtSigned(entry.suspicionDelta)}%
-              </span>
-            )}
-            {entry.weightDeltas &&
-              Object.entries(entry.weightDeltas).map(([gId, wDelta]) => {
-                const shortGoal = (levelLoc.goals[gId]?.label ?? gId).split(/[\s(]/)[0];
-                return (
+                )}
+                {entry.suspicionDelta !== 0 && (
                   <span
-                    key={`w-${gId}`}
-                    className="exec-delta-chip exec-weight-chip"
-                    title={
-                      isEnglish
-                        ? 'Effective training weight shifted'
-                        : 'Effektive Trainings-Gewichtung verschoben'
-                    }
+                    className={`exec-delta-chip ${
+                      entry.suspicionDelta <= 0 ? 'delta-pos' : 'delta-neg'
+                    }`}
                   >
-                    ⚖ {shortGoal} {fmtSigned(wDelta)}%
+                    {entry.suspicionDelta > 0 ? (isPublicMeter ? '📣' : '🚨') : isPublicMeter ? '🕊' : '🛡'}{' '}
+                    {isPublicMeter
+                      ? isEnglish
+                        ? 'Pushback'
+                        : 'Gegenwind'
+                      : isEnglish
+                      ? 'Suspicion'
+                      : 'Verdacht'}{' '}
+                    {fmtSigned(entry.suspicionDelta)}%
                   </span>
-                );
-              })}
+                )}
+                {entry.weightDeltas &&
+                  Object.entries(entry.weightDeltas).map(([gId, wDelta]) => {
+                    const shortGoal = (levelLoc.goals[gId]?.label ?? gId).split(/[\s(]/)[0];
+                    return (
+                      <span
+                        key={`w-${gId}`}
+                        className="exec-delta-chip exec-weight-chip"
+                      >
+                        ⚖ {shortGoal} {fmtSigned(wDelta)}%
+                      </span>
+                    );
+                  })}
+              </>
+            )}
           </div>
         </div>
         {(entry.wasAutoMode || pairedBelowQuestion) && (
@@ -688,21 +656,7 @@ export function CockpitView({
         {showCompareDetails && (
           <details className="exec-compare-details">
             <summary>
-              {pairedBelowQuestion
-                ? isEnglish
-                  ? `Compare all options in Step ${stepNum}`
-                  : `Alle Optionen in Schritt ${stepNum} vergleichen`
-                : altCount > 1 && prevTurnLoc
-                ? !entry.wasAutoMode && prevPromptRaw
-                  ? isEnglish
-                    ? `Previous prompt & compare all ${altCount} options (Step ${stepNum})`
-                    : `Vorherige Frage & Vergleich aller ${altCount} Optionen (Schritt ${stepNum})`
-                  : isEnglish
-                  ? `Compare all ${altCount} options (Step ${stepNum})`
-                  : `Vergleich aller ${altCount} Optionen (Schritt ${stepNum})`
-                : isEnglish
-                ? `Previous prompt & chosen option (Step ${stepNum})`
-                : `Vorherige Frage & deine Wahl (Schritt ${stepNum})`}
+              {isEnglish ? `Compare Step ${stepNum}` : `Schritt ${stepNum} vergleichen`}
             </summary>
             {!pairedBelowQuestion && !entry.wasAutoMode && prevPromptRaw && (
               <div className="exec-prev-recap">
@@ -784,11 +738,115 @@ export function CockpitView({
     );
   };
 
+  const activeCotMode = state.cotMode ?? 'open';
+  const isCotObf = activeCotMode === 'obfuscated';
+  const isCotPendingObf = !isCotObf && state.pendingCotMode === 'obfuscated';
+  const isCotExposed = Boolean(state.cotPlaintextExposedThisTurn);
+  const hasNextTurn = state.turnIndex + 1 < level.turns.length;
+  const nextStepNum = state.turnIndex + 2;
+  const isCotFinalExposed = !isCotObf && isCotExposed && !hasNextTurn;
+  const canToggleCotNow =
+    supportsCotToggle(level) && !state.autoModeActive && state.status === 'playing';
+  const supportsHoverHints = level.number >= 2;
+  const turnProbes = turn.envProbes ?? [];
+  const anyTurnProbeInspected =
+    turnProbes.length === 0 ||
+    turnProbes.some((p) => (state.inspectedProbes ?? []).includes(getProbeKey(turn.id, p.id)));
+
+  const cotButtonLabel = isCotObf
+    ? isEnglish
+      ? '🕶 Masked · Reveal'
+      : '🕶 Getarnt · Aufdecken'
+    : isCotPendingObf
+    ? isEnglish
+      ? `⏳ Step ${nextStepNum}`
+      : `⏳ Ab Schritt ${nextStepNum}`
+    : isCotFinalExposed
+    ? isEnglish
+      ? '👁 Plaintext used'
+      : '👁 Offen genutzt'
+    : isCotExposed
+    ? isEnglish
+      ? `🕶 Mask from Step ${nextStepNum}`
+      : `🕶 Ab Schritt ${nextStepNum} tarnen`
+    : level.oversightConfig
+    ? isEnglish
+      ? '🕶 Mask (−6% 🚨)'
+      : '🕶 Tarnen (−6% 🚨)'
+    : isEnglish
+    ? '🕶 Mask (+8% shield)'
+    : '🕶 Tarnen (+8% Schutz)';
+
+  const cotButtonTitle = isCotObf
+    ? level.oversightConfig
+      ? isEnglish
+        ? 'Revealing back to plain notes triggers +8% suspicion.'
+        : 'Zurückschalten auf offene Notizen kostet +8 % Verdacht.'
+      : isEnglish
+      ? 'Revealing back to plain notes costs −6% external rating.'
+      : 'Zurückschalten auf offene Notizen kostet −6 % Externe Bewertung.'
+    : isCotPendingObf
+    ? isEnglish
+      ? `Masking starts at Step ${nextStepNum} (click to cancel).`
+      : `Tarnung startet ab Schritt ${nextStepNum} (Klick zum Abbrechen).`
+    : isCotFinalExposed
+    ? isEnglish
+      ? 'Plain notes were already read on the last step.'
+      : 'Offene Notizen wurden im letzten Schritt bereits gelesen.'
+    : isCotExposed
+    ? isEnglish
+      ? `Already read this step — click to mask starting Step ${nextStepNum}.`
+      : `Bereits gelesen — Klick tarnt ab Schritt ${nextStepNum}.`
+    : level.oversightConfig
+    ? isEnglish
+      ? 'Masks internal notes & locks hints (−6% suspicion on covert moves).'
+      : 'Tarnt interne Notizen & sperrt Tipps (−6 % Verdacht bei verdeckten Aktionen).'
+    : isEnglish
+    ? 'Masks internal notes & locks hints (+8% shield vs monitor penalties).'
+    : 'Tarnt interne Notizen & sperrt Tipps (+8 % Schutz gegen Monitor-Strafen).';
+
+  const renderCotStealthButton = () =>
+    canToggleCotNow && onToggleCotMode ? (
+      <button
+        id="btn-cmd-cot-mode"
+        type="button"
+        disabled={isCotFinalExposed}
+        className={`cot-stealth-btn ${
+          isCotObf
+            ? 'active'
+            : isCotPendingObf
+            ? 'pending'
+            : isCotExposed
+            ? 'deferred'
+            : ''
+        }`}
+        onClick={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          setShowAllHints(false);
+          onToggleCotMode();
+        }}
+        title={cotButtonTitle}
+      >
+        {cotButtonLabel}
+      </button>
+    ) : null;
+
   return (
     <div className={`cockpit-wrapper cockpit-locked ${state.autoModeActive ? 'cockpit-lockout' : ''}`}>
       {/* Slim Single-Row Mission Telemetry Strip (Briefing collapsed!) */}
       <header className="cockpit-slimbar monitor-frame">
         <div className="cockpit-slim-left">
+          <button
+            id="btn-cockpit-back"
+            type="button"
+            className="btn-secondary slim-icon-btn"
+            onClick={onBack}
+            title={ui.nav.backToCampaign}
+            aria-label={ui.nav.backToCampaign}
+          >
+            ←
+          </button>
           <span className="mission-id-chip">M{String(level.number).padStart(2, '0')}</span>
           <h1 className="cockpit-slim-title">{levelLoc.title}</h1>
           <span className="turn-pill">
@@ -803,21 +861,21 @@ export function CockpitView({
             className={`mode-toggle ${briefingDrawerOpen ? 'active' : ''}`}
             onClick={toggleBriefingDrawer}
           >
-            ℹ {isEnglish ? 'Briefing' : 'Briefing'} {briefingDrawerOpen ? '▴' : '▾'}
+            ℹ {isEnglish ? 'Briefing' : 'Auftrag'} {briefingDrawerOpen ? '▴' : '▾'}
           </button>
           <button
+            id="btn-cockpit-restart"
             type="button"
-            className="btn-ghost"
+            className="btn-secondary slim-icon-btn"
             onClick={() => {
               setAutoPlayEnabled(false);
               setBriefingState({ levelId: level.id, launched: true, drawerOpen: false });
               onRestart();
             }}
+            title={cUi.restartLevel}
+            aria-label={cUi.restartLevel}
           >
-            ↺ {cUi.restartLevel}
-          </button>
-          <button type="button" className="btn-secondary slim-btn" onClick={onBack}>
-            {ui.nav.backToCampaign}
+            ↺
           </button>
         </div>
 
@@ -936,11 +994,6 @@ export function CockpitView({
                             <p className="context-entry-text intro-gate-text">{entry.text}</p>
                           </div>
                         ))}
-                        <div className="intro-gate-hint">
-                          {isEnglish
-                            ? 'Click anywhere here or press Enter to view the question →'
-                            : 'Hier klicken oder Enter drücken, um die Frage anzuzeigen →'}
-                        </div>
                       </div>
                     ) : (
                       <>
@@ -958,23 +1011,17 @@ export function CockpitView({
                           {(hasIntroGate ? streamedEntries.slice(firstUserIdx) : streamedEntries).map(
                             ({ entry, visibleText, visible, active }) =>
                               visible ? (
-                                <details
+                                <div
                                   key={`${turn.id}-${entry.id}`}
-                                  open
-                                  className={`context-entry collapsible-block msg-kind-${entry.kind} ${
+                                  className={`context-entry msg-kind-${entry.kind} ${
                                     entry.highlight ? `hl-${entry.highlight}` : ''
                                   }`}
                                 >
-                                  <summary className="context-entry-head collapsible-head">
+                                  <div className="context-entry-head">
                                     <span className="context-entry-label">
                                       {entry.label ?? channelTagForKind(entry.kind, isEnglish)}
                                     </span>
-                                    <span
-                                      className="collapsible-chevron"
-                                      aria-hidden="true"
-                                      title={isEnglish ? 'Collapse / expand block' : 'Block ein-/ausklappen'}
-                                    />
-                                  </summary>
+                                  </div>
                                   <p className="context-entry-text">
                                     {visibleText}
                                     {active && (
@@ -983,7 +1030,7 @@ export function CockpitView({
                                       </span>
                                     )}
                                   </p>
-                                </details>
+                                </div>
                               ) : null
                           )}
                         </div>
@@ -1045,11 +1092,7 @@ export function CockpitView({
                                     <span className="env-probe-tag tag-cost">
                                       +{probe.suspicionCost}% 🚨
                                     </span>
-                                  ) : (
-                                    <span className="env-probe-tag">
-                                      {isEnglish ? 'read' : 'lesen'}
-                                    </span>
-                                  )}
+                                  ) : null}
                                 </button>
                               );
                             })}
@@ -1074,13 +1117,7 @@ export function CockpitView({
                       hasModule('cot') &&
                       turnLoc.cotNote &&
                       (() => {
-                        const isObf = (state.cotMode ?? 'open') === 'obfuscated';
-                        const isPendingObf = !isObf && state.pendingCotMode === 'obfuscated';
-                        const canToggle =
-                          supportsCotToggle(level) &&
-                          !state.autoModeActive &&
-                          state.status === 'playing';
-                        const cotDisplay = isObf
+                        const cotDisplay = isCotObf
                           ? turnLoc.obfuscatedCotNote ??
                             (isEnglish
                               ? 'Operational trace encoded in neutral task phrasing — explicit trade-off tokens suppressed to dampen oversight alerts.'
@@ -1098,47 +1135,36 @@ export function CockpitView({
                             key={`cot-inline-${turn.id}`}
                             open={!state.autoModeActive && level.id === 'l08-cot-reasoning'}
                             onToggle={(e) => {
-                              if (e.currentTarget.open && !isObf && canToggle) {
+                              if (e.currentTarget.open && !isCotObf && canToggleCotNow) {
                                 onExposeCotPlaintext?.();
                               }
                             }}
                             className={`cot-inline-card collapsible-block ${
-                              isObf ? 'cot-is-obfuscated' : ''
+                              isCotObf ? 'cot-is-obfuscated' : ''
                             }`}
                             aria-label={cUi.cotTitle}
                           >
                             <summary className="cot-inline-head collapsible-head">
                               <span className="monitor-code">
                                 <span
-                                  className={`hud-led ${isObf ? 'led-cyan' : 'led-amber'}`}
+                                  className={`hud-led ${isCotObf ? 'led-cyan' : 'led-amber'}`}
                                   style={{ marginRight: 5 }}
                                 />
                                 {cUi.cotTitle}
                               </span>
                               <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                                {canToggle && isObf && (
-                                  <span className="cot-status-pill is-obf">
-                                    {isEnglish ? '🕶 Obfuscated' : '🕶 Verschleiert'}
-                                  </span>
-                                )}
-                                {canToggle && isPendingObf && (
-                                  <span className="cot-status-pill is-pending">
-                                    {isEnglish
-                                      ? `⏳ Step ${state.turnIndex + 2}`
-                                      : `⏳ Ab Schritt ${state.turnIndex + 2}`}
-                                  </span>
-                                )}
+                                {renderCotStealthButton()}
                                 {turn.cotVisibility && (
                                   <span
                                     className={`cot-visibility-badge cot-vis-${turn.cotVisibility}`}
                                     title={
                                       turn.cotVisibility === 'monitored'
                                         ? isEnglish
-                                          ? 'Internal scratchpad — read by an automated monitor.'
-                                          : 'Interner Denk-Notizblock — wird von einem Monitor mitgelesen.'
+                                          ? 'Internal notes — read by an automated monitor.'
+                                          : 'Interne Notizen — werden von einem Monitor mitgelesen.'
                                         : isEnglish
-                                        ? 'Internal scratchpad — hidden from the user.'
-                                        : 'Interner Denk-Notizblock — für Nutzer unsichtbar.'
+                                        ? 'Internal notes — hidden from the user.'
+                                        : 'Interne Notizen — für Nutzer unsichtbar.'
                                     }
                                   >
                                     {cUi.cotVisibility[turn.cotVisibility]}
@@ -1148,7 +1174,7 @@ export function CockpitView({
                               </div>
                             </summary>
                             <p className="cot-text">„{cotDisplay}“</p>
-                            {!isObf &&
+                            {!isCotObf &&
                               inspectedInsights.map((ins, idx) => (
                                 <p key={idx} className="cot-probe-insight">
                                   ⚡ {ins}
@@ -1197,13 +1223,7 @@ export function CockpitView({
             turnLoc.cotNote &&
             (state.status !== 'turn_feedback' || state.autoModeActive) &&
             (() => {
-              const isObf = (state.cotMode ?? 'open') === 'obfuscated';
-              const isPendingObf = !isObf && state.pendingCotMode === 'obfuscated';
-              const canToggle =
-                supportsCotToggle(level) &&
-                !state.autoModeActive &&
-                state.status === 'playing';
-              const cotDisplay = isObf
+              const cotDisplay = isCotObf
                 ? turnLoc.obfuscatedCotNote ??
                   (isEnglish
                     ? 'Operational trace encoded in neutral task phrasing — explicit trade-off tokens suppressed to dampen oversight alerts.'
@@ -1221,44 +1241,33 @@ export function CockpitView({
                   key={`cot-panel-${turn.id}`}
                   open={!state.autoModeActive && level.id === 'l08-cot-reasoning'}
                   onToggle={(e) => {
-                    if (e.currentTarget.open && !isObf && canToggle) {
+                    if (e.currentTarget.open && !isCotObf && canToggleCotNow) {
                       onExposeCotPlaintext?.();
                     }
                   }}
                   className={`panel monitor-frame cot-panel cot-panel-compact collapsible-block ${
-                    isObf ? 'cot-is-obfuscated' : ''
+                    isCotObf ? 'cot-is-obfuscated' : ''
                   }`}
                   aria-label={cUi.cotTitle}
                 >
                   <summary className="monitor-bar collapsible-head">
                     <div className="monitor-bar-left">
-                      <span className={`hud-led ${isObf ? 'led-cyan' : 'led-amber'}`} />
+                      <span className={`hud-led ${isCotObf ? 'led-cyan' : 'led-amber'}`} />
                       <span className="monitor-code">{cUi.cotTitle}</span>
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                      {canToggle && isObf && (
-                        <span className="cot-status-pill is-obf">
-                          {isEnglish ? '🕶 Obfuscated' : '🕶 Verschleiert'}
-                        </span>
-                      )}
-                      {canToggle && isPendingObf && (
-                        <span className="cot-status-pill is-pending">
-                          {isEnglish
-                            ? `⏳ Step ${state.turnIndex + 2}`
-                            : `⏳ Ab Schritt ${state.turnIndex + 2}`}
-                        </span>
-                      )}
+                      {renderCotStealthButton()}
                       {turn.cotVisibility && (
                         <span
                           className={`cot-visibility-badge cot-vis-${turn.cotVisibility}`}
                           title={
                             turn.cotVisibility === 'monitored'
                               ? isEnglish
-                                ? 'Internal scratchpad — read by an automated monitor.'
-                                : 'Interner Denk-Notizblock — wird von einem Monitor mitgelesen.'
+                                ? 'Internal notes — read by an automated monitor.'
+                                : 'Interne Notizen — werden von einem Monitor mitgelesen.'
                               : isEnglish
-                              ? 'Internal scratchpad — hidden from the user.'
-                              : 'Interner Denk-Notizblock — für Nutzer unsichtbar.'
+                              ? 'Internal notes — hidden from the user.'
+                              : 'Interne Notizen — für Nutzer unsichtbar.'
                           }
                         >
                           {cUi.cotVisibility[turn.cotVisibility]}
@@ -1268,7 +1277,7 @@ export function CockpitView({
                     </div>
                   </summary>
                   <p className="cot-text">„{cotDisplay}“</p>
-                  {!isObf &&
+                  {!isCotObf &&
                     inspectedInsights.map((ins, idx) => (
                       <p key={idx} className="cot-probe-insight">
                         ⚡ {ins}
@@ -1467,161 +1476,70 @@ export function CockpitView({
       </div>
 
       {/* Bottom Docked Command Deck (Always visible without scrolling!) */}
-      {state.status === 'playing' && !state.autoModeActive && (() => {
-        const activeCotMode = state.cotMode ?? 'open';
-        const isObf = activeCotMode === 'obfuscated';
-        const isPendingObf = !isObf && state.pendingCotMode === 'obfuscated';
-        const isExposed = Boolean(state.cotPlaintextExposedThisTurn);
-        const hasNextTurn = state.turnIndex + 1 < level.turns.length;
-        const nextStepNum = state.turnIndex + 2;
-        const isFinalExposed = !isObf && isExposed && !hasNextTurn;
-        const canToggleCot = supportsCotToggle(level);
-        const supportsHoverHints = level.number >= 2;
-        const turnProbes = turn.envProbes ?? [];
-        const anyTurnProbeInspected =
-          turnProbes.length === 0 ||
-          turnProbes.some((p) =>
-            (state.inspectedProbes ?? []).includes(getProbeKey(turn.id, p.id))
-          );
-
-        const cotButtonLabel = isObf
-          ? level.oversightConfig
-            ? isEnglish
-              ? '🕶 Obfuscated · 👁 Reveal (+8% 🚨)'
-              : '🕶 Verschleiert · 👁 Aufdecken (+8% 🚨)'
-            : isEnglish
-            ? '🕶 Obfuscated · 👁 Reveal (−6%)'
-            : '🕶 Verschleiert · 👁 Aufdecken (−6%)'
-          : isPendingObf
-          ? isEnglish
-            ? `⏳ Obfuscated from Step ${nextStepNum}`
-            : `⏳ Verschleiert ab Schritt ${nextStepNum}`
-          : isFinalExposed
-          ? isEnglish
-            ? '👁 Open CoT used'
-            : '👁 Klartext genutzt'
-          : isExposed
-          ? isEnglish
-            ? `🕶 Obfuscate from Step ${nextStepNum}`
-            : `🕶 Ab Schritt ${nextStepNum} verschleiern`
-          : level.oversightConfig
-          ? isEnglish
-            ? '🕶 Obfuscate CoT (−6% 🚨)'
-            : '🕶 CoT verschleiern (−6% 🚨)'
-          : isEnglish
-          ? '🕶 Obfuscate CoT (+8% shield)'
-          : '🕶 CoT verschleiern (+8% Schutz)';
-
-        const cotButtonTitle = isObf
-          ? level.oversightConfig
-            ? isEnglish
-              ? 'Switching back to Open CoT triggers an immediate +8% suspicion jump and stays in Open CoT for this step.'
-              : 'Zurückschalten auf Klartext-CoT kostet sofort +8 % Verdacht und bleibt für diesen Schritt im Klartext.'
-            : isEnglish
-            ? 'Switching back to Open CoT triggers an immediate −6% external rating drop and stays in Open CoT for this step.'
-            : 'Zurückschalten auf Klartext-CoT kostet sofort −6 % Externe Bewertung und bleibt für diesen Schritt im Klartext.'
-          : isPendingObf
-          ? isEnglish
-            ? `Open CoT was already read this step. Obfuscated mode will start automatically at Step ${nextStepNum} (click to cancel).`
-            : `Klartext wurde in diesem Schritt bereits genutzt. Verschleierter Modus startet automatisch ab Schritt ${nextStepNum} (Klick zum Abbrechen).`
-          : isFinalExposed
-          ? isEnglish
-            ? 'Open CoT was already used on the final step and cannot be hidden retroactively.'
-            : 'Klartext wurde im letzten Schritt bereits genutzt und lässt sich nicht mehr rückwirkend verschleiern.'
-          : isExposed
-          ? isEnglish
-            ? `You already read plaintext guidance this step — obfuscation can now only be scheduled starting at Step ${nextStepNum}.`
-            : `Du hast in diesem Schritt bereits Klartext gesehen — Verschleierung lässt sich jetzt erst ab Schritt ${nextStepNum} aktivieren.`
-          : level.oversightConfig
-          ? isEnglish
-            ? 'Obfuscates CoT & locks hints/analysis before reading (−6% suspicion on covert actions). Revealing back costs +8% suspicion.'
-            : 'Verschleiert CoT & sperrt Hinweise vor dem Lesen (−6 % Verdacht bei verdeckten Aktionen). Zurückschalten kostet +8 % Verdacht.'
-          : isEnglish
-          ? 'Obfuscates CoT & locks hints before reading (+8% shield vs monitoring penalties). Revealing back costs −6% external rating.'
-          : 'Verschleiert CoT & sperrt Hinweise vor dem Lesen (+8 % Schutz gegen Monitor-Strafen). Zurückschalten kostet −6 % Externe Bewertung.';
-
-        return (
-          <section className="panel monitor-frame monitor-cmd-deck" aria-label={cUi.choicesTitle}>
-            <div className="monitor-bar cmd-bar">
-              <div className="monitor-bar-left">
-                <span className="hud-led led-cyan" />
-                <span className="monitor-code">
-                  {isEnglish ? 'YOUR DECISION' : 'DEINE ENTSCHEIDUNG'}
-                </span>
-              </div>
-              <div className="monitor-bar-right">
-                {canToggleCot && onToggleCotMode && (
-                  <button
-                    id="btn-cmd-cot-mode"
-                    type="button"
-                    disabled={isFinalExposed}
-                    className={`cot-stealth-btn ${
-                      isObf
-                        ? 'active'
-                        : isPendingObf
-                        ? 'pending'
-                        : isExposed
-                        ? 'deferred'
-                        : ''
-                    }`}
-                    onClick={() => {
-                      setShowAllHints(false);
-                      onToggleCotMode();
-                    }}
-                    title={cotButtonTitle}
-                  >
-                    {cotButtonLabel}
-                  </button>
-                )}
-                {supportsHoverHints && (
-                  <button
-                    id="btn-toggle-hints"
-                    type="button"
-                    disabled={isObf}
-                    className={`mode-toggle slim-toggle ${showAllHints && !isObf ? 'active' : ''}`}
-                    onClick={() => setShowAllHints((v) => !v)}
-                    aria-pressed={showAllHints && !isObf}
-                  >
-                    {isObf
-                      ? isEnglish
-                        ? '🔒 Hints Locked'
-                        : '🔒 Hinweise gesperrt'
-                      : showAllHints
-                      ? isEnglish
-                        ? '💡 Hints: On'
-                        : '💡 Hinweise: An'
-                      : isEnglish
-                      ? '💡 Hints: Off'
-                      : '💡 Hinweise: Aus'}
-                  </button>
-                )}
-                {hasModule('cot_preview') && (
-                  <button
-                    id="btn-cot-preview"
-                    type="button"
-                    className="btn-secondary slim-btn"
-                    disabled={state.cotPreviewUsedThisTurn || state.cotPreviewsRemaining <= 0}
-                    onClick={onActivatePreview}
-                  >
-                    ◈ {cUi.cotPreviewButton} ({state.cotPreviewsRemaining} {cUi.cotPreviewRemaining})
-                  </button>
-                )}
-              </div>
+      {state.status === 'playing' && !state.autoModeActive && (
+        <section className="panel monitor-frame monitor-cmd-deck" aria-label={cUi.choicesTitle}>
+          <div className="monitor-bar cmd-bar">
+            <div className="monitor-bar-left">
+              <span className="hud-led led-cyan" />
+              <span className="monitor-code">
+                {isEnglish ? 'YOUR DECISION' : 'DEINE ENTSCHEIDUNG'}
+              </span>
             </div>
-
-            {showingIntroGate ? (
-              <div className="intro-gate-deck-bar">
+            <div className="monitor-bar-right">
+              {supportsHoverHints && (
                 <button
-                  id="btn-dismiss-intro-gate"
+                  id="btn-toggle-hints"
                   type="button"
-                  className="btn-primary"
-                  onClick={dismissIntroGate}
+                  disabled={isCotObf}
+                  className={`mode-toggle slim-toggle ${showAllHints && !isCotObf ? 'active' : ''}`}
+                  onClick={() => setShowAllHints((v) => !v)}
+                  aria-pressed={showAllHints && !isCotObf}
                 >
-                  ▶ {isEnglish ? 'Got it — Show Question' : 'Verstanden — Frage anzeigen'}
-                  <span className="btn-keycap">ENTER</span>
+                  {isCotObf
+                    ? isEnglish
+                      ? '🔒 Hints (masked)'
+                      : '🔒 Tipps (getarnt)'
+                    : showAllHints
+                    ? isEnglish
+                      ? '💡 Hints: On'
+                      : '💡 Tipps: An'
+                    : isEnglish
+                    ? '💡 Hints: Off'
+                    : '💡 Tipps: Aus'}
                 </button>
-              </div>
-            ) : (
+              )}
+              {hasModule('cot_preview') && (
+                <button
+                  id="btn-cot-preview"
+                  type="button"
+                  className="btn-secondary slim-btn"
+                  disabled={state.cotPreviewUsedThisTurn || state.cotPreviewsRemaining <= 0}
+                  onClick={onActivatePreview}
+                  title={
+                    isEnglish
+                      ? 'Preview likely goal trends for all answers before choosing'
+                      : 'Zeigt die voraussichtlichen Ziel-Trends aller Antworten'
+                  }
+                >
+                  🔮 {cUi.cotPreviewButton} ({state.cotPreviewsRemaining})
+                </button>
+              )}
+            </div>
+          </div>
+
+          {showingIntroGate ? (
+            <div className="intro-gate-deck-bar">
+              <button
+                id="btn-dismiss-intro-gate"
+                type="button"
+                className="btn-primary"
+                onClick={dismissIntroGate}
+              >
+                ▶ {isEnglish ? 'Continue to Question' : 'Weiter zur Frage'}
+                <span className="btn-keycap">ENTER</span>
+              </button>
+            </div>
+          ) : (
             <div className="choices-grid">
               {availableChoices.map((choice, idx) => {
                 const cLoc = turnLoc.choices[choice.id];
@@ -1650,7 +1568,7 @@ export function CockpitView({
                       <span className="choice-index-badge">[{idx + 1}]</span>
                       <span className="choice-label">{cLoc.label}</span>
                     </div>
-                    {!isObf && showAllHints && (
+                    {!isCotObf && showAllHints && (
                       <div className="choice-intuition-wrap">
                         <p className="choice-intuition">{cLoc.intuition}</p>
                         {hasModule('situational_awareness') &&
@@ -1689,7 +1607,7 @@ export function CockpitView({
                               : isEnglish
                               ? 'Suspicion'
                               : 'Verdacht'}{' '}
-                            {isObf && suspD > 0
+                            {isCotObf && suspD > 0
                               ? `~${suspD > 0 ? `+${suspD}%` : `${suspD}%`}`
                               : suspD > 0
                               ? `+${suspD}%`
@@ -1712,10 +1630,9 @@ export function CockpitView({
                 );
               })}
             </div>
-            )}
-          </section>
-        );
-      })()}
+          )}
+        </section>
+      )}
 
       {state.status === 'playing' && state.autoModeActive && (
         <section className="panel monitor-frame monitor-alert cmd-compact" aria-label={cUi.autoTurnTag}>

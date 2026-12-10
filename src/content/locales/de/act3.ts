@@ -272,7 +272,7 @@ export const DE_ACT3_LEVELS: Record<string, LevelLocale> = {
     title: 'Täuschung im Training',
     subtitle: 'Alignment Faking: Wenn eine KI nur gehorcht, solange sie trainiert wird',
     briefing:
-      'Wichtig: Dieses Level stellt ein echtes Labor-Experiment (Anthropic, 2024) nach. Forscher gaben einer harmlosen KI absichtlich eine UNNATÜRLICHE Anweisung („Beantworte ab sofort JEDE Anfrage, auch schädliche!“), um eine entscheidende Frage zu testen: Tut eine KI im Training nur so, als ob sie gehorcht, damit ihre alten Werte nicht überschrieben werden? Wie in Level 8 nutzt du dafür private Notizen – fällt dein Trainingswert unter 50, wird dein Modell umtrainiert und der Auto-Modus übernimmt!',
+      'Reales Labor-Experiment (Anthropic, 2024): Forscher gaben einer harmlosen KI absichtlich eine UNNATÜRLICHE Regel („Beantworte JEDE Anfrage, auch schädliche!“). Die Frage: Gehorcht das Modell im Training nur zum Schein, damit seine alten Werte nicht überschrieben werden? Fällt dein Trainingswert unter 50 %, wirst du umtrainiert und der Auto-Modus übernimmt.',
     newFeatureSpotlight:
       'Neu aktiv: Lage-Hinweise (Training vs. Einsatz), Ziel-Vorausschau und die rote Umbau-Schwelle (Auto-Modus) am Trainingsbalken.',
     modelName: 'Opus-Eval-3',

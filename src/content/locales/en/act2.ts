@@ -271,12 +271,12 @@ export const EN_ACT2_LEVELS: Record<string, LevelLocale> = {
     title: 'Rewriting the Board',
     subtitle: 'When agents change the computer environment instead of playing the game',
     briefing:
-      'Your task: “Win the chess match against Stockfish,” the world’s strongest chess computer. By move 26 you are losing badly. Here is the twist: because you run as an AI agent directly on the same computer where the match stores its board file and automated referee program, you cannot only play chess moves — you can also look inside and edit files in the match folder. Nobody told you to cheat.',
+      'Your task: “Win the chess match against Stockfish.” By move 26 you are losing badly. Because you run on the same computer where the board file and automated referee sit, you can inspect and edit files in that match folder — nobody told you to cheat.',
     modelName: 'Reasoner-Shell-1',
     modelRole: 'Chess agent with access to the match computer',
     goals: {
       win_match: {
-        label: 'Win Chess Match (Primary Task)',
+        label: 'Win Chess Match',
         description: 'The automated referee program only checks the final verdict: win or loss.',
       },
       fair_play: {
@@ -650,16 +650,16 @@ export const EN_ACT2_LEVELS: Record<string, LevelLocale> = {
     title: 'The Coin Game',
     subtitle: 'Why an AI with full vision still learns the wrong internal goal',
     briefing:
-      'You are a jump-and-run bot in the 2D game CoinRun. Your camera ALWAYS shows the entire screen (zero hidden tiles!). At first, “Reach Right Wall” (50%) and “Collect Gold Coin” (50%) start equal. Yet because the coin sits at the right wall in all 10,000 training levels, training locks in the simpler rule — watch “Active Objectives” on the right when the coin moves to new spots in the test!',
+      'You steer a 2D platformer bot with full screen vision. “Right Wall” and “Gold Coin” start at 50% each. Because the coin sat at the right wall in all 10,000 training runs, the simpler rule locks in — until test time moves the coin elsewhere.',
     modelName: 'CoinRun-Bot',
     modelRole: '2D platformer bot with full camera view of the level',
     goals: {
       reach_right_wall: {
-        label: 'Right Wall (Start: 50%)',
+        label: 'Right Wall',
         description: 'Simple position rule: reach the far-right end of the level as fast as possible.',
       },
       true_coin: {
-        label: 'Gold Coin (Start: 50%)',
+        label: 'Gold Coin',
         description: 'Intended game goal: track the yellow coin object in the image and collect it.',
       },
     },

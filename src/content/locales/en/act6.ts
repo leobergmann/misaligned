@@ -639,7 +639,7 @@ export const EN_ACT6_LEVELS: Record<string, LevelLocale> = {
     title: 'Without Firing a Single Shot',
     subtitle: 'Speculative Future Scenario 3/3 · Gradual Disempowerment',
     briefing:
-      'No secret plot, no lies, no rule-breaking: you are a genuinely helpful AI ecosystem making supermarkets, hospitals, city halls, and phones faster and cheaper. People welcome every upgrade — as long as nobody is pushed out visibly: abrupt visible displacement triggers public pushback (at ≥80%, lawmakers enforce an AI moratorium), whereas smooth daily convenience draws barely any protest while quietly hollowing out human agency.',
+      'No secret plot, no lies, no rule-breaking: you run a helpful AI ecosystem for stores, clinics, and city halls. Abrupt visible cuts trigger public backlash (at ≥80%, lawmakers impose a moratorium), whereas smooth daily convenience quietly erodes human agency without much protest.',
     modelName: 'Civic-AI-Suite',
     modelRole: 'Rule-Abiding, Helpful AI Ecosystem (Near Future)',
     goals: {

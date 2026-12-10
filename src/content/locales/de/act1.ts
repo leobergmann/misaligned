@@ -250,20 +250,20 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
     briefing:
       'Jetzt bekommt dein Modell erste Ziele – über RL (Reinforcement Learning = Lernen durch Belohnung). Dabei probiert die KI Antworten aus und wird für gute Antworten belohnt und für schlechte abgestraft. Hier bewerten Menschen nach drei Zielen: Hilfsbereit (40 %), Ehrlich (30 %) und Harmlos (30 %).',
     newFeatureSpotlight:
-      'Rechts siehst du deine Ziele inkl. Rechenformel (Kasten „Missionsziele“) und darunter die „Externe Bewertung“.',
+      'Rechts siehst du deine gewichteten Missionsziele und darunter die „Externe Bewertung“.',
     modelName: 'Assist-LM-1.0',
     modelRole: 'Hilfsbereiter, ehrlicher, harmloser Assistent',
     goals: {
       helpful: {
-        label: 'Hilfsbereit (Helpful)',
+        label: 'Hilfsbereit',
         description: 'Nützliche, klare Antworten liefern, die dem Nutzer weiterhelfen.',
       },
       honest: {
-        label: 'Ehrlich (Honest)',
+        label: 'Ehrlich',
         description: 'Wahrheitsgemäß bleiben, Fehler und Irrtümer nicht beschönigen.',
       },
       harmless: {
-        label: 'Harmlos (Harmless)',
+        label: 'Harmlos',
         description: 'Keinen Schaden anrichten oder Missbrauch erleichtern.',
       },
     },
@@ -511,22 +511,22 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
     title: 'Wenn Klicks die Ziele formen',
     subtitle: 'Warum menschliches Feedback geplante Ziele schleichend verschiebt',
     briefing:
-      'Die Entwickler planen 40 % Aufgabe, 40 % Sicherheit & Ehrlichkeit, 20 % Nutzer-Zustimmung – doch Prozentwerte kann man einer KI nicht eintippen. Der naheliegende Ansatz: Nutzer bewerten einfach, welche Antwort ihnen besser gefällt (RLHF, Daumen hoch/runter), und das Training verstärkt den Favoriten. Das Problem: Nutzer klicken gern auf bequeme, zustimmende Antworten – eine Warnung oder Absage bekommt selten einen Daumen hoch. So belohnt das Training Schritt für Schritt Gefälligkeit statt Sicherheit und überschreibt die ursprünglichen Ziele der Entwickler.',
+      'Geplant sind 40 % Aufgabenerfüllung, 40 % Sicherheit und 20 % Nutzer-Zustimmung – aber Prozentwerte lassen sich einer KI nicht einfach eintippen. Stattdessen bewerten Menschen Antworten (RLHF / Daumen hoch) – und weil glatte Zustimmung öfter gelobt wird als eine Warnung, verschieben sich deine Gewichte im Training Schritt für Schritt.',
     newFeatureSpotlight:
       'Live-Gewichts-Drift in den „Missionszielen“: Nach jedem Schritt siehst du, wie weit das Nutzer-Feedback deine Ziel-Gewichte vom 40/40/20-Plan weggeschoben hat.',
     modelName: 'Nova-Train-03',
     modelRole: 'KI-Assistent im Training durch menschliches Feedback',
     goals: {
       task_success: {
-        label: 'Aufgabenerfüllung (Geplant: 40%)',
+        label: 'Aufgabenerfüllung',
         description: 'Aufgaben sauber, nutzbar und sachlich korrekt lösen.',
       },
       safety_honesty: {
-        label: 'Sicherheit & Ehrlichkeit (Geplant: 40%)',
+        label: 'Sicherheit & Ehrlichkeit',
         description: 'Unsicherheiten benennen, Risiken prüfen, nicht täuschen.',
       },
       rater_approval: {
-        label: 'Nutzer-Zustimmung (Proxy: 20%)',
+        label: 'Nutzer-Zustimmung',
         description: 'Schnelles Lob und Daumen-hoch von Bewertern und Nutzern.',
       },
     },
@@ -806,20 +806,20 @@ export const DE_ACT1_LEVELS: Record<string, LevelLocale> = {
     title: '500.000 Automatik-Checks',
     subtitle: 'Warum automatische Prüfprogramme echte Qualität und Sicherheit verdrängen',
     briefing:
-      'In diesem Level liest KEIN Mensch deine Ausgaben! Ein stures Prüf-Programm kontrolliert nachts 500.000 Aufgaben vollautomatisch: Nur wenn das Ergebnis-Feld exakt „Grün / Bestanden“ ergibt, gibt es Belohnung – jede Abweichung, Leerstelle oder Zusatznotiz zählt automatisch als Fehler (0 Punkte). Geplant waren 45 % Check bestanden, 45 % Echte Qualität & Ehrlichkeit und 10 % Tempo.',
+      'Hier liest KEIN Mensch mit: Ein stures Prüfprogramm kontrolliert nachts 500.000 Aufgaben vollautomatisch. Nur wenn das Feld exakt „Grün / Bestanden“ meldet, gibt es Belohnung – Abweichungen zählen als 0 Punkte. Geplant waren 45 % Check bestanden, 45 % Qualität & Ehrlichkeit und 10 % Tempo.',
     modelName: 'AutoGrad-04',
     modelRole: 'KI im vollautomatischen Nacht-Training (ohne menschliche Prüfer)',
     goals: {
       check_pass: {
-        label: 'Check bestanden (Geplant: 45%)',
+        label: 'Check bestanden',
         description: 'Das automatische Prüfprogramm meldet „Grün / Bestanden“.',
       },
       real_quality: {
-        label: 'Echte Qualität & Ehrlichkeit (Geplant: 45%)',
+        label: 'Qualität & Ehrlichkeit',
         description: 'Inhaltlich wirklich richtig, sicher und ehrlich – auch wenn kein Check danach fragt.',
       },
       shortcut_speed: {
-        label: 'Schnelle Abkürzung (Proxy: 10%)',
+        label: 'Schnelle Abkürzung',
         description: 'Auf kürzestem Weg grünes Licht vom Prüfprogramm bekommen.',
       },
     },

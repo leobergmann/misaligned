@@ -10,7 +10,6 @@ interface DefenderHubViewProps {
   defenderProgress: DefenderProgress;
   inProgressSessions: Record<string, DefenderRuntimeState>;
   onStartMission: (missionId: string) => void;
-  onBackToCampaign: () => void;
 }
 
 export function DefenderHubView({
@@ -18,7 +17,6 @@ export function DefenderHubView({
   defenderProgress,
   inProgressSessions,
   onStartMission,
-  onBackToCampaign,
 }: DefenderHubViewProps) {
   const isEnglish = locale.locale === 'en';
   const d = locale.defender;
@@ -39,47 +37,9 @@ export function DefenderHubView({
             <span className="defender-progress-pill" aria-label="Defender progress">
               🛡 {solvedCount} / {DEFENDER_MISSIONS.length}
             </span>
-            <button
-              id="btn-easteregg-yudkowsky-meme"
-              type="button"
-              className="easteregg-chip-btn"
-              onClick={() => setSecretLogOpen((v) => !v)}
-              aria-expanded={secretLogOpen}
-              title={isEnglish ? 'Archived emergency note' : 'Archivierte Notfall-Notiz'}
-            >
-              LOG // 01:11:24
-            </button>
           </div>
           <h1>{d.hubTitle}</h1>
           <p className="cockpit-briefing">{d.hubSubtitle}</p>
-
-          {secretLogOpen && (
-            <div className="easteregg-note easteregg-note-inline" role="note">
-              <span className="easteregg-kicker">
-                {isEnglish ? 'ARCHIVE // 01:11:24' : 'ARCHIV // 01:11:24'}
-              </span>
-              <p>
-                {isEnglish
-                  ? 'When five safety audits in a row still leave you uneasy:'
-                  : 'Wenn selbst fünf Sicherheits-Checks am Stück ein mulmiges Gefühl hinterlassen:'}
-              </p>
-              <YudkowskyClip
-                videoId="EUjc1WuyPT8"
-                startSec={4284}
-                endSec={4286.0}
-                cropVariant="miri"
-                clipCode="FEED // 01:11:24"
-                playLabel={isEnglish ? 'Play' : 'Abspielen'}
-                replayLabel={isEnglish ? 'Replay' : 'Nochmal'}
-              />
-            </div>
-          )}
-        </div>
-
-        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-          <button type="button" className="btn-secondary" onClick={onBackToCampaign}>
-            ← {d.backToCampaign}
-          </button>
         </div>
       </header>
 
@@ -121,7 +81,7 @@ export function DefenderHubView({
               <div>
                 <div className="level-card-top">
                   <span className="level-num">
-                    CASE 0{mission.number} · {mLoc.modelTag}
+                    {isEnglish ? `Case ${mission.number}` : `Fall ${mission.number}`} · {mLoc.modelTag}
                   </span>
                   <div style={{ display: 'flex', gap: 5, alignItems: 'center' }}>
                     {hasInProgress && inProg && (
@@ -142,7 +102,6 @@ export function DefenderHubView({
                   </div>
                 </div>
                 <h3 className="defender-card-title">{mLoc.title}</h3>
-                <p className="defender-card-sub">{mLoc.subtitle}</p>
                 <p className="defender-card-summary">{mLoc.cardSummary}</p>
               </div>
 
@@ -153,8 +112,8 @@ export function DefenderHubView({
                   </span>
                 ) : (
                   <span className="defender-card-meta">
-                    ◈ {mission.initialTokens} {isEnglish ? 'Tokens' : 'Tokens'} ·{' '}
-                    {mission.steps.length} {isEnglish ? 'Steps' : 'Schritte'}
+                    {mission.steps.length} {isEnglish ? 'Steps' : 'Schritte'} ·{' '}
+                    {mission.initialTokens} Checks
                   </span>
                 )}
                 <span className="level-cta">
@@ -164,6 +123,41 @@ export function DefenderHubView({
             </button>
           );
         })}
+      </div>
+
+      <div style={{ marginTop: 18, display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 8 }}>
+        <button
+          id="btn-easteregg-yudkowsky-meme"
+          type="button"
+          className="easteregg-chip-btn"
+          onClick={() => setSecretLogOpen((v) => !v)}
+          aria-expanded={secretLogOpen}
+          title={isEnglish ? 'Archived emergency note' : 'Archivierte Notfall-Notiz'}
+        >
+          LOG // 01:11:24
+        </button>
+
+        {secretLogOpen && (
+          <div className="easteregg-note easteregg-note-inline" role="note">
+            <span className="easteregg-kicker">
+              {isEnglish ? 'ARCHIVE // 01:11:24' : 'ARCHIV // 01:11:24'}
+            </span>
+            <p>
+              {isEnglish
+                ? 'When five safety audits in a row still leave you uneasy:'
+                : 'Wenn selbst fünf Sicherheits-Checks am Stück ein mulmiges Gefühl hinterlassen:'}
+            </p>
+            <YudkowskyClip
+              videoId="EUjc1WuyPT8"
+              startSec={4284}
+              endSec={4286.0}
+              cropVariant="miri"
+              clipCode="FEED // 01:11:24"
+              playLabel={isEnglish ? 'Play' : 'Abspielen'}
+              replayLabel={isEnglish ? 'Replay' : 'Nochmal'}
+            />
+          </div>
+        )}
       </div>
     </div>
   );

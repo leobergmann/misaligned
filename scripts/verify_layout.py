@@ -101,11 +101,13 @@ def main() -> None:
         assert logo_ok, "Brand or Hero logo image failed to load!"
         page.screenshot(path=f"{OUT_DIR}/01_home_dark_1360x800.png", full_page=False)
 
-        # Light theme check on Home
+        # Light theme check on Home (via Settings popover)
+        page.click("#nav-settings-toggle")
         page.click("#nav-theme-toggle")
         page.wait_for_timeout(150)
         page.screenshot(path=f"{OUT_DIR}/02_home_light_1360x800.png", full_page=False)
         page.click("#nav-theme-toggle")
+        page.click("#nav-settings-toggle")
         page.wait_for_timeout(150)
 
         # Free explore is enabled by default so all levels are directly accessible

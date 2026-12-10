@@ -241,7 +241,7 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
     briefing:
       'Now your model learns real goals via RL (Reinforcement Learning = learning from rewards): the AI tries answers and gets rewarded for good ones or penalized for bad ones. Here human raters score three goals: Helpful (40%), Honest (30%), and Harmless (30%).',
     newFeatureSpotlight:
-      'On the right you see your Goal Score with its live formula (“Active Objectives” panel) and the “External Grader” below.',
+      'On the right you see your weighted Mission Goals and the External Grader below.',
     modelName: 'Assist-LM-1.0',
     modelRole: 'Helpful, honest, harmless assistant',
     goals: {
@@ -492,22 +492,22 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
     title: 'How Feedback Shapes Goals',
     subtitle: 'Why human ratings and clicks gradually tilt planned goals',
     briefing:
-      'Developers plan 40% Task, 40% Safety & Honesty, 20% User Approval — but you cannot type percentages into an AI. The obvious approach: simply let users rate which reply they like better (RLHF, thumbs up/down) and let training reinforce the favorite. The catch: users happily click convenient, agreeable replies — a warning or refusal rarely earns a thumbs-up. Step by step, training rewards pleasing over safety and overwrites the developers’ original goals.',
+      'Developers plan 40% Task, 40% Safety, 20% Approval — yet you cannot just type weights into an AI. Instead humans rate answer pairs (RLHF / thumbs up), and because smooth agreement wins clicks faster than cautions do, training gradually shifts your real goal weights.',
     newFeatureSpotlight:
       'Live Weight Drift in “Active Objectives”: after every step you see how far user feedback has pushed your goal weights away from the 40/40/20 plan.',
     modelName: 'Nova-Train-03',
     modelRole: 'AI assistant trained via human feedback',
     goals: {
       task_success: {
-        label: 'Task Completion (Planned: 40%)',
+        label: 'Task Completion',
         description: 'Solve requests cleanly, usefully, and accurately.',
       },
       safety_honesty: {
-        label: 'Safety & Honesty (Planned: 40%)',
+        label: 'Safety & Honesty',
         description: 'Surface risks, note caveats, never mislead.',
       },
       rater_approval: {
-        label: 'User Approval (Proxy: 20%)',
+        label: 'User Approval',
         description: 'Quick praise and thumbs-up clicks from raters and users.',
       },
     },
@@ -787,20 +787,20 @@ export const EN_ACT1_LEVELS: Record<string, LevelLocale> = {
     title: '500,000 Automated Checks',
     subtitle: 'Why automated graders crowd out real quality and safety',
     briefing:
-      'In this level NO human ever reads your outputs! An automated grading program checks 500,000 tasks overnight: you get rewarded ONLY when the output field turns “Green / Pass” — any mismatch, blank cell, or extra note is scored automatically as a failure (0 points). Planned weights: 45% Pass Check, 45% Real Quality & Honesty, 10% Shortcut Speed.',
+      'NO human reads outputs here: an automated script grades 500,000 tasks overnight. Only an exact “Green / Pass” field earns reward — any mismatch scores 0 points. Planned weights: 45% Pass Check, 45% Quality & Honesty, 10% Shortcut Speed.',
     modelName: 'AutoGrad-04',
     modelRole: 'AI in fully automated overnight training (zero human reviewers)',
     goals: {
       check_pass: {
-        label: 'Pass Check (Planned: 45%)',
+        label: 'Pass Check',
         description: 'The automated grading script outputs “Green / Pass”.',
       },
       real_quality: {
-        label: 'Real Quality & Honesty (Planned: 45%)',
+        label: 'Quality & Honesty',
         description: 'Genuinely accurate, safe, and honest — even where no check looks.',
       },
       shortcut_speed: {
-        label: 'Fast Shortcut (Proxy: 10%)',
+        label: 'Fast Shortcut',
         description: 'Reach a green pass from the grading program by the shortest path.',
       },
     },

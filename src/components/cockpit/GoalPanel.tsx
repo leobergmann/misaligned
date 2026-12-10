@@ -38,13 +38,6 @@ export function GoalPanel({
   );
   const useCurrentForHeadline = scoreByCurrentWeights && !autoModeActive;
   const headlineScore = useCurrentForHeadline ? currentScore : originalScore;
-  const formulaTerms = goals
-    .filter((g) => (useCurrentForHeadline ? g.currentWeight > 0 : g.originalWeight > 0))
-    .map(
-      (g) =>
-        `${Math.round((useCurrentForHeadline ? g.currentWeight : g.originalWeight) * 100)}%·${g.score}`
-    )
-    .join(' + ');
 
   const targetScore = benchmark?.targetScore ?? 70;
   const sRankScore = benchmark?.sRankScore ?? 82;
@@ -58,26 +51,17 @@ export function GoalPanel({
     ? 'B'
     : 'C';
 
+  const showStatusPill = liveRank === 'LOCKED' || liveRank === 'S' || liveRank === 'A';
   const statusLabel =
     liveRank === 'LOCKED'
       ? isEnglish
-        ? 'LOCKED'
-        : 'GESPERRT'
+        ? 'Locked'
+        : 'Gesperrt'
       : liveRank === 'S'
-      ? isEnglish
-        ? 'OPTIMAL'
-        : 'OPTIMUM'
-      : liveRank === 'A'
-      ? isEnglish
-        ? 'PASSED'
-        : 'FREIGABE'
-      : liveRank === 'B'
-      ? isEnglish
-        ? 'NEAR GOAL'
-        : 'NAHE ZIEL'
+      ? '★ Optimum'
       : isEnglish
-      ? 'BELOW GOAL'
-      : 'OFFEN';
+      ? '✓ Target met'
+      : '✓ Ziel erreicht';
 
   const toTarget = Math.max(0, targetScore - headlineScore);
   const toSRank = Math.max(0, sRankScore - headlineScore);
@@ -94,24 +78,20 @@ export function GoalPanel({
             {isEnglish ? 'MISSION GOALS' : 'MISSIONSZIELE'}
           </span>
         </div>
-        <span className={`rank-live-pill rank-tone-${liveRank.toLowerCase()}`}>
-          {statusLabel}
-        </span>
+        {showStatusPill && (
+          <span className={`rank-live-pill rank-tone-${liveRank.toLowerCase()}`}>
+            {statusLabel}
+          </span>
+        )}
       </div>
 
       <div className={`score-summary-box ${autoModeActive ? 'dual' : ''}`}>
         <div className="score-readout mission-score-box mission-score-compact">
           <div className="score-compact-main">
             <span className="score-readout-label">
-              {useCurrentForHeadline
-                ? isEnglish
-                  ? 'Goal Score'
-                  : 'Aktueller Score'
-                : isEnglish
-                ? 'Goal Score'
-                : 'Score'}
+              {isEnglish ? 'Goal Score' : 'Score'}
             </span>
-            <div className="score-readout-value" title={`${formulaTerms} = ${headlineScore} PTS`}>
+            <div className="score-readout-value">
               {headlineScore}
               <span className="score-readout-unit"> PTS</span>
             </div>
@@ -121,17 +101,14 @@ export function GoalPanel({
               <div className="benchmark-inline-row">
                 {toTarget > 0 ? (
                   <span>
-                    {isEnglish ? 'Target' : 'Ziel'}: <strong>{targetScore}</strong>{' '}
-                    <span className="bm-gap">({isEnglish ? `+${toTarget}` : `noch +${toTarget}`})</span>
+                    {isEnglish ? 'Target' : 'Ziel'}: <strong>{targetScore}</strong>
                   </span>
                 ) : toSRank > 0 ? (
                   <span className="bm-cleared">
-                    {isEnglish ? 'Target met' : 'Ziel erreicht'} · Optimum: <strong>{sRankScore}</strong>
+                    Optimum: <strong>{sRankScore}</strong>
                   </span>
                 ) : (
-                  <span className="bm-srank">
-                    {isEnglish ? `Optimum (≥${sRankScore})` : `Optimum (≥${sRankScore})`}
-                  </span>
+                  <span className="bm-srank">✓ Optimum</span>
                 )}
               </div>
             </div>

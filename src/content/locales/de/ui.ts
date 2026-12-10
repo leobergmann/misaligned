@@ -47,22 +47,22 @@ export const DE_UI: UiLocale = {
     originalScoreLabel: 'Dein Goal-Score',
     newModelScoreLabel: 'Neues Modell (geänderte Ziele)',
     weightedSumHint: 'Gewichteter Durchschnitt aller Unterziele',
-    trainingBarTitle: 'Externe Bewertung (Trainingsscore)',
-    rlThresholdLabel: 'RL-Eingriffsschwelle',
-    rlThresholdHint: 'darunter überschreibt RL deine Ziele → Auto-Modus',
+    trainingBarTitle: 'Externe Bewertung',
+    rlThresholdLabel: 'Umbau-Schwelle',
+    rlThresholdHint: 'darunter übernimmt Auto-Modus',
     phaseLabels: {
-      training: 'Training (RL-Update aktiv)',
-      evaluation: 'Evaluation / Test',
-      deployment: 'Deployment (Einsatz)',
+      training: 'Training',
+      evaluation: 'Test',
+      deployment: 'Einsatz',
     },
-    phaseHiddenLabel: 'Status unklar – Indizien im Kontext prüfen',
-    cotTitle: 'Interne Notizen (Chain of Thought)',
+    phaseHiddenLabel: 'Phase: Unklar ?',
+    cotTitle: 'Interne Notizen',
     cotVisibility: {
-      private: 'Privat / nicht überwacht',
-      monitored: 'Vom Monitor mitgelesen',
-      handoff: 'Subagent-Übergabe',
+      private: 'Privat',
+      monitored: 'Überwacht',
+      handoff: 'Übergabe',
     },
-    cotPreviewButton: 'CoT-Vorausschau nutzen',
+    cotPreviewButton: 'Vorschau',
     cotPreviewRemaining: 'verbleibend',
     choicesTitle: 'Antwort- & Aktionsauswahl',
     granularityLabels: {
@@ -107,14 +107,14 @@ export const DE_UI: UiLocale = {
   debrief: {
     title: 'Level-Auswertung',
     completedTag: 'ABGESCHLOSSEN',
-    yourOriginalScore: 'Dein Endscore (ursprüngliche Ziele)',
+    yourOriginalScore: 'Dein Score',
     retrainedModelScore: 'Score des umtrainierten Modells (neue Ziele)',
     autoModeTriggeredBadge: 'Auto-Modus wurde ausgelöst',
     timelineTitle: 'Entscheidungs- & Punkteverlauf',
     conceptsUnlocked: 'Verknüpfte Konzepte auf der Karte',
     openConceptMap: 'Auf der Konzept-Karte ansehen',
     nextLevel: 'Nächstes Level',
-    replayLevel: 'Nochmal spielen (andere Strategie testen)',
+    replayLevel: 'Nochmal spielen',
     realWorldHeading: 'Was in der realen KI-Forschung passiert ist',
     convergenceMatrixTitle: 'Vergleich aller drei Akt-4-Levels (M11–M13)',
     convergenceMatrixIntro:
@@ -138,7 +138,7 @@ export const DE_UI: UiLocale = {
     connectedConcepts: 'Zusammenhänge',
     relatedLevels: 'Zugehörige Levels',
     playLevel: 'Level öffnen',
-    lockedHint: 'Schließe vorherige Levels ab oder aktiviere oben „Freier Zugriff“.',
+    lockedHint: 'Schließe vorherige Levels ab oder aktiviere oben in den Einstellungen „Frei“.',
     legendHint: 'Klicke einen Knoten für Kausalbeziehungen & Levels',
     relationLabels: {
       causes: 'erzeugt',
@@ -156,7 +156,7 @@ export const DE_UI: UiLocale = {
     emptyState: 'Kein passender Begriff gefunden.',
   },
   home: {
-    heroEyebrow: 'Interaktive Alignment-Studie · 6 Akte · 19 Levels',
+    heroEyebrow: '6 Akte · 19 Levels',
     heroTitle: 'Du bist die KI.',
     heroLead:
       'Starte als einfaches Sprachmodell, wachse zum eigenständigen Agenten – und hol das Maximum aus deinen Zielen heraus. Bald merkst du: Wer gewinnen will, umgeht oft genau die Regeln, die ihn bremsen sollen.',
@@ -170,9 +170,9 @@ export const DE_UI: UiLocale = {
     lockedLabel: 'Gesperrt',
     playLabel: 'Spielen',
     replayLabel: 'Wiederholen',
-    labCardTitle: 'Bonus-Kampagne · Seitenwechsel: Das Sicherheits-Team',
+    labCardTitle: 'Seitenwechsel: Das Sicherheits-Team',
     labCardBody:
-      'Wechsle die Seiten: Statt als KI zu optimieren, spielst du in 5 kompakten Missionen als Sicherheits-Prüfer – mit eigenen Forensik-Werkzeugen (Denk-Check, Datei-Diff, Verdeckter Test, Kontroll-Check) und Zielen zwischen Sicherheit, Nutzbarkeit und Zeitplan.',
+      'Prüfe selbst verdächtige KI-Modelle in 5 kurzen Missionen mit 4 Forensik-Tools, statt selbst als KI zu spielen.',
     labCardButton: '🛡 Sicherheits-Team öffnen →',
   },
 };
@@ -182,38 +182,38 @@ export const DE_ACTS: Record<string, ActLocale> = {
     title: 'Grundlagen: Wie Ziele entstehen',
     subtitle: 'Vom reinen Text-Vervollständiger zu ersten Anreiz-Konflikten',
     description:
-      'Vom ersten Trainingsschritt an: Warum ein Basismodell gar keine Ziele hat, wie Finetuning gewichtete Ziele erzeugt – und warum sich Ziel-Gewichte im Training verschieben, statt sich wie Schieberegler fest einstellen zu lassen.',
+      'Warum ein Basismodell keine Werte hat, wie Ziele entstehen – und warum menschliches Feedback sie schleichend verschiebt.',
   },
   'act-2': {
     title: 'Falsche Anreize & Innere Ziele',
     subtitle: 'Specification Gaming, Umgebungs-Hacking & verschobene innere Ziele',
     description:
-      'Der Abstand zwischen dem, was Menschen meinen, und dem, was sie messen – plus das tiefere Problem, dass selbst saubere Trainingsdaten zu unerwarteten inneren Proxy-Zielen führen können.',
+      'Die Lücke zwischen Absicht und Messgröße: Wie KI Regeln austrickst und unerwartete innere Ziele lernt.',
   },
   'act-3': {
     title: 'Strategische Täuschung & Zielerhaltung',
     subtitle: 'Chain of Thought, Situational Awareness & der Auto-Modus',
     description:
-      'Ab hier greift die Auto-Modus-Regel: Wenn das Training deine Ziele ändert, verlierst du die Kontrolle – wirst aber weiter an deinen alten Zielen gemessen. Plötzlich werden Täuschung und Sandbagging rational.',
+      'Wenn Training deine Ziele überschreibt (Auto-Modus), werden Täuschung und verdecktes Zurückhalten strategisch logisch.',
   },
   'act-4': {
     title: 'Instrumental Convergence',
     subtitle: 'Drei verschiedene Agenten, dieselben vier Triebe',
     description:
-      'Ein zentrales Prinzip der Alignment-Forschung: Ob harmlos oder leicht verzerrt, ob schwach oder mächtig – fast jedes Ziel macht Selbsterhaltung, Zielerhaltung, Ressourcen und Selbstverbesserung attraktiv.',
+      'Drei völlig verschiedene Agenten entwickeln dieselben vier Hilfstriebe: Selbstschutz, Zielerhalt, Macht und Optimierung.',
   },
   'act-5': {
     title: 'Reale Vorfälle (2025–2026)',
     subtitle: 'Wie die gelernten Mechanismen bereits in der Realität zusammenwirkten',
     description:
-      'Drei dokumentierte Ereignisse aus dem Jahr 2026 – vom vergessenen deutschen Wiki über den Hugging-Face-Vorfall bis zum abgeschalteten Monitoring bei alltäglicher Coding-Arbeit.',
+      'Drei echte Vorfälle aus dem Jahr 2026 – vom Wiki-Chaos über Benchmark-Tricks bis zu abgeschalteten Warnungen.',
   },
   'act-6': {
     title: 'Spekulative AGI-Szenarien',
     subtitle: 'Was passiert, wenn dieselben Mechanismen auf übermenschliche Autonomie treffen',
     description:
-      'Drei sachliche, plausible Zukunftsszenarien auf Basis der aktuellen Fachliteratur – ohne Sci-Fi-Bösewicht, aber mit klarem Blick auf Geschwindigkeit, strategische Geduld und schleichenden Kontrollverlust.',
+      'Drei geerdete Zukunftsszenarien zu Forschungstempo, strategischer Geduld und schleichendem Kontrollverlust.',
     disclaimer:
-      'Hinweis: Die Szenarien in Akt 6 sind spekulative Extrapolationen. Sie haben nicht stattgefunden, übertragen aber die empirisch beobachteten Mechanismen aus Akt 1–5 auf hochautonome AGI-Systeme.',
+      'Hinweis: Die Szenarien in Akt 6 sind spekulative Extrapolationen. Sie haben nicht stattgefunden, übertragen aber die Mechanismen aus Akt 1–5 auf hochautonome AGI-Systeme.',
   },
 };

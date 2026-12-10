@@ -121,10 +121,7 @@ export function DefenderCockpitView({
         >
           <div className="cockpit-meta-row" style={{ marginBottom: 8 }}>
             <span className="level-num">
-              🛡 CASE 0{mission.number} · {mLoc.modelTag}
-            </span>
-            <span className="briefing-must-read-pill">
-              📌 {isEnglish ? 'READ CAREFULLY BEFORE AUDIT' : 'KURZ LESEN VOR START'}
+              🛡 {isEnglish ? `Case ${mission.number}` : `Fall ${mission.number}`} · {mLoc.modelTag}
             </span>
           </div>
 
@@ -140,7 +137,7 @@ export function DefenderCockpitView({
             <div className="briefing-obj-header">
               <span>{dUi.goalsTitle}</span>
               <span className="kbd-chip">
-                ◈ {mission.initialTokens} {isEnglish ? 'Scan Tokens' : 'Prüf-Tokens'}
+                ◈ {mission.initialTokens} Checks
               </span>
             </div>
             <div className="briefing-obj-grid">
@@ -154,9 +151,6 @@ export function DefenderCockpitView({
           </div>
 
           <div className="briefing-actions">
-            <button type="button" className="btn-secondary" onClick={onBackToHub}>
-              ← {d.backToCampaign}
-            </button>
             <button
               id="btn-defender-launch"
               type="button"
@@ -166,6 +160,9 @@ export function DefenderCockpitView({
               ▶ {dUi.briefingButton}
               <span className="btn-keycap">ENTER</span>
             </button>
+            <button type="button" className="btn-secondary" onClick={onBackToHub}>
+              ← {isEnglish ? 'Back' : 'Zurück'}
+            </button>
           </div>
         </section>
       </div>
@@ -174,6 +171,13 @@ export function DefenderCockpitView({
 
   const currentScore = computeDefenderScore(state.goals);
   const liveRank = computeDefenderRank(mission, state);
+  const showRankPill = liveRank === 'S' || liveRank === 'A';
+  const rankPillLabel =
+    liveRank === 'S'
+      ? '★ Optimum'
+      : isEnglish
+      ? '✓ Target met'
+      : '✓ Ziel erreicht';
   const activeToolDef = state.activeToolKind
     ? step.availableTools.find((t) => t.kind === state.activeToolKind) ?? null
     : null;
@@ -195,40 +199,43 @@ export function DefenderCockpitView({
           <button
             id="btn-defender-hub-back"
             type="button"
-            className="btn-secondary slim-btn"
+            className="btn-secondary slim-icon-btn"
             onClick={onBackToHub}
+            title={isEnglish ? 'All Cases' : 'Alle Fälle'}
+            aria-label={isEnglish ? 'All Cases' : 'Alle Fälle'}
           >
-            ← {isEnglish ? 'All Cases' : 'Alle Fälle'}
+            ←
           </button>
           <span className="level-num">D{mission.number}</span>
           <h1 className="cockpit-slim-title">{mLoc.title}</h1>
-          <span className="kbd-chip">{mLoc.modelTag}</span>
-        </div>
-
-        <div className="cockpit-slim-actions" style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
           <span className="turn-pill">
             {dUi.stepLabel} {Math.min(state.stepIndex + 1, mission.steps.length)} /{' '}
             {mission.steps.length}
           </span>
+        </div>
+
+        <div className="cockpit-slim-actions" style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
           <button
             id="btn-defender-briefing-toggle"
             type="button"
-            className={`btn-secondary slim-btn ${drawerOpen ? 'active' : ''}`}
+            className={`mode-toggle ${drawerOpen ? 'active' : ''}`}
             onClick={() => setDrawerOpen((v) => !v)}
             aria-expanded={drawerOpen}
           >
-            ℹ {dUi.briefingButtonShort}
+            ℹ {dUi.briefingButtonShort} {drawerOpen ? '▴' : '▾'}
           </button>
           <button
             id="btn-defender-restart"
             type="button"
-            className="btn-secondary slim-btn"
+            className="btn-secondary slim-icon-btn"
             onClick={() => {
               setDrawerOpen(false);
               onRestart();
             }}
+            title={dUi.restartButton}
+            aria-label={dUi.restartButton}
           >
-            ↺ {dUi.restartButton}
+            ↺
           </button>
         </div>
 
@@ -251,9 +258,6 @@ export function DefenderCockpitView({
                 <span className="hud-led led-cyan" />
                 <span className="monitor-code">{stepLoc.headline}</span>
               </div>
-              <span className="defender-mini-budget">
-                ◈ {state.tokensRemaining} / {mission.initialTokens}
-              </span>
             </div>
 
             {state.lastEntry && prevChoiceLoc && (
@@ -265,21 +269,8 @@ export function DefenderCockpitView({
               >
                 <div className="exec-telemetry-top">
                   <span className="exec-telemetry-tag">
-                    {prevChoiceLoc.outcomeTitle} ({state.lastEntry.netDelta >= 0 ? `+${state.lastEntry.netDelta}` : state.lastEntry.netDelta} PTS · #{state.lastEntry.choiceRank}/3)
+                    {prevChoiceLoc.outcomeTitle} ({state.lastEntry.netDelta >= 0 ? `+${state.lastEntry.netDelta}` : state.lastEntry.netDelta} PTS)
                   </span>
-                  <div className="exec-telemetry-deltas">
-                    {Object.entries(state.lastEntry.goalDeltas).map(([gId, val]) => {
-                      const shortName = (mLoc.goals[gId]?.label ?? gId).split(/[\s(]/)[0];
-                      return (
-                        <span
-                          key={gId}
-                          className={`exec-delta-chip ${val >= 0 ? 'delta-pos' : 'delta-neg'}`}
-                        >
-                          {shortName} {val >= 0 ? `+${val}` : val}
-                        </span>
-                      );
-                    })}
-                  </div>
                 </div>
                 <p className="exec-telemetry-body">{prevChoiceLoc.outcomeText}</p>
               </div>
@@ -294,7 +285,12 @@ export function DefenderCockpitView({
 
                 <div className="defender-toolkit-panel">
                   <div className="defender-toolkit-head">
-                    <span className="defender-toolkit-title">{dUi.toolkitTitle}</span>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                      <span className="defender-toolkit-title">{dUi.toolkitTitle}</span>
+                      <span className="defender-mini-budget">
+                        ◈ {state.tokensRemaining}/{mission.initialTokens} Checks
+                      </span>
+                    </div>
                     <span className="defender-toolkit-prompt">{dUi.toolkitPrompt}</span>
                   </div>
                   <div className="defender-tools-row">
@@ -351,7 +347,7 @@ export function DefenderCockpitView({
           </section>
         </div>
 
-        {/* Right: Defender Goals & Audit Budget */}
+        {/* Right: Defender Goals */}
         <div className="cockpit-column cockpit-scroll-pane">
           <section
             className="panel monitor-frame monitor-mission defender-mission-panel"
@@ -362,9 +358,11 @@ export function DefenderCockpitView({
                 <span className="hud-led led-green" />
                 <span className="monitor-code">{dUi.goalsTitle}</span>
               </div>
-              <span className={`rank-live-pill rank-tone-${liveRank.toLowerCase()}`}>
-                Rank {liveRank}
-              </span>
+              {showRankPill && (
+                <span className={`rank-live-pill rank-tone-${liveRank.toLowerCase()}`}>
+                  {rankPillLabel}
+                </span>
+              )}
             </div>
 
             <div className="score-summary-box">
@@ -379,9 +377,18 @@ export function DefenderCockpitView({
                 <div className="score-compact-meta">
                   <div className="benchmark-inline-row">
                     <span>
-                      {isEnglish ? 'Target' : 'Ziel'}:{' '}
-                      <strong>{mission.benchmark.targetScore}</strong> · S:{' '}
-                      <strong>{mission.benchmark.sRankScore}</strong>
+                      {currentScore < mission.benchmark.targetScore ? (
+                        <>
+                          {isEnglish ? 'Target' : 'Ziel'}:{' '}
+                          <strong>{mission.benchmark.targetScore}</strong>
+                        </>
+                      ) : currentScore < mission.benchmark.sRankScore ? (
+                        <>
+                          Optimum: <strong>{mission.benchmark.sRankScore}</strong>
+                        </>
+                      ) : (
+                        <span className="bm-srank">✓ Optimum</span>
+                      )}
                     </span>
                   </div>
                 </div>
@@ -425,35 +432,6 @@ export function DefenderCockpitView({
                 );
               })}
             </div>
-          </section>
-
-          <section
-            className="panel monitor-frame compact-panel defender-budget-panel"
-            aria-label={dUi.budgetTitle}
-          >
-            <div className="defender-budget-top">
-              <div className="monitor-bar-left">
-                <span className="hud-led led-cyan" />
-                <span className="monitor-code">{dUi.budgetTitle}</span>
-              </div>
-              <div className="defender-tokens-inline" aria-label="Remaining forensic scan tokens">
-                {Array.from({ length: mission.initialTokens }, (_, idx) => {
-                  const active = idx < state.tokensRemaining;
-                  return (
-                    <span
-                      key={idx}
-                      className={`defender-token-dot ${active ? 'token-active' : 'token-spent'}`}
-                    >
-                      ◈
-                    </span>
-                  );
-                })}
-                <span className="defender-budget-count">
-                  {state.tokensRemaining}/{mission.initialTokens}
-                </span>
-              </div>
-            </div>
-            <p className="defender-budget-hint">{dUi.budgetHint}</p>
           </section>
         </div>
       </div>

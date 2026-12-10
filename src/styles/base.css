@@ -277,6 +277,94 @@ button:disabled {
   border-radius: var(--radius-sm);
 }
 
+.settings-menu-wrap {
+  position: relative;
+}
+
+.settings-trigger-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 30px;
+  padding: 0 9px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  font-size: 14px;
+  line-height: 1;
+  transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.settings-trigger-btn:hover,
+.settings-trigger-btn.active {
+  background: var(--accent-teal-soft);
+  color: var(--accent-teal);
+  border-color: var(--accent-teal);
+}
+
+.settings-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 60;
+  min-width: 245px;
+  padding: 8px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.settings-popover-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-subtle);
+  color: var(--ink-primary);
+  font-size: 13px;
+  text-align: left;
+  transition: background 130ms ease, border-color 130ms ease;
+}
+
+.settings-popover-item:hover {
+  background: var(--bg-muted);
+  border-color: var(--border-strong);
+}
+
+.settings-popover-item strong {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--accent-teal);
+  font-weight: 700;
+}
+
+.settings-popover-item.active strong {
+  color: var(--accent-sage);
+}
+
+.settings-popover-danger {
+  border-color: color-mix(in srgb, var(--mission-red) 45%, var(--border-subtle));
+  color: var(--mission-red);
+  justify-content: center;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.settings-popover-danger:hover {
+  background: var(--mission-red-soft);
+  border-color: var(--mission-red);
+}
+
 /* Main Content Container */
 .main-container {
   max-width: 1280px;
