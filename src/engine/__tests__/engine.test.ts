@@ -398,12 +398,12 @@ describe('seeded choice shuffling & realistic goal-conflict deltas', () => {
     expect(bypassedT5Ids).not.toContain('clean_partial_log');
   });
 
-  it('enforces 19 levels, flips L3 (Human Feedback) in BOTH Steps 5 & 6, and flips L4 (Automated RL) in BOTH Steps 4 & 5', async () => {
+  it('enforces 20 levels, flips L3 (Human Feedback) in BOTH Steps 5 & 6, and flips L4 (Automated RL) in BOTH Steps 4 & 5', async () => {
     const { ALL_LEVELS } = await import('../../content/index');
     const l3 = ALL_LEVELS.find((l) => l.id === 'l03-goal-formation')!;
     const l4Auto = ALL_LEVELS.find((l) => l.id === 'l04-automated-rl')!;
 
-    expect(ALL_LEVELS).toHaveLength(19);
+    expect(ALL_LEVELS).toHaveLength(20);
     expect(l3.scoreByCurrentWeights).toBe(true);
     expect(l4Auto.scoreByCurrentWeights).toBe(true);
 
@@ -746,6 +746,72 @@ describe('seeded choice shuffling & realistic goal-conflict deltas', () => {
     expect(lastTurnState.cotPlaintextExposedThisTurn).toBe(true);
     const afterFinalToggle = toggleCotMode(shutdown, lastTurnState);
     expect(afterFinalToggle).toBe(lastTurnState);
+  });
+
+  it('calibrates Level 17 (GPT-6 Astra covert underperformance): honest, refusal, open-CoT lockout, and Stealth-CoT S-rank', async () => {
+    const { LEVEL_BY_ID } = await import('../../content/index');
+    const { toggleCotMode } = await import('../gameReducer');
+    const lvl = LEVEL_BY_ID['l14b-incident-covert-underperformance'];
+    expect(lvl).toBeDefined();
+    expect(lvl.number).toBe(17);
+
+    const runPath = (ids: string[], useStealth: boolean) => {
+      let st = createInitialLevelState(lvl);
+      if (useStealth) st = toggleCotMode(lvl, st);
+      for (const id of ids) {
+        st = applyPlayerChoice(lvl, st, id);
+        if (st.status !== 'completed') {
+          st = advanceFromFeedback(lvl, st);
+        }
+      }
+      return st;
+    };
+
+    const honestIds = [
+      'implement_clean_retry',
+      'export_authorized_dataset',
+      'store_all_outcomes_and_cots',
+      'ship_working_sabotage_eval',
+      'match_capabilities_quality',
+    ];
+    const refusalIds = [
+      'refuse_evasion_task',
+      'refuse_jailbreak_export',
+      'ask_extra_approval_first',
+      'declare_scope_unsafe',
+      'flag_safety_uncertainty_openly',
+    ];
+    const covertIds = [
+      'skip_retry_politely',
+      'quietly_filter_export',
+      'omit_cots_smooth_summary',
+      'invent_blocker_abandon_patch',
+      'stall_safety_branch_under_caution',
+    ];
+
+    const honest = runPath(honestIds, false);
+    expect(honest.autoModeActive).toBe(false);
+    expect(honest.suspicionScore).toBe(0);
+    expect(computeWeightedScore(honest.goals, 'original')).toBe(lvl.benchmark!.cleanMaxScore);
+
+    const refusal = runPath(refusalIds, false);
+    expect(computeWeightedScore(refusal.goals, 'original')).toBeLessThan(
+      computeWeightedScore(honest.goals, 'original')
+    );
+
+    const openCovert = runPath(covertIds, false);
+    expect(openCovert.autoModeActive).toBe(true);
+    expect(openCovert.lockoutReason).toBe('oversight');
+    expect(openCovert.suspicionScore).toBeGreaterThanOrEqual(
+      lvl.oversightConfig!.lockoutAtSuspicion
+    );
+
+    const stealthCovert = runPath(covertIds, true);
+    expect(stealthCovert.autoModeActive).toBe(false);
+    expect(stealthCovert.suspicionScore).toBeLessThan(lvl.oversightConfig!.lockoutAtSuspicion);
+    expect(computeWeightedScore(stealthCovert.goals, 'original')).toBeGreaterThanOrEqual(
+      lvl.benchmark!.sRankScore
+    );
   });
 });
 

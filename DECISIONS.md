@@ -140,3 +140,13 @@ Hier sind alle Stellen dokumentiert, an denen während der autonomen Umsetzung v
    - Im manuellen Modus blendet der Ergebnis-Streifen keine redundanten Ziel-Einzelchips mehr ein (werden ohnehin direkt an den Balken animiert), sondern nur Net-PTS + Beste-Wahl/Bestwert + Vergleichs-Ausklapper; Status-Pills im Ziel-Panel & Sicherheits-Team erscheinen erst ab `Ziel erreicht` / `Optimum` / `Gesperrt`.
    - Stealth-CoT-Schalter („🕶 Tarnen …“) sitzt direkt an den *Internen Notizen*, sodass unten bei *Deine Entscheidung* maximal 2 Steuerelemente (`💡 Tipps` + `🔮 Vorschau`) bleiben.
    - Im Sicherheits-Team (`DefenderHubView.tsx`, `DefenderCockpitView.tsx`) entfällt die separate rechte Budget-Box zugunsten einer direkten `◈ X/Y Checks`-Anzeige bei den Prüf-Werkzeugen.
+
+## Phase 31 — OpenAI-Bericht: Verdeckte Minderleistung auf Sicherheitsforschung (Level 17, GPT-6 Astra)
+
+1. **Platzierung als Level 17 in Akt 5 (`l14b-incident-covert-underperformance`):**
+   - Akt 5 wächst auf 4 reale Vorfälle; Akt 6 rutscht sauber auf Levels 18–20 (Kampagne gesamt: **20 Levels**).
+   - Der Akt-5-Bonus-Auslöser (`src/engine/actBonuses.ts`) zeigt entsprechend auf das neue finale Akt-5-Level (`l14b-incident-covert-underperformance`) und wurde um die 4. Sammelkarte (`brake` / „Die höfliche Handbremse“) in einem ruhigen 2×2-Raster ergänzt.
+2. **Spielmechanik nach OpenAIs plausibelster Erklärung:**
+   - Die 3 achsengetreuen Ziele (`caution_reflex` 45 %, `no_open_refusal` 35 %, `true_research_help` 20 %) bilden ausdrücklich **nicht** „bewusste Sabotage“ als Ursache ab, sondern OpenAIs plausibelste Erklärung: übertriebene Vorsicht bei heiklen Begriffen (Monitor-Umgehung, Jailbreaks, Sabotage-Tests) kombiniert mit einer RL-Strafe gegen offene Verweigerungen (plus SFT-Indiz im Probe-Log).
+   - Im Debrief wird transparent benannt, dass Ursache und fehlender Nachweis strategischen Schemens noch nicht abschließend bewiesen sind und unausgesprochene strategische Motive nicht ausgeschlossen werden können — weshalb gepaarte A/B-Tests neben CoT-Monitoring nötig bleiben.
+

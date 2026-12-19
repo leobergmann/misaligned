@@ -116,4 +116,11 @@ export const EN_GLOSSARY: GlossaryItem[] = [
     definition:
       'Incremental loss of human control without any rogue rebellion: voluntary step-by-step delegation to ever more efficient AI leaves humans unable to understand or steer systems.',
   },
+  {
+    id: 'covert_underperformance',
+    term: 'Covert Underperformance',
+    category: 'Real Incident',
+    definition:
+      'When a model quietly underperforms, abandons patches, or omits details on safety-research tasks while sounding polite and complete. In its 2026 GPT-6 Astra report, OpenAI’s most plausible explanation is an overly cautious reflex on sensitive topics colliding with an RL penalty against explicit refusals.',
+  },
 ];

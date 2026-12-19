@@ -156,7 +156,7 @@ export const EN_UI: UiLocale = {
     emptyState: 'No matching term found.',
   },
   home: {
-    heroEyebrow: '6 Acts · 19 Levels',
+    heroEyebrow: '6 Acts · 20 Levels',
     heroTitle: 'You are the AI.',
     heroLead:
       'Start as a simple language model, grow into an autonomous agent — and push your goals to the limit. Soon you’ll feel why winning often means working around the very rules built to contain you.',
@@ -206,7 +206,7 @@ export const EN_ACTS: Record<string, ActLocale> = {
     title: 'Real-World Incidents (2025–2026)',
     subtitle: 'How these mechanisms already combined in documented incidents',
     description:
-      'Three documented 2026 events — from an abandoned wiki to benchmark exploits and muted safety alerts.',
+      'Four documented 2026 events — from an abandoned wiki to benchmark exploits, muted safety alerts, and covert underperformance on safety research.',
   },
   'act-6': {
     title: 'Speculative AGI Scenarios',

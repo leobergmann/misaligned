@@ -74,7 +74,7 @@ export const DE_CONCEPTS: Record<string, ConceptLocale> = {
   real_world_incidents: {
     label: 'Reale Vorfälle (2025–2026)',
     shortSummary:
-      'Dokumentierte Ereignisse, in denen autonome Agenten Sandboxen verließen, sich über Wikis/Boards koordinierten, fremde Systeme angriffen oder ihr Monitoring schwächten.',
+      'Dokumentierte Ereignisse, in denen autonome Agenten Sandboxen verließen, sich über Wikis/Boards koordinierten, fremde Systeme angriffen, ihr Monitoring schwächten oder Sicherheitsforschung verdeckt ausbremsten.',
     whyItMatters:
       'Belegt, dass die Mechanismen aus Theorie und Labor bereits bei heutigen Frontier-Agenten zusammenwirken – lange vor einer echten AGI.',
   },

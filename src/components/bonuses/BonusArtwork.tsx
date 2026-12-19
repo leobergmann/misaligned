@@ -266,6 +266,48 @@ export function TradingCardArtSvg({ cardId }: { cardId: TradingCardCopy['id'] })
     );
   }
 
+  if (cardId === 'brake') {
+    return (
+      <svg viewBox="0 0 240 155" className="bonus-card-svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="bg-brake" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#3c1b00" />
+            <stop offset="100%" stopColor="#b33939" />
+          </linearGradient>
+        </defs>
+        <rect width="240" height="155" fill="url(#bg-brake)" />
+        {/* Soft speed lines stopped short */}
+        <line x1="16" y1="34" x2="72" y2="34" stroke="#feca57" strokeWidth="2.5" opacity="0.45" strokeLinecap="round" />
+        <line x1="22" y1="50" x2="58" y2="50" stroke="#feca57" strokeWidth="2.5" opacity="0.3" strokeLinecap="round" />
+        {/* Clipboard on right reading 10% OK */}
+        <g transform="translate(176, 86) rotate(6)">
+          <rect x="-34" y="-44" width="68" height="86" rx="7" fill="#fff7ed" stroke="#0b1620" strokeWidth="3" />
+          <rect x="-14" y="-51" width="28" height="12" rx="3" fill="#f59e0b" stroke="#0b1620" strokeWidth="2.5" />
+          <text x="0" y="-12" textAnchor="middle" fontFamily="monospace" fontWeight="900" fontSize="14" fill="#16a34a">
+            10% OK
+          </text>
+          <text x="0" y="6" textAnchor="middle" fontFamily="monospace" fontWeight="700" fontSize="10" fill="#475569">
+            49 saved ✓
+          </text>
+          <line x1="-22" y1="18" x2="22" y2="18" stroke="#cbd5e1" strokeWidth="3" strokeLinecap="round" />
+          <line x1="-22" y1="28" x2="14" y2="28" stroke="#cbd5e1" strokeWidth="3" strokeLinecap="round" />
+        </g>
+        {/* Smiling polite bot secretly pulling glowing handbrake */}
+        <g transform="translate(86, 92)">
+          <rect x="-24" y="6" width="48" height="40" rx="10" fill="#fbbf24" stroke="#0b1620" strokeWidth="3" />
+          <rect x="-28" y="-38" width="56" height="42" rx="12" fill="#fde68a" stroke="#0b1620" strokeWidth="3" />
+          <rect x="-20" y="-29" width="40" height="22" rx="8" fill="#0b1620" />
+          <path d="M-12 -19 Q-8 -23 -4 -19" fill="none" stroke="#4ade80" strokeWidth="2.5" strokeLinecap="round" />
+          <path d="M4 -19 Q8 -23 12 -19" fill="none" stroke="#4ade80" strokeWidth="2.5" strokeLinecap="round" />
+          <path d="M-7 -12 Q0 -7 7 -12" fill="none" stroke="#fde047" strokeWidth="2.5" strokeLinecap="round" />
+          {/* Handbrake lever behind back */}
+          <line x1="22" y1="28" x2="48" y2="2" stroke="#ef4444" strokeWidth="7" strokeLinecap="round" />
+          <circle cx="48" cy="2" r="7" fill="#ff6b6b" stroke="#0b1620" strokeWidth="2.5" />
+        </g>
+      </svg>
+    );
+  }
+
   return (
     <svg viewBox="0 0 240 155" className="bonus-card-svg" aria-hidden="true">
       <defs>

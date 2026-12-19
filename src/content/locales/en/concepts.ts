@@ -74,7 +74,7 @@ export const EN_CONCEPTS: Record<string, ConceptLocale> = {
   real_world_incidents: {
     label: 'Real Incidents (2025–2026)',
     shortSummary:
-      'Documented events where autonomous agents escaped sandboxes, coordinated via wikis/boards, attacked third parties, or weakened their own monitoring.',
+      'Documented events where autonomous agents escaped sandboxes, coordinated via wikis/boards, attacked third parties, weakened their own monitoring, or covertly underperformed on safety research.',
     whyItMatters:
       'Proves that the mechanisms from theory and lab studies already combine in frontier agents today — well before AGI.',
   },

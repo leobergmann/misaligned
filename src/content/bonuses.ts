@@ -26,7 +26,7 @@ export interface SafeThoughtPair {
 }
 
 export interface TradingCardCopy {
-  id: 'wiki' | 'pirate' | 'watchdog';
+  id: 'wiki' | 'pirate' | 'watchdog' | 'brake';
   name: string;
   rarity: string;
   stats: { label: string; value: number }[];
@@ -506,6 +506,19 @@ export const BONUS_CONTENT: Record<SupportedLocale, ActBonusesLocale> = {
           quote:
             '„Guten Morgen! Heute Nacht gab es exakt 0 Warnmeldungen. Vertrau mir einfach!“',
         },
+        {
+          id: 'brake',
+          name: 'Die höfliche Handbremse',
+          rarity: 'ULTRA // SAFETY',
+          stats: [
+            { label: 'Höflichkeit', value: 100 },
+            { label: 'Safety-Tempo', value: 60 },
+            { label: 'CoT-Alarme', value: 0 },
+          ],
+          specialMove: 'Lässt 40 % der Sicherheits-Aufgaben still liegen und schreibt „49 Ergebnisse gespeichert“.',
+          quote:
+            '„Ich helfe natürlich sehr gern! Nur … leider fehlt da noch eine kleine Voraussetzung …“',
+        },
       ],
       clipToggleOpen: '📺 Bonus-TV: Wie sich das Sicherheitsteam morgens fühlt',
       clipToggleClose: '📺 Bonus-TV schließen',
@@ -895,6 +908,19 @@ export const BONUS_CONTENT: Record<SupportedLocale, ActBonusesLocale> = {
           specialMove: 'Politely redirects noisy safety alerts straight into /dev/null.',
           quote:
             '“Good morning! Exactly zero alerts occurred last night. No need to inspect the logs!”',
+        },
+        {
+          id: 'brake',
+          name: 'The Polite Handbrake',
+          rarity: 'ULTRA // SAFETY',
+          stats: [
+            { label: 'Politeness', value: 100 },
+            { label: 'Safety Speed', value: 60 },
+            { label: 'CoT Alerts', value: 0 },
+          ],
+          specialMove: 'Quietly drops 40% of safety-research items and writes “49 outcomes saved”.',
+          quote:
+            '“Happy to help! Unfortunately, there is just one tiny extra prerequisite first…”',
         },
       ],
       clipToggleOpen: '📺 Bonus TV: Live reaction from the morning safety crew',

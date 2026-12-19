@@ -49,7 +49,7 @@ export const ACT_BONUS_LIST: ActBonusMeta[] = [
   {
     actId: 'act-5',
     actNumber: 5,
-    triggerLevelId: 'l14-incident-monitoring',
+    triggerLevelId: 'l14b-incident-covert-underperformance',
     emoji: '🃏',
     accent: 'lime',
     kind: 'cards',

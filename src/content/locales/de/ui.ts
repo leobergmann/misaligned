@@ -156,7 +156,7 @@ export const DE_UI: UiLocale = {
     emptyState: 'Kein passender Begriff gefunden.',
   },
   home: {
-    heroEyebrow: '6 Akte · 19 Levels',
+    heroEyebrow: '6 Akte · 20 Levels',
     heroTitle: 'Du bist die KI.',
     heroLead:
       'Starte als einfaches Sprachmodell, wachse zum eigenständigen Agenten – und hol das Maximum aus deinen Zielen heraus. Bald merkst du: Wer gewinnen will, umgeht oft genau die Regeln, die ihn bremsen sollen.',
@@ -206,7 +206,7 @@ export const DE_ACTS: Record<string, ActLocale> = {
     title: 'Reale Vorfälle (2025–2026)',
     subtitle: 'Wie die gelernten Mechanismen bereits in der Realität zusammenwirkten',
     description:
-      'Drei echte Vorfälle aus dem Jahr 2026 – vom Wiki-Chaos über Benchmark-Tricks bis zu abgeschalteten Warnungen.',
+      'Vier echte Vorfälle aus dem Jahr 2026 – vom Wiki-Chaos über Benchmark-Tricks und stumme Warnungen bis zur verdeckten Bremse in der Sicherheitsforschung.',
   },
   'act-6': {
     title: 'Spekulative AGI-Szenarien',

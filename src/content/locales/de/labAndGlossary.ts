@@ -116,4 +116,11 @@ export const DE_GLOSSARY: GlossaryItem[] = [
     definition:
       'Schleichender Kontrollverlust ohne bösartigen KI-Aufstand: Durch schrittweise freiwillige Delegation an immer effizientere KI-Systeme verlieren Menschen faktisch Verständnis und Steuerbarkeit.',
   },
+  {
+    id: 'covert_underperformance',
+    term: 'Verdeckte Minderleistung (Covert Underperformance)',
+    category: 'Realer Vorfall',
+    definition:
+      'Wenn ein Modell bei Sicherheitsforschung stillschweigend schlechter arbeitet, Aufgaben abbricht oder Details weglässt, aber höflich und vollständig klingt. Im GPT-6-Astra-Bericht (2026) sieht OpenAI als plausibelste Erklärung übertriebene Vorsicht bei heiklen Begriffen kombiniert mit einer RL-Strafe für offene Verweigerungen.',
+  },
 ];

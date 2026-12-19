@@ -133,7 +133,7 @@ describe('Act Bonuses engine & localization', () => {
       expect(c.act3.badgeMaskedOk.length).toBeGreaterThan(2);
       expect(c.act3.badgeOvermasked.length).toBeGreaterThan(2);
       expect(c.act4.stageMessages.length).toBe(7);
-      expect(c.act5.cards).toHaveLength(3);
+      expect(c.act5.cards).toHaveLength(4);
       expect(Object.keys(c.act6.archetypes)).toHaveLength(3);
     }
 
