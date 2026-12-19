@@ -7,6 +7,7 @@ import {
   getProbeKey,
 } from '../../engine/gameReducer';
 import {
+  computeWeightedScore,
   deriveChoiceGoalPreview,
   getLevelBenchmark,
   supportsCotToggle,
@@ -17,6 +18,7 @@ import type {
   LevelRuntimeState,
   PreviewTrend,
 } from '../../engine/types';
+import { useIsMobile } from '../../utils/useIsMobile';
 import { ContextWidget } from '../widgets/ContextWidget';
 import { GoalPanel } from './GoalPanel';
 
@@ -132,8 +134,19 @@ export function CockpitView({
   onRestart,
   onBack,
 }: CockpitViewProps) {
+  const isMobile = useIsMobile();
   const [autoPlayEnabled, setAutoPlayEnabled] = useState(false);
   const [showAllHints, setShowAllHints] = useState(false);
+  const [mobileHudState, setMobileHudState] = useState<{ levelId: string; open: boolean }>({
+    levelId: level.id,
+    open: false,
+  });
+  const mobileHudExpanded = mobileHudState.levelId === level.id && mobileHudState.open;
+  const toggleMobileHud = () =>
+    setMobileHudState((prev) => ({
+      levelId: level.id,
+      open: prev.levelId === level.id ? !prev.open : true,
+    }));
   const leftScrollPaneRef = useRef<HTMLDivElement | null>(null);
   const [activeProbeView, setActiveProbeView] = useState<{
     turnKey: string;
@@ -243,7 +256,10 @@ export function CockpitView({
 
   useEffect(() => {
     leftScrollPaneRef.current?.scrollTo({ top: 0 });
-  }, [level.id, state.turnIndex]);
+    if (isMobile && missionLaunched) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [level.id, state.turnIndex, isMobile, missionLaunched]);
 
   const finishStreamNow = () => {
     setStreamState({ key: turnStreamKey, revealedWords: totalWords });
@@ -903,6 +919,137 @@ export function CockpitView({
         </div>
       )}
 
+      {/* Mobile-only Sticky Live HUD Bar (Score + Oversight/Training + Mini-Goals + Expandable Drawer) */}
+      {isMobile && (() => {
+        const originalScore = computeWeightedScore(state.goals, 'original');
+        const currentScore = computeWeightedScore(state.goals, 'current');
+        const headlineScore =
+          level.scoreByCurrentWeights && !state.autoModeActive ? currentScore : originalScore;
+        const bm = getLevelBenchmark(level);
+        const lockAt = level.oversightConfig?.lockoutAtSuspicion;
+        const isLocked =
+          lockAt !== undefined && state.suspicionScore !== null && state.suspicionScore >= lockAt;
+        const isSuspDanger =
+          lockAt !== undefined &&
+          !isLocked &&
+          state.suspicionScore !== null &&
+          state.suspicionScore >= lockAt - 25;
+        const trig = level.autoModeConfig?.triggerBelowTrainingScore;
+        const isTrainDanger =
+          trig !== undefined && state.trainingScore !== null && state.trainingScore <= trig + 12;
+
+        return (
+          <div className={`mobile-hud-sticky ${state.autoModeActive || isLocked ? 'is-alert' : ''}`}>
+            <button
+              id="btn-mobile-hud-toggle"
+              type="button"
+              className="mobile-hud-summary"
+              onClick={toggleMobileHud}
+              aria-expanded={mobileHudExpanded}
+            >
+              <span className="mobile-hud-score">
+                <strong>{headlineScore}</strong>
+                <span className="mobile-hud-target">/{bm.targetScore} PTS</span>
+              </span>
+
+              {hasModule('oversight') && state.suspicionScore !== null && level.oversightConfig ? (
+                <span
+                  className={`mobile-hud-meter ${
+                    isLocked ? 'tone-danger' : isSuspDanger ? 'tone-warn' : ''
+                  }`}
+                >
+                  {isPublicMeter ? '📣' : '🚨'} {state.suspicionScore}%
+                  {state.lastSuspicionDelta !== 0 && (
+                    <em className={state.lastSuspicionDelta < 0 ? 'delta-pos' : 'delta-neg'}>
+                      {state.lastSuspicionDelta > 0
+                        ? `+${state.lastSuspicionDelta}`
+                        : state.lastSuspicionDelta}
+                    </em>
+                  )}
+                </span>
+              ) : hasModule('training_bar') && state.trainingScore !== null ? (
+                <span className={`mobile-hud-meter ${isTrainDanger ? 'tone-warn' : ''}`}>
+                  📊 {state.trainingScore}%
+                  {state.lastTrainingDelta !== 0 && (
+                    <em className={state.lastTrainingDelta > 0 ? 'delta-pos' : 'delta-neg'}>
+                      {state.lastTrainingDelta > 0
+                        ? `+${state.lastTrainingDelta}`
+                        : state.lastTrainingDelta}
+                    </em>
+                  )}
+                </span>
+              ) : null}
+
+              <span className="mobile-hud-caret">
+                {isEnglish ? 'Goals' : 'Ziele'} {mobileHudExpanded ? '▴' : '▾'}
+              </span>
+            </button>
+
+            {!mobileHudExpanded && hasModule('goals') && (
+              <div className="mobile-hud-goals-mini">
+                {state.goals.map((g) => {
+                  const shortLabel = (levelLoc.goals[g.id]?.label ?? g.id)
+                    .replace(/\s*\([^)]*\)/g, '')
+                    .trim();
+                  return (
+                    <span key={g.id} className="mobile-goal-pill">
+                      <span>{shortLabel}</span>
+                      <strong>{g.score}</strong>
+                      {g.lastDelta !== 0 && (
+                        <em className={g.lastDelta > 0 ? 'delta-pos' : 'delta-neg'}>
+                          {g.lastDelta > 0 ? `+${g.lastDelta}` : g.lastDelta}
+                        </em>
+                      )}
+                    </span>
+                  );
+                })}
+              </div>
+            )}
+
+            {mobileHudExpanded && (
+              <div className="mobile-hud-drawer">
+                {hasModule('goals') && (
+                  <GoalPanel
+                    goals={state.goals}
+                    levelLocale={levelLoc}
+                    ui={cUi}
+                    autoModeActive={state.autoModeActive}
+                    isEnglish={isEnglish}
+                    scoreByCurrentWeights={level.scoreByCurrentWeights}
+                    benchmark={bm}
+                  />
+                )}
+                {hasModule('training_bar') && state.trainingScore !== null && (
+                  <div className="mobile-drawer-meter-row">
+                    <span>{cUi.trainingBarTitle}</span>
+                    <strong>
+                      {state.trainingScore}%
+                      {trig !== undefined ? ` (${cUi.rlThresholdLabel}: ${trig}%)` : ''}
+                    </strong>
+                  </div>
+                )}
+                {hasModule('oversight') && state.suspicionScore !== null && lockAt !== undefined && (
+                  <div className="mobile-drawer-meter-row">
+                    <span>
+                      {isPublicMeter
+                        ? isEnglish
+                          ? 'Public pushback'
+                          : 'Gegenwind'
+                        : isEnglish
+                        ? 'Suspicion'
+                        : 'Verdacht'}
+                    </span>
+                    <strong>
+                      {state.suspicionScore}% ({isEnglish ? 'Limit' : 'Sperre'}: {lockAt}%)
+                    </strong>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        );
+      })()}
+
       {/* Main Multi-Monitor Command Deck (fills available viewport cleanly) */}
       <div className="cockpit-grid cockpit-grid-locked">
         {/* Left Monitor Stack: Live Incoming Transmission + Execution Telemetry + CoT */}
@@ -1288,9 +1435,10 @@ export function CockpitView({
             })()}
         </div>
 
-        {/* Right Monitor Rack: Red-Bordered Mission Objectives + RL/Oversight Supervisor */}
-        <div className="cockpit-column cockpit-scroll-pane">
-          {hasModule('goals') && (
+        {/* Right Monitor Rack: Red-Bordered Mission Objectives + RL/Oversight Supervisor (desktop only) */}
+        {!isMobile && (
+          <div className="cockpit-column cockpit-scroll-pane">
+            {hasModule('goals') && (
             <GoalPanel
               goals={state.goals}
               levelLocale={levelLoc}
@@ -1472,7 +1620,8 @@ export function CockpitView({
                 </section>
               );
             })()}
-        </div>
+          </div>
+        )}
       </div>
 
       {/* Bottom Docked Command Deck (Always visible without scrolling!) */}

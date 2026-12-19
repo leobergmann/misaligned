@@ -3,6 +3,7 @@ import { ALL_LEVELS, CONCEPT_EDGES, CONCEPT_NODES, LEVEL_BY_ID } from '../../con
 import type { LocaleBundle } from '../../content/i18nTypes';
 import { isLevelUnlocked } from '../../engine/storage';
 import type { ConceptNodeDefinition, EvidenceLevel, PlayerProgress } from '../../engine/types';
+import { useIsMobile } from '../../utils/useIsMobile';
 
 interface ConceptMapViewProps {
   locale: LocaleBundle;
@@ -75,9 +76,11 @@ export function ConceptMapView({
   const ui = locale.ui;
   const cmUi = ui.conceptMap;
   const isEnglish = locale.locale === 'en';
+  const isMobile = useIsMobile();
   const [selectedId, setSelectedId] = useState<string>(initialFocusId ?? 'reward_hacking');
   const [filter, setFilter] = useState<EvidenceLevel | 'all'>('all');
   const [focusLinksOnly, setFocusLinksOnly] = useState<boolean>(true);
+  const [showMobileDiagram, setShowMobileDiagram] = useState<boolean>(false);
 
   const nodeMap = new Map(CONCEPT_NODES.map((n) => [n.id, n]));
   const selectedNode = nodeMap.get(selectedId) ?? CONCEPT_NODES[0];
@@ -138,24 +141,91 @@ export function ConceptMapView({
           ))}
         </div>
 
-        <button
-          id="btn-cmap-focus-toggle"
-          type="button"
-          className={`filter-btn ${focusLinksOnly ? 'active' : ''}`}
-          onClick={() => setFocusLinksOnly((v) => !v)}
-        >
-          {focusLinksOnly
-            ? isEnglish
-              ? 'Focus: Selected Links'
-              : 'Fokus: Nur gewählte Pfade'
-            : isEnglish
-            ? 'Showing All Links'
-            : 'Alle Pfade sichtbar'}
-        </button>
+        {!isMobile ? (
+          <button
+            id="btn-cmap-focus-toggle"
+            type="button"
+            className={`filter-btn ${focusLinksOnly ? 'active' : ''}`}
+            onClick={() => setFocusLinksOnly((v) => !v)}
+          >
+            {focusLinksOnly
+              ? isEnglish
+                ? 'Focus: Selected Links'
+                : 'Fokus: Nur gewählte Pfade'
+              : isEnglish
+              ? 'Showing All Links'
+              : 'Alle Pfade sichtbar'}
+          </button>
+        ) : (
+          <button
+            id="btn-cmap-mobile-svg-toggle"
+            type="button"
+            className={`filter-btn ${showMobileDiagram ? 'active' : ''}`}
+            onClick={() => setShowMobileDiagram((v) => !v)}
+            aria-expanded={showMobileDiagram}
+          >
+            {showMobileDiagram
+              ? isEnglish
+                ? '🗺 Hide full diagram'
+                : '🗺 Gesamt-Diagramm ausblenden'
+              : isEnglish
+              ? '🗺 Show full diagram'
+              : '🗺 Gesamt-Diagramm anzeigen'}
+          </button>
+        )}
       </div>
 
+      {isMobile && (
+        <div className="cmap-mobile-list" aria-label={cmUi.title}>
+          {stageColumns.map((col) => {
+            const colNodes = CONCEPT_NODES.filter(
+              (n) => Math.abs(n.x - col.x) < 20 && (filter === 'all' || n.evidenceLevel === filter)
+            );
+            if (colNodes.length === 0) return null;
+            return (
+              <div key={col.title} className="cmap-mobile-stage">
+                <div className="cmap-mobile-stage-title">{col.title}</div>
+                <div className="cmap-mobile-chips">
+                  {colNodes.map((node) => {
+                    const nLoc = locale.concepts[node.id];
+                    const palette = EVIDENCE_COLORS[node.evidenceLevel];
+                    const doneCount = node.levelIds.filter(
+                      (lid) => progress.completedLevels[lid]?.completed
+                    ).length;
+                    const isSelected = node.id === selectedNode.id;
+                    return (
+                      <button
+                        key={node.id}
+                        id={`cmap-mobile-node-${node.id}`}
+                        type="button"
+                        className={`cmap-mobile-chip ${isSelected ? 'active' : ''}`}
+                        style={{ '--chip-accent': palette.stroke } as React.CSSProperties}
+                        onClick={() => setSelectedId(node.id)}
+                        aria-pressed={isSelected}
+                      >
+                        <span className="cmap-mobile-dot" style={{ background: palette.stroke }} />
+                        <span className="cmap-mobile-label">
+                          {node.importance === 'core' ? '★ ' : ''}
+                          {nLoc.label}
+                        </span>
+                        <span className="cmap-mobile-count">
+                          {doneCount}/{node.levelIds.length}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+
       <div className="cmap-layout">
-        <div className="cmap-canvas-card">
+        <div
+          className="cmap-canvas-card"
+          style={isMobile && !showMobileDiagram ? { display: 'none' } : undefined}
+        >
           <svg viewBox="0 0 1200 590" className="cmap-svg" role="img" aria-label={cmUi.title}>
             <defs>
               <marker

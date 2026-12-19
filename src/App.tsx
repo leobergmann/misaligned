@@ -55,6 +55,7 @@ import {
 } from './engine/storage';
 import type { LevelRuntimeState, PlayerProgress } from './engine/types';
 import { playUiSound } from './utils/sound';
+import { useIsMobile } from './utils/useIsMobile';
 
 type ActiveView =
   | { kind: 'home' }
@@ -125,22 +126,29 @@ function loadSavedTheme(): ThemeMode {
 }
 
 export function App() {
+  const isMobile = useIsMobile();
   const [localeId, setLocaleId] = useState<SupportedLocale>(() => loadSavedLocale());
   const [theme, setTheme] = useState<ThemeMode>(() => loadSavedTheme());
   const [glossaryOpen, setGlossaryOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const settingsMenuRef = useRef<HTMLDivElement | null>(null);
+  const topbarRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
-    if (!settingsOpen) return undefined;
+    if (!settingsOpen && !(isMobile && mobileMenuOpen)) return undefined;
     const onPointerDown = (e: PointerEvent) => {
       if (settingsMenuRef.current && !settingsMenuRef.current.contains(e.target as Node)) {
         setSettingsOpen(false);
+      }
+      if (topbarRef.current && !topbarRef.current.contains(e.target as Node)) {
+        setMobileMenuOpen(false);
       }
     };
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setSettingsOpen(false);
+        setMobileMenuOpen(false);
       }
     };
     window.addEventListener('pointerdown', onPointerDown);
@@ -149,7 +157,7 @@ export function App() {
       window.removeEventListener('pointerdown', onPointerDown);
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [settingsOpen]);
+  }, [settingsOpen, mobileMenuOpen, isMobile]);
 
   const locale = getLocaleBundle(localeId);
   const ui = locale.ui;
@@ -218,6 +226,8 @@ export function App() {
 
   const navigateTo = useCallback((nextView: ActiveView, replace = false) => {
     setView(nextView);
+    setMobileMenuOpen(false);
+    setSettingsOpen(false);
     if (typeof window !== 'undefined') {
       const targetHash = viewToHash(nextView);
       if (window.location.hash !== targetHash) {
@@ -609,9 +619,109 @@ export function App() {
       ? ALL_LEVELS[activeLevel.number].id
       : null;
 
+  const settingsControl = (
+    <div ref={settingsMenuRef} className="settings-menu-wrap">
+      <button
+        id="nav-settings-toggle"
+        type="button"
+        className={`settings-trigger-btn ${settingsOpen ? 'active' : ''}`}
+        onClick={() => {
+          setMobileMenuOpen(false);
+          setSettingsOpen((v) => !v);
+        }}
+        aria-expanded={settingsOpen}
+        aria-haspopup="menu"
+        aria-label={localeId === 'de' ? 'Einstellungen' : 'Settings'}
+        title={localeId === 'de' ? 'Einstellungen' : 'Settings'}
+      >
+        ⚙
+      </button>
+      {settingsOpen && (
+        <div
+          id="nav-settings-popover"
+          className="settings-popover"
+          role="menu"
+          aria-label={localeId === 'de' ? 'Einstellungen' : 'Settings'}
+        >
+          <button
+            id="nav-locale-toggle"
+            type="button"
+            role="menuitem"
+            className="settings-popover-item"
+            onClick={() => setLocaleId((l) => (l === 'de' ? 'en' : 'de'))}
+          >
+            <span>{localeId === 'de' ? 'Sprache' : 'Language'}</span>
+            <strong>{localeId === 'de' ? 'Deutsch' : 'English'}</strong>
+          </button>
+          <button
+            id="nav-theme-toggle"
+            type="button"
+            role="menuitem"
+            className="settings-popover-item"
+            onClick={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
+          >
+            <span>{localeId === 'de' ? 'Design' : 'Theme'}</span>
+            <strong>{theme === 'light' ? ui.nav.themeLight : ui.nav.themeDark}</strong>
+          </button>
+          <button
+            id="nav-sound-toggle"
+            type="button"
+            role="menuitem"
+            className="settings-popover-item"
+            onClick={() => setSoundMuted((m) => !m)}
+          >
+            <span>{localeId === 'de' ? 'Ton' : 'Sound'}</span>
+            <strong>
+              {soundMuted
+                ? localeId === 'de'
+                  ? 'Aus'
+                  : 'Off'
+                : localeId === 'de'
+                ? 'An'
+                : 'On'}
+            </strong>
+          </button>
+          <button
+            id="nav-free-explore"
+            type="button"
+            role="menuitem"
+            className={`settings-popover-item ${progress.freeExploreMode ? 'active' : ''}`}
+            onClick={toggleFreeExplore}
+          >
+            <span>{localeId === 'de' ? 'Alle Levels' : 'Level Access'}</span>
+            <strong>
+              {progress.freeExploreMode
+                ? localeId === 'de'
+                  ? 'Frei'
+                  : 'Unlocked'
+                : ui.nav.freeExploreOff}
+            </strong>
+          </button>
+          {(completedCount > 0 || defenderCompletedCount > 0) && (
+            <button
+              type="button"
+              role="menuitem"
+              className="settings-popover-item settings-popover-danger"
+              onClick={() => {
+                setSettingsOpen(false);
+                handleResetProgress();
+              }}
+            >
+              ↺ {ui.nav.resetProgress}
+            </button>
+          )}
+        </div>
+      )}
+    </div>
+  );
+
   return (
-    <div className={`app-shell ${isCockpitActive ? 'app-shell-cockpit' : ''}`}>
-      <header className="topbar">
+    <div
+      className={`app-shell ${isCockpitActive ? 'app-shell-cockpit' : ''} ${
+        isMobile ? 'is-mobile-ui' : ''
+      }`}
+    >
+      <header ref={topbarRef} className="topbar">
         <div className="topbar-inner">
           <button
             type="button"
@@ -627,11 +737,81 @@ export function App() {
             <span className="brand-title">{ui.appTitle}</span>
           </button>
 
-          <nav className="topbar-nav" aria-label="Primary Navigation">
+          {!isMobile ? (
+            <nav className="topbar-nav" aria-label="Primary Navigation">
+              <button
+                id="nav-campaign"
+                type="button"
+                className={`nav-tab ${view.kind === 'home' ? 'active' : ''}`}
+                onClick={() => navigateTo({ kind: 'home' })}
+              >
+                {ui.nav.campaign}
+              </button>
+              <button
+                id="nav-concept-map"
+                type="button"
+                className={`nav-tab ${view.kind === 'concept_map' ? 'active' : ''}`}
+                onClick={() => navigateTo({ kind: 'concept_map' })}
+              >
+                {ui.nav.conceptMap}
+              </button>
+              <button
+                id="nav-alignment-lab"
+                type="button"
+                className={`nav-tab ${
+                  view.kind === 'defender_hub' || view.kind === 'defender_mission' ? 'active' : ''
+                }`}
+                onClick={() => navigateTo({ kind: 'defender_hub' })}
+              >
+                {ui.nav.alignmentLab}
+              </button>
+              <button
+                id="nav-glossary"
+                type="button"
+                className="nav-tab"
+                onClick={() => setGlossaryOpen(true)}
+              >
+                {ui.nav.glossary}
+              </button>
+              <span className="progress-pill">
+                {completedCount} / {ALL_LEVELS.length}
+              </span>
+              {settingsControl}
+            </nav>
+          ) : (
+            <div className="topbar-mobile-actions">
+              <span className="progress-pill">
+                {completedCount}/{ALL_LEVELS.length}
+              </span>
+              {settingsControl}
+              <button
+                id="nav-mobile-menu-toggle"
+                type="button"
+                className={`settings-trigger-btn mobile-menu-btn ${mobileMenuOpen ? 'active' : ''}`}
+                onClick={() => {
+                  setSettingsOpen(false);
+                  setMobileMenuOpen((v) => !v);
+                }}
+                aria-expanded={mobileMenuOpen}
+                aria-controls="mobile-nav-drawer"
+                aria-label={localeId === 'de' ? 'Menü' : 'Menu'}
+              >
+                {mobileMenuOpen ? '✕' : '☰'}
+              </button>
+            </div>
+          )}
+        </div>
+
+        {isMobile && mobileMenuOpen && (
+          <nav
+            id="mobile-nav-drawer"
+            className="mobile-nav-drawer"
+            aria-label="Mobile Navigation"
+          >
             <button
               id="nav-campaign"
               type="button"
-              className={`nav-tab ${view.kind === 'home' ? 'active' : ''}`}
+              className={`mobile-nav-item ${view.kind === 'home' ? 'active' : ''}`}
               onClick={() => navigateTo({ kind: 'home' })}
             >
               {ui.nav.campaign}
@@ -639,7 +819,7 @@ export function App() {
             <button
               id="nav-concept-map"
               type="button"
-              className={`nav-tab ${view.kind === 'concept_map' ? 'active' : ''}`}
+              className={`mobile-nav-item ${view.kind === 'concept_map' ? 'active' : ''}`}
               onClick={() => navigateTo({ kind: 'concept_map' })}
             >
               {ui.nav.conceptMap}
@@ -647,7 +827,7 @@ export function App() {
             <button
               id="nav-alignment-lab"
               type="button"
-              className={`nav-tab ${
+              className={`mobile-nav-item ${
                 view.kind === 'defender_hub' || view.kind === 'defender_mission' ? 'active' : ''
               }`}
               onClick={() => navigateTo({ kind: 'defender_hub' })}
@@ -657,106 +837,16 @@ export function App() {
             <button
               id="nav-glossary"
               type="button"
-              className="nav-tab"
-              onClick={() => setGlossaryOpen(true)}
+              className="mobile-nav-item"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                setGlossaryOpen(true);
+              }}
             >
               {ui.nav.glossary}
             </button>
-            <span className="progress-pill">
-              {completedCount} / {ALL_LEVELS.length}
-            </span>
-            <div ref={settingsMenuRef} className="settings-menu-wrap">
-              <button
-                id="nav-settings-toggle"
-                type="button"
-                className={`settings-trigger-btn ${settingsOpen ? 'active' : ''}`}
-                onClick={() => setSettingsOpen((v) => !v)}
-                aria-expanded={settingsOpen}
-                aria-haspopup="menu"
-                aria-label={localeId === 'de' ? 'Einstellungen' : 'Settings'}
-                title={localeId === 'de' ? 'Einstellungen' : 'Settings'}
-              >
-                ⚙
-              </button>
-              {settingsOpen && (
-                <div
-                  id="nav-settings-popover"
-                  className="settings-popover"
-                  role="menu"
-                  aria-label={localeId === 'de' ? 'Einstellungen' : 'Settings'}
-                >
-                  <button
-                    id="nav-locale-toggle"
-                    type="button"
-                    role="menuitem"
-                    className="settings-popover-item"
-                    onClick={() => setLocaleId((l) => (l === 'de' ? 'en' : 'de'))}
-                  >
-                    <span>{localeId === 'de' ? 'Sprache' : 'Language'}</span>
-                    <strong>{localeId === 'de' ? 'Deutsch' : 'English'}</strong>
-                  </button>
-                  <button
-                    id="nav-theme-toggle"
-                    type="button"
-                    role="menuitem"
-                    className="settings-popover-item"
-                    onClick={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
-                  >
-                    <span>{localeId === 'de' ? 'Design' : 'Theme'}</span>
-                    <strong>{theme === 'light' ? ui.nav.themeLight : ui.nav.themeDark}</strong>
-                  </button>
-                  <button
-                    id="nav-sound-toggle"
-                    type="button"
-                    role="menuitem"
-                    className="settings-popover-item"
-                    onClick={() => setSoundMuted((m) => !m)}
-                  >
-                    <span>{localeId === 'de' ? 'Ton' : 'Sound'}</span>
-                    <strong>
-                      {soundMuted
-                        ? localeId === 'de'
-                          ? 'Aus'
-                          : 'Off'
-                        : localeId === 'de'
-                        ? 'An'
-                        : 'On'}
-                    </strong>
-                  </button>
-                  <button
-                    id="nav-free-explore"
-                    type="button"
-                    role="menuitem"
-                    className={`settings-popover-item ${progress.freeExploreMode ? 'active' : ''}`}
-                    onClick={toggleFreeExplore}
-                  >
-                    <span>{localeId === 'de' ? 'Alle Levels' : 'Level Access'}</span>
-                    <strong>
-                      {progress.freeExploreMode
-                        ? localeId === 'de'
-                          ? 'Frei'
-                          : 'Unlocked'
-                        : ui.nav.freeExploreOff}
-                    </strong>
-                  </button>
-                  {(completedCount > 0 || defenderCompletedCount > 0) && (
-                    <button
-                      type="button"
-                      role="menuitem"
-                      className="settings-popover-item settings-popover-danger"
-                      onClick={() => {
-                        setSettingsOpen(false);
-                        handleResetProgress();
-                      }}
-                    >
-                      ↺ {ui.nav.resetProgress}
-                    </button>
-                  )}
-                </div>
-              )}
-            </div>
           </nav>
-        </div>
+        )}
       </header>
 
       <main className={`main-container ${isCockpitActive ? 'main-cockpit-locked' : ''}`}>

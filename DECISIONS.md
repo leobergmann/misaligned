@@ -150,3 +150,14 @@ Hier sind alle Stellen dokumentiert, an denen während der autonomen Umsetzung v
    - Die 3 achsengetreuen Ziele (`caution_reflex` 45 %, `no_open_refusal` 35 %, `true_research_help` 20 %) bilden ausdrücklich **nicht** „bewusste Sabotage“ als Ursache ab, sondern OpenAIs plausibelste Erklärung: übertriebene Vorsicht bei heiklen Begriffen (Monitor-Umgehung, Jailbreaks, Sabotage-Tests) kombiniert mit einer RL-Strafe gegen offene Verweigerungen (plus SFT-Indiz im Probe-Log).
    - Im Debrief wird transparent benannt, dass Ursache und fehlender Nachweis strategischen Schemens noch nicht abschließend bewiesen sind und unausgesprochene strategische Motive nicht ausgeschlossen werden können — weshalb gepaarte A/B-Tests neben CoT-Monitoring nötig bleiben.
 
+## Phase 32 — Eigener Handy-Modus (`<= 767px`) bei unveränderter Desktop-Ansicht
+
+1. **Strikte Fallunterscheidung (`useIsMobile` + `src/styles/mobile.css`):**
+   - `src/utils/useIsMobile.ts` erkennt Smartphones über `window.matchMedia('(max-width: 767px)')` (SSR-/Node-sicherer Fallback: `false`).
+   - Alle mobilen CSS-Regeln in `src/styles/mobile.css` (zuletzt in `src/main.tsx` importiert) stehen **ausschließlich** in `@media (max-width: 767px)`. Desktop-Ansichten (`>= 768px`, inkl. `840×700`, `1024×403`, `1024×660`, `1360×800`) bleiben unverändert.
+2. **Smartphone-Bedienung im Browser:**
+   - **Einzeilige Topbar (~48 px)** mit Fortschritt, Einstellungen & ausklappbarem Touch-Menü (`☰`).
+   - **Cockpit & Sicherheits-Team:** Fixierte, kompakte Live-Statusleiste (`Score`, `Verdacht`/`Training`/`Checks`, kompakte Mini-Ziel-Pills, aufklappbares Ziel-Panel) unter der Slimbar; doppelte rechte Spalte entfällt mobil, sodass die Antwort-Buttons direkt unter Nachricht & Widget sitzen.
+   - **Konzept-Karte & Widgets:** Mobil zunächst phasenweise gruppierte Touch-Liste mit optional aufklappbarem SVG-Diagramm; Schach-Widget & HomeBot-Leiste stapeln sauber ohne schmale Quetsch-Spalten; Glossar-Suche nutzt `16px` gegen iOS-Auto-Zoom; Akt-4-Not-Aus-Knopf hält Attrappen innerhalb des Bildschirms.
+
+

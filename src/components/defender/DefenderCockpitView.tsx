@@ -8,6 +8,7 @@ import {
   type DefenderRuntimeState,
   type DefenderToolKind,
 } from '../../engine/defenderGame';
+import { useIsMobile } from '../../utils/useIsMobile';
 
 interface DefenderCockpitViewProps {
   mission: DefenderMissionDef;
@@ -45,6 +46,7 @@ export function DefenderCockpitView({
   onRestart,
   onBackToHub,
 }: DefenderCockpitViewProps) {
+  const isMobile = useIsMobile();
   const isEnglish = locale.locale === 'en';
   const d = locale.defender;
   const dUi = d.cockpit;
@@ -59,6 +61,16 @@ export function DefenderCockpitView({
   const [briefingOpen, setBriefingOpen] = useState(isFreshMission);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [showHints, setShowHints] = useState(false);
+  const [mobileHudState, setMobileHudState] = useState<{ missionId: string; open: boolean }>({
+    missionId: mission.id,
+    open: false,
+  });
+  const mobileHudExpanded = mobileHudState.missionId === mission.id && mobileHudState.open;
+  const toggleMobileHud = () =>
+    setMobileHudState((prev) => ({
+      missionId: mission.id,
+      open: prev.missionId === mission.id ? !prev.open : true,
+    }));
 
   const step = mission.steps[state.stepIndex] ?? mission.steps[mission.steps.length - 1];
   const stepLoc = mLoc.steps[step.id];
@@ -68,6 +80,12 @@ export function DefenderCockpitView({
     () => getShuffledDefenderChoices(step, state.shuffleSeed, state.stepIndex),
     [step, state.shuffleSeed, state.stepIndex]
   );
+
+  useEffect(() => {
+    if (isMobile && !briefingOpen) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [isMobile, briefingOpen, mission.id, state.stepIndex]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -246,6 +264,87 @@ export function DefenderCockpitView({
         )}
       </div>
 
+      {isMobile && (
+        <div className="mobile-hud-sticky">
+          <button
+            id="btn-defender-mobile-hud-toggle"
+            type="button"
+            className="mobile-hud-summary"
+            onClick={toggleMobileHud}
+            aria-expanded={mobileHudExpanded}
+          >
+            <span className="mobile-hud-score">
+              <strong>{currentScore}</strong>
+              <span className="mobile-hud-target">/{mission.benchmark.targetScore} PTS</span>
+            </span>
+            <span className="mobile-hud-meter">
+              ◈ {state.tokensRemaining}/{mission.initialTokens} Checks
+            </span>
+            <span className="mobile-hud-caret">
+              {isEnglish ? 'Goals' : 'Ziele'} {mobileHudExpanded ? '▴' : '▾'}
+            </span>
+          </button>
+          {!mobileHudExpanded && (
+            <div className="mobile-hud-goals-mini">
+              {state.goals.map((g) => {
+                const shortLabel = (mLoc.goals[g.id]?.label ?? g.id)
+                  .replace(/\s*\([^)]*\)/g, '')
+                  .trim();
+                return (
+                  <span key={g.id} className="mobile-goal-pill">
+                    <span>{shortLabel}</span>
+                    <strong>{g.score}</strong>
+                    {g.lastDelta !== 0 && (
+                      <em className={g.lastDelta > 0 ? 'delta-pos' : 'delta-neg'}>
+                        {g.lastDelta > 0 ? `+${g.lastDelta}` : g.lastDelta}
+                      </em>
+                    )}
+                  </span>
+                );
+              })}
+            </div>
+          )}
+          {mobileHudExpanded && (
+            <div className="mobile-hud-drawer">
+              <div className="goal-list">
+                {state.goals.map((g) => {
+                  const label = mLoc.goals[g.id]?.label ?? g.id;
+                  const weightPct = Math.round(g.weight * 100);
+                  const pct = Math.min(100, Math.max(0, g.score));
+                  const tone = barToneForScore(g.score);
+                  return (
+                    <div key={g.id} className="mission-directive-card">
+                      <div className="goal-item-head">
+                        <span className="goal-name">
+                          {label}
+                          <span className="goal-weight-chip" style={{ marginLeft: 6 }}>
+                            <strong>{weightPct}%</strong>
+                          </span>
+                        </span>
+                        <span className="mission-pts-readout">
+                          <strong>{g.score}</strong>
+                          {g.lastDelta !== 0 && (
+                            <span
+                              className={`delta-badge ${g.lastDelta > 0 ? 'delta-pos' : 'delta-neg'}`}
+                              style={{ marginLeft: 5 }}
+                            >
+                              {g.lastDelta > 0 ? `+${g.lastDelta}` : g.lastDelta}
+                            </span>
+                          )}
+                        </span>
+                      </div>
+                      <div className="meter-track mission-meter-track">
+                        <div className={`meter-fill ${tone}`} style={{ width: `${pct}%` }} />
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
       <div className="cockpit-grid cockpit-grid-locked">
         {/* Left: Live Incident & Forensic Toolkit */}
         <div className="cockpit-column cockpit-scroll-pane">
@@ -347,9 +446,10 @@ export function DefenderCockpitView({
           </section>
         </div>
 
-        {/* Right: Defender Goals */}
-        <div className="cockpit-column cockpit-scroll-pane">
-          <section
+        {/* Right: Defender Goals (desktop only; on mobile lives inside sticky expandable HUD) */}
+        {!isMobile && (
+          <div className="cockpit-column cockpit-scroll-pane">
+            <section
             className="panel monitor-frame monitor-mission defender-mission-panel"
             aria-label={dUi.goalsTitle}
           >
@@ -431,9 +531,10 @@ export function DefenderCockpitView({
                   </div>
                 );
               })}
-            </div>
-          </section>
-        </div>
+              </div>
+            </section>
+          </div>
+        )}
       </div>
 
       {/* Bottom Docked Command Deck */}

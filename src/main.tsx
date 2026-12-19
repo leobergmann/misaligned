@@ -6,6 +6,7 @@ import './styles/cockpit.css';
 import './styles/widgets.css';
 import './styles/conceptMap.css';
 import './styles/bonuses.css';
+import './styles/mobile.css';
 import App from './App';
 
 createRoot(document.getElementById('root')!).render(
